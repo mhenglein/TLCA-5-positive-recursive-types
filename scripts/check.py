@@ -17,7 +17,8 @@ import experiments
 
 def check_links(root: Path) -> None:
     for document in root.rglob("*.md"):
-        if any(part in {".git", ".lake", ".elan", "work", ".venv"} for part in document.relative_to(root).parts):
+        parts = document.relative_to(root).parts
+        if parts[0] == "work" or any(part in {".git", ".lake", ".elan", ".venv"} for part in parts):
             continue
         for target in re.findall(r"\]\(([^\s)]+)\)", document.read_text()):
             url = urlsplit(target.strip("<>"))
