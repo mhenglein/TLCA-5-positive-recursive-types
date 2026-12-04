@@ -42,6 +42,16 @@ Use `templates/proof-outline.md` before substantial supporting implementation
 or formalization. A cheap falsification test can begin before the outline is
 complete.
 
+## Share a result across issues
+
+Keep the derivation or counterexample in your issue's repo files and link it from the question record. In the GitHub handoff, give the receiving issue a short message it can use without access to your chat:
+
+- **Result and scope.** Write the literal subject and judgment, or the exact quantified statement. Say what you proved, ruled out, or left open.
+- **Evidence.** Give the pushed commit, a file link at that revision, and a theorem or page locator. Include the check you ran.
+- **Use in the receiving issue.** Name the receiving issue, which premise it can reuse, when the result applies, and one next test.
+
+Post the handoff on your issue. The coordinator links reusable results from the receiving issue and records reviewed evidence on main. A negative result about a candidate or translation can be integrated while the question stays open. See the [first pair of handoffs](https://github.com/mhenglein/positive-recursive-types/issues/13) for this project.
+
 ## Verify and hand off
 
 Run the smallest relevant checks, then the full base check when practical:

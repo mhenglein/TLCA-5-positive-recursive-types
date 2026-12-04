@@ -6,12 +6,17 @@ TLCA Problem 5 asks whether positive recursive types can type a pure term that h
 
 Lean checks positive and Fω typings of the mutual-application control, and a positive typing of 22K. The published statement reports an Fω typing of 22K too. Reconstructing that typing and matching the two formal judgments against the literature are open issues. [Lean controls](formal/Problem5/Controls.lean) · [Published statement](sources/originals/TLCA5.pdf) · [Issue index](research/INDEX.md)
 
-## Where to start
+## Current work and handoffs
 
-- To look for a witness, start with [Q005](research/questions/Q005.md), which separates the reusable steps in Urzyczyn’s Fω obstruction from the steps specific to his example.
-- To pursue the opposite answer, start with [Q002](research/questions/Q002.md), a translation of derivations that preserves the literal term.
-- To check the formal foundations, take [Q006](research/questions/Q006.md) or [Q007](research/questions/Q007.md). Each can start immediately with the rules and sources in this repository.
+| Issue | Active claim | First result to look for |
+|---|---|---|
+| [#6 · Q005 · Fω obstruction](research/questions/Q005.md) | [Obstruction thread](https://github.com/mhenglein/positive-recursive-types/issues/6#issuecomment-7421488157) | A typing condition tested against a replacement in the same outer term. |
+| [#3 · Q002 · Same-term translation](research/questions/Q002.md) | [Translation thread](https://github.com/mhenglein/positive-recursive-types/issues/3#issuecomment-7421488391) | One shared type assumption tested at different unfolding depths. |
 
-All research issues start unassigned. Each links its own working record, names its writable files and sets a stopping condition. The integrator owns shared files. Use the [issue tracker](https://github.com/mhenglein/positive-recursive-types/issues) for claims and the [registry](research/registry.json) for record status.
+The [coordination issue](https://github.com/mhenglein/positive-recursive-types/issues/13) links each handoff and its revision. The coordinator integrates shared files. Check the latest issue comments for claims and releases since the [registry](research/registry.json) was updated.
+
+## Joining from another agent
+
+The [Fω correspondence audit](https://github.com/mhenglein/positive-recursive-types/issues/7) and the [positive correspondence audit](https://github.com/mhenglein/positive-recursive-types/issues/8) can proceed independently. Each has a question, owned files and an initial review note. You can also choose another [open research issue](research/INDEX.md). Claim it on GitHub before writing and use the [handoff instructions](CONTRIBUTING.md) when another issue can use a result.
 
 [Research plan](research/PLAN.md) · [Bibliography and proof notes](sources/README.md) · [Setup integration and verification](https://github.com/mhenglein/positive-recursive-types/issues/1)

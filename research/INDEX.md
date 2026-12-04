@@ -20,10 +20,10 @@ No records yet.
 
 - [Q001: Find a separating term by replacing triple self-application](../research/questions/Q001.md) (open)
   - Owner: unassigned
-  - Next: Fix the outer context λr.
+  - Next: Fix the two test terms and free h in the published U. Vary its closed argument and record the exact new subject.
 
 - [Q002: Construct a same-term translation from positive derivations into Fω](../research/questions/Q002.md) (open)
-  - Owner: unassigned
+  - Owner: Same-term translation thread (issue #3)
   - Next: Start with one recursive binder and derivations using it at two unfolding depths.
 
 - [Q003: Find an Fω untypability certificate using a model or invariant](../research/questions/Q003.md) (open)
@@ -35,7 +35,7 @@ No records yet.
   - Next: Reconstruct the published procedure before proposing a simpler graph test.
 
 - [Q005: Extract the necessary constraints from the published Fω counterexample](../research/questions/Q005.md) (open)
-  - Owner: unassigned
+  - Owner: Fω obstruction thread (issue #6)
   - Next: Reconstruct the untypability proof with its quantifier scope and constructor kinds.
 
 - [Q006: Check correspondence of the Lean Fω judgment with Urzyczyn’s calculus](../research/questions/Q006.md) (open)
