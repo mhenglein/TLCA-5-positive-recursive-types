@@ -501,4 +501,42 @@ theorem original22KOmega : Omega.Typable Term.twoTwoK := by
   have iter := simpleFold (numeralTreeSimple (g := []) (.app (.numeral 2) (.numeral 2)) stream rfl)
   exact .app iter (.lam rfl (.fold (b := body) rfl (.lam rfl (.var rfl rfl))))
 
+/-- (2 (λr.r a)) (λy.x), in the open term context [a,x]. -/
+def twicePeel : Term := .app (.app Term.two (.lam (.app (.var 0) (.var 1)))) (.lam (.var 2))
+
+theorem twicePeelOneFold : OneFold [atom, stream] twicePeel stream := by
+  apply OneFold.site
+  · apply UnfoldOnly.app (simpleUnfold (numeralTreeSimple (.numeral 2) stream rfl))
+    exact .lam rfl (.app (.unfold (b := body) (.var rfl rfl)) (.var rfl rfl))
+  · exact .lam rfl (.var rfl rfl)
+
+private abbrev qAtom := Omega.Ty.var 0
+private abbrev answer := Omega.Ty.var 1
+private abbrev tailTy := Omega.Ty.arr qAtom answer
+private abbrev seedTy := Omega.Ty.arr qAtom tailTy
+private abbrev peelTy := Omega.Ty.all .star (.arr (.arr (.var 1) (.var 0)) (.var 0))
+
+/-- All quantifiers in this derivation bind proper types. -/
+theorem twicePeelOmega :
+    Omega.HasType [.star, .star] [qAtom, tailTy] twicePeel answer := by
+  let d := [Omega.Kind.star, .star]
+  let g := [qAtom, tailTy]
+  have qk : Omega.HasKind d qAtom .star := .var rfl
+  have bk : Omega.HasKind d answer .star := .var rfl
+  have tk : Omega.HasKind d tailTy .star := .arr qk bk
+  have sk : Omega.HasKind d seedTy .star := .arr qk tk
+  have pk : Omega.HasKind d peelTy .star := .all (.arr (.arr (.var rfl) (.var rfl)) (.var rfl))
+  have two : Omega.HasType d g Term.two (.arr peelTy (.arr seedTy answer)) := by
+    apply Omega.HasType.lam pk
+    apply Omega.HasType.lam sk
+    have fn : Omega.HasType d (seedTy :: peelTy :: g) (.var 1) peelTy := .var rfl pk
+    have inner : Omega.HasType d _ (.var 1) (.arr seedTy tailTy) := .inst fn tk
+    have outer : Omega.HasType d _ (.var 1) (.arr tailTy answer) := .inst fn bk
+    exact .app outer (.app inner (.var rfl sk))
+  have peel : Omega.HasType d g (.lam (.app (.var 0) (.var 1))) peelTy := by
+    apply Omega.HasType.gen
+    apply Omega.HasType.lam (.arr (.var rfl) (.var rfl))
+    exact .app (.var rfl (.arr (.var rfl) (.var rfl))) (.var rfl (.var rfl))
+  exact .app (.app two peel) (.lam qk (.var rfl tk))
+
 end Problem5.Work.Q012

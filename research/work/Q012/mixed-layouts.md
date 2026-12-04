@@ -102,9 +102,74 @@ supplier. Lean proves `repairVariables` and `variableFoldsTypable`. The closed
 control `λx f h.h (f x) x` checks a shared variable at both types and an
 application above the fold, with arbitrary valid intermediate and result types.
 
-**Limits.** This is a proof of soundness and of finiteness for each d. There
-was no enumeration of terms or layouts. The depth-zero rejection above is a
-rule inversion, and the depth-one witness is explicit. Termination of a search
-over all d, completeness for Q012, and completeness for Fω are **UNKNOWN**.
-The general certificate proof is ordinary. The fold-only and ambient-variable
-subclasses have independent Lean witnesses in the Q012 module.
+## A positive derivation with no certificate at any finite depth
+
+The coordinator proposed this subject. Independent inversion of the rules above
+gives an all-depth rejection. Write
+
+```text
+N = (2 (λr.r a)) (λy.x)       2 = λs z.s (s z)
+Γ = x:R, a:q
+```
+
+Use the numeral at `(R→R)→R→R`. The step takes r:R, unfolds it to q→R, and
+applies it to a, returning R. In the seed take y:q and derive λy.x:q→R.
+Fold that seed to R as the immediate argument of the outer application.
+This fixes the supplied derivation, including both lookup occurrences of s.
+Lean checks it in `twicePeelOneFold`.
+
+**Proof for every finite d.** In this argument, equality of layouts means the
+structural equality required by the rules above. It is stronger than the
+existence of an Fω typing with a common declaration.
+
+1. The folded seed can be Box(R) or Expose(N₀). Optional loss can only
+   return Box(R). Hence the function `2 (λr.r a)` cannot apply using a
+   Plain arrow, whose argument must be Plain(R). Its layout must be
+   Arrow(Z,O). The root layout of 2 also has to be Arrow. A Plain root
+   application would produce Plain(R→R), and losing that to Box would
+   prevent the final application. Thus Z is precisely the shared layout
+   of z in the numeral, and also the supplied seed layout.
+2. Let S be the one layout of s and of its supplied step. Both occurrences
+   of s are used as functions. Box cannot apply. If S were Plain(R→R),
+   the inner call would require Plain(R) from z, which Z cannot produce.
+   Therefore S=Arrow(I,J). The first call requires I from z, either by
+   matching Z or by optional loss to Box. I cannot be Plain(R). It also
+   cannot be Box(R), because the step's bound r must unfold. Consequently
+   I=Z=L=Expose(N₀). The first result is J, optionally lost to Box.
+   The outer occurrence of s requires L, which is not Box. Hence J=L.
+3. The step must therefore have Arrow(L,L). Within its body `r a`, the
+   unfold of r returns N₀ as the function layout. Losing to Box prevents
+   application. If N₀ is Plain(q→R), the result can only be Plain(R) or
+   Box(R). If N₀ is Arrow(D,C), the result can only be C or Box(R).
+   To produce L in this last case would require C=L, but C is a strict
+   subtree of N₀, which is itself a strict subtree of L. The source type
+   of N₀ is an arrow, so it cannot have an Expose layout at its root.
+   These exhaust the cases. No finite layout can satisfy the requirement.
+
+**The literal subject has a System F typing.** Use independent atoms Q and B.
+Declare `a:Q, x:Q→B`. The step has the single scheme
+`Σ=∀X:*. (Q→X)→X` by generalizing X after typing `r a:X` under
+`r:Q→X`. Give z the type Q→Q→B. In `s (s z)` the inner s instantiates at
+Q→B, the outer s at B. Thus 2 accepts the step at Σ and the seed at Q→Q→B,
+returning B. Lean checks this explicit derivation in `twicePeelOmega`. The
+proof uses only kind * and keeps each term assumption fixed across its uses.
+[Formal witnesses](../../../formal/Problem5/Work/Q012.lean)
+
+The same calculation applies with 2 replaced by any Church numeral n≥2. The
+first two calls already force I=J=L, so the rejection is unchanged. For the
+target let Q⁰B=B and Qⁿ⁺¹B=Q→QⁿB, give x:Qⁿ⁻¹B and the seed type QⁿB.
+Successively instantiate the same step at the remaining tail Qⁿ⁻¹B down to
+B. This family is an ordinary proof. The n=2 case is checked in Lean.
+
+**Scope and next test.** The layout test is sound and finite at each fixed d.
+It is incomplete for supplied one-fold derivations, even allowing all finite
+d. The proof gives no exclusion of other positive derivations of the term.
+There was no bounded search. The general certificate and its incompleteness
+are ordinary proofs. The positive derivation, its System F typing, the
+fold-only fragment and the ambient-variable repair have Lean witnesses.
+
+Can a rule that records a function's input-to-output index map at its binding
+site cover arbitrary one-fold clients of the two closed operations for folding
+and unfolding R? The first test is to recover Σ, with its two distinct
+instantiations above, and also the higher-kinded K⁺ controls. The full
+one-fold question and TLCA Problem 5 remain **UNKNOWN**.
