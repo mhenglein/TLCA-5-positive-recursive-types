@@ -1,30 +1,16 @@
-# Research plan
+# Proof routes
 
-This plan records priorities, not assignments. Current ownership belongs in
-`STATE.md` and `research/registry.json`.
+A positive answer needs one term with a positive typing and a proof excluding every Fω typing. A negative answer needs a transformation or existence proof for every positive derivation. Either route must use the same unannotated term on both sides. [Target and quantifiers](problem.md)
 
-## Priority order
+| Route | Independent starting questions | Evidence that advances the route |
+|---|---|---|
+| Adapt the known Fω obstruction | [Replace the self-application](questions/Q001.md), [extract the original obstruction](questions/Q005.md) | Derive a positive type for a named candidate. Identify exactly which premises of the Fω impossibility proof still hold. |
+| Construct a uniform Fω typing | [Translate positive derivations](questions/Q002.md) | Treat a recursive hypothesis at multiple unfolding depths. Check that all uses of a bound term variable share one valid Fω assumption. |
+| Exclude a family by semantics or kind constraints | [Find a necessary invariant](questions/Q003.md), [bound kinds for a family](questions/Q009.md) | Prove the invariant for the full rules, or prove the family-specific reduction before using bounded evidence. |
+| Search recursive data examples | [Scott or Parigot eliminators](questions/Q011.md) | Type a literal consumer in the simple positive system. Rule out alternative Fω typings of the same term. |
+| Certify positive witnesses | [Signed constraints](questions/Q004.md) | Reconstruct a derivation with valid types and only the two allowed recursive rules. |
+| Check the formal model | [Fω correspondence](questions/Q006.md), [positive correspondence](questions/Q007.md), [open vs. closed subjects](questions/Q008.md), [Fω typing for 22K](questions/Q010.md) | Give explicit rule translations or a minimal mismatch. Read back proofs in ordinary notation. |
 
-1. Make the exact problem and notation unambiguous.
-2. Map existing results and their hypotheses.
-3. Run the cheapest falsification tests for the most important assumptions.
-4. Develop one end-to-end route with named obligations.
-5. Obtain independent mathematical review and selective formal checks.
-6. Reproduce the accepted evidence from a clean clone.
+These are independent entry points into shared mathematical questions. Each issue has a narrow first result it can deliver on its own. Integration of a final solution requires the relevant pieces to agree on the term and the rules. In particular, Q001 and Q005 can run simultaneously using the published U. A worker who finds that a necessary source is unavailable should report the precise missing rule or lemma.
 
-## Route template
-
-For each route, record:
-
-- `Axxx` and the exact target.
-- Why this route could answer the problem.
-- The next obligation that would distinguish it from alternatives.
-- Dependencies on `Cxxx`, `Exxx`, or `Qxxx` records.
-- A bound, resource limit, or stopping condition.
-- What result would make the route `completed`, `blocked`, or `abandoned`.
-
-## Decision log
-
-| Date | Decision | Evidence | Consequence |
-|---|---|---|---|
-| YYYY-MM-DD | Replace this row with the first route decision. | Link a record. | State the next question. |
+For a first parallel run, pair Q005 with Q002 and the two correspondence checks. The former pair tests opposite answers. The latter pair can detect a Lean definition that would invalidate a proposed result. Consult the [source map](../sources/README.md) before launching a large search.

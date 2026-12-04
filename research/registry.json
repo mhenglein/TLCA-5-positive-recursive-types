@@ -1,4 +1,126 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "id": "Q001",
+      "title": "Find a separating term by replacing triple self-application",
+      "status": "open",
+      "path": "research/questions/Q001.md",
+      "owner": "",
+      "next_step": "Fix the outer context \u03bbr.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q002",
+      "title": "Construct a same-term translation from positive derivations into F\u03c9",
+      "status": "open",
+      "path": "research/questions/Q002.md",
+      "owner": "",
+      "next_step": "Start with one recursive binder and derivations using it at two unfolding depths.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q003",
+      "title": "Find an F\u03c9 untypability certificate using a model or invariant",
+      "status": "open",
+      "path": "research/questions/Q003.md",
+      "owner": "",
+      "next_step": "Write a necessary condition for F\u03c9 typability.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q004",
+      "title": "Characterize which signed constraint cycles give positive-recursive typings",
+      "status": "open",
+      "path": "research/questions/Q004.md",
+      "owner": "",
+      "next_step": "Reconstruct the published procedure before proposing a simpler graph test.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q005",
+      "title": "Extract the necessary constraints from the published F\u03c9 counterexample",
+      "status": "open",
+      "path": "research/questions/Q005.md",
+      "owner": "",
+      "next_step": "Reconstruct the untypability proof with its quantifier scope and constructor kinds.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q006",
+      "title": "Check correspondence of the Lean F\u03c9 judgment with Urzyczyn\u2019s calculus",
+      "status": "open",
+      "path": "research/questions/Q006.md",
+      "owner": "",
+      "next_step": "Map both environments, constructor constants, kinding, conversion, instantiation and implicit generalization in each direction.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q007",
+      "title": "Check correspondence of the Lean positive judgment with the TLCA rules",
+      "status": "open",
+      "path": "research/questions/Q007.md",
+      "owner": "",
+      "next_step": "Relate named and de Bruijn binders, positivity, capture-avoiding substitution and each source typing rule.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q008",
+      "title": "Reduce open-term separation to closed-term separation",
+      "status": "open",
+      "path": "research/questions/Q008.md",
+      "owner": "",
+      "next_step": "Define abstraction/closure precisely and try to invert an F\u03c9 typing of the closed abstraction.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q009",
+      "title": "Test whether constructor kinds can be bounded for a specified witness family",
+      "status": "open",
+      "path": "research/questions/Q009.md",
+      "owner": "",
+      "next_step": "Pick a small family using the published combinators or mutual applications.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q010",
+      "title": "Reconstruct the higher-order typing of 22K",
+      "status": "open",
+      "path": "research/questions/Q010.md",
+      "owner": "",
+      "next_step": "Work directly from U97 and the explicit positive control twoTwoKPositive.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q011",
+      "title": "Look for a separator among Scott or Parigot data eliminators",
+      "status": "open",
+      "path": "research/questions/Q011.md",
+      "owner": "",
+      "next_step": "Select a literal candidate from ACP93 or STUMP14.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    }
+  ]
 }

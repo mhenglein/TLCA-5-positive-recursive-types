@@ -1,40 +1,24 @@
-# The research problem
+# TLCA Problem 5
 
-Replace this placeholder before starting substantive work. Keep definitions and
-scope precise enough that two researchers can test the same statement.
+Does there exist a pure lambda term that admits a type in the simply typed lambda calculus with positive recursive types and admits no type in Curry-style System Fω? Paweł Urzyczyn submitted the question in 1993. The [TLCA statement](../sources/originals/TLCA5.pdf) fixes the comparison.
 
-## Exact question
+## Quantifiers
 
-What must be proved, refuted, decided, constructed, or measured?
+A subject M is a finite unannotated expression made of variables, application and abstraction, up to renaming bound variables. Use the identical subject on both sides. Allow open terms with a finite term context. Contexts, types and constructor environments on the two sides are independent. The positive judgment uses ordinary arrow types, type variables and μp.τ when p occurs only positively in τ. An arrow input reverses sign, an output preserves it, and an absent variable passes the test. Fold and unfold reassign a type to M without changing M. Use capture-avoiding substitution.
 
-## Input and semantics
+On the other side, quantify over every well-formed Fω kind context, term context and result type. Kinds range over * and arrows of arbitrary finite order. Universal types can bind constructor variables. Type abstraction and instantiation in the derivation leave the Curry-style term unchanged. Term rewriting, coercion insertion, adding recursive types to Fω, or finding an extension in which M has a type would change the comparison.
 
-Define the input objects, constructors, notation, domains, and boundary cases.
-State the quantifiers. If values can be finite, regular, infinite, partial, or
-unbounded, say which cases are included.
+In symbols, a yes answer proves ∃ M, PosTypable(M) ∧ ¬ OmegaTypable(M). A no answer proves ∀ M, PosTypable(M) → OmegaTypable(M). The negative judgment in the first formula rules out every Fω derivation. A witness in a fragment of the positive system suffices if that fragment embeds without changing terms. A bound on kinds or proof height on the Fω side requires a completeness theorem for the proposed witnesses.
 
-## Intended conclusion
+## Baselines
 
-State the strongest desired result and the weakest useful result. Explain what a
-restricted theorem, counterexample, lower bound, or negative result would add to
-the general problem.
+- TLCA reports 22K typable in both systems, with 2 the Church numeral and K the first projection. It separates the recursive system from System F only.
+- λx. x x goes in the opposite direction. It has a System F typing and contains a self-application forbidden by positive recursive typing.
+- The published Fω-untypable example reproduced in [KW-FSD, §4.2](../sources/originals/KW-FSD.pdf) contains λo. (o o) o. Any replacement must earn its own untypability proof.
+- Mutual application gives a positive type cycle. [Controls.lean](../formal/Problem5/Controls.lean) gives derivations in both draft calculi for λf g h. h (f g) (g f).
 
-## Existing knowledge
+## Formal status
 
-Link prior results, exact theorem identifiers, and source files. Map imported
-hypotheses to the objects in this problem. Leave any unproved transfer as an
-explicit obligation.
+[Target.lean](../formal/Problem5/Target.lean) defines both propositions over executable syntax and inductive judgments. It proves their incompatibility. Neither proposition has been proved. The correspondence between the Lean presentations and the published calculi is an explicit proof obligation, especially constructor equality and context formation. The source statement above governs the project. A change to its interpretation needs a written source comparison.
 
-## Candidate routes
-
-For each route, name its approach ID after creation, core construction, main
-assumption, likely failure mode, and the observation that would change the
-route. Keep decidability, hardness, undecidability, and structural routes live
-until evidence narrows them.
-
-## First investigation
-
-Choose the smallest discriminating question. Give the input family or proof
-obligation, bounds, independent checker, acceptable outcomes, and the next move
-for each outcome. A bounded negative result is `UNKNOWN` unless completeness is
-proved.
+See the [research plan](PLAN.md), [source guide](../sources/README.md) and [issue ledger](INDEX.md).

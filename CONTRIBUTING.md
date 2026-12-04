@@ -1,6 +1,6 @@
 # Contributing research
 
-This guide is for a new contributor joining a frontier problem. Read
+Use the [Problem 5 issue queue](research/INDEX.md) to choose independent work. Read
 `AGENTS.md` for the full operating rules.
 
 ## Choose and claim work
@@ -48,6 +48,7 @@ Run the smallest relevant checks, then the full base check when practical:
 
 ```sh
 python3 scripts/check.py
+python3 scripts/check_formal.py
 git diff --check
 ```
 

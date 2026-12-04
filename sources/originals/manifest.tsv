@@ -1,0 +1,8 @@
+key	filename	sha256	url	use
+TLCA5	TLCA5.pdf	62483d2c8eae805e3f69a2b0067a59a26da439df60cb9575140eb907ff96c38a	https://tlca.di.unito.it/opltlca/problem5.pdf	Problem 5, whole statement
+GENTZEN93	GENTZEN93.pdf	dc738945b37fb0ecca08e7b93805578ff9a8c1d0b9d71be4d9401b66c0ba8938	https://duch.mimuw.edu.pl/~urzy/tlca/Gentzen93/gentzen93.pdf	Earlier related formulation, not the target definition
+KW-FSD	KW-FSD.pdf	fc2c4f4c5aac052bef8f4f75512090ef36f2a0a6490469ba11f00960e90bf514	https://www.macs.hw.ac.uk/~fairouz/forest/papers/conference-publications/intersections-defs.pdf	Section 4.2, explicit Fω obstruction control and an extension
+URZ-LECTURE13	URZ-LECTURE13.pdf	c995f61ae5f860e28e239a9e3c9db02fc32986f0b2723c9aaa9e454771142476	https://www.mimuw.edu.pl/~urzy/Litt/Obrazki2022-3/wydruk13.pdf	Slides 7–12, signed occurrences and 22K control
+AM04	AM04.pdf	ce1d4042f831541d03d9dac219618f0df066750738771b05bd03f00c121f6861	https://www.cse.chalmers.se/~abela/csl04final.pdf	Sections 2–6, Fixω and the embedding into Fixω
+ACP93	ACP93.pdf	b3be2aae2cdbcd41d2d50333f43d530c721ca76b812ca372a4151ec7c933e1f1	https://lucacardelli.name/Papers/Notes/scott2.pdf	Pages 1–2, the in/out representation
+STUMP14	STUMP14.pdf	022c902ac9c5d75c3ff8ce761712a0c23c172fb5c4a827edaf23d54c1377273b	https://cshub.bc.edu/stumpaa/notes/system-f-with-pos-rec-types.pdf	Figures 1–3, extends System F with μ

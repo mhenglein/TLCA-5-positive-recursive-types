@@ -17,6 +17,7 @@ Commands and checked revisions:
 
 ```text
 python3 scripts/check.py
+python3 scripts/check_formal.py
 git diff --check
 ```
 

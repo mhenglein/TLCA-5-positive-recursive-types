@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Build the optional Lean project and audit a named theorem's axioms.
-
-This is a proof-tool check, not a scientific completeness check. It fails when
-the pinned Lean toolchain is unavailable, when the project does not build, or
-when the smoke theorem acquires an unexpected axiom.
-"""
+"""Build the pinned Lean project, audit named declarations, and replay their modules."""
 from __future__ import annotations
 
 import argparse

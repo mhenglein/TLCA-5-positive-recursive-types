@@ -1,20 +1,10 @@
-name: Optional formal checks
+name: Lean proof checks
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - "formal/**"
-      - "scripts/check_formal.py"
-      - "tests/test_formal.py"
-      - ".github/workflows/formal.yml"
   pull_request:
-    paths:
-      - "formal/**"
-      - "scripts/check_formal.py"
-      - "tests/test_formal.py"
-      - ".github/workflows/formal.yml"
 
 permissions:
   contents: read

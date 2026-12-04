@@ -1,7 +1,7 @@
 # Reproduction protocol
 
 Reproduction has three separate scopes: infrastructure, research experiments,
-and optional formal checking. Report them separately in the receipt. A healthy
+and formal checking. For this project, include the formal run when handing off proof work. Report all three fields in the receipt. A healthy
 process exit is not enough to call a scientific result reproduced.
 
 ## Base checks

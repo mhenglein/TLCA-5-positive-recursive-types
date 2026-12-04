@@ -1,31 +1,30 @@
-# Optional Lean lane
+# Running and extending the Lean proofs
 
-This directory is an optional proof lane for a frontier-research repository.
-The included theorem is an infrastructure smoke test. It says nothing about a
-future project's scientific problem.
-
-The pinned toolchain is Lean `v4.33.1`. From the repository root, run:
+Use Git, Python 3.11 or newer (CI uses 3.12), and Lean **4.33.1** with the Lake and leanchecker from the same distribution. There are no external Lean packages. With [elan](https://github.com/leanprover/elan) installed, run the following from the repository root.
 
 ```sh
+elan toolchain install v4.33.1
+(cd formal && lake env lean --version && lake build)
 python3 scripts/check_formal.py
+python3 scripts/check.py
 ```
 
-The check builds the package, checks the runtime version, audits every
-declaration listed in `formal/audit.json`, and runs `lake env leanchecker
-FrontierResearch` against the compiled `.olean`. `leanchecker` replays the
-compiled declaration through Lean's kernel; it does not replace an independent
-mathematical review.
+A direct Lean 4.33.1 installation also works with its bin directory on PATH. The formal check validates the effective version, builds the package, compares each theorem's actual axiom dependencies with [audit.json](audit.json), and replays the listed compiled modules with Lean's kernel checker. The inventory permits only the exact dependencies listed for each declaration, currently either none or Lean's propositional extensionality. The Lake package builds every module under Problem5, including work that has not yet been imported. It treats warnings as errors. CI runs the Lean job on each pull request and each push to main.
 
-When adding a reviewed formal claim:
+| Module | What is checked |
+|---|---|
+| [Syntax](Problem5/Syntax.lean) | Shared de Bruijn term syntax and control terms |
+| [Positive](Problem5/Positive.lean) | Signed occurrences, μ-binders, substitution, term-preserving fold/unfold and typing |
+| [Omega](Problem5/Omega.lean) | Kinding, constructor substitution and β-conversion, term-preserving generalization and instantiation |
+| [Target](Problem5/Target.lean) | The existential and universal targets and their incompatibility |
+| [Controls](Problem5/Controls.lean) | Two typings of the mutual-application control, an Fω typing of self-application and a positive typing of 22K |
 
-1. Put definitions and theorems in a named module under `formal/`.
-2. Add an `#print axioms` line for the declaration to `AxiomAudit.lean`.
-3. Add its fully qualified name, source module, and permitted axioms to
-   `formal/audit.json`.
-4. Record the exact statement, quantifiers, hypotheses, and semantic mapping in
-   the relevant research claim and review files.
+Each issue reserves its own Lean module. A worker can check an unintegrated module with `(cd formal && lake env lean Problem5/Work/Q001.lean)` using the issue's ID. Create the Work directory if needed. At integration, import the reviewed module from [Problem5.lean](Problem5.lean), add public results to [AxiomAudit.lean](AxiomAudit.lean) and [audit.json](audit.json), then run both checks. Keep the ordinary statement and its source match in the issue record.
 
-The audit inventory is intentionally explicit. A declaration is not covered by
-the formal check until it appears in both the Lean audit module and the JSON
-inventory. A passing build or kernel replay does not promote a conjecture to an
-established research result.
+For a clean committed tree, run the following. The output directory must be new and outside the repository.
+
+```sh
+python3 scripts/reproduce.py --formal --output ../problem5-reproduction
+```
+
+Read the formal and experiment results separately. With an empty experiment manifest the infrastructure status is INFRASTRUCTURE_ONLY even when the formal audit passes.

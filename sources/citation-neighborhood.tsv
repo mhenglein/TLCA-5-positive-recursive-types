@@ -1,0 +1,128 @@
+seed	relation	openalex_id	year	doi	title
+U93	cited_by	https://openalex.org/W2165431910	1994	https://doi.org/10.1145/182409.182456	A direct algorithm for type inference in the rank-2 fragment of the second-order λ-calculus
+U93	cited_by	https://openalex.org/W1514516864	1997	https://doi.org/10.1007/3-540-62688-3_47	Inhabitation in typed lambda-calculi (a syntactic approach)
+U93	cited_by	https://openalex.org/W43098297	1997	https://doi.org/10.1007/3-540-63172-0_46	Proofs in system F ω can be done in system F ω1
+U93	cited_by	https://openalex.org/W1896736766	2002	https://doi.org/10.1109/lics.1994.316059	The emptiness problem for intersection types
+U93	cited_by	https://openalex.org/W2150421116	2002	https://doi.org/10.1109/lics.1994.316068	Typability and type checking in the second-order λ-calculus are equivalent and undecidable
+U93	cited_by	https://openalex.org/W2162022488	2004	https://doi.org/10.26021/1624	Compiling curried functional languages to .NET.
+U93	cited_by	https://openalex.org/W2735525929	2015		Un Calcul des Constructions implicite avec sommes dépendantes et à inférence de type décidable.
+U93	references	https://openalex.org/W2056253254	1983	https://doi.org/10.1145/567067.567077	Polymorphic type inference
+U93	references	https://openalex.org/W2120101915	1985	https://doi.org/10.1109/sfcs.1985.44	Partial polymorphic type inference is undecidable
+U93	references	https://openalex.org/W2054969282	1986	https://doi.org/10.1016/0304-3975(86)90044-7	The system F of variable types, fifteen years later
+U93	references	https://openalex.org/W2037809739	1988	https://doi.org/10.1145/62678.62697	Partial polymorphic type inference and higher-order unification
+U93	references	https://openalex.org/W2091769084	1989	https://doi.org/10.1145/75277.75286	Polymorphic unification and ML typing
+U93	references	https://openalex.org/W2116483067	1990		A lower bound for full polymorphic type inference: Girard-Reynolds Typability is DEXPTIME-hard
+U93	references	https://openalex.org/W2021217869	1990	https://doi.org/10.1145/96709.96748	Deciding ML typability is complete for deterministic exponential time
+U93	references	https://openalex.org/W2160715741	1990	https://doi.org/10.1007/3-540-52592-0_53	Types in lambda calculi and programming languages
+U93	references	https://openalex.org/W2046910245	1991	https://doi.org/10.1145/99583.99602	The complexity of type inference for higher-order lambda calculi
+U93	references	https://openalex.org/W1548645459	1991	https://doi.org/10.1007/3-540-54415-1_39	Type inference in polymorphic type discipline
+U93	references	https://openalex.org/W2074231109	1992	https://doi.org/10.1016/0890-5401(92)90020-g	Type reconstruction in finite rank fragments of the second-order λ-calculus
+U93	references	https://openalex.org/W2002837892	1994	https://doi.org/10.1145/174652.174659	An analysis of ML typability
+U93	references	https://openalex.org/W2149906577	2003	https://doi.org/10.1109/lics.1988.5101	Characterization of typings in polymorphic type discipline
+U95	cited_by	https://openalex.org/W1566576475	1996	https://doi.org/10.3233/fi-1996-281213	Positive Recursive Type Assignment
+U95	cited_by	https://openalex.org/W2044297003	1997	https://doi.org/10.1006/inco.1996.2622	Strong Normalization from Weak Normalization in Typedλ-Calculi
+U95	cited_by	https://openalex.org/W2010240397	1997	https://doi.org/10.1017/s0960129597002302	Type reconstruction in Fω
+U95	cited_by	https://openalex.org/W36390995	1997	https://doi.org/10.1007/3-540-62688-3_48	Weak and strong beta normalisations in typed λ-calculi
+U95	cited_by	https://openalex.org/W1498912702	1999	https://doi.org/10.1007/3-540-48320-9_25	Generating Type Systems for Process Graphs
+U95	cited_by	https://openalex.org/W1992801334	2002	https://doi.org/10.1016/s0304-3975(00)00355-8	Least and greatest fixed points in intuitionistic natural deduction
+U95	cited_by	https://openalex.org/W2137402267	2012	https://doi.org/10.1007/978-3-642-27375-9_1	Union and Intersection Types for Secure Protocol Implementations
+U95	cited_by	https://openalex.org/W1991936533	2012	https://doi.org/10.22028/d291-26373	Union, intersection, and refinement types and reasoning about type disjointness for security protocol analysis
+U95	cited_by	https://openalex.org/W1566393948	2014	https://doi.org/10.3233/jcs-130493	Union, intersection and refinement types and reasoning about type disjointness for secure protocol implementations
+U95	cited_by	https://openalex.org/W3093826729	2021	https://doi.org/10.1145/3434302	On the semantic expressiveness of recursive types
+U95	cited_by	https://openalex.org/W4226323945	2022	https://doi.org/10.1007/978-3-030-99336-8_16	Polarized Subtyping
+U95	cited_by	https://openalex.org/W4403223356	2024	https://doi.org/10.1145/3689718	Full Iso-Recursive Types
+U95	cited_by	https://openalex.org/W4404416369	2024	https://doi.org/10.46298/lmcs-20(4:14)2024	On the Semantic Expressiveness of Iso- and Equi-Recursive Types
+U95	references	https://openalex.org/W2769900404	1990		Two extensions of Curry's type inference system
+U95	references	https://openalex.org/W2003295197	1991	https://doi.org/10.1016/0168-0072(91)90069-x	Inductive types and type constraints in the second-order lambda calculus
+U95	references	https://openalex.org/W2079958455	1991	https://doi.org/10.1016/0890-5401(91)90020-3	Type inference with recursive types: Syntax and semantics
+U95	references	https://openalex.org/W4388310127	1992	https://doi.org/10.1093/oso/9780198537618.003.0002	Lambda Calculi with Types
+U96	cited_by	https://openalex.org/W2615186128	1995	https://doi.org/10.1007/3-540-60246-1	Mathematical Foundations of Computer Science 1995: 20th International Symposium, MFCS '95 Prague, Czech Republic, August 28–September 1, 1995 Proceedings
+U96	cited_by	https://openalex.org/W2089576225	1999	https://doi.org/10.1145/317636.317789	Type fixpoints: iteration vs. recursion
+U96	cited_by	https://openalex.org/W4236322259	1999	https://doi.org/10.1145/317765.317789	Type fixpoints: iteration vs. recursion
+U96	cited_by	https://openalex.org/W1841305169	2004	https://doi.org/10.1007/978-3-540-30124-0_17	Fixed Points of Type Constructors and Primitive Recursion
+U96	cited_by	https://openalex.org/W2082517951	2010	https://doi.org/10.1007/s10990-011-9065-0	A lean specification for GADTs: system F with first-class equality proofs
+U96	cited_by	https://openalex.org/W4406221852	2025	https://doi.org/10.1145/3704869	QuickSub: Efficient Iso-Recursive Subtyping
+U96	references	https://openalex.org/W2064236106	1980		Combinatory reduction systems
+U96	references	https://openalex.org/W31746626	1985	https://doi.org/10.1007/3-540-15648-8_3	Lambda calculus with constrained types: Extended abstract
+U96	references	https://openalex.org/W2769900404	1990		Two extensions of Curry's type inference system
+U96	references	https://openalex.org/W2003295197	1991	https://doi.org/10.1016/0168-0072(91)90069-x	Inductive types and type constraints in the second-order lambda calculus
+U96	references	https://openalex.org/W2079958455	1991	https://doi.org/10.1016/0890-5401(91)90020-3	Type inference with recursive types: Syntax and semantics
+U96	references	https://openalex.org/W1479802504	1995	https://doi.org/10.1007/3-540-60246-1_144	Positive recursive type assignment
+U97	cited_by	https://openalex.org/W2028243582	1999	https://doi.org/10.1006/inco.1998.2756	Alpha-Conversion and Typability
+U97	cited_by	https://openalex.org/W2072881702	1999	https://doi.org/10.1145/292540.292556	Principality and decidable type inference for finite-rank intersection types
+U97	cited_by	https://openalex.org/W2098607593	1999	https://doi.org/10.2307/2586625	The emptiness problem for intersection types
+U97	cited_by	https://openalex.org/W1993209012	1999	https://doi.org/10.1016/s0168-0072(98)00047-5	Typability and type checking in System F are equivalent and undecidable
+U97	cited_by	https://openalex.org/W2020543669	2002	https://doi.org/10.1017/s0956796801004245	A calculus with polymorphic and polyvariant flow types
+U97	cited_by	https://openalex.org/W2911772578	2002	https://doi.org/10.1007/3-540-45927-8_9	Branching Types
+U97	cited_by	https://openalex.org/W1492943981	2002	https://doi.org/10.1007/3-540-45465-9_78	The Essence of Principal Typings
+U97	cited_by	https://openalex.org/W2152333061	2003	https://doi.org/10.1017/s096012950200381x	A simple proof of the undecidability of strong normalisation
+U97	cited_by	https://openalex.org/W2087381628	2003	https://doi.org/10.1016/j.tcs.2003.10.032	Principality and type inference for intersection types using expansion variables
+U97	cited_by	https://openalex.org/W2065693797	2003	https://doi.org/10.1145/778559.778560	Rank 2 intersection types for local definitions and conditional expressions
+U97	cited_by	https://openalex.org/W1989315443	2004	https://doi.org/10.1145/1013963.1013980	Type inference with expansion variables and intersection types in system E and an exact correspondence with β-reduction
+U97	cited_by	https://openalex.org/W2008048066	2005	https://doi.org/10.1016/j.entcs.2005.03.026	Expansion: the Crucial Mechanism for Type Inference with Intersection Types: A Survey and Explanation
+U97	cited_by	https://openalex.org/W2152894518	2005	https://doi.org/10.1017/s0956796805005587	THEORETICAL PEARLS: A bargain for intersection types: a simple strong normalization proof
+U97	cited_by	https://openalex.org/W2110418930	2006		Concoqtion: Mixing Indexed Types and Hindley-Milner Type Inference
+U97	cited_by	https://openalex.org/W2908443689	2006	https://doi.org/10.1016/s0049-237x(06)80012-1	Second-order logic polymorphism
+U97	cited_by	https://openalex.org/W23342596	2007	https://doi.org/10.14264/171001	Theoretical Foundations for Practical ‘Totally Functional Programming’
+U97	cited_by	https://openalex.org/W2105663497	2008	https://doi.org/10.1016/j.tcs.2008.01.046	A typed lambda calculus with intersection types
+U97	cited_by	https://openalex.org/W73092072	2009		Fundamentals of type inference systems
+U97	cited_by	https://openalex.org/W1567577629	2009		The complexity of flow analysis in higher-order languages
+U97	cited_by	https://openalex.org/W1587700332	2011		Investigations in intersection types : confluence, and semantics of expansion in the -calculus, and a type error slicing method
+U97	cited_by	https://openalex.org/W2547091168	2013		Extensible records in the System E Framework and a new approach to object-oriented type inference
+U97	cited_by	https://openalex.org/W2952029379	2013	https://doi.org/10.48550/arxiv.1311.4733	The Complexity of Flow Analysis in Higher-Order Languages
+U97	cited_by	https://openalex.org/W2013435627	2014	https://doi.org/10.1093/jigpal/jzu044	Explicit substitution calculi with de Bruijn indices and intersection type systems
+U97	cited_by	https://openalex.org/W7147613524	2015	https://doi.org/10.70675/9554ca93z9a6bz448cz9d31z15bec2322518	On proofs and types in second order logic
+U97	cited_by	https://openalex.org/W2735525929	2015		Un Calcul des Constructions implicite avec sommes dépendantes et à inférence de type décidable.
+U97	cited_by	https://openalex.org/W2724734188	2017	https://doi.org/10.48550/arxiv.1706.00746	Representing Nonterminating Rewriting with $\mathbf{F}_2^μ$
+U97	cited_by	https://openalex.org/W7224730616	2020		A Type Checker for a Logical Framework with Union and Intersection Types
+U97	cited_by	https://openalex.org/W3030375490	2020	https://doi.org/10.1145/3373718.3394733	A tale of intersection types
+U97	cited_by	https://openalex.org/W3003294284	2020	https://doi.org/10.1145/3372885.3373832	Undecidability of higher-order unification formalised in Coq
+U97	cited_by	https://openalex.org/W4399430262	2024	https://doi.org/10.1007/978-3-031-62687-6_6	Intersection Types via Finite-Set Declarations
+U97	cited_by	https://openalex.org/W7168725643	2026	https://doi.org/10.4230/lipics.itp.2026.12	TableauxRocq: A Deep Embedding of Free-Variable Tableaux in Rocq
+U97	references	https://openalex.org/W2326418800	1943	https://doi.org/10.2307/2371809	Formal Reductions of the General Combinatorial Decision Problem
+U97	references	https://openalex.org/W2054801208	1959	https://doi.org/10.1147/rd.32.0114	Finite Automata and Their Decision Problems
+U97	references	https://openalex.org/W1508227203	1981	https://doi.org/10.1007/978-94-017-2977-2	Semantical Investigations in Heyting’s Intuitionistic Logic
+U97	references	https://openalex.org/W2059054133	1981	https://doi.org/10.1016/0304-3975(81)90040-2	The undecidability of the second-order unification problem
+U97	references	https://openalex.org/W2056253254	1983	https://doi.org/10.1145/567067.567077	Polymorphic type inference
+U97	references	https://openalex.org/W2154273644	1984	https://doi.org/10.1016/c2009-0-14341-6	The Lambda Calculus - Its Syntax and Semantics
+U97	references	https://openalex.org/W2120101915	1985	https://doi.org/10.1109/sfcs.1985.44	Partial polymorphic type inference is undecidable
+U97	references	https://openalex.org/W2054969282	1986	https://doi.org/10.1016/0304-3975(86)90044-7	The system F of variable types, fifteen years later
+U97	references	https://openalex.org/W2080040385	1988	https://doi.org/10.1016/0890-5401(88)90009-0	Polymorphic type inference and containment
+U97	references	https://openalex.org/W3083054731	1989		Metamathematical investigations of a calculus of constructions
+U97	references	https://openalex.org/W1518331780	1989		"On Girard's ""Candidats de Reductibilité"""
+U97	references	https://openalex.org/W2091769084	1989	https://doi.org/10.1145/75277.75286	Polymorphic unification and ML typing
+U97	references	https://openalex.org/W2116483067	1990		A lower bound for full polymorphic type inference: Girard-Reynolds Typability is DEXPTIME-hard
+U97	references	https://openalex.org/W2021217869	1990	https://doi.org/10.1145/96709.96748	Deciding ML typability is complete for deterministic exponential time
+U97	references	https://openalex.org/W2296245053	1990	https://doi.org/10.1145/91556.91675	Discrete polymorphism
+U97	references	https://openalex.org/W2769900404	1990		Two extensions of Curry's type inference system
+U97	references	https://openalex.org/W1548645459	1991	https://doi.org/10.1007/3-540-54415-1_39	Type inference in polymorphic type discipline
+U97	references	https://openalex.org/W25491848	1991		Unification and ML-Type Reconstruction.
+U97	references	https://openalex.org/W2074231109	1992	https://doi.org/10.1016/0890-5401(92)90020-g	Type reconstruction in finite rank fragments of the second-order λ-calculus
+U97	references	https://openalex.org/W1657888366	1993	https://doi.org/10.3233/fi-1993-191-208	On the Undecidability of Partial Polymorphic Type Reconstruction
+U97	references	https://openalex.org/W1993695344	1993	https://doi.org/10.1006/inco.1993.1003	The Undecidability of the Semi-unification Problem
+U97	references	https://openalex.org/W82985438	1993	https://doi.org/10.3233/fi-1993-191-205	Type Inference: Some Results, Some Problems1
+U97	references	https://openalex.org/W1485940749	1993		Type reconstruction in F-omega is undecidable
+U97	references	https://openalex.org/W2055065270	1993	https://doi.org/10.1145/169701.169687	Type reconstruction in the presence of polymorphic recursion
+U97	references	https://openalex.org/W2002837892	1994	https://doi.org/10.1145/174652.174659	An analysis of ML typability
+U97	references	https://openalex.org/W2792739471	1994	https://doi.org/10.1006/inco.1994.1055	Bounded Quantification Is Undecidable
+U97	references	https://openalex.org/W2112391755	1994	https://doi.org/10.1017/s0956796800001143	The complexity of type inference for higher-order typed lambda calculi
+U97	references	https://openalex.org/W1479802504	1995	https://doi.org/10.1007/3-540-60246-1_144	Positive recursive type assignment
+U97	references	https://openalex.org/W1993209012	1999	https://doi.org/10.1016/s0168-0072(98)00047-5	Typability and type checking in System F are equivalent and undecidable
+U97	references	https://openalex.org/W2150421116	2002	https://doi.org/10.1109/lics.1994.316068	Typability and type checking in the second-order λ-calculus are equivalent and undecidable
+U97	references	https://openalex.org/W2149906577	2003	https://doi.org/10.1109/lics.1988.5101	Characterization of typings in polymorphic type discipline
+U97	references	https://openalex.org/W1521594504	2005	https://doi.org/10.1007/bfb0032021	Generic terms having no polymorphic types
+U97	references	https://openalex.org/W1494800672	2006	https://doi.org/10.1007/bfb0037103	The undecidability of typability in the Lambda-Pi-calculus
+U97	references	https://openalex.org/W1499522853	2007	https://doi.org/10.1184/r1/6608669	Programming in higher-order typed lambda-calculi
+U97	references	https://openalex.org/W2555571542	2016	https://doi.org/10.1017/s0960129516000293	Expressing additives using multiplicatives and subexponentials
+U97	references	https://openalex.org/W2614186119	2017	https://doi.org/10.48550/arxiv.1705.06070	Rank 3 Inhabitation of Intersection Types Revisited (Extended Version)
+U97	references	https://openalex.org/W2746877179	2017	https://doi.org/10.1007/978-3-319-66107-0_24	Typing Total Recursive Functions in Coq
+U97	references	https://openalex.org/W2895928777	2017	https://doi.org/10.1007/978-3-319-66107-0_13	Weak Call-by-Value Lambda Calculus as a Model of Computation in Coq
+U97	references	https://openalex.org/W2769209754	2018	https://doi.org/10.1007/978-3-319-94821-8_15	Verification of PCP-Related Computational Reductions in Coq
+U97	references	https://openalex.org/W2941295182	2019	https://doi.org/10.4230/lipics.itp.2019.17	A Certifying Extraction with Time Bounds from Coq to Call-By-Value Lambda Calculus
+U97	references	https://openalex.org/W2991106333	2019	https://doi.org/10.4230/lipics.types.2018.2	A Simpler Undecidability Proof for System F Inhabitation
+U97	references	https://openalex.org/W2907653511	2019	https://doi.org/10.1145/3293880.3294096	Certified undecidability of intuitionistic linear logic via binary stack machines and Minsky machines
+U97	references	https://openalex.org/W2953924437	2019	https://doi.org/10.4230/lipics.fscd.2019.27	Hilbert’s Tenth Problem in Coq
+U97	references	https://openalex.org/W2914716578	2019	https://doi.org/10.4230/lipics.types.2017.2	Lower End of the Linial-Post Spectrum
+U97	references	https://openalex.org/W2906883693	2019	https://doi.org/10.1145/3293880.3294091	On synthetic undecidability in Coq, with an application to the Entscheidungsproblem
+U97	references	https://openalex.org/W3003294284	2020	https://doi.org/10.1145/3372885.3373832	Undecidability of higher-order unification formalised in Coq
+U97	references	https://openalex.org/W2895878038	2020	https://doi.org/10.1145/3372885.3373816	Verified programming of Turing machines in Coq

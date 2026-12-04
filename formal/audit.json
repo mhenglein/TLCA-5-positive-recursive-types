@@ -2,9 +2,75 @@
   "version": 1,
   "declarations": [
     {
-      "name": "FrontierResearch.infrastructure_smoke",
-      "module": "FrontierResearch",
+      "name": "Problem5.Positive.identityTyping",
+      "module": "Problem5.Positive",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Positive.rejectsNegative",
+      "module": "Problem5.Positive",
       "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Positive.allowsDoubleNegative",
+      "module": "Problem5.Positive",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Positive.unfoldsUnderBinder",
+      "module": "Problem5.Positive",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Omega.polymorphicIdentity",
+      "module": "Problem5.Omega",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Omega.higherKindIdentity",
+      "module": "Problem5.Omega",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Controls.mutualPositive",
+      "module": "Problem5.Controls",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Controls.mutualOmega",
+      "module": "Problem5.Controls",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Controls.selfAppOmega",
+      "module": "Problem5.Controls",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Controls.twoTwoKPositive",
+      "module": "Problem5.Controls",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Target.incompatible",
+      "module": "Problem5.Target",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }

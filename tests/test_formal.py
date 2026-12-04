@@ -63,15 +63,14 @@ class FormalCheckTests(unittest.TestCase):
         (root / "scripts").mkdir()
         (root / "formal").mkdir()
         shutil.copy2(CHECK, root / "scripts" / "check_formal.py")
-        for name in (
-            "AxiomAudit.lean",
-            "FrontierResearch.lean",
-            "audit.json",
-            "lakefile.toml",
-            "lake-manifest.json",
-            "lean-toolchain",
-        ):
-            shutil.copy2(ROOT / "formal" / name, root / "formal" / name)
+        # The fake compiler reports a fixed smoke theorem. Keep this fixture
+        # independent of the evolving scientific audit inventory.
+        (root / "formal" / "lean-toolchain").write_text("v4.33.1\n")
+        (root / "formal" / "FrontierResearch.lean").write_text(
+            "theorem FrontierResearch.infrastructure_smoke (p : Prop) : p → p := id\n")
+        (root / "formal" / "audit.json").write_text(json.dumps({
+            "version": 1, "declarations": [{"name": "FrontierResearch.infrastructure_smoke",
+            "module": "FrontierResearch", "allowed_axioms": []}]}))
         fake_bin = root / "fake-bin"
         fake_bin.mkdir()
         lake = fake_bin / "lake"
