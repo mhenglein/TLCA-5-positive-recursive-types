@@ -71,6 +71,151 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q002.schemeUnfold",
+      "module": "Problem5.Work.Q002",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q002.toPositive",
+      "module": "Problem5.Work.Q002",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q002.translate",
+      "module": "Problem5.Work.Q002",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q002.unfoldOnlyTypable",
+      "module": "Problem5.Work.Q002",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q002.dropOuterFolds",
+      "module": "Problem5.Work.Q002",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q002.outerFoldsTypable",
+      "module": "Problem5.Work.Q002",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q002.twoDepthsUnfoldOnly",
+      "module": "Problem5.Work.Q002",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q002.twoDepthsFolded",
+      "module": "Problem5.Work.Q002",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q002.twoDepthsOmega",
+      "module": "Problem5.Work.Q002",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q002.variableFold",
+      "module": "Problem5.Work.Q002",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005.forwardType",
+      "module": "Problem5.Work.Q005",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005.reverseType",
+      "module": "Problem5.Work.Q005",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005.probeType",
+      "module": "Problem5.Work.Q005",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005.tripleType",
+      "module": "Problem5.Work.Q005",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005.excludeProbeDomain",
+      "module": "Problem5.Work.Q005",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005.sharedInterface",
+      "module": "Problem5.Work.Q005",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005.sameContextControl",
+      "module": "Problem5.Work.Q005",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005.otherOperands",
+      "module": "Problem5.Work.Q005",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005.constantWitnesses",
+      "module": "Problem5.Work.Q005",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005.otherProbeRequiresLoop",
+      "module": "Problem5.Work.Q005",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }

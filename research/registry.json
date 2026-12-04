@@ -17,11 +17,16 @@
       "title": "Construct a same-term translation from positive derivations into F\u03c9",
       "status": "open",
       "path": "research/questions/Q002.md",
-      "owner": "Same-term translation thread (issue #3)",
-      "next_step": "Start with one recursive binder and derivations using it at two unfolding depths.",
+      "owner": "",
+      "next_step": "Test the one-fold argument case in Q012; the general same-term translation is still open.",
       "depends_on": [],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "research/work/Q002/unfold-only.md",
+        "formal/Problem5/Work/Q002.lean"
+      ],
+      "reviews": [
+        "reviews/first-parallel-pass.md"
+      ]
     },
     {
       "id": "Q003",
@@ -50,11 +55,16 @@
       "title": "Extract the necessary constraints from the published F\u03c9 counterexample",
       "status": "open",
       "path": "research/questions/Q005.md",
-      "owner": "F\u03c9 obstruction thread (issue #6)",
-      "next_step": "Reconstruct the untypability proof with its quantifier scope and constructor kinds.",
+      "owner": "",
+      "next_step": "Test a different probe at the second common type in Q013; the full obstruction remains open.",
       "depends_on": [],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "research/work/Q005/third-argument.md",
+        "formal/Problem5/Work/Q005.lean"
+      ],
+      "reviews": [
+        "reviews/first-parallel-pass.md"
+      ]
     },
     {
       "id": "Q006",
@@ -119,6 +129,64 @@
       "owner": "",
       "next_step": "Select a literal candidate from ACP93 or STUMP14.",
       "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C001",
+      "title": "A fold-free typing inside every application gives a same-term F\u03c9 typing",
+      "status": "established",
+      "path": "research/claims/C001.md",
+      "owner": "",
+      "next_step": "Use this criterion to discard witness candidates and to locate the first unhandled fold.",
+      "depends_on": [],
+      "evidence": [
+        "research/work/Q002/unfold-only.md",
+        "formal/Problem5/Work/Q002.lean"
+      ],
+      "reviews": [
+        "reviews/first-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C002",
+      "title": "A looping argument rules out a particular F\u03c9 domain for triple self-application",
+      "status": "established",
+      "path": "research/claims/C002.md",
+      "owner": "",
+      "next_step": "Use the typed replacement and the second common operand type to test any claimed exclusion.",
+      "depends_on": [],
+      "evidence": [
+        "research/work/Q005/third-argument.md",
+        "formal/Problem5/Work/Q005.lean"
+      ],
+      "reviews": [
+        "reviews/first-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q012",
+      "title": "Type a derivation with one positive fold at an application argument",
+      "status": "open",
+      "path": "research/questions/Q012.md",
+      "owner": "",
+      "next_step": "Give a concrete one-fold derivation and test compatibility of its two application premises.",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q013",
+      "title": "Find or exclude a looping probe at the second shared operand type",
+      "status": "open",
+      "path": "research/questions/Q013.md",
+      "owner": "",
+      "next_step": "Construct a closed inhabitant of the second common type and test its triple self-application.",
+      "depends_on": [
+        "C002"
+      ],
       "evidence": [],
       "reviews": []
     }
