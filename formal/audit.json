@@ -216,6 +216,307 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q010.numeralStep",
+      "module": "Problem5.Work.Q010",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q010.numeralAtConstructors",
+      "module": "Problem5.Work.Q010",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q010.numeralPairKTyping",
+      "module": "Problem5.Work.Q010",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q010.positivePairKTyping",
+      "module": "Problem5.Work.Q010",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q010.twoTwoKTyping",
+      "module": "Problem5.Work.Q010",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q010.twoTwoKTypable",
+      "module": "Problem5.Work.Q010",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.oneFoldPositive",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.helperOneFold",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.shareFolds",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.repairVariables",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.variableFoldsTypable",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.sharedOneFold",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.sharedRepaired",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.wrapOmega",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.foldOnlyPositive",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.indexedTranslation",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.foldOnlyTypable",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.treeOneFold",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.treeOmega",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.expanded22KOneFold",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.expanded22KOmega",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.original22KOmega",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q013.witnessType",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q013.witnessOfSelfUse",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q013.familyTypings",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q013.asymmetricTest",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q013.tripleDiverges",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q013.rejectsWitnessDomain",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q013.replacementType",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q013.replacementInOuter",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q013.replacementPositive",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q013.expandedWitness",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q013.replacementDiverges",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q013.simpleWitnessSyntax",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q013.simpleWitnessPositive",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q013.simpleWitnessFamily",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q013.simpleWitnessExact",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q013.simpleWitnessDiverges",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q013.replacementOnSimpleWitness",
+      "module": "Problem5.Work.Q013",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.MixedApplications.recover",
+      "module": "Problem5.Work.MixedApplications",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.MixedApplications.sameTerm",
+      "module": "Problem5.Work.MixedApplications",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.twicePeelOneFold",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.twicePeelOmega",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }

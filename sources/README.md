@@ -48,6 +48,8 @@ The argument contains direct self-application. To replace it, give a positive de
 
 **For inclusion.** Slide 11 of URZ-LECTURE13 sets α = μp. q → p. Under x : α, the term λy. x has type q → α and folding gives it type α. Therefore K has type α → α, which lets the two Church numerals compose in (2 2) K. A translation needs to explain how a single Fω assumption for each bound term variable supports every use, including uses at different unfolding depths. Replacing an expression M by a term-level encoding changes the target. [Positive control](../formal/Problem5/Controls.lean) · [Q002](../research/questions/Q002.md)
 
+The second pass gives a [direct higher-kinded derivation of 22K and all numeral pairs](../research/work/Q010/indexed-iteration.md), a [translation for every fold-only derivation](../research/work/Q012/indexed-folds.md) and [two looping probes at the second shared type](../research/work/Q013/second-probe.md). The proofs cite the published normal-form, subject-reduction and normalization steps separately from the project's Lean judgments.
+
 ## Search scope and outstanding evidence
 
 Search date: 4 December 2026. We checked the current TLCA entry, both named journal records, conference versions, author publications and lecture material, and later work on same-term typability, recursive-type translations, constructor-order bounds, and intersection-type extensions. Searches used the paper titles, DOIs, named combinators and both notations Fω and F-omega. No primary source located here settles the exact TLCA5 statement.

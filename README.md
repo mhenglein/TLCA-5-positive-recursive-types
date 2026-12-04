@@ -13,6 +13,6 @@ python3 scripts/check.py
 python3 scripts/check_formal.py
 ```
 
-The [Lean guide](formal/README.md) covers installation, individual modules, axiom auditing and clean-clone reproduction. The first reviewed results give a [same-term translation for a fragment](research/claims/C001.md) and a [domain test for triple self-application](research/claims/C002.md). The [research plan](research/PLAN.md) explains which mathematical obligations remain.
+The [Lean guide](formal/README.md) covers installation, individual modules, axiom auditing and clean-clone reproduction. The [translation theorem](research/claims/C003.md) requires both recursive rules below the first application of a separator. The [second probe](research/claims/C004.md) settles a specific Fω domain, the [argument inside D](research/claims/C008.md) excludes all arrow-headed input types, and a [mixed example](research/claims/C007.md) rules out one finite translation strategy. The [research plan](research/PLAN.md) gives the open questions.
 
 The repository was generated from [frontier-research-template](https://github.com/mhenglein/frontier-research-template/tree/d1d207edf44fa5545d032655e00a71f520f3d2f6). Follow [AGENTS.md](AGENTS.md) for worktree ownership, evidence and independent review. The repository license applies to original project material. Linked and archived third-party sources retain their original rights.

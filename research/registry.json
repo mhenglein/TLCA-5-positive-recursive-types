@@ -18,14 +18,18 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Test the one-fold argument case in Q012; the general same-term translation is still open.",
+      "next_step": "Extend the mixed translation using a polymorphic input-output relation. Reproduce C007 and the higher-kinded numeral controls before claiming inclusion.",
       "depends_on": [],
       "evidence": [
         "research/work/Q002/unfold-only.md",
-        "formal/Problem5/Work/Q002.lean"
+        "formal/Problem5/Work/Q002.lean",
+        "research/work/Q002/fixed-type-images.md",
+        "research/work/Q002/fixed-domains.md",
+        "formal/Problem5/Work/MixedApplications.lean"
       ],
       "reviews": [
-        "reviews/first-parallel-pass.md"
+        "reviews/first-parallel-pass.md",
+        "reviews/second-parallel-pass.md"
       ]
     },
     {
@@ -56,14 +60,19 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Test a different probe at the second common type in Q013; the full obstruction remains open.",
+      "next_step": "Use C008 inside D. Characterize the remaining schemes whose two occurrences of o can meet at a domain that varies under instantiation.",
       "depends_on": [],
       "evidence": [
         "research/work/Q005/third-argument.md",
-        "formal/Problem5/Work/Q005.lean"
+        "formal/Problem5/Work/Q005.lean",
+        "research/work/Q013/second-probe.md",
+        "formal/Problem5/Work/Q013.lean",
+        "research/work/Q002/fixed-domains.md",
+        "research/work/Q005/self-application-domains.md"
       ],
       "reviews": [
-        "reviews/first-parallel-pass.md"
+        "reviews/first-parallel-pass.md",
+        "reviews/second-parallel-pass.md"
       ]
     },
     {
@@ -113,13 +122,18 @@
     {
       "id": "Q010",
       "title": "Reconstruct the higher-order typing of 22K",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q010.md",
-      "owner": "Master chat (issue #11)",
-      "next_step": "Work directly from U97 and the explicit positive control twoTwoKPositive.",
+      "owner": "",
+      "next_step": "Use the two-numeral family as a literal test of future translations or alleged obstructions.",
       "depends_on": [],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "research/work/Q010/indexed-iteration.md",
+        "formal/Problem5/Work/Q010.lean"
+      ],
+      "reviews": [
+        "reviews/second-parallel-pass.md"
+      ]
     },
     {
       "id": "Q011",
@@ -138,7 +152,7 @@
       "status": "established",
       "path": "research/claims/C001.md",
       "owner": "",
-      "next_step": "Use this criterion to discard witness candidates and to locate the first unhandled fold.",
+      "next_step": "Use C003 to check for both recursive rules below the first application of a proposed separator.",
       "depends_on": [],
       "evidence": [
         "research/work/Q002/unfold-only.md",
@@ -154,7 +168,7 @@
       "status": "established",
       "path": "research/claims/C002.md",
       "owner": "",
-      "next_step": "Use the typed replacement and the second common operand type to test any claimed exclusion.",
+      "next_step": "Use C004 for the second common operand type and the current limits of a fixed-probe strategy.",
       "depends_on": [],
       "evidence": [
         "research/work/Q005/third-argument.md",
@@ -169,26 +183,147 @@
       "title": "Type a derivation with one positive fold at an application argument",
       "status": "open",
       "path": "research/questions/Q012.md",
-      "owner": "Same-term translation thread (issue #14)",
-      "next_step": "Give a concrete one-fold derivation and test compatibility of its two application premises.",
+      "owner": "",
+      "next_step": "Account for one function instantiated at distinct input and output tails in C007, then prove the construction for arbitrary one-fold clients.",
       "depends_on": [
         "C001"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "research/work/Q012/indexed-folds.md",
+        "research/work/Q012/sharing.md",
+        "research/work/Q012/mixed-layouts.md",
+        "formal/Problem5/Work/Q012.lean",
+        "formal/Problem5/Work/MixedApplications.lean"
+      ],
+      "reviews": [
+        "reviews/second-parallel-pass.md"
+      ]
     },
     {
       "id": "Q013",
       "title": "Find or exclude a looping probe at the second shared operand type",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q013.md",
-      "owner": "F\u03c9 obstruction thread (issue #15)",
-      "next_step": "Construct a closed inhabitant of the second common type and test its triple self-application.",
+      "owner": "",
+      "next_step": "Use both probes and the replacement control when attempting the full scheme argument in Q005.",
       "depends_on": [
         "C002"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "research/work/Q013/second-probe.md",
+        "formal/Problem5/Work/Q013.lean"
+      ],
+      "reviews": [
+        "reviews/second-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C003",
+      "title": "A separator requires both recursive rules below its first application",
+      "status": "established",
+      "path": "research/claims/C003.md",
+      "owner": "",
+      "next_step": "Use the two-direction criterion when assessing any new positive witness.",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "research/work/Q012/indexed-folds.md",
+        "research/work/Q012/sharing.md",
+        "research/work/Q012/mixed-layouts.md",
+        "formal/Problem5/Work/Q012.lean",
+        "formal/Problem5/Work/MixedApplications.lean"
+      ],
+      "reviews": [
+        "reviews/second-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C004",
+      "title": "Two closed looping probes inhabit the second shared operand type",
+      "status": "established",
+      "path": "research/claims/C004.md",
+      "owner": "",
+      "next_step": "Use the concrete replacement to test any transfer of a looping-probe obstruction.",
+      "depends_on": [
+        "C002"
+      ],
+      "evidence": [
+        "research/work/Q013/second-probe.md",
+        "formal/Problem5/Work/Q013.lean"
+      ],
+      "reviews": [
+        "reviews/second-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C005",
+      "title": "All pairs of Church numerals applied to K have types in both calculi",
+      "status": "established",
+      "path": "research/claims/C005.md",
+      "owner": "",
+      "next_step": "Use these literal controls when evaluating higher-kinded translations.",
+      "depends_on": [],
+      "evidence": [
+        "research/work/Q010/indexed-iteration.md",
+        "formal/Problem5/Work/Q010.lean"
+      ],
+      "reviews": [
+        "reviews/second-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C006",
+      "title": "No fixed proper image implements the guarded fold at an arrow",
+      "status": "established",
+      "path": "research/claims/C006.md",
+      "owner": "",
+      "next_step": "For obstruction test where the quantified variable enters a domain; for inclusion allow type assignments to depend on the derivation.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [
+        "research/work/Q002/fixed-type-images.md",
+        "research/work/Q002/fixed-domains.md"
+      ],
+      "reviews": [
+        "reviews/second-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C007",
+      "title": "A one-fold derivation defeats every finite assignment of the proposed layouts",
+      "status": "established",
+      "path": "research/claims/C007.md",
+      "owner": "",
+      "next_step": "Require the next approach to recover the two distinct instantiations of the same function in this example.",
+      "depends_on": [],
+      "evidence": [
+        "research/work/Q012/mixed-layouts.md",
+        "formal/Problem5/Work/Q012.lean"
+      ],
+      "reviews": [
+        "reviews/second-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C008",
+      "title": "Triple self-application excludes arrow-headed inputs and two families of polymorphic inputs",
+      "status": "established",
+      "path": "research/claims/C008.md",
+      "owner": "",
+      "next_step": "Cover the remaining genuinely varying domains and the cases where a constructor first exposes an arrow after instantiation.",
+      "depends_on": [
+        "C006"
+      ],
+      "evidence": [
+        "research/work/Q005/self-application-domains.md",
+        "research/work/Q002/fixed-domains.md",
+        "formal/Problem5/Work/Q005.lean"
+      ],
+      "reviews": [
+        "reviews/second-parallel-pass.md"
+      ]
     }
   ]
 }
