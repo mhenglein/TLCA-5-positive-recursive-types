@@ -47,8 +47,8 @@ def lean_derivations(witnesses):
         size = 3 if head == "S" else 2
         given = min(size, len(args))
 
-        def var(i):
-            return f"(.var {key[0] - 1 - names[i]})" if i in names else "bot"
+        def var(i, shift=0):
+            return f"(.var {key[0] - 1 - names[i] + shift})" if i in names else "bot"
 
         def at(t):
             return mono(uni.norm(t), var)
@@ -58,19 +58,39 @@ def lean_derivations(witnesses):
         def kind(t):
             return f"(show HasKind {dc} {t} .star from proper)"
 
-        def inst(p, t):
-            return f"(HasType.inst (a := {t}) {p} {kind(t)})"
+        def instantiate(p, arg, body):
+            return f"(HasType.inst (k := .star) (b := {body}) (a := {arg}) {p} {kind(arg)})"
+
+        def specialize(p, sch, params):
+            count, expression = sch
+            for done, value in enumerate(params):
+                remaining = count - done
+
+                def image(i):
+                    if i < done:
+                        return mono(uni.norm(params[i]), lambda v: var(v, remaining))
+                    return f"(.var {count - 1 - i})"
+
+                body = mono(expression, image)
+                for _ in range(remaining - 1):
+                    body = f"(.all .star {body})"
+                p = instantiate(p, at(value), body)
+            return p
 
         domains = [scheme(s) for s in schemes[:given]] + [at(t) for t in decls[given:]]
 
+        ambient = "g"
+        for _ in range(key[0]):
+            ambient = f"(List.map (Ty.rename Nat.succ) {ambient})"
+        local_ctx = "(" + " :: ".join([*reversed(domains), ambient]) + ")"
+
         def occurrence(record):
             i, a, params = record
-            val = f"(HasType.var (a := {domains[i]}) (i := {size - 1 - i}) (by rfl) {kind(domains[i])})"
+            val = f"(HasType.var (g := {local_ctx}) (a := {domains[i]}) (i := {size - 1 - i}) (by rfl) {kind(domains[i])})"
             if i < given:
-                for v in params:
-                    val = inst(val, at(v))
+                val = specialize(val, schemes[i], params)
             elif decls[i] == BOTTOM:
-                val = inst(val, at(a))
+                val = instantiate(val, at(a), "(.var 0)")
             return val
 
         def app(f, a):
@@ -86,10 +106,8 @@ def lean_derivations(witnesses):
             body = f"(HasType.lam {kind(t)} {body})"
         for sub in children[:given]:
             body = app(body, sub)
-        for sub, (_, insts, _) in zip(children[given:], extra):
-            for a in insts:
-                sub = inst(sub, at(a))
-            body = app(body, sub)
+        for sub, sch, (_, insts, _) in zip(children[given:], schemes[given:], extra):
+            body = app(body, specialize(sub, sch, insts))
         for _ in range(key[0]):
             body = f"(HasType.gen {body})"
         name = f"typed{len(terms)}"
