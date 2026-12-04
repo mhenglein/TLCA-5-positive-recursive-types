@@ -123,7 +123,7 @@ python3.11 scripts/check_formal.py
 
 Lean 4.33.1 passed the targeted elaboration and separate Q012 kernel replay.
 The Python 3.11.9 infrastructure check passed 36 tests. The formal script
-passed its existing 31 audit entries. Local axiom readback covered all 16
+passed its existing 31 audit entries. Local axiom readback covered all 18
 public Q012 theorems. All use `propext`. The following eight also use `Quot.sound`.
 `variableFoldsTypable`, `sharedOneFold`, `sharedRepaired`, `wrapOmega`,
 `foldOnlyTypable`, `treeOmega`, `expanded22KOmega` and `original22KOmega`.
@@ -146,7 +146,8 @@ with the literature. No term enumeration or experimental search was run.
   expose a new domain at each use. One incompatible domain, or the absence
   of a System F assignment, only eliminates that assignment or system.
   [C002](../../claims/C002.md)
-- **Next question.** Does every exact one-fold derivation admit a finite
-  assignment of the mixed layouts defined below, with a single layout per
-  bound variable? Either prove that the search always succeeds or give one
-  derivation for which every finite depth fails. [Rules and first test](mixed-layouts.md)
+- **Ruled out.** The coordinator's term `(2 (λr.r a)) (λy.x)` has no finite
+  layout on its given derivation. Its literal System F typing instantiates
+  one step twice at different tails. The next question is whether tracking
+  that input-to-output index map handles arbitrary clients of both operations.
+  [All-depth inversion and next test](mixed-layouts.md#a-positive-derivation-with-no-certificate-at-any-finite-depth)
