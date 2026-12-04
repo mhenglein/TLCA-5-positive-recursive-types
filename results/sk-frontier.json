@@ -1,0 +1,109 @@
+[
+  {
+    "leaves": 1,
+    "total": 2,
+    "counts": {
+      "simple": 2
+    },
+    "examples": []
+  },
+  {
+    "leaves": 2,
+    "total": 4,
+    "counts": {
+      "simple": 4
+    },
+    "examples": []
+  },
+  {
+    "leaves": 3,
+    "total": 16,
+    "counts": {
+      "simple": 14,
+      "negative_cycle": 2
+    },
+    "examples": []
+  },
+  {
+    "leaves": 4,
+    "total": 80,
+    "counts": {
+      "simple": 67,
+      "negative_cycle": 13
+    },
+    "examples": []
+  },
+  {
+    "leaves": 5,
+    "total": 448,
+    "counts": {
+      "simple": 337,
+      "negative_cycle": 111
+    },
+    "examples": []
+  },
+  {
+    "leaves": 6,
+    "total": 2688,
+    "counts": {
+      "simple": 1867,
+      "negative_cycle": 820,
+      "unfold_only": 1
+    },
+    "examples": []
+  },
+  {
+    "leaves": 7,
+    "total": 16896,
+    "counts": {
+      "simple": 10699,
+      "negative_cycle": 6192,
+      "unfold_only": 4,
+      "fold_only": 1
+    },
+    "examples": []
+  },
+  {
+    "leaves": 8,
+    "total": 109824,
+    "counts": {
+      "simple": 63567,
+      "negative_cycle": 46202,
+      "unfold_only": 48,
+      "fold_only": 4,
+      "system_f_certificate": 3
+    },
+    "examples": []
+  },
+  {
+    "leaves": 9,
+    "total": 732160,
+    "counts": {
+      "simple": 387080,
+      "negative_cycle": 344674,
+      "unfold_only": 331,
+      "fold_only": 53,
+      "indexed_mixed": 4,
+      "system_f_certificate": 12,
+      "polymorphic_spine": 6
+    },
+    "examples": []
+  },
+  {
+    "leaves": 10,
+    "total": 4978688,
+    "counts": {
+      "simple": 2401657,
+      "negative_cycle": 2573936,
+      "unfold_only": 2524,
+      "fold_only": 356,
+      "indexed_mixed": 12,
+      "system_f_certificate": 177,
+      "polymorphic_spine": 25,
+      "unresolved": 1
+    },
+    "examples": [
+      "S(SS(SK)(S(KS)K)K)"
+    ]
+  }
+]

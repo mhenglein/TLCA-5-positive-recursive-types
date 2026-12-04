@@ -34,3 +34,5 @@ jobs:
           "$ELAN_HOME/bin/elan" --version
       - name: Run formal checks
         run: python3 scripts/check_formal.py
+      - name: Replay the independent ten-leaf census and explicit System F proofs
+        run: python3 experiments/sk_frontier.py --independent --lean

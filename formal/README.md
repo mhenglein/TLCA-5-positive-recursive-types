@@ -9,7 +9,7 @@ python3 scripts/check_formal.py
 python3 scripts/check.py
 ```
 
-A direct Lean 4.33.1 installation also works with its bin directory on PATH. The formal check validates the effective version, builds the package, compares each theorem's actual axiom dependencies with [audit.json](audit.json), and replays the listed compiled modules with Lean's kernel checker. The inventory permits only the exact dependencies listed for each declaration, currently drawn from Lean's propositional extensionality and quotient soundness. The inventory records which declarations use each axiom. The Lake package builds every module under Problem5, including work that has not yet been imported. It treats warnings as errors. CI runs the Lean job on each pull request and each push to main.
+A direct Lean 4.33.1 installation also works with its bin directory on PATH. The formal check validates the effective version, builds the package, compares each theorem's actual axiom dependencies with [audit.json](audit.json), and replays the listed compiled modules with Lean's kernel checker. The inventory permits only the exact dependencies listed for each declaration, currently drawn from Lean's propositional extensionality, classical choice and quotient soundness. The inventory records which declarations use each axiom. The Lake package builds every module under Problem5, including work that has not yet been imported. It treats warnings as errors. CI runs the Lean job on each pull request and each push to main.
 
 | Module | What is checked |
 |---|---|
@@ -24,6 +24,13 @@ A direct Lean 4.33.1 installation also works with its bin directory on PATH. The
 | [Q012](Problem5/Work/Q012.lean) | Indexed translation of all fold-only derivations, sharing a fold, ambient-variable repairs, numeral trees, and both typings of the two-call counterexample |
 | [Q013](Problem5/Work/Q013.lean) | Both closed probes at S′, four infinite reduction paths, and the full replacement term at a different interface |
 | [MixedApplications](Problem5/Work/MixedApplications.lean) | A same-term Fω typing if recursive conversions below the first application all go in a single direction |
+| [Q001Basis](Problem5/Work/Q001Basis.lean) | Open/closed equivalence, typed bracket abstraction to S/K, beta reduction, the closed common-domain criterion and the six-S control |
+| [Q004](Problem5/Work/Q004.lean) | Soundness of the finite System F binder-certificate checker on the literal term |
+| [Q012RoleGraph](Problem5/Work/Q012RoleGraph.lean) | Same-term typing for every ranked mixed-role graph realization |
+| [Q012Clients](Problem5/Work/Q012Clients.lean) | Cast-client transformations, polymorphic iteration and a common input for six S leaves |
+| [Q005Domains](Problem5/Work/Q005Domains.lean) and [Q005Mixed](Problem5/Work/Q005Mixed.lean) | Positive call-graph equivalence, constructive target typings, mixed examples and an infinite eight-leaf-control family |
+| [Q012Nine](Problem5/Work/Q012Nine.lean) and [Q005Ten](Problem5/Work/Q005Ten.lean) | Explicit closed System F typings for the nine- and ten-leaf boundary cases |
+| [Q012SKControl](Problem5/Work/Q012SKControl.lean) | A 17-leaf S/K tree reducing to 22K with its literal positive and Fω typings |
 
 Each issue reserves its own Lean module. A worker can check an unintegrated module with `(cd formal && lake env lean Problem5/Work/Q001.lean)` using the issue's ID. Create the Work directory if needed. At integration, import the reviewed module from [Problem5.lean](Problem5.lean), add public results to [AxiomAudit.lean](AxiomAudit.lean) and [audit.json](audit.json), then run both checks. Keep the ordinary statement and its source match in the issue record.
 
@@ -33,4 +40,4 @@ For a clean committed tree, run the following. The output directory must be new 
 python3 scripts/reproduce.py --formal --output ../problem5-reproduction
 ```
 
-Read the formal and experiment results separately. With an empty experiment manifest the infrastructure status is INFRASTRUCTURE_ONLY even when the formal audit passes.
+Read the formal and experiment results separately. The registered E001 gate checks the source and target controls. To reproduce the independent full graph census and elaborate every explicit System F case, run `python3 experiments/sk_frontier.py --independent --lean`. [Coverage and commands](../experiments/records/E001.md)

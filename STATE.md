@@ -1,25 +1,27 @@
 # Current research state
 
-**TLCA Problem 5 remains open here.** A separator would be one pure term with a positive-recursive typing and no Curry Fω typing in any well-formed environment. We proved that every positive derivation of such a term must use **both a fold and an unfold below its first application**. The two rules may occur in different branches. [Exact question](research/problem.md) · [Translation theorem](research/claims/C003.md)
+**TLCA Problem 5 remains open.** If a separating term exists, one exists as a closed application tree over S = λf g x.f x (g x) and K = λx y.x. We ruled out every such tree with ten or fewer leaves. A smallest witness must start with S applied to at least two arguments. [Full reduction](research/claims/C009.md) · [Head restriction](research/claims/C014.md) · [Search and verification](experiments/records/E001.md)
 
-## Results to use
+## What a candidate must do
 
-| Result | What it gives another contributor |
-|---|---|
-| [C003 · Same-term translation](research/claims/C003.md) | All fold-only derivations translate, with arbitrary nested recursive types. This complements the [unfold-only theorem, C001](research/claims/C001.md). A single fold can supply arbitrarily many uses of the same recursive type. |
-| [C004 · Two probes at S′](research/claims/C004.md) | W = λx y.x x has the exact type from #15 and D W diverges. A simply typed second probe also works. A replacement loops on both even though the full replacement term has an Fω typing. [First probe, C002](research/claims/C002.md) |
-| [C005 · All numeral pairs](research/claims/C005.md) | Lean types (m̄ n̄) K in both calculi for all m,n, including 22K. These are concrete controls for a separating-term search. |
-| [C006 · Fixed type images and domains](research/claims/C006.md) | No fixed image implements the fold q → R to R under ordinary arrow and context translation. On the obstruction side, quantifying only in the result forces the two calls to keep the same input. |
-| [C007 · A mixed derivation missed at every finite depth](research/claims/C007.md) | Applying the same step twice defeats the proposed finite layouts. An explicit System F derivation succeeds by giving that step one polymorphic type. |
-| [C008 · Which inputs D can accept](research/claims/C008.md) | The two occurrences in o o exclude every arrow-headed input for D, including the asymmetric type that escaped W. Two polymorphic families are excluded as well. |
+1. **Pass the exact source test.** Build its arrow equations. Any cycle with an odd number of input edges rules out a positive typing. Otherwise finite positive μ types and permitted head conversions reconstruct one. [Source theorem and executable](research/claims/C010.md)
+2. **Use a genuinely mixed cycle.** Some cycle must consist entirely of type classes that occur as both lambda results and the function in an application. Otherwise the same term has an Fω typing. Both folds and unfolds are needed below its first application. [Mixed-graph theorem](research/claims/C011.md) · [Earlier translation](research/claims/C003.md)
+3. **Fail at a shared closed type.** At a minimal failing application F U, each child individually has an Fω typing. The function's possible closed input types and the argument's possible closed types must be disjoint across all finite constructor kinds. [Exact interface](research/work/Q001/closed-applications/proof.md)
+
+The complete search covered 5,840,806 trees. It left 224 after the graph tests. Explicit System F certificates type all 224, including the last case solved by the obstruction chat. A separate 17-leaf tree is positive and Fω-typable, and reduces to the published example 22K outside System F. This checks why targeting Fω matters beyond the finite search. [Ten-leaf evidence](experiments/records/E001.md) · [Seventeen-leaf control](research/work/Q012/round-three/sk-numeral-control.md)
 
 ## Independent next contributions
 
 | Issue | First obligation |
 |---|---|
-| [#14 · One fold and mixed uses](https://github.com/mhenglein/positive-recursive-types/issues/14) | Give one target assumption for a recursive value used both as a folded value and as a function. Recover the two instantiations in C007 and the higher-kinded 22K controls. [Mixed examples](research/work/Q012/mixed-layouts.md) |
-| [#6 · Fω obstruction](https://github.com/mhenglein/positive-recursive-types/issues/6) | For a scheme actually assignable to D, derive the constraints from both operand calls when quantification can change a domain. A probe may depend on the scheme. [Remaining cases after C008](research/work/Q005/self-application-domains.md) |
-| [#2 · Separating-term search](https://github.com/mhenglein/positive-recursive-types/issues/2) | Supply a candidate's positive derivation. Check the two-direction condition and show why its own possible Fω domains lead to contradiction. |
-| [#7 · Fω rules](https://github.com/mhenglein/positive-recursive-types/issues/7) and [#8 · positive rules](https://github.com/mhenglein/positive-recursive-types/issues/8) | Check the formal judgments against the published rules independently of either search. |
+| [#16 · One shared recursive output cycle](https://github.com/mhenglein/positive-recursive-types/issues/16) | Type arbitrary mixed uses of one R = μX.D → X, with D simple, or give a specific all-kinds obstruction. Recover C007 as a control. [Scope](research/questions/Q014.md) |
+| [#2 · A closed separating application](https://github.com/mhenglein/positive-recursive-types/issues/2) | Use the source checker and the common-domain reduction on an S-headed tree above the ten-leaf bound. Prove what forces its children to have incompatible target types. |
+| [#14 · Same-term translation](https://github.com/mhenglein/positive-recursive-types/issues/14) | Handle a closed cast client beyond the shared iterator fragment. All such tests use the single assumption z : ∀X.X → X. [Client equivalence](research/claims/C012.md) |
+| [#6 · Fω obstruction](https://github.com/mhenglein/positive-recursive-types/issues/6) | Force a target input and output restriction together while preserving a positive source typing. The variable-call graph and direct-replacement proofs delimit the route. [Domain classification](research/claims/C013.md) |
+| [#7 · Fω rules](https://github.com/mhenglein/positive-recursive-types/issues/7) and [#8 · positive rules](https://github.com/mhenglein/positive-recursive-types/issues/8) | Check correspondence with the published calculi, including constructor normalization and the exact fold/unfold rules. |
 
-The [second-pass review](reviews/second-parallel-pass.md) links independent checks and proof boundaries. The [coordination issue](https://github.com/mhenglein/positive-recursive-types/issues/13) records releases and verification. Before editing, check the [registry](research/registry.json) and the latest issue comment for ownership. [Contribution guide](CONTRIBUTING.md) · [Bibliography and proof notes](sources/README.md)
+## Earlier controls
+
+The earlier passes established unfold-only and fold-only translations, mutual-application and numeral controls, probe exclusions in the published untypable term, and a one-fold two-use counterexample to finite layouts. The claim records retain those proofs. [First review](reviews/first-parallel-pass.md) · [Second review](reviews/second-parallel-pass.md) · [Claim index](research/INDEX.md)
+
+The [third review](reviews/third-parallel-pass.md) records the new results, independent checks and remaining proof obligations. The [coordination issue](https://github.com/mhenglein/positive-recursive-types/issues/13) records chat ownership and releases. See the [contribution guide](CONTRIBUTING.md) and [bibliography](sources/README.md).

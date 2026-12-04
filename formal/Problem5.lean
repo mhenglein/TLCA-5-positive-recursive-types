@@ -6,3 +6,12 @@ import Problem5.Work.Q010
 import Problem5.Work.Q012
 import Problem5.Work.Q013
 import Problem5.Work.MixedApplications
+import Problem5.Work.Q001Basis
+import Problem5.Work.Q004
+import Problem5.Work.Q005Domains
+import Problem5.Work.Q005Mixed
+import Problem5.Work.Q012Clients
+import Problem5.Work.Q012Nine
+import Problem5.Work.Q012RoleGraph
+import Problem5.Work.Q005Ten
+import Problem5.Work.Q012SKControl

@@ -7,10 +7,16 @@
       "status": "open",
       "path": "research/questions/Q001.md",
       "owner": "",
-      "next_step": "Fix the two test terms and free h in the published U. Vary its closed argument and record the exact new subject.",
+      "next_step": "Start with a closed S-headed application of at least eleven leaves. Verify its positive graph and prove that its possible closed domains do not intersect.",
       "depends_on": [],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "research/work/Q001/closed-applications/proof.md",
+        "formal/Problem5/Work/Q001Basis.lean",
+        "experiments/records/E001.md"
+      ],
+      "reviews": [
+        "reviews/third-parallel-pass.md"
+      ]
     },
     {
       "id": "Q002",
@@ -18,18 +24,21 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Extend the mixed translation using a polymorphic input-output relation. Reproduce C007 and the higher-kinded numeral controls before claiming inclusion.",
+      "next_step": "Extend the mixed-role translation to a cyclic graph with shared inputs. Start with Q014.",
       "depends_on": [],
       "evidence": [
         "research/work/Q002/unfold-only.md",
         "formal/Problem5/Work/Q002.lean",
         "research/work/Q002/fixed-type-images.md",
         "research/work/Q002/fixed-domains.md",
-        "formal/Problem5/Work/MixedApplications.lean"
+        "formal/Problem5/Work/MixedApplications.lean",
+        "research/work/Q012/round-three/role-graph.md",
+        "formal/Problem5/Work/Q012RoleGraph.lean"
       ],
       "reviews": [
         "reviews/first-parallel-pass.md",
-        "reviews/second-parallel-pass.md"
+        "reviews/second-parallel-pass.md",
+        "reviews/third-parallel-pass.md"
       ]
     },
     {
@@ -46,13 +55,19 @@
     {
       "id": "Q004",
       "title": "Characterize which signed constraint cycles give positive-recursive typings",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Reconstruct the published procedure before proposing a simpler graph test.",
+      "next_step": "Compare the exact algorithm in the full U96 paper if a copy becomes available. The TLCA source decision is established independently.",
       "depends_on": [],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "research/work/Q004/signed-graph.md",
+        "research/work/Q004/signed_graph.py",
+        "research/work/Q004/test_signed_graph.py"
+      ],
+      "reviews": [
+        "reviews/third-parallel-pass.md"
+      ]
     },
     {
       "id": "Q005",
@@ -60,7 +75,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Use C008 inside D. Characterize the remaining schemes whose two occurrences of o can meet at a domain that varies under instantiation.",
+      "next_step": "Seek an all-kinds obstruction outside the direct replacement exclusion. Test simultaneously forced input and output constraints.",
       "depends_on": [],
       "evidence": [
         "research/work/Q005/third-argument.md",
@@ -68,11 +83,18 @@
         "research/work/Q013/second-probe.md",
         "formal/Problem5/Work/Q013.lean",
         "research/work/Q002/fixed-domains.md",
-        "research/work/Q005/self-application-domains.md"
+        "research/work/Q005/self-application-domains.md",
+        "research/work/Q005/round-three/alternating-applications.md",
+        "research/work/Q005/round-three/direct-replacement.md",
+        "research/work/Q005/round-three/mixed-frontier.md",
+        "formal/Problem5/Work/Q005Domains.lean",
+        "formal/Problem5/Work/Q005Mixed.lean",
+        "research/work/Q005/round-three/ten-leaf.md"
       ],
       "reviews": [
         "reviews/first-parallel-pass.md",
-        "reviews/second-parallel-pass.md"
+        "reviews/second-parallel-pass.md",
+        "reviews/third-parallel-pass.md"
       ]
     },
     {
@@ -100,13 +122,18 @@
     {
       "id": "Q008",
       "title": "Reduce open-term separation to closed-term separation",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q008.md",
       "owner": "",
-      "next_step": "Define abstraction/closure precisely and try to invert an F\u03c9 typing of the closed abstraction.",
+      "next_step": "Use the checked open-to-closed equivalence in C009.",
       "depends_on": [],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "research/work/Q001/closed-applications/proof.md",
+        "formal/Problem5/Work/Q001Basis.lean"
+      ],
+      "reviews": [
+        "reviews/third-parallel-pass.md"
+      ]
     },
     {
       "id": "Q009",
@@ -129,10 +156,13 @@
       "depends_on": [],
       "evidence": [
         "research/work/Q010/indexed-iteration.md",
-        "formal/Problem5/Work/Q010.lean"
+        "formal/Problem5/Work/Q010.lean",
+        "formal/Problem5/Work/Q012SKControl.lean",
+        "research/work/Q012/round-three/sk-numeral-control.md"
       ],
       "reviews": [
-        "reviews/second-parallel-pass.md"
+        "reviews/second-parallel-pass.md",
+        "reviews/third-parallel-pass.md"
       ]
     },
     {
@@ -184,7 +214,7 @@
       "status": "open",
       "path": "research/questions/Q012.md",
       "owner": "",
-      "next_step": "Account for one function instantiated at distinct input and output tails in C007, then prove the construction for arbitrary one-fold clients.",
+      "next_step": "Solve the closed cast-client test or type a new mixed subfamily beyond the acyclic role graph.",
       "depends_on": [
         "C001"
       ],
@@ -193,10 +223,17 @@
         "research/work/Q012/sharing.md",
         "research/work/Q012/mixed-layouts.md",
         "formal/Problem5/Work/Q012.lean",
-        "formal/Problem5/Work/MixedApplications.lean"
+        "formal/Problem5/Work/MixedApplications.lean",
+        "research/work/Q012/round-three/clients.md",
+        "research/work/Q012/round-three/spines.md",
+        "research/work/Q012/round-three/iteration.md",
+        "formal/Problem5/Work/Q012Clients.lean",
+        "research/work/Q012/round-three/nine-leaf.md",
+        "formal/Problem5/Work/Q012Nine.lean"
       ],
       "reviews": [
-        "reviews/second-parallel-pass.md"
+        "reviews/second-parallel-pass.md",
+        "reviews/third-parallel-pass.md"
       ]
     },
     {
@@ -266,10 +303,13 @@
       "depends_on": [],
       "evidence": [
         "research/work/Q010/indexed-iteration.md",
-        "formal/Problem5/Work/Q010.lean"
+        "formal/Problem5/Work/Q010.lean",
+        "formal/Problem5/Work/Q012SKControl.lean",
+        "research/work/Q012/round-three/sk-numeral-control.md"
       ],
       "reviews": [
-        "reviews/second-parallel-pass.md"
+        "reviews/second-parallel-pass.md",
+        "reviews/third-parallel-pass.md"
       ]
     },
     {
@@ -323,6 +363,165 @@
       ],
       "reviews": [
         "reviews/second-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C009",
+      "title": "Separation is equivalent to disjoint domains at one closed S/K application",
+      "status": "established",
+      "path": "research/claims/C009.md",
+      "owner": "",
+      "next_step": "Force disjointness at one actual closed S/K application, or find a shared closed type.",
+      "depends_on": [
+        "Q008"
+      ],
+      "evidence": [
+        "research/work/Q001/closed-applications/proof.md",
+        "formal/Problem5/Work/Q001Basis.lean"
+      ],
+      "reviews": [
+        "reviews/third-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C010",
+      "title": "A signed arrow graph decides positive typability of the literal term",
+      "status": "established",
+      "path": "research/claims/C010.md",
+      "owner": "",
+      "next_step": "Use the checker to verify the positive half of each proposed separator.",
+      "depends_on": [],
+      "evidence": [
+        "research/work/Q004/signed-graph.md",
+        "research/work/Q004/signed_graph.py",
+        "research/work/Q004/test_signed_graph.py"
+      ],
+      "reviews": [
+        "reviews/third-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C011",
+      "title": "Every separator needs a cycle of types both produced by lambdas and used as functions",
+      "status": "established",
+      "path": "research/claims/C011.md",
+      "owner": "",
+      "next_step": "Handle a single positive cyclic vertex in both roles, starting with Q014.",
+      "depends_on": [],
+      "evidence": [
+        "research/work/Q012/round-three/role-graph.md",
+        "formal/Problem5/Work/Q012RoleGraph.lean",
+        "research/work/Q004/sk_frontier.py"
+      ],
+      "reviews": [
+        "reviews/third-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C012",
+      "title": "The single-fold question reduces to closed cast clients in one fixed environment",
+      "status": "established",
+      "path": "research/claims/C012.md",
+      "owner": "",
+      "next_step": "Type a closed cast client whose recursive assumptions have incompatible apparent directions.",
+      "depends_on": [
+        "C003",
+        "C007"
+      ],
+      "evidence": [
+        "research/work/Q012/round-three/clients.md",
+        "research/work/Q012/round-three/spines.md",
+        "research/work/Q012/round-three/iteration.md",
+        "formal/Problem5/Work/Q012Clients.lean"
+      ],
+      "reviews": [
+        "reviews/third-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C013",
+      "title": "A graph of variable calls forces a precise pattern of polymorphic inputs",
+      "status": "established",
+      "path": "research/claims/C013.md",
+      "owner": "",
+      "next_step": "Force varying domains and test both actual operand calls outside the direct replacement exclusion.",
+      "depends_on": [
+        "C008"
+      ],
+      "evidence": [
+        "research/work/Q005/round-three/alternating-applications.md",
+        "research/work/Q005/round-three/direct-replacement.md",
+        "research/work/Q005/round-three/mixed-frontier.md",
+        "formal/Problem5/Work/Q005Domains.lean",
+        "formal/Problem5/Work/Q005Mixed.lean"
+      ],
+      "reviews": [
+        "reviews/third-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C014",
+      "title": "Applying S to one term preserves existential F\u03c9 typability",
+      "status": "established",
+      "path": "research/claims/C014.md",
+      "owner": "",
+      "next_step": "Test a head S with two or more supplied arguments against the closed-domain criterion.",
+      "depends_on": [
+        "C009",
+        "C010"
+      ],
+      "evidence": [
+        "research/work/Q005/round-three/ten-leaf.md",
+        "formal/Problem5/Work/Q005Ten.lean"
+      ],
+      "reviews": [
+        "reviews/third-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q014",
+      "title": "Type a positive term with one shared recursive output cycle",
+      "status": "open",
+      "path": "research/questions/Q014.md",
+      "owner": "",
+      "next_step": "Recover the C007 control, then handle arbitrary mixed uses at a single cyclic stream class.",
+      "depends_on": [
+        "C010",
+        "C011"
+      ],
+      "evidence": [
+        "research/work/Q004/signed-graph.md",
+        "research/work/Q012/round-three/role-graph.md"
+      ],
+      "reviews": [
+        "reviews/third-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "E001",
+      "title": "The first ten leaves in the complete S/K separating-term search",
+      "status": "completed",
+      "path": "experiments/records/E001.md",
+      "owner": "",
+      "next_step": "Use the replay files to check new filters and attack positive mixed cycles beyond ten leaves.",
+      "depends_on": [
+        "C009",
+        "C010",
+        "C011"
+      ],
+      "evidence": [
+        "results/sk-frontier.json",
+        "results/sk-witnesses.jsonl",
+        "results/sk-direct-proofs.json",
+        "experiments/sk_frontier.py",
+        "experiments/sk_graph_crosscheck.cpp",
+        "research/work/Q004/verify_frontier.py",
+        "formal/Problem5/Work/Q005Ten.lean",
+        "formal/Problem5/Work/Q012SKControl.lean",
+        "research/work/Q012/round-three/sk-numeral-control.md"
+      ],
+      "reviews": [
+        "reviews/third-parallel-pass.md"
       ]
     }
   ]

@@ -42,31 +42,57 @@ No records yet.
   - Owner: unassigned
   - Next: Cover the remaining genuinely varying domains and the cases where a constructor first exposes an arrow after instantiation.
 
+- [C009: Separation is equivalent to disjoint domains at one closed S/K application](../research/claims/C009.md) (established)
+  - Owner: unassigned
+  - Next: Force disjointness at one actual closed S/K application, or find a shared closed type.
+
+- [C010: A signed arrow graph decides positive typability of the literal term](../research/claims/C010.md) (established)
+  - Owner: unassigned
+  - Next: Use the checker to verify the positive half of each proposed separator.
+
+- [C011: Every separator needs a cycle of types both produced by lambdas and used as functions](../research/claims/C011.md) (established)
+  - Owner: unassigned
+  - Next: Handle a single positive cyclic vertex in both roles, starting with Q014.
+
+- [C012: The single-fold question reduces to closed cast clients in one fixed environment](../research/claims/C012.md) (established)
+  - Owner: unassigned
+  - Next: Type a closed cast client whose recursive assumptions have incompatible apparent directions.
+
+- [C013: A graph of variable calls forces a precise pattern of polymorphic inputs](../research/claims/C013.md) (established)
+  - Owner: unassigned
+  - Next: Force varying domains and test both actual operand calls outside the direct replacement exclusion.
+
+- [C014: Applying S to one term preserves existential Fω typability](../research/claims/C014.md) (established)
+  - Owner: unassigned
+  - Next: Test a head S with two or more supplied arguments against the closed-domain criterion.
+
 ## Experiments
 
-No records yet.
+- [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
+  - Owner: unassigned
+  - Next: Use the replay files to check new filters and attack positive mixed cycles beyond ten leaves.
 
 ## Questions
 
 - [Q001: Find a separating term by replacing triple self-application](../research/questions/Q001.md) (open)
   - Owner: unassigned
-  - Next: Fix the two test terms and free h in the published U. Vary its closed argument and record the exact new subject.
+  - Next: Start with a closed S-headed application of at least eleven leaves. Verify its positive graph and prove that its possible closed domains do not intersect.
 
 - [Q002: Construct a same-term translation from positive derivations into Fω](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Extend the mixed translation using a polymorphic input-output relation. Reproduce C007 and the higher-kinded numeral controls before claiming inclusion.
+  - Next: Extend the mixed-role translation to a cyclic graph with shared inputs. Start with Q014.
 
 - [Q003: Find an Fω untypability certificate using a model or invariant](../research/questions/Q003.md) (open)
   - Owner: unassigned
   - Next: Write a necessary condition for Fω typability.
 
-- [Q004: Characterize which signed constraint cycles give positive-recursive typings](../research/questions/Q004.md) (open)
+- [Q004: Characterize which signed constraint cycles give positive-recursive typings](../research/questions/Q004.md) (resolved)
   - Owner: unassigned
-  - Next: Reconstruct the published procedure before proposing a simpler graph test.
+  - Next: Compare the exact algorithm in the full U96 paper if a copy becomes available. The TLCA source decision is established independently.
 
 - [Q005: Extract the necessary constraints from the published Fω counterexample](../research/questions/Q005.md) (open)
   - Owner: unassigned
-  - Next: Use C008 inside D. Characterize the remaining schemes whose two occurrences of o can meet at a domain that varies under instantiation.
+  - Next: Seek an all-kinds obstruction outside the direct replacement exclusion. Test simultaneously forced input and output constraints.
 
 - [Q006: Check correspondence of the Lean Fω judgment with Urzyczyn’s calculus](../research/questions/Q006.md) (open)
   - Owner: unassigned
@@ -76,9 +102,9 @@ No records yet.
   - Owner: unassigned
   - Next: Relate named and de Bruijn binders, positivity, capture-avoiding substitution and each source typing rule.
 
-- [Q008: Reduce open-term separation to closed-term separation](../research/questions/Q008.md) (open)
+- [Q008: Reduce open-term separation to closed-term separation](../research/questions/Q008.md) (resolved)
   - Owner: unassigned
-  - Next: Define abstraction/closure precisely and try to invert an Fω typing of the closed abstraction.
+  - Next: Use the checked open-to-closed equivalence in C009.
 
 - [Q009: Test whether constructor kinds can be bounded for a specified witness family](../research/questions/Q009.md) (open)
   - Owner: unassigned
@@ -94,8 +120,12 @@ No records yet.
 
 - [Q012: Type a derivation with one positive fold at an application argument](../research/questions/Q012.md) (open)
   - Owner: unassigned
-  - Next: Account for one function instantiated at distinct input and output tails in C007, then prove the construction for arbitrary one-fold clients.
+  - Next: Solve the closed cast-client test or type a new mixed subfamily beyond the acyclic role graph.
 
 - [Q013: Find or exclude a looping probe at the second shared operand type](../research/questions/Q013.md) (resolved)
   - Owner: unassigned
   - Next: Use both probes and the replacement control when attempting the full scheme argument in Q005.
+
+- [Q014: Type a positive term with one shared recursive output cycle](../research/questions/Q014.md) (open)
+  - Owner: unassigned
+  - Next: Recover the C007 control, then handle arbitrary mixed uses at a single cyclic stream class.
