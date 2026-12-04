@@ -93,14 +93,14 @@ private theorem substValid (a : Ty) (ok : valid a = true) (hs : ∀ j, valid (s 
       | zero => simpa [sameSign] using hj
       | succ j => exact freshSign _ _ (fun _ => Nat.succ_ne_zero _)
 
-private theorem unfoldValid (ok : valid (.mu b) = true) : valid (unfoldBody b) = true := by
+theorem unfoldValid (ok : valid (.mu b) = true) : valid (unfoldBody b) = true := by
   apply substValid _ (Bool.and_eq_true_iff.mp ok).1
   intro j
   cases j with
   | zero => exact ok
   | succ => rfl
 
-private theorem resultValid (h : HasType g m a) : valid a = true := by
+theorem resultValid (h : HasType g m a) : valid a = true := by
   induction h with
   | var _ ok => exact ok
   | lam ok _ ih => exact Bool.and_eq_true_iff.mpr ⟨ok, ih⟩
@@ -203,17 +203,17 @@ inductive Steps : Term → Term → Prop where
   | refl : Steps m m
   | next : Beta m n → Steps n p → Steps m p
 
-private theorem appendSteps (h : Steps m n) (k : Steps n p) : Steps m p := by
+theorem appendSteps (h : Steps m n) (k : Steps n p) : Steps m p := by
   induction h with
   | refl => exact k
   | next step _ ih => exact .next step (ih k)
 
-private theorem lamSteps (h : Steps m n) : Steps (.lam m) (.lam n) := by
+theorem lamSteps (h : Steps m n) : Steps (.lam m) (.lam n) := by
   induction h with
   | refl => exact .refl
   | next step _ ih => exact .next (.lam step) ih
 
-private theorem leftSteps (h : Steps m n) : Steps (.app m u) (.app n u) := by
+theorem leftSteps (h : Steps m n) : Steps (.app m u) (.app n u) := by
   induction h with
   | refl => exact .refl
   | next step _ ih => exact .next (.left step) ih
@@ -223,7 +223,7 @@ private theorem rightSteps (h : Steps u v) : Steps (.app m u) (.app m v) := by
   | refl => exact .refl
   | next step _ ih => exact .next (.right step) ih
 
-private theorem appSteps (hf : Steps f f') (hu : Steps u u') : Steps (.app f u) (.app f' u') :=
+theorem appSteps (hf : Steps f f') (hu : Steps u u') : Steps (.app f u) (.app f' u') :=
   appendSteps (leftSteps hf) (rightSteps hu)
 
 private def push (x : Term) (e : Nat → Term) : Nat → Term
@@ -363,14 +363,14 @@ def InScope (n : Nat) : Term → Prop
   | .lam m => InScope (n+1) m
   | .app f u => InScope n f ∧ InScope n u
 
-private theorem scopeOfPositive (h : HasType g m a) : InScope g.length m := by
+theorem scopeOfPositive (h : HasType g m a) : InScope g.length m := by
   induction h with
   | var found _ => exact List.getElem?_eq_some_iff.mp found |>.choose
   | lam _ _ ih => exact ih
   | app _ _ hf hu => exact ⟨hf,hu⟩
   | fold _ _ ih | unfold _ ih => exact ih
 
-private theorem closePositive (h : HasType g m a) (ok : ∀ b ∈ g, valid b = true) :
+theorem closePositive (h : HasType g m a) (ok : ∀ b ∈ g, valid b = true) :
     ∃ c, HasType [] (closeTerm g.length m) c := by
   induction g generalizing m a with
   | nil => exact ⟨_, h⟩
@@ -500,7 +500,7 @@ theorem compileSK (h : HasType g m a) :
     an impossibility claim back through the finite beta expansion. -/
 def SubjectReduction := ∀ {m n : Term}, Beta m n → Omega.Typable m → Omega.Typable n
 
-private theorem stepsKeep (sr : SubjectReduction) (steps : Steps m n) (h : Omega.Typable m) :
+theorem stepsKeep (sr : SubjectReduction) (steps : Steps m n) (h : Omega.Typable m) :
     Omega.Typable n := by
   induction steps with
   | refl => exact h
