@@ -18,7 +18,8 @@ Start with the three sources named in the first three rows. Cite a key and locat
 | Key and source | Proof use and limit |
 |---|---|
 | [GHR93](https://doi.org/10.3233/FI-1993-191-205), abstract and Fω inference construction | A syntax-directed presentation and a reduction to higher-order semi-unification provide an alternative entry point for Q003/Q005/Q006. Check the conditional inference inputs before using the reduction for typability in any context. |
-| [BLRU97](https://doi.org/10.1016/S0168-0072%2896%2900036-X), comparative study of assignment and typed cubes | Check the relation between an erased term, an annotated derivation and the assignment judgment. Especially relevant if Q006 uses a Church-style textbook. |
+| [BLRU97](originals/BLRU97.pdf), lemma 2.8(ii), lemma 2.17, proof of theorem 2.18, theorem 2.21 | Q005 uses generation to recover a shared assumption for an abstraction and normalization to exclude a typed application that loops. Q006 can compare the published assignment rules with the scaffold. |
+| [KOZEN10](originals/KOZEN10.pdf), §3, theorem 3.1 | Proves confluence of untyped β-reduction. Q002 maps type constructors into this calculus to distinguish two normal forms when testing a fold at a fixed context. |
 | [GIR86](https://doi.org/10.1016/0304-3975%2886%2990044-7), Appendix A.1 | Defines the finite constructor hierarchy. Q009 needs a theorem lowering the kinds of a typing for its chosen family. A stronger calculus typing a term gives no lower bound on the kinds it actually needs. |
 | [KRTU99](https://doi.org/10.1006/inco.1998.2756), Fω alpha-conversion result | A source for testing binder renaming in Q006. Suppressing renaming of quantified variables can change typability. |
 | [WELLS99](https://doi.org/10.1016/S0168-0072%2898%2900047-5), main System F result | Systems F and Fω already pose reconstruction problems. Undecidability alone gives no separator for this pair. |
