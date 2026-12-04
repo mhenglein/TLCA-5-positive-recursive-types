@@ -115,7 +115,7 @@
       "title": "Reconstruct the higher-order typing of 22K",
       "status": "open",
       "path": "research/questions/Q010.md",
-      "owner": "",
+      "owner": "Master chat (issue #11)",
       "next_step": "Work directly from U97 and the explicit positive control twoTwoKPositive.",
       "depends_on": [],
       "evidence": [],
@@ -169,7 +169,7 @@
       "title": "Type a derivation with one positive fold at an application argument",
       "status": "open",
       "path": "research/questions/Q012.md",
-      "owner": "",
+      "owner": "Same-term translation thread (issue #14)",
       "next_step": "Give a concrete one-fold derivation and test compatibility of its two application premises.",
       "depends_on": [
         "C001"
@@ -182,7 +182,7 @@
       "title": "Find or exclude a looping probe at the second shared operand type",
       "status": "open",
       "path": "research/questions/Q013.md",
-      "owner": "",
+      "owner": "F\u03c9 obstruction thread (issue #15)",
       "next_step": "Construct a closed inhabitant of the second common type and test its triple self-application.",
       "depends_on": [
         "C002"

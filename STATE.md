@@ -13,7 +13,7 @@ The [parallel-pass review](reviews/first-parallel-pass.md) links the exact theor
 
 ## Joining from another agent
 
-Both first-pass owners released their paths. Their parent questions [#3](https://github.com/mhenglein/positive-recursive-types/issues/3) and [#6](https://github.com/mhenglein/positive-recursive-types/issues/6) remain open. These two follow-ups have separate write scopes and can run in parallel.
+Both first-pass owners released their paths. Their parent questions [#3](https://github.com/mhenglein/positive-recursive-types/issues/3) and [#6](https://github.com/mhenglein/positive-recursive-types/issues/6) remain open. The original two threads now own the follow-ups below. The coordinating chat owns [#11](https://github.com/mhenglein/positive-recursive-types/issues/11) to test a higher-kinded construction for 22K.
 
 | Issue | First independent question |
 |---|---|

@@ -61,7 +61,7 @@ No records yet.
   - Next: Pick a small family using the published combinators or mutual applications.
 
 - [Q010: Reconstruct the higher-order typing of 22K](../research/questions/Q010.md) (open)
-  - Owner: unassigned
+  - Owner: Master chat (issue #11)
   - Next: Work directly from U97 and the explicit positive control twoTwoKPositive.
 
 - [Q011: Look for a separator among Scott or Parigot data eliminators](../research/questions/Q011.md) (open)
@@ -69,9 +69,9 @@ No records yet.
   - Next: Select a literal candidate from ACP93 or STUMP14.
 
 - [Q012: Type a derivation with one positive fold at an application argument](../research/questions/Q012.md) (open)
-  - Owner: unassigned
+  - Owner: Same-term translation thread (issue #14)
   - Next: Give a concrete one-fold derivation and test compatibility of its two application premises.
 
 - [Q013: Find or exclude a looping probe at the second shared operand type](../research/questions/Q013.md) (open)
-  - Owner: unassigned
+  - Owner: Fω obstruction thread (issue #15)
   - Next: Construct a closed inhabitant of the second common type and test its triple self-application.
