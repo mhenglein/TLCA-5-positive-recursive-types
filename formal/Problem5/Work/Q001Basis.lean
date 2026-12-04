@@ -1,4 +1,5 @@
 import Problem5.Work.Q013
+import Problem5.Work.Q002
 import Problem5.Target
 
 namespace Problem5.Work.Q001Basis
@@ -736,5 +737,45 @@ theorem closedDomainCriterion (sr : SubjectReduction) : Target.Separation ↔
   constructor <;> rintro ⟨f,u,b,c,hf,hu,tf,tu,no⟩ <;> refine ⟨f,u,b,c,hf,hu,tf,tu,?_⟩
   · exact fun d => no ((closedInterface (scopeOfPositive (skPositive hf)) (scopeOfPositive (skPositive hu))).mpr d)
   · exact fun ht => no ((closedInterface (scopeOfPositive (skPositive hf)) (scopeOfPositive (skPositive hu))).mp ht)
+
+/-- The only positive, non-simply-typable S/K tree of at most six leaves
+    in the exhaustive graph check. -/
+def sixS : Tree := .app (.app .s .s) (.app .s (.app .s (.app .s .s)))
+
+private theorem simpleSU (ha : valid a = true) (hb : valid b = true) (hc : valid c = true) :
+    Q002.UnfoldOnly g substComb (sTy a b c) := by
+  apply Q002.UnfoldOnly.lam (by simp [valid,ha,hb,hc])
+  apply Q002.UnfoldOnly.lam (by simp [valid,ha,hb])
+  exact .lam ha (.app (.app (.var rfl (by simp [valid,ha,hb,hc])) (.var rfl ha))
+    (.app (.var rfl (by simp [valid,ha,hb])) (.var rfl ha)))
+
+private abbrev q := Ty.var 0
+private abbrev aTy := Ty.var 1
+private abbrev streamBody := Ty.arr (.var 1) (.var 0)
+private abbrev stream := Ty.mu streamBody
+private abbrev t := Ty.arr aTy stream
+private abbrev v := Ty.arr aTy q
+private abbrev w := Ty.arr t v
+private abbrev j := Ty.arr w t
+private abbrev k := Ty.arr j w
+
+theorem sixSUnfoldOnly :
+    Q002.UnfoldOnly [] sixS.term (.arr k (.arr j v)) := by
+  have last : Q002.UnfoldOnly [] substComb (.arr t (.arr v t)) := by
+    apply Q002.UnfoldOnly.lam rfl
+    apply Q002.UnfoldOnly.lam rfl
+    apply Q002.UnfoldOnly.lam rfl
+    have fx : Q002.UnfoldOnly [aTy,v,t] (.app (.var 2) (.var 0)) stream :=
+      .app (.var rfl rfl) (.var rfl rfl)
+    exact .app (.unfold (b := streamBody) fx) (.app (.var rfl rfl) (.var rfl rfl))
+  have two := Q002.UnfoldOnly.app (simpleSU (a:=t) (b:=v) (c:=t) rfl rfl rfl) last
+  have three := Q002.UnfoldOnly.app (simpleSU (a:=w) (b:=t) (c:=t) rfl rfl rfl) two
+  have four := Q002.UnfoldOnly.app (simpleSU (a:=j) (b:=w) (c:=t) rfl rfl rfl) three
+  have left := Q002.UnfoldOnly.app (g:=[])
+    (simpleSU (a:=k) (b:=.arr j t) (c:=.arr j v) rfl rfl rfl)
+    (simpleSU (a:=j) (b:=t) (c:=v) rfl rfl rfl)
+  exact .app left four
+
+theorem sixSOmega : Omega.Typable sixS.term := Q002.unfoldOnlyTypable sixSUnfoldOnly
 
 end Problem5.Work.Q001Basis
