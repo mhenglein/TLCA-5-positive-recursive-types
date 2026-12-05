@@ -39,3 +39,6 @@ import Problem5.Work.Q022Callbacks
 import Problem5.Work.Q030SpineAssignments
 import Problem5.Work.Q029NormalSpine
 import Problem5.Work.Q031FixedObserver
+import Problem5.Work.Q031NumeralControl
+import Problem5.Work.Q032JoinedCallback
+import Problem5.Work.Q034NeutralObserver

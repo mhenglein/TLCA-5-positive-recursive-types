@@ -3091,6 +3091,122 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q031NumeralControl.positive",
+      "module": "Problem5.Work.Q031NumeralControl",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031NumeralControl.target",
+      "module": "Problem5.Work.Q031NumeralControl",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031NumeralControl.operandConditions",
+      "module": "Problem5.Work.Q031NumeralControl",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031NumeralControl.reducesToPublished",
+      "module": "Problem5.Work.Q031NumeralControl",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q031NumeralControl.transfersExclusion",
+      "module": "Problem5.Work.Q031NumeralControl",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q032JoinedCallback.positiveOperator",
+      "module": "Problem5.Work.Q032JoinedCallback",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q032JoinedCallback.positiveSubject",
+      "module": "Problem5.Work.Q032JoinedCallback",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q032JoinedCallback.joinedTarget",
+      "module": "Problem5.Work.Q032JoinedCallback",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q032JoinedCallback.operatorAtP",
+      "module": "Problem5.Work.Q032JoinedCallback",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q032JoinedCallback.targetSubject",
+      "module": "Problem5.Work.Q032JoinedCallback",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q032JoinedCallback.observerControl",
+      "module": "Problem5.Work.Q032JoinedCallback",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q034NeutralObserver.typesWithoutSite",
+      "module": "Problem5.Work.Q034NeutralObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q034NeutralObserver.requiredSite",
+      "module": "Problem5.Work.Q034NeutralObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q034NeutralObserver.siteCriterion",
+      "module": "Problem5.Work.Q034NeutralObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q034NeutralObserver.neutralFirstControl",
+      "module": "Problem5.Work.Q034NeutralObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q034NeutralObserver.siteCanType",
+      "module": "Problem5.Work.Q034NeutralObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }
