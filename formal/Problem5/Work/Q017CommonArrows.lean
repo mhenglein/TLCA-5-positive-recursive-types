@@ -15,11 +15,11 @@ def Endpoints : Mode → Ty → Ty → Prop
   | .universalInput, a, _ => HasUniversal a
   | .universalOutput, _, b => HasUniversal b
 
-private inductive Shape (tag : Mode) : Ty → Prop where
+inductive Shape (tag : Mode) : Ty → Prop where
   | arrow : Endpoints tag a b → Conv (.arr a b) t → Shape tag t
   | all : Shape tag b → Conv (.all k b) t → Shape tag t
 
-private theorem Shape.convert (h : Shape tag t) (e : Conv t v) : Shape tag v := by
+theorem Shape.convert (h : Shape tag t) (e : Conv t v) : Shape tag v := by
   cases h with
   | arrow ok cv => exact .arrow ok (cv.trans e)
   | all ok cv => exact .all ok (cv.trans e)
@@ -37,7 +37,7 @@ private theorem Shape.sub (h : Shape tag t) (s : Nat → Ty) : Shape tag (t.subs
     | universalInput | universalOutput => exact HasUniversal.sub ok s
   | all _ cv ih => exact .all (ih (liftSub s)) (Q001Basis.convSub cv s)
 
-private theorem Shape.shift (h : Shape tag t) : Shape tag (t.rename Nat.succ) := by
+theorem Shape.shift (h : Shape tag t) : Shape tag (t.rename Nat.succ) := by
   have eq := tyRS t Ty.var Nat.succ
   rw [tyIdentity] at eq
   exact eq ▸ h.sub (fun i => .var (Nat.succ i))
@@ -72,7 +72,7 @@ private theorem exactArrow (h : HasType d [] Term.identity (.arr a b)) :
       · exact ⟨.universalInput,aq⟩
       · exact ⟨.diagonal,Q026Telescope.rigidElim path (fun k v e => aq ⟨k,v,e⟩)⟩
 
-private theorem identityShape (h : HasType d g m y) (subject : m = Term.identity) :
+theorem identityShape (h : HasType d g m y) (subject : m = Term.identity) :
     ∃ tag, Shape tag y := by
   induction h with
   | var | app => cases subject
@@ -114,6 +114,15 @@ private theorem rigid : ¬HasUniversal (.var i) := by
   rintro ⟨k,t,e⟩
   obtain ⟨_,bad,_⟩ := Q020Spine.normalAllView Q020Spine.BetaNormal.var e
   cases bad
+
+/-- A structural endpoint restriction applies after every variable specialization. -/
+theorem Shape.instanceArrow (s : Shape tag y)
+    (arrow : HasType d [y] (.var 0) (.arr a b)) : Endpoints tag a b :=
+  (variableShape arrow rfl rfl s).endpoints
+
+theorem Shape.excludesGeneric (s : Shape .universalInput y) :
+    ¬ HasType d [y] (.var 0) P :=
+  fun h => rigid (variableShape h rfl rfl s).body.endpoints
 
 theorem diagonalOfGeneric (owner : HasType d g Term.identity y)
     (generic : HasType d [y] (.var 0) P)

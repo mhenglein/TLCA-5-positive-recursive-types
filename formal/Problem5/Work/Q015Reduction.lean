@@ -77,7 +77,7 @@ private theorem mapShiftFull (g : List Ty) :
     simp only [List.map]
     rw [tyShiftFull x Nat.succ, ih]
 
-private theorem typeLiftFull (h : HasType d g m a) (k : Kind) :
+theorem typeLiftFull (h : HasType d g m a) (k : Kind) :
     HasType (k :: d) (g.map (Ty.rename Nat.succ)) m (a.rename Nat.succ) := by
   have shifted := Q001Basis.typeSub h
     (d' := k :: d) (s := fun i => .var (Nat.succ i))
