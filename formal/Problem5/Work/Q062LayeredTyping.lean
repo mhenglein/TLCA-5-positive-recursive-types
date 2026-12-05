@@ -1,5 +1,6 @@
 import Problem5.Work.Q062LowLabels
 import Problem5.Work.Q062OneConflict
+import Problem5.Work.Q062SpineReplay
 
 namespace Problem5.Work.Q062LayeredTyping
 
@@ -227,5 +228,68 @@ private theorem synthAtRoot (lift : LiftTyping) (replay : Replay) (rules : Split
     intro i v found
     exact ⟨_,by simp [found],properPackage 0,fun _ => ⟨0,rfl⟩⟩
   exact (synth lift replay rules term env .nil).1
+
+private theorem appsEq (m : Term) (us : List Term) : applyArgs m us = Q062SpineReplay.apps m us := by
+  induction us generalizing m with
+  | nil => rfl
+  | cons u us ih => exact ih (.app m u)
+
+private theorem replayTyping : Replay := by
+  intro d a e b us t u hb hu pt
+  rw [appsEq] at hb ⊢
+  exact Q062SpineReplay.spineReplay hb hu pt
+
+/-- Direct System F typing for any two-level assignment and any literal incidence derivation. -/
+theorem graphSplit (source : Incidence edges prod use g m v) (rules : Split edges prod use S L) :
+    ∃ t, Proper [] t ∧ SystemF [] (g.map (fun _ => packageTy 0)) m t :=
+  synthAtRoot (fun h => Q062SpineReplay.liftGen h) replayTyping rules source
+/-- The graph may have any number of conflicts as long as their inputs do not
+    reach any conflicting class along output-only paths. All raw redexes stay in place. -/
+theorem graphSeparated (source : Incidence edges prod use g m v)
+    (apart : ∀ i j, ¬ Depends edges prod (Required edges prod use) i j) :
+    ∃ t, Proper [] t ∧ SystemF [] (g.map (fun _ => packageTy 0)) m t :=
+  graphSplit source (splitOfSeparated apart)
+
+/-- A graph assignment coming from positive types rules out self-dependence,
+    so at most one conflicting class always suffices for strict System F. -/
+theorem graphOneConflict (source : Incidence edges prod use g m v)
+    (fits : Q038SourceSemantics.Fits edges vals)
+    (only : OnlyConflict edges (Required edges prod use) prod r) :
+    ∃ t, Proper [] t ∧ SystemF [] (g.map (fun _ => packageTy 0)) m t :=
+  graphSeparated source (uniqueApart fits only)
+
+/-- Apply the criterion to ordinary positive recursive typing. The graph
+    certificate identifies the term sites represented by its vertices. -/
+theorem positiveOneConflict {V : Type} {edges : V → Option (V × V)} {prod use : V → Prop}
+    {g : List V} {m : Term} {v r : V} (source : Incidence edges prod use g m v)
+    (pos : Positive.HasType ctx m ty) {repr : V → Q038SourceSemantics.Site m}
+    (supports : Q038SourceSemantics.Supported m repr edges)
+    (only : OnlyConflict edges (Required edges prod use) prod r) :
+    ∃ t, Proper [] t ∧ SystemF [] (g.map (fun _ => packageTy 0)) m t := by
+  obtain ⟨sites,_,laws⟩ := Q038SourceSemantics.rawAssignment
+    (Q038SourceSemantics.sourceEquations pos (fun _ _ => False))
+  exact graphOneConflict source (supports _ sites laws) only
+
+/-- Every supported incidence graph of a separating subject contains two
+    distinct conflicts, with an output-only path connecting input to head. -/
+theorem separatorNeedsLinkedConflicts {V : Type} {edges : V → Option (V × V)} {prod use : V → Prop}
+    {g : List V} {m : Term} {v : V} (source : Incidence edges prod use g m v)
+    (pos : Positive.HasType ctx m ty) {repr : V → Q038SourceSemantics.Site m}
+    (supports : Q038SourceSemantics.Supported m repr edges) (noTarget : ¬ Omega.Typable m) :
+    ∃ i j, i ≠ j ∧ Depends edges prod (Required edges prod use) i j := by
+  classical
+  obtain ⟨sites,_,laws⟩ := Q038SourceSemantics.rawAssignment
+    (Q038SourceSemantics.sourceEquations pos (fun _ _ => False))
+  have fits := supports _ sites laws
+  apply Classical.byContradiction
+  intro noPair
+  have apart : ∀ i j, ¬ Depends edges prod (Required edges prod use) i j := by
+    intro i j dep
+    by_cases eq : i = j
+    · cases eq
+      exact noSelf fits dep
+    · exact noPair ⟨i,j,eq,dep⟩
+  obtain ⟨t,_,ht⟩ := graphSeparated source apart
+  exact noTarget ⟨[],_,t,by simp +contextual [kindOf (properPackage (d := []) 0)],embed ht⟩
 
 end Problem5.Work.Q062LayeredTyping
