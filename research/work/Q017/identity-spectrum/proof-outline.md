@@ -1,0 +1,5 @@
+# Q017 proof outline · The entire closed type spectrum of the identity
+
+Given a constructor-normal proper type, strip its universal prefix in a fresh kind context. A non-arrow head cannot type the literal lambda, by the checked zero-spine bound. At an arrow U→V, replace its literal identity judgment by the judgment for the variable declared at U. Strip the universal prefix of V by specializing at a fresh variable in the weakened context. At the resulting non-universal head any final generalization would give a convertible universal, impossible by confluence. This leaves only a sequence of legal constructor instantiations and β-conversions starting at the single declaration U. Reverse each step for sufficiency.
+
+Normalize each possible domain of the function in the separating application F I. Substitute this characterization for the second term typing in its common-domain test. Check the accepted P input of the mixed stream consumer and the mismatched Boolean endpoints. This changes the search for a witness without asserting that constructor matching is decidable or that a separator exists.

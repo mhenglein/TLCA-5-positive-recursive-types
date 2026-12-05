@@ -10,13 +10,13 @@ def prefixTy (q : Ty) : Nat → Ty → Ty
   | 0, t => t
   | n+1, t => .arr q (prefixTy q n t)
 
-private theorem prefixKind (hq : HasKind d q .star) (ht : HasKind d t .star) (n : Nat) :
+theorem prefixKind (hq : HasKind d q .star) (ht : HasKind d t .star) (n : Nat) :
     HasKind d (prefixTy q n t) .star := by
   induction n with
   | zero => exact ht
   | succ n ih => exact .arr hq ih
 
-private theorem prefixAdd (q : Ty) (n m : Nat) (t : Ty) :
+theorem prefixAdd (q : Ty) (n m : Nat) (t : Ty) :
     prefixTy q (n+m) t = prefixTy q n (prefixTy q m t) := by
   induction n with
   | zero => simp [prefixTy]
