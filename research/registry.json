@@ -7,15 +7,20 @@
       "status": "open",
       "path": "research/questions/Q001.md",
       "owner": "",
-      "next_step": "Start with a closed S-headed application of at least eleven leaves. Verify its positive graph and prove that its possible closed domains do not intersect.",
+      "next_step": "Test one fixed target judgment on a positive conversion client, or use the eleven-leaf starting bound on the separate S/K route.",
       "depends_on": [],
       "evidence": [
         "research/work/Q001/closed-applications/proof.md",
         "formal/Problem5/Work/Q001Basis.lean",
-        "experiments/records/E001.md"
+        "experiments/records/E001.md",
+        "research/work/Q016/proof.md",
+        "formal/Problem5/Work/Q016Identity.lean",
+        "research/work/Q019/attempt.md",
+        "formal/Problem5/Work/Q019FixedType.lean"
       ],
       "reviews": [
-        "reviews/third-parallel-pass.md"
+        "reviews/third-parallel-pass.md",
+        "reviews/fourth-parallel-pass.md"
       ]
     },
     {
@@ -24,7 +29,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Extend the mixed-role translation to a cyclic graph with shared inputs. Start with Q014.",
+      "next_step": "Construct the fixed target typing for one-body clients with higher-order callbacks.",
       "depends_on": [],
       "evidence": [
         "research/work/Q002/unfold-only.md",
@@ -33,12 +38,17 @@
         "research/work/Q002/fixed-domains.md",
         "formal/Problem5/Work/MixedApplications.lean",
         "research/work/Q012/round-three/role-graph.md",
-        "formal/Problem5/Work/Q012RoleGraph.lean"
+        "formal/Problem5/Work/Q012RoleGraph.lean",
+        "research/work/Q014/translation/proof.md",
+        "formal/Problem5/Work/Q014Translation.lean",
+        "research/work/Q019/attempt.md",
+        "formal/Problem5/Work/Q019FixedType.lean"
       ],
       "reviews": [
         "reviews/first-parallel-pass.md",
         "reviews/second-parallel-pass.md",
-        "reviews/third-parallel-pass.md"
+        "reviews/third-parallel-pass.md",
+        "reviews/fourth-parallel-pass.md"
       ]
     },
     {
@@ -75,7 +85,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Seek an all-kinds obstruction outside the direct replacement exclusion. Test simultaneously forced input and output constraints.",
+      "next_step": "Force a successor-closed usable input in Q018, or exclude every type of I as in Q017.",
       "depends_on": [],
       "evidence": [
         "research/work/Q005/third-argument.md",
@@ -89,12 +99,16 @@
         "research/work/Q005/round-three/mixed-frontier.md",
         "formal/Problem5/Work/Q005Domains.lean",
         "formal/Problem5/Work/Q005Mixed.lean",
-        "research/work/Q005/round-three/ten-leaf.md"
+        "research/work/Q005/round-three/ten-leaf.md",
+        "research/work/Q005/round-four/word-spectrum.md",
+        "research/work/Q005/round-four/attempt.md",
+        "formal/Problem5/Work/Q005Stream.lean"
       ],
       "reviews": [
         "reviews/first-parallel-pass.md",
         "reviews/second-parallel-pass.md",
-        "reviews/third-parallel-pass.md"
+        "reviews/third-parallel-pass.md",
+        "reviews/fourth-parallel-pass.md"
       ]
     },
     {
@@ -484,17 +498,20 @@
       "status": "open",
       "path": "research/questions/Q014.md",
       "owner": "",
-      "next_step": "Recover the C007 control, then handle arbitrary mixed uses at a single cyclic stream class.",
+      "next_step": "Apply the two-marker fixed judgment to a higher-order callback above the selector fragment.",
       "depends_on": [
         "C010",
         "C011"
       ],
       "evidence": [
         "research/work/Q004/signed-graph.md",
-        "research/work/Q012/round-three/role-graph.md"
+        "research/work/Q012/round-three/role-graph.md",
+        "research/work/Q014/translation/proof.md",
+        "formal/Problem5/Work/Q014Translation.lean"
       ],
       "reviews": [
-        "reviews/third-parallel-pass.md"
+        "reviews/third-parallel-pass.md",
+        "reviews/fourth-parallel-pass.md"
       ]
     },
     {
@@ -522,6 +539,148 @@
       ],
       "reviews": [
         "reviews/third-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q016",
+      "title": "Reduce separation to a final application to the literal identity",
+      "status": "resolved",
+      "path": "research/questions/Q016.md",
+      "owner": "",
+      "next_step": "Use the fixed judgment on a saturated client, or test the full identity spectrum on an arbitrary closed operator.",
+      "depends_on": [
+        "C015"
+      ],
+      "evidence": [
+        "research/work/Q016/proof.md",
+        "formal/Problem5/Work/Q016Identity.lean"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q017",
+      "title": "Characterize the closed F\u03c9 types of the literal identity",
+      "status": "open",
+      "path": "research/questions/Q017.md",
+      "owner": "Same-term chat, issue #19",
+      "next_step": "Prove the normal-form criterion for x:B \u22a2 x:C at arbitrary finite kinds.",
+      "depends_on": [
+        "C015"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q018",
+      "title": "Force zero and successor at one common input of the stream consumer",
+      "status": "open",
+      "path": "research/questions/Q018.md",
+      "owner": "Obstruction chat, issue #20",
+      "next_step": "Identify a finite term that forces one usable input type to contain all Church numerals.",
+      "depends_on": [
+        "C017"
+      ],
+      "evidence": [
+        "research/work/Q005/round-four/word-spectrum.md",
+        "research/work/Q005/round-four/attempt.md",
+        "formal/Problem5/Work/Q005Stream.lean"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q019",
+      "title": "Reduce separation to one fixed closed F\u03c9 judgment",
+      "status": "resolved",
+      "path": "research/questions/Q019.md",
+      "owner": "",
+      "next_step": "Exhibit a legal marked client failing this prescribed judgment, or construct the typing for every client.",
+      "depends_on": [
+        "C018"
+      ],
+      "evidence": [
+        "research/work/Q019/attempt.md",
+        "formal/Problem5/Work/Q019FixedType.lean"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C015",
+      "title": "A separating application can use literal identity in either source direction",
+      "status": "established",
+      "path": "research/claims/C015.md",
+      "owner": "",
+      "next_step": "Use the two-identity head for one-body clients.",
+      "depends_on": [
+        "C003"
+      ],
+      "evidence": [
+        "research/work/Q016/proof.md",
+        "formal/Problem5/Work/Q016Identity.lean"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C016",
+      "title": "Shared selectors type nested stream choices with different remaining depths",
+      "status": "established",
+      "path": "research/claims/C016.md",
+      "owner": "",
+      "next_step": "Extend the conditional translation to an arbitrary higher-order supplier.",
+      "depends_on": [
+        "C010",
+        "C011"
+      ],
+      "evidence": [
+        "research/work/Q014/translation/proof.md",
+        "formal/Problem5/Work/Q014Translation.lean"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C017",
+      "title": "A word language shares one usable input exactly when all its prefix heights are uniformly bounded",
+      "status": "established",
+      "path": "research/claims/C017.md",
+      "owner": "",
+      "next_step": "Use the exact finite-numeral restriction to force an unbounded family at one actual input.",
+      "depends_on": [
+        "C010"
+      ],
+      "evidence": [
+        "research/work/Q005/round-four/word-spectrum.md",
+        "research/work/Q005/round-four/attempt.md",
+        "formal/Problem5/Work/Q005Stream.lean"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C018",
+      "title": "Separation reduces to failure of a prescribed closed P\u2192P judgment",
+      "status": "established",
+      "path": "research/claims/C018.md",
+      "owner": "",
+      "next_step": "Refute the fixed test on one legal client. For a single recursive body, use the simply typed P\u2192P\u2192P test.",
+      "depends_on": [
+        "C015"
+      ],
+      "evidence": [
+        "research/work/Q019/attempt.md",
+        "formal/Problem5/Work/Q019FixedType.lean"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
       ]
     }
   ]

@@ -1042,6 +1042,401 @@
       "name": "Problem5.Work.Q012SKControl.exclusionTransfer",
       "module": "Problem5.Work.Q012SKControl",
       "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q001Basis.unfoldValid",
+      "module": "Problem5.Work.Q001Basis",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q001Basis.resultValid",
+      "module": "Problem5.Work.Q001Basis",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q001Basis.appendSteps",
+      "module": "Problem5.Work.Q001Basis",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q001Basis.lamSteps",
+      "module": "Problem5.Work.Q001Basis",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q001Basis.leftSteps",
+      "module": "Problem5.Work.Q001Basis",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q001Basis.appSteps",
+      "module": "Problem5.Work.Q001Basis",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q001Basis.scopeOfPositive",
+      "module": "Problem5.Work.Q001Basis",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q001Basis.closePositive",
+      "module": "Problem5.Work.Q001Basis",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q001Basis.stepsKeep",
+      "module": "Problem5.Work.Q001Basis",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q001Basis.restrictTerm",
+      "module": "Problem5.Work.Q001Basis",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.resultKind",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.marksType",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005Stream.candidateSource",
+      "module": "Problem5.Work.Q005Stream",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005Stream.zeroSupplier",
+      "module": "Problem5.Work.Q005Stream",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005Stream.candidateTarget",
+      "module": "Problem5.Work.Q005Stream",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005Stream.appliedToZero",
+      "module": "Problem5.Work.Q005Stream",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005Stream.candidateAtIdentity",
+      "module": "Problem5.Work.Q005Stream",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005Stream.appliedToIdentity",
+      "module": "Problem5.Work.Q005Stream",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q014Translation.specialize",
+      "module": "Problem5.Work.Q014Translation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q014Translation.streamTranslation",
+      "module": "Problem5.Work.Q014Translation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q014Translation.leftSelector",
+      "module": "Problem5.Work.Q014Translation",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q014Translation.rightSelector",
+      "module": "Problem5.Work.Q014Translation",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q014Translation.clientTyping",
+      "module": "Problem5.Work.Q014Translation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q014Translation.sharedClient",
+      "module": "Problem5.Work.Q014Translation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q014Translation.branchDemand",
+      "module": "Problem5.Work.Q014Translation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q014Translation.allSharedBranches",
+      "module": "Problem5.Work.Q014Translation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q014Translation.sourcePositive",
+      "module": "Problem5.Work.Q014Translation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q014Translation.allSharedSource",
+      "module": "Problem5.Work.Q014Translation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q014Translation.origin",
+      "module": "Problem5.Work.Q014Translation",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q014Translation.noClosedStream",
+      "module": "Problem5.Work.Q014Translation",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q016Identity.identityAtSlot",
+      "module": "Problem5.Work.Q016Identity",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q016Identity.ordinaryUnfold",
+      "module": "Problem5.Work.Q016Identity",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q016Identity.ordinaryFold",
+      "module": "Problem5.Work.Q016Identity",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q016Identity.extract",
+      "module": "Problem5.Work.Q016Identity",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q016Identity.eraseTyped",
+      "module": "Problem5.Work.Q016Identity",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q016Identity.headOrdinary",
+      "module": "Problem5.Work.Q016Identity",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q016Identity.recoverSource",
+      "module": "Problem5.Work.Q016Identity",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q016Identity.feedPositive",
+      "module": "Problem5.Work.Q016Identity",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q016Identity.identityBoundary",
+      "module": "Problem5.Work.Q016Identity",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q016Identity.identityDomain",
+      "module": "Problem5.Work.Q016Identity",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q016Identity.firstIdentity",
+      "module": "Problem5.Work.Q016Identity",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q016Identity.oneBodyBoundary",
+      "module": "Problem5.Work.Q016Identity",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q016Identity.directionalBoundary",
+      "module": "Problem5.Work.Q016Identity",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q019FixedType.replay",
+      "module": "Problem5.Work.Q019FixedType",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q019FixedType.testOfTarget",
+      "module": "Problem5.Work.Q019FixedType",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q019FixedType.ordinaryTest",
+      "module": "Problem5.Work.Q019FixedType",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q019FixedType.targetOfTest",
+      "module": "Problem5.Work.Q019FixedType",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q019FixedType.separationOfFailedTest",
+      "module": "Problem5.Work.Q019FixedType",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q019FixedType.fixedTypeCriterion",
+      "module": "Problem5.Work.Q019FixedType",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q019FixedType.oneBodyFixed",
+      "module": "Problem5.Work.Q019FixedType",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q019FixedType.eraseTest",
+      "module": "Problem5.Work.Q019FixedType",
+      "allowed_axioms": []
     }
   ]
 }

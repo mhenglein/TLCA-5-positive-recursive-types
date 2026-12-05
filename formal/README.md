@@ -31,6 +31,10 @@ A direct Lean 4.33.1 installation also works with its bin directory on PATH. The
 | [Q005Domains](Problem5/Work/Q005Domains.lean) and [Q005Mixed](Problem5/Work/Q005Mixed.lean) | Positive call-graph equivalence, constructive target typings, mixed examples and an infinite eight-leaf-control family |
 | [Q012Nine](Problem5/Work/Q012Nine.lean) and [Q005Ten](Problem5/Work/Q005Ten.lean) | Explicit closed System F typings for the nine- and ten-leaf boundary cases |
 | [Q012SKControl](Problem5/Work/Q012SKControl.lean) | A 17-leaf S/K tree reducing to 22K with its literal positive and Fω typings |
+| [Q005Stream](Problem5/Work/Q005Stream.lean) | Positive and Fω proofs for the mixed one-cycle consumer, its zero input and its identity input |
+| [Q014Translation](Problem5/Work/Q014Translation.lean) | Same-term typing for arbitrarily nested stream selections under the stated leaf typings, source model and closed family |
+| [Q016Identity](Problem5/Work/Q016Identity.lean) | A fixed final identity, either source direction, or exactly two identity arguments for one body |
+| [Q019FixedType](Problem5/Work/Q019FixedType.lean) | A separator certificate from failure of one fixed judgment, and the two-marker version for a simply typed test |
 
 Each issue reserves its own Lean module. A worker can check an unintegrated module with `(cd formal && lake env lean Problem5/Work/Q001.lean)` using the issue's ID. Create the Work directory if needed. At integration, import the reviewed module from [Problem5.lean](Problem5.lean), add public results to [AxiomAudit.lean](AxiomAudit.lean) and [audit.json](audit.json), then run both checks. Keep the ordinary statement and its source match in the issue record.
 

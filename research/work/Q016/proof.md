@@ -4,7 +4,7 @@ Fourth-pass coordinator. Q016, issue #18. Base `63a165756cb2e222d7251ff9629bfb90
 
 ## Exact input and conclusion
 
-Use the [specified positive and Curry Fω rules](../../problem.md). Let I be the literal term λx.x. Write H Iⁿ for left application to n copies of I, with H I⁰ = H. For a positive recursive type R = μX.B let U = B[R/X]. Choose a direction in advance. If there is any separator, there are a closed simply typed H, an n ≥ 0, and a positive type assignment giving F = H Iⁿ an arrow with domain U→R (fold) or R→U (unfold), in the chosen direction. F has an Fω type, and F I has none. Conversely any such pair is a separator. In the target the decisive test is whether there are closed A,Z with ⊢ F:A→Z and ⊢ I:A.
+Use the [specified positive and Curry Fω rules](../../problem.md). Let I be the literal term λx.x. Write H Iⁿ for left application to n copies of I, with H I⁰ = H. Choose only the direction in advance. If there is any separator, there exist some valid recursive type R = μX.B with U = B[R/X], a closed simply typed H, an n ≥ 0, and a positive type assignment giving F = H Iⁿ an arrow with domain U→R (fold) or R→U (unfold), in the chosen direction. F has an Fω type, and F I has none. Conversely any such pair is a separator. In the target the decisive test is whether there are closed A,Z with ⊢ F:A→Z and ⊢ I:A.
 
 ## Construction
 
@@ -17,7 +17,7 @@ Use the [specified positive and Curry Fω rules](../../problem.md). Let I be the
 
 ## Coverage and boundary cases
 
-This is an existence equivalence over literal pure subjects. The constructed separator can differ from the input separator. The returned positive and negative judgments concern the **same** constructed subject. Empty slot sets, unused directions, duplicated slots, open source subjects, and original binders of arbitrary depth are covered. An empty library cannot yield a counterexample since its head has an ordinary typing.
+This is an existence equivalence over literal pure subjects. The constructed separator can differ from the input separator. The head and recursive body may depend on the chosen direction. The returned positive and negative judgments concern the **same** constructed subject. Empty slot sets, unused directions, duplicated slots, open source subjects, and original binders of arbitrary depth are covered. An empty library cannot yield a counterexample since its head has an ordinary typing.
 
 The one-body theorem applies to the derivations reconstructed for Q014. Its converse concerns derivations with at most one recursive body. A constructed term may have several principal graph classes realized by the same type. Thus the converse gives no exact-one-vertex graph claim. The two application arguments have independent Fω typings, with all finite constructor kinds allowed.
 

@@ -104,6 +104,16 @@ private theorem abstractP (n : Nat) (h : Omega.HasType d (List.replicate n P) m 
 def test (n : Nat) (ix : Slot → Nat) (c : Client) :=
   nest n (.app discard (paint 0 n ix c))
 
+/-- If the result eraser contracts first, every test has the same reduct for
+    its arity. Its rejected typing cannot be inferred from that reduct. -/
+theorem eraseTest (n : Nat) (ix : Slot → Nat) (c : Client) :
+    Q013.Beta (test n ix c) (nest n Term.identity) := by
+  have under (k : Nat) {u v : Term} (step : Q013.Beta u v) : Q013.Beta (nest k u) (nest k v) := by
+    induction k with
+    | zero => exact step
+    | succ k ih => exact .lam ih
+  exact under n (Q013.Beta.root (b := Term.identity) (a := paint 0 n ix c))
+
 theorem testOfTarget (hc : Typed [] c a) (good : Omega.Typable c.erase) (n : Nat) (ix : Slot → Nat) :
     Omega.HasType [] [] (test n ix c) (pArrows n) := by
   obtain ⟨_,t⟩ := closedTarget (scopeOfPositive (eraseTyped hc)) good

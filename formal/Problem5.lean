@@ -15,3 +15,7 @@ import Problem5.Work.Q012Nine
 import Problem5.Work.Q012RoleGraph
 import Problem5.Work.Q005Ten
 import Problem5.Work.Q012SKControl
+import Problem5.Work.Q005Stream
+import Problem5.Work.Q014Translation
+import Problem5.Work.Q016Identity
+import Problem5.Work.Q019FixedType

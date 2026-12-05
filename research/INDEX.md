@@ -66,6 +66,22 @@ No records yet.
   - Owner: unassigned
   - Next: Test a head S with two or more supplied arguments against the closed-domain criterion.
 
+- [C015: A separating application can use literal identity in either source direction](../research/claims/C015.md) (established)
+  - Owner: unassigned
+  - Next: Use the two-identity head for one-body clients.
+
+- [C016: Shared selectors type nested stream choices with different remaining depths](../research/claims/C016.md) (established)
+  - Owner: unassigned
+  - Next: Extend the conditional translation to an arbitrary higher-order supplier.
+
+- [C017: A word language shares one usable input exactly when all its prefix heights are uniformly bounded](../research/claims/C017.md) (established)
+  - Owner: unassigned
+  - Next: Use the exact finite-numeral restriction to force an unbounded family at one actual input.
+
+- [C018: Separation reduces to failure of a prescribed closed P→P judgment](../research/claims/C018.md) (established)
+  - Owner: unassigned
+  - Next: Refute the fixed test on one legal client. For a single recursive body, use the simply typed P→P→P test.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -76,11 +92,11 @@ No records yet.
 
 - [Q001: Find a separating term by replacing triple self-application](../research/questions/Q001.md) (open)
   - Owner: unassigned
-  - Next: Start with a closed S-headed application of at least eleven leaves. Verify its positive graph and prove that its possible closed domains do not intersect.
+  - Next: Test one fixed target judgment on a positive conversion client, or use the eleven-leaf starting bound on the separate S/K route.
 
 - [Q002: Construct a same-term translation from positive derivations into Fω](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Extend the mixed-role translation to a cyclic graph with shared inputs. Start with Q014.
+  - Next: Construct the fixed target typing for one-body clients with higher-order callbacks.
 
 - [Q003: Find an Fω untypability certificate using a model or invariant](../research/questions/Q003.md) (open)
   - Owner: unassigned
@@ -92,7 +108,7 @@ No records yet.
 
 - [Q005: Extract the necessary constraints from the published Fω counterexample](../research/questions/Q005.md) (open)
   - Owner: unassigned
-  - Next: Seek an all-kinds obstruction outside the direct replacement exclusion. Test simultaneously forced input and output constraints.
+  - Next: Force a successor-closed usable input in Q018, or exclude every type of I as in Q017.
 
 - [Q006: Check correspondence of the Lean Fω judgment with Urzyczyn’s calculus](../research/questions/Q006.md) (open)
   - Owner: unassigned
@@ -128,4 +144,20 @@ No records yet.
 
 - [Q014: Type a positive term with one shared recursive output cycle](../research/questions/Q014.md) (open)
   - Owner: unassigned
-  - Next: Recover the C007 control, then handle arbitrary mixed uses at a single cyclic stream class.
+  - Next: Apply the two-marker fixed judgment to a higher-order callback above the selector fragment.
+
+- [Q016: Reduce separation to a final application to the literal identity](../research/questions/Q016.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the fixed judgment on a saturated client, or test the full identity spectrum on an arbitrary closed operator.
+
+- [Q017: Characterize the closed Fω types of the literal identity](../research/questions/Q017.md) (open)
+  - Owner: Same-term chat, issue #19
+  - Next: Prove the normal-form criterion for x:B ⊢ x:C at arbitrary finite kinds.
+
+- [Q018: Force zero and successor at one common input of the stream consumer](../research/questions/Q018.md) (open)
+  - Owner: Obstruction chat, issue #20
+  - Next: Identify a finite term that forces one usable input type to contain all Church numerals.
+
+- [Q019: Reduce separation to one fixed closed Fω judgment](../research/questions/Q019.md) (resolved)
+  - Owner: unassigned
+  - Next: Exhibit a legal marked client failing this prescribed judgment, or construct the typing for every client.
