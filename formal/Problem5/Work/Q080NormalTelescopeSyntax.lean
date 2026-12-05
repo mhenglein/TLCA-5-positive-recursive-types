@@ -186,6 +186,29 @@ theorem normalSelection (C : Context) (norm : Q029NormalSpine.Normal b) (sc : Q0
   exact ⟨j,lt,head,fun _ hi => binderSelectedIff C head lt pos two yes hi⟩
 
 
+private theorem maximalPrefix (W : Term) (norm : Q029NormalSpine.Normal W) (scope : Q001Basis.InScope n W) :
+    ∃ k b, W = nest k b ∧ Q029NormalSpine.Normal b ∧ Q001Basis.InScope (k+n) b ∧ ∀ z, b ≠ .lam z := by
+  induction W generalizing n with
+  | var j => exact ⟨0,_,rfl,norm,by simpa using scope,by intro _ eq; cases eq⟩
+  | app f a _ _ => exact ⟨0,_,rfl,norm,by simpa using scope,by intro _ eq; cases eq⟩
+  | lam body ih =>
+    obtain ⟨k,b,eq,nb,sb,head⟩ := ih norm scope
+    exact ⟨k+1,b,congrArg Term.lam eq,nb,by simpa [Nat.add_assoc,Nat.add_comm 1 n] using sb,head⟩
+
+/-- Start with an arbitrary closed normal raw operand. The conclusion exposes
+    its maximal prefix, resolves the final head, and tests every leading binder
+    against selection in the literal quotient of the original term. -/
+theorem closedNormalSelection (C : Context) (norm : Q029NormalSpine.Normal W) (scope : Q001Basis.InScope 0 W)
+    (pos : Positive.HasType [] (C.fill (redex client W)) ty)
+    (two : Q073Reduction.AtMostTwo (C.fill (redex client W)))
+    (yes : Selected (C.fill (redex client W)) (operand C client W)) :
+    ∃ k b j, W = nest k b ∧ j < k ∧ HeadAt j b ∧ ∀ i, i < k →
+      (Selected (C.fill (redex client (nest k b)))
+        (vertex (Literal _) (slot C (.arg (binderSite b k i)))) ↔ i = k-1-j) := by
+  obtain ⟨k,b,rfl,nb,sb,head⟩ := maximalPrefix W norm scope
+  obtain ⟨j,lt,atHead,criterion⟩ := normalSelection C nb (by simpa using sb) head pos two yes
+  exact ⟨k,b,j,rfl,lt,atHead,criterion⟩
+
 /-- λa b.b (a b) has calls on both binders. If it is supplied at a
     selected redex of a closed positive term, two conflict heads never suffice. -/
 theorem nestedCallNeedsThree (C : Context) (client : Term) :
