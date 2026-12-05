@@ -19,3 +19,9 @@ import Problem5.Work.Q005Stream
 import Problem5.Work.Q014Translation
 import Problem5.Work.Q016Identity
 import Problem5.Work.Q019FixedType
+import Problem5.Work.Q006Confluence
+import Problem5.Work.Q017IdentityTypes
+import Problem5.Work.Q015Reduction
+import Problem5.Work.Q021Matching
+import Problem5.Work.Q018Successor
+import Problem5.Work.SeparationCriteria

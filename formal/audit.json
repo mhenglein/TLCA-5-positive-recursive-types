@@ -1437,6 +1437,526 @@
       "name": "Problem5.Work.Q019FixedType.eraseTest",
       "module": "Problem5.Work.Q019FixedType",
       "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.parRefl",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.tyRR",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.tySR",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.tyRS",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.tySS",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.tyIdentity",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.instSub",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.instRename",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.parInst",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.parDiamond",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.starTrans",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.strip",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.starConfluent",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.starArrL",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.starArrR",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.starArr",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.starAll",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.starAbs",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.starAppL",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.starAppR",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.starApp",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.convJoin",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.starArrInv",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.starAllInv",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.parToConv",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.starToConv",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.arrInjective",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.allInjective",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.allBinderKind",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.allNotArr",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.arrNotAll",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q017IdentityTypes.markerArrow",
+      "module": "Problem5.Work.Q017IdentityTypes",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q017IdentityTypes.saturatedMarker",
+      "module": "Problem5.Work.Q017IdentityTypes",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q017IdentityTypes.literalControl",
+      "module": "Problem5.Work.Q017IdentityTypes",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q017IdentityTypes.rigidVariable",
+      "module": "Problem5.Work.Q017IdentityTypes",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q017IdentityTypes.neutralNoUniversal",
+      "module": "Problem5.Work.Q017IdentityTypes",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q017IdentityTypes.arrowNoUniversal",
+      "module": "Problem5.Work.Q017IdentityTypes",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q015Reduction.fullBetaRoot",
+      "module": "Problem5.Work.Q015Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q015Reduction.lambdaView",
+      "module": "Problem5.Work.Q015Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q015Reduction.subjectReduction",
+      "module": "Problem5.Work.Q015Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q015Reduction.typableSubjectReduction",
+      "module": "Problem5.Work.Q015Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.parRename",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Confluence.parSub",
+      "module": "Problem5.Work.Q006Confluence",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q001Basis.kindRen",
+      "module": "Problem5.Work.Q001Basis",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q001Basis.kindSub",
+      "module": "Problem5.Work.Q001Basis",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q001Basis.convSub",
+      "module": "Problem5.Work.Q001Basis",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q021Matching.sharedMatch",
+      "module": "Problem5.Work.Q021Matching",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q021Matching.incompatibleMatches",
+      "module": "Problem5.Work.Q021Matching",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q021Matching.literalArrow",
+      "module": "Problem5.Work.Q021Matching",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q021Matching.identityMatching",
+      "module": "Problem5.Work.Q021Matching",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q021Matching.identityRejectsMismatchedEndpoints",
+      "module": "Problem5.Work.Q021Matching",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018Successor.emptyTyped",
+      "module": "Problem5.Work.Q018Successor",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018Successor.pumpTyped",
+      "module": "Problem5.Work.Q018Successor",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018Successor.pairedTyping",
+      "module": "Problem5.Work.Q018Successor",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018Successor.stableSeed",
+      "module": "Problem5.Work.Q018Successor",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018Successor.stableUpdate",
+      "module": "Problem5.Work.Q018Successor",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018Successor.uniformObserver",
+      "module": "Problem5.Work.Q018Successor",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018Successor.exportAtEveryStage",
+      "module": "Problem5.Work.Q018Successor",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018Successor.exportTyping",
+      "module": "Problem5.Work.Q018Successor",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018Successor.exportAtZero",
+      "module": "Problem5.Work.Q018Successor",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018Successor.exportAllowanceTwo",
+      "module": "Problem5.Work.Q018Successor",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018Successor.threeCountsAtOneInput",
+      "module": "Problem5.Work.Q018Successor",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018Successor.allCounts",
+      "module": "Problem5.Work.Q018Successor",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018Successor.literalProgram",
+      "module": "Problem5.Work.Q018Successor",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q018Successor.literalExport",
+      "module": "Problem5.Work.Q018Successor",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q018Successor.pairedSource",
+      "module": "Problem5.Work.Q018Successor",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q001Basis.typeSub",
+      "module": "Problem5.Work.Q001Basis",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.SeparationCriteria.finalIdentity",
+      "module": "Problem5.Work.SeparationCriteria",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.SeparationCriteria.finalIdentityDomains",
+      "module": "Problem5.Work.SeparationCriteria",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.SeparationCriteria.twoIdentities",
+      "module": "Problem5.Work.SeparationCriteria",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.SeparationCriteria.fixedTest",
+      "module": "Problem5.Work.SeparationCriteria",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.SeparationCriteria.fixedOneBody",
+      "module": "Problem5.Work.SeparationCriteria",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.SeparationCriteria.identityAtRigidDomain",
+      "module": "Problem5.Work.SeparationCriteria",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

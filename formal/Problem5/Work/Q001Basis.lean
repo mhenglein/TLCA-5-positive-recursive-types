@@ -1,3 +1,4 @@
+import Problem5.Work.Q006Confluence
 import Problem5.Work.Q013
 import Problem5.Work.Q002
 import Problem5.Target
@@ -5,6 +6,7 @@ import Problem5.Target
 namespace Problem5.Work.Q001Basis
 open Positive
 open Q013 (Beta renameTerm substTerm)
+open Q006Confluence (tyRR tySR tyRS tySS tyIdentity instSub)
 
 private theorem renameSign (a : Ty) (good : sameSign i p a = true)
     (pre : ∀ j, r j = k → j = i) : sameSign k p (a.rename r) = true := by
@@ -586,71 +588,6 @@ theorem restrictTerm (h : Omega.HasType d g m a) (sc : InScope n m)
   | inst _ k ih => exact .inst (ih sc keep) k
   | conv _ eq k ih => exact .conv (ih sc keep) eq k
 
-private theorem tyRR (t : Omega.Ty) (r s : Nat → Nat) :
-    (t.rename r).rename s = t.rename (fun i => s (r i)) := by
-  induction t generalizing r s with
-  | var => rfl
-  | arr _ _ l u | app _ _ l u => simp [Omega.Ty.rename, l, u]
-  | all k b ih | abs k b ih =>
-    simp only [Omega.Ty.rename, ih]
-    congr 2
-    funext i
-    cases i <;> rfl
-
-private theorem tySR (t : Omega.Ty) (r : Nat → Nat) (s : Nat → Omega.Ty) :
-    (t.rename r).subst s = t.subst (fun i => s (r i)) := by
-  induction t generalizing r s with
-  | var => rfl
-  | arr _ _ l u | app _ _ l u => simp [Omega.Ty.rename, Omega.Ty.subst, l, u]
-  | all k b ih | abs k b ih =>
-    simp only [Omega.Ty.rename, Omega.Ty.subst, ih]
-    congr 2
-    funext i
-    cases i <;> rfl
-
-private theorem tyRS (t : Omega.Ty) (s : Nat → Omega.Ty) (r : Nat → Nat) :
-    (t.subst s).rename r = t.subst (fun i => (s i).rename r) := by
-  induction t generalizing r s with
-  | var => rfl
-  | arr _ _ l u | app _ _ l u => simp [Omega.Ty.rename, Omega.Ty.subst, l, u]
-  | all k b ih | abs k b ih =>
-    simp only [Omega.Ty.rename, Omega.Ty.subst, ih]
-    congr 2
-    funext i
-    cases i with
-    | zero => rfl
-    | succ i => simp [Omega.liftSub, tyRR, upRen]
-
-private theorem tySS (t : Omega.Ty) (r s : Nat → Omega.Ty) :
-    (t.subst r).subst s = t.subst (fun i => (r i).subst s) := by
-  induction t generalizing r s with
-  | var => rfl
-  | arr _ _ l u | app _ _ l u => simp [Omega.Ty.subst, l, u]
-  | all k b ih | abs k b ih =>
-    simp only [Omega.Ty.subst, ih]
-    congr 2
-    funext i
-    cases i with
-    | zero => rfl
-    | succ i => simp [Omega.liftSub, tySR, tyRS]
-
-private theorem tyIdentity (t : Omega.Ty) : t.subst Omega.Ty.var = t := by
-  induction t with
-  | var => rfl
-  | arr _ _ l u | app _ _ l u => simp [Omega.Ty.subst, l, u]
-  | all k b ih | abs k b ih =>
-    have e : Omega.liftSub Omega.Ty.var = Omega.Ty.var := by funext i; cases i <;> rfl
-    simp [Omega.Ty.subst, e, ih]
-
-private theorem instSub (a b : Omega.Ty) (s : Nat → Omega.Ty) :
-    (Omega.instantiate b a).subst s = Omega.instantiate (b.subst (Omega.liftSub s)) (a.subst s) := by
-  simp only [Omega.instantiate, tySS]
-  congr 1
-  funext i
-  cases i with
-  | zero => rfl
-  | succ i => simp [Omega.liftSub, tySR, tyIdentity, Omega.Ty.subst]
-
 theorem kindSub (h : Omega.HasKind d t k)
     (keep : ∀ i j, d[i]? = some j → Omega.HasKind d' (s i) j) :
     Omega.HasKind d' (t.subst s) k := by
@@ -678,7 +615,7 @@ theorem convSub (h : Omega.Conv a b) (s : Nat → Omega.Ty) :
   | all _ ih => exact .all (ih _)
   | abs _ ih => exact .abs (ih _)
 
-private theorem typeSub (h : Omega.HasType d g m a)
+theorem typeSub (h : Omega.HasType d g m a)
     (keep : ∀ i j, d[i]? = some j → Omega.HasKind d' (s i) j) :
     Omega.HasType d' (g.map (Omega.Ty.subst s)) m (a.subst s) := by
   induction h generalizing d' s with

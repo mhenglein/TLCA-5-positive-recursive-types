@@ -1,4 +1,4 @@
-import Problem5.Work.Q006Confluence
+import Problem5.Work.Q001Basis
 import Problem5.Work.Q012
 
 namespace Problem5.Work.Q017IdentityTypes
@@ -8,17 +8,6 @@ open Omega Q006Confluence
 abbrev P := Ty.all .star (.arr (.var 0) (.var 0))
 
 private theorem pKind : HasKind d P .star := .all (.arr (.var rfl) (.var rfl))
-
-private theorem convSub (eq : Conv a b) (s : Nat → Ty) : Conv (a.subst s) (b.subst s) := by
-  induction eq generalizing s with
-  | refl => exact .refl
-  | sym _ ih => exact (ih s).sym
-  | trans _ _ ih jh => exact (ih s).trans (jh s)
-  | arr _ _ ih jh => exact .arr (ih s) (jh s)
-  | app _ _ ih jh => exact .app (ih s) (jh s)
-  | all _ ih => exact .all (ih (liftSub s))
-  | abs _ ih => exact .abs (ih (liftSub s))
-  | beta => rw [instSub]; exact .beta
 
 /-- Any number of leading universals over an arrow with equal endpoints,
     closed under constructor conversion. -/
@@ -31,7 +20,7 @@ private theorem uniformSub (h : Uniform t) (s : Nat → Ty) : Uniform (t.subst s
   induction h generalizing s with
   | arr => exact .arr _
   | all _ _ ih => exact .all _ (ih _)
-  | conv _ eq ih => exact .conv (ih s) (convSub eq s)
+  | conv _ eq ih => exact .conv (ih s) (Q001Basis.convSub eq s)
 
 private theorem uniformBody (h : Uniform t) (eq : Conv t (.all k b)) : Uniform b := by
   induction h with
@@ -115,7 +104,7 @@ private theorem cancelLift (a b : Ty) : instantiate (a.rename Nat.succ) b = a :=
 
 private theorem noUniversalLift (h : NoUniversal t) : NoUniversal (t.rename Nat.succ) := by
   intro k b eq
-  have reduced := convSub eq (fun | 0 => Ty.var 0 | n+1 => .var n)
+  have reduced := Q001Basis.convSub eq (fun | 0 => Ty.var 0 | n+1 => .var n)
   change Conv (instantiate (t.rename Nat.succ) (.var 0)) _ at reduced
   rw [cancelLift] at reduced
   exact h _ _ reduced
@@ -150,7 +139,7 @@ private theorem rigidLookup (h : HasType d g m t) (subject : m = .var i)
     | nil => exact False.elim (rigid _ _ eq.sym)
     | cons l ks =>
       obtain ⟨rfl, bodyEq⟩ := allBinderKind eq
-      have result := convSub bodyEq (fun | 0 => arg | n+1 => Ty.var n)
+      have result := Q001Basis.convSub bodyEq (fun | 0 => arg | n+1 => Ty.var n)
       change Conv (instantiate body arg) (instantiate (vacuous ks (u.rename Nat.succ)) arg) at result
       refine ⟨ks, ?_⟩
       simpa only [instantiate, vacuousSub, tySR, tyIdentity] using result
@@ -158,25 +147,12 @@ private theorem rigidLookup (h : HasType d g m t) (subject : m = .var i)
     obtain ⟨ks, prior⟩ := ih subject entry rigid
     exact ⟨ks, eq.sym.trans prior⟩
 
-private theorem kindRen (h : HasKind d t k) (r : Nat → Nat)
-    (keep : ∀ i j, d[i]? = some j → e[r i]? = some j) : HasKind e (t.rename r) k := by
-  induction h generalizing e r with
-  | var eq => exact .var (keep _ _ eq)
-  | arr _ _ ih jh => exact .arr (ih r keep) (jh r keep)
-  | app _ _ ih jh => exact .app (ih r keep) (jh r keep)
-  | all _ ih | abs _ ih =>
-    first | apply HasKind.all | apply HasKind.abs
-    apply ih; intro i _ eq
-    cases i with
-    | zero => exact eq
-    | succ n => exact keep n _ eq
-
 private theorem genVacuous (ks : List Kind) (entry : g[i]? = some u) (hu : HasKind d u .star) :
     HasType d g (.var i) (vacuous ks u) := by
   induction ks generalizing d g u with
   | nil => exact .var entry hu
   | cons k ks ih =>
-    exact .gen (ih (by simp [entry]) (kindRen hu Nat.succ (fun _ _ h => h)))
+    exact .gen (ih (by simp [entry]) (Q001Basis.kindRen (r := Nat.succ) hu (fun _ _ h => h)))
 
 theorem rigidVariable (entry : g[i]? = some u) (hu : HasKind d u .star) (ht : HasKind d t .star)
     (rigid : NoUniversal u) : HasType d g (.var i) t ↔ ∃ ks, Conv t (vacuous ks u) := by

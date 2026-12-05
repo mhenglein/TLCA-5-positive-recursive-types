@@ -1,5 +1,5 @@
-import Problem5.Work.Q013
-import Problem5.Work.Q006Confluence
+import Problem5.Work.Q001Basis
+import Problem5.Work.Q012
 
 namespace Problem5.Work.Q015Reduction
 
@@ -24,145 +24,6 @@ private theorem goodConsFull (ka : HasKind d a .star) (good : Good d g) :
 /-! Full Curry-style Fω subject reduction. The proof first transports typing
 through constructor substitution and term substitution, then inverts a
 lambda typing derivation with a two-shape view. -/
-
-/-! The type-level substitution facts below are kept local to this work file.
-They are the infrastructure needed when a typing derivation crosses `gen`.
-The same equations are useful to the full lambda-inversion proof. -/
-
-private theorem tyRRFull (t : Ty) (r s : Nat → Nat) :
-    (t.rename r).rename s = t.rename (fun i => s (r i)) := by
-  induction t generalizing r s with
-  | var => rfl
-  | arr _ _ l u | app _ _ l u => simp [Ty.rename, l, u]
-  | all k b ih | abs k b ih =>
-    simp only [Ty.rename, ih]
-    congr 2
-    funext i
-    cases i <;> rfl
-
-private theorem tySRFull (t : Ty) (r : Nat → Nat) (s : Nat → Ty) :
-    (t.rename r).subst s = t.subst (fun i => s (r i)) := by
-  induction t generalizing r s with
-  | var => rfl
-  | arr _ _ l u | app _ _ l u => simp [Ty.rename, Ty.subst, l, u]
-  | all k b ih | abs k b ih =>
-    simp only [Ty.rename, Ty.subst, ih]
-    congr 2
-    funext i
-    cases i <;> rfl
-
-private theorem tyRSFull (t : Ty) (s : Nat → Ty) (r : Nat → Nat) :
-    (t.subst s).rename r = t.subst (fun i => (s i).rename r) := by
-  induction t generalizing r s with
-  | var => rfl
-  | arr _ _ l u | app _ _ l u => simp [Ty.rename, Ty.subst, l, u]
-  | all k b ih | abs k b ih =>
-    simp only [Ty.rename, Ty.subst, ih]
-    congr 2
-    funext i
-    cases i with
-    | zero => rfl
-    | succ i => simp [liftSub, tyRRFull, upRen]
-
-private theorem tySSFull (t : Ty) (r s : Nat → Ty) :
-    (t.subst r).subst s = t.subst (fun i => (r i).subst s) := by
-  induction t generalizing r s with
-  | var => rfl
-  | arr _ _ l u | app _ _ l u => simp [Ty.subst, l, u]
-  | all k b ih | abs k b ih =>
-    simp only [Ty.subst, ih]
-    congr 2
-    funext i
-    cases i with
-    | zero => rfl
-    | succ i => simp [liftSub, tySRFull, tyRSFull]
-
-private theorem tyIdentityFull (t : Ty) : t.subst Ty.var = t := by
-  induction t with
-  | var => rfl
-  | arr _ _ l u | app _ _ l u => simp [Ty.subst, l, u]
-  | all k b ih | abs k b ih =>
-    have e : liftSub Ty.var = Ty.var := by
-      funext i
-      cases i <;> rfl
-    simp [Ty.subst, e, ih]
-
-private theorem instSubFull (a b : Ty) (s : Nat → Ty) :
-    (instantiate b a).subst s =
-      instantiate (b.subst (liftSub s)) (a.subst s) := by
-  simp only [instantiate, tySSFull]
-  congr 1
-  funext i
-  cases i with
-  | zero => rfl
-  | succ i => simp [liftSub, tySRFull, tyIdentityFull, Ty.subst]
-
-private theorem kindRenFull (h : HasKind d t k)
-    (keep : ∀ i j, d[i]? = some j → d'[r i]? = some j) :
-    HasKind d' (t.rename r) k := by
-  induction h generalizing d' r with
-  | var atI => exact .var (keep _ _ atI)
-  | arr _ _ ha hb => exact .arr (ha keep) (hb keep)
-  | app _ _ hf hu => exact .app (hf keep) (hu keep)
-  | all _ ih | abs _ ih =>
-    first | apply HasKind.all | apply HasKind.abs
-    apply ih
-    intro i j entry
-    cases i with
-    | zero => exact entry
-    | succ i => exact keep i j entry
-
-private theorem kindSubFull (h : HasKind d t k)
-    (keep : ∀ i j, d[i]? = some j → HasKind d' (s i) j) :
-    HasKind d' (t.subst s) k := by
-  induction h generalizing d' s with
-  | var atI => exact keep _ _ atI
-  | app _ _ hf hu => exact .app (hf keep) (hu keep)
-  | arr _ _ hl hr => exact .arr (hl keep) (hr keep)
-  | all _ ih | abs _ ih =>
-    first | apply HasKind.all | apply HasKind.abs
-    apply ih
-    intro i j entry
-    cases i with
-    | zero => exact .var entry
-    | succ i => exact kindRenFull (keep i j entry) (fun _ _ eq => eq)
-
-private theorem convSubFull (h : Conv a b) (s : Nat → Ty) :
-    Conv (a.subst s) (b.subst s) := by
-  induction h generalizing s with
-  | refl => exact .refl
-  | sym _ ih => exact .sym (ih _)
-  | trans _ _ hl hr => exact .trans (hl _) (hr _)
-  | beta => rw [instSubFull]; exact .beta
-  | arr _ _ hl hr => exact .arr (hl _) (hr _)
-  | app _ _ hl hr => exact .app (hl _) (hr _)
-  | all _ ih => exact .all (ih _)
-  | abs _ ih => exact .abs (ih _)
-
-private theorem typeSubFull (h : HasType d g m a)
-    (keep : ∀ i j, d[i]? = some j → HasKind d' (s i) j) :
-    HasType d' (g.map (Ty.subst s)) m (a.subst s) := by
-  induction h generalizing d' s with
-  | var v k => exact .var (by simp [v]) (kindSubFull k keep)
-  | lam k _ ih => exact .lam (kindSubFull k keep) (ih keep)
-  | app _ _ hf hu => exact .app (hf keep) (hu keep)
-  | inst ht ka ih => rw [instSubFull]; exact .inst (ih keep) (kindSubFull ka keep)
-  | conv _ eq k ih => exact .conv (ih keep) (convSubFull eq _) (kindSubFull k keep)
-  | @gen k d m b g ht ih =>
-    apply HasType.gen
-    have mapped :
-        (g.map (Ty.rename Nat.succ)).map (Ty.subst (liftSub s)) =
-          (g.map (Ty.subst s)).map (Ty.rename Nat.succ) := by
-      simp only [List.map_map]
-      congr 1
-      funext t
-      simp [tySRFull, tyRSFull, liftSub]
-    rw [← mapped]
-    apply ih
-    intro i j hk
-    cases i with
-    | zero => exact .var hk
-    | succ i => exact kindRenFull (keep i j hk) (fun _ _ eq => eq)
 
 private theorem typeRenameFull (h : HasType d g m a) (r : Nat → Nat)
     (g' : List Ty)
@@ -218,7 +79,7 @@ private theorem mapShiftFull (g : List Ty) :
 
 private theorem typeLiftFull (h : HasType d g m a) (k : Kind) :
     HasType (k :: d) (g.map (Ty.rename Nat.succ)) m (a.rename Nat.succ) := by
-  have shifted := typeSubFull h
+  have shifted := Q001Basis.typeSub h
     (d' := k :: d) (s := fun i => .var (Nat.succ i))
     (fun i j entry => .var (by simpa using entry))
   rw [mapShiftFull g, tyShiftFull a Nat.succ] at shifted
@@ -299,10 +160,10 @@ private theorem tyRenameInstFull (t arg : Ty) :
   calc
     (t.rename Nat.succ).subst (fun | 0 => arg | i+1 => .var i) =
         t.subst (fun i => (fun | 0 => arg | i+1 => .var i) (Nat.succ i)) :=
-      tySRFull t Nat.succ (fun | 0 => arg | i+1 => .var i)
+      tySR t Nat.succ (fun | 0 => arg | i+1 => .var i)
     _ = t.subst Ty.var := by
       congr 1
-    _ = t := tyIdentityFull t
+    _ = t := tyIdentity t
 
 private theorem mapRenameInstFull (g : List Ty) (arg : Ty) :
     (g.map (Ty.rename Nat.succ)).map
@@ -318,21 +179,21 @@ private theorem viewSubFull (h : LambdaView d g m a)
     LambdaView d' (g.map (Ty.subst s)) m (a.subst s) := by
   induction h generalizing d' s with
   | arrow ka ht =>
-    exact .arrow (kindSubFull ka keep) (typeSubFull ht keep)
+    exact .arrow (Q001Basis.kindSub ka keep) (Q001Basis.typeSub ht keep)
   | @all k d m b g h ih =>
     apply LambdaView.all
     have inner := ih (d' := k :: d') (s := liftSub s) (keep := by
       intro i j entry
       cases i with
       | zero => exact .var entry
-      | succ i => exact kindRenFull (keep i j entry) (fun _ _ eq => eq))
+      | succ i => exact Q001Basis.kindRen (keep i j entry) (fun _ _ eq => eq))
     have mapped :
         (g.map (Ty.rename Nat.succ)).map (Ty.subst (liftSub s)) =
           (g.map (Ty.subst s)).map (Ty.rename Nat.succ) := by
       simp only [List.map_map]
       congr 1
       funext t
-      simp [tySRFull, tyRSFull, liftSub]
+      simp [tySR, tyRS, liftSub]
     rw [mapped] at inner
     exact inner
 
@@ -369,7 +230,7 @@ private theorem lambdaViewAux
           (g0.map (Ty.rename Nat.succ)).map (Ty.subst s) = g0 := by
         simpa [s] using mapRenameInstFull g0 arg
       rw [mapEq] at view'
-      exact ⟨_, convSubFull hb s, by
+      exact ⟨_, Q001Basis.convSub hb s, by
         change LambdaView d0 g0 body _ at view'
         exact view'⟩
   | conv ht eq hk ih =>
@@ -381,32 +242,6 @@ theorem lambdaView
     ∃ v, Conv t v ∧ LambdaView d g body v :=
   lambdaViewAux h rfl
 
-private theorem kindInstantiateFull (h : HasKind (k :: d) b .star)
-    (ka : HasKind d arg k) : HasKind d (instantiate b arg) .star := by
-  apply kindSubFull h (d' := d)
-    (s := fun | 0 => arg | i+1 => .var i)
-  intro i j entry
-  cases i with
-  | zero =>
-    have eq : k = j := by simpa using entry
-    cases eq
-    exact ka
-  | succ n => exact .var (by simpa using entry)
-
-private theorem hasTypeKindFull (h : HasType d g m a) :
-    HasKind d a .star := by
-  induction h with
-  | var atI ka => exact ka
-  | lam ka body ih => exact .arr ka ih
-  | app hf hu ihf ihu =>
-    cases ihf with
-    | arr _ hb => exact hb
-  | gen ht ih => exact .all ih
-  | inst ht ka ih =>
-    cases ih with
-    | all hb => exact kindInstantiateFull hb ka
-  | conv ht eq hk ih => exact hk
-
 private theorem genGoodFull (good : Good d g) (k : Kind) :
     Good (k :: d) (g.map (Ty.rename Nat.succ)) := by
   intro i a entry
@@ -416,7 +251,7 @@ private theorem genGoodFull (good : Good d g) (k : Kind) :
   | some b =>
     have eq : Ty.rename Nat.succ b = a := by simpa [hgi] using entry
     cases eq
-    exact kindRenFull (good i b hgi) (fun _ _ h => h)
+    exact Q001Basis.kindRen (good i b hgi) (fun _ _ h => h)
 
 theorem subjectReduction
     (ht : HasType d g m a) (good : Good d g)
@@ -437,7 +272,7 @@ theorem subjectReduction
         have harg' := HasType.conv hu hdom ka'
         have reduced := fullBetaRoot hbody harg' good
         exact .conv reduced (.sym hcod) (by
-          cases hasTypeKindFull hf with
+          cases Q012.resultKind hf with
           | arr _ hb => exact hb)
     | left step => exact .app (ihf good step) hu
     | right step => exact .app hf (ihu good step)
