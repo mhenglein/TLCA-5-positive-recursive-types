@@ -121,152 +121,49 @@ theorem systemFIterator (n : Nat) :
     simpa using sfIterBody n
   · exact sfKTerm [] [sfBase]
 
-/-! The unreduced family also contains the canonical producer link.  The
-    proof below names only the first call of `x`; all later calls are
-    irrelevant to the witness. -/
+/-- For any positive iteration count even arbitrary admissible labels retain the direct link. -/
+theorem forcedLink {e : V → V → V → Prop} {prod use : V → Prop}
+    (ann : Annotations e prod use ctx (iterator (n+1)) v) (det : FunctionalOn e prod) :
+    ∃ l k, Link e prod (Need e prod use) l k := by
+  cases ann with
+  | lam _ _ outer =>
+    cases outer with
+    | @app l k result _ _ _ called applied fn ka =>
+      cases fn with
+      | @lam _ x b _ _ made declared it =>
+        obtain ⟨rfl,rfl⟩ := det made declared applied
+        cases it with
+        | app callX _ vx _ =>
+          cases vx with
+          | var locX =>
+            have eqX := Option.some.inj locX
+            subst_vars
+            cases ka with
+            | @lam kh a inner _ _ kMade kEdge rest =>
+              cases rest with
+              | @lam _ j z _ _ innerMade innerEdge retained =>
+                cases retained with
+                | var locA =>
+                  have eqA := Option.some.inj locA
+                  subst_vars
+                  have sK := Need.call (edge := e) (prod := prod) callX
+                  have sInner := Need.result sK kMade kEdge
+                  have sInput := Need.result sInner innerMade innerEdge
+                  exact ⟨_,_,_,_,_,_,⟨made,.call called,declared,sK⟩,
+                    ⟨kMade,sK,kEdge,sInput⟩,.refl⟩
+
 
 theorem linkedIterator (n : Nat) :
     ∃ i j, i ≠ j ∧ Linked (iterator (Nat.succ n)) i j := by
-  let M : Term := iterator (Nat.succ n)
-  let L : SiteLink M := literalSiteLink M
-  let pOuter : Occ M M := .here
-  let pApp : Occ M (.app (.lam (Q010.iterTerm (.var 0) (.var 1) (Nat.succ n)))
-      Term.kestrel) := .body pOuter
-  let pInner : Occ M (.lam (Q010.iterTerm (.var 0) (.var 1) (Nat.succ n))) :=
-    .fn pApp
-  let pFirstApp : Occ M (.app (.var 0)
-      (Q010.iterTerm (.var 0) (.var 1) n)) := .body pInner
-  let pXCall : Occ M (.var 0) := .fn pFirstApp
-  let pK : Occ M Term.kestrel := .arg pApp
-  let pKInner : Occ M (.lam (.var 1)) := .body pK
-  let pKBodyVar : Occ M (.var 1) := .body pKInner
-  have scopeX : Q062PrincipalGraph.SiteScope L pXCall
-      [embedSite pInner .binder, embedSite pOuter .binder] := by
-    exact Q062PrincipalGraph.SiteScope.fn
-      (Q062PrincipalGraph.SiteScope.body
-        (Q062PrincipalGraph.SiteScope.fn
-          (Q062PrincipalGraph.SiteScope.body
-            (Q062PrincipalGraph.SiteScope.root (M := M) (L := L)))))
-  have scopeK : Q062PrincipalGraph.SiteScope L pKBodyVar
-      [embedSite pKInner .binder, embedSite pK .binder,
-        embedSite pOuter .binder] := by
-    exact Q062PrincipalGraph.SiteScope.body
-      (Q062PrincipalGraph.SiteScope.body
-        (Q062PrincipalGraph.SiteScope.arg
-          (Q062PrincipalGraph.SiteScope.body
-            (Q062PrincipalGraph.SiteScope.root (M := M) (L := L)))))
-  have xLink : LiteralLink M (embedSite pXCall .result)
-      (embedSite pInner .binder) := by
-    refine ⟨0, pXCall, [embedSite pInner .binder, embedSite pOuter .binder],
-      Q062PrincipalGraph.rawScopeOfSiteScope (L := L) scopeX, ?_, rfl⟩
-    rfl
-  have kLink : LiteralLink M (embedSite pKBodyVar .result)
-      (embedSite pK .binder) := by
-    refine ⟨1, pKBodyVar,
-      [embedSite pKInner .binder, embedSite pK .binder,
-        embedSite pOuter .binder],
-      Q062PrincipalGraph.rawScopeOfSiteScope (L := L) scopeK, ?_, rfl⟩
-    rfl
-  have sameXVar : Same L (embedSite pXCall .result)
-      (embedSite pInner .binder) := Same.binder xLink
-  have lamInner : ArrowAt (embedSite pInner .result)
-      (embedSite pInner .binder) (embedSite (.body pInner) .result) := by
-    exact liftArrowAt pInner ArrowAt.lam
-  have appOuter : ArrowAt (embedSite (.fn pApp) .result)
-      (embedSite (.arg pApp) .result) (embedSite pApp .result) := by
-    exact liftArrowAt pApp ArrowAt.app
-  have sameXK : Same L (embedSite pInner .binder)
-      (embedSite pK .result) := by
-    exact Same.input (L := L) (Same.refl (embedSite pInner .result))
-      (Same.refl (embedSite pInner .result))
-      (show LambdaSite (embedSite pInner .result) from ⟨_, pInner, rfl⟩)
-      lamInner appOuter
-  have sameCallK : Same L (embedSite pFirstApp .result)
-      (embedSite pKInner .result) := by
-    have sameHead : Same L (embedSite pXCall .result)
-        (embedSite pK .result) := sameXVar.trans sameXK
-    have appFirst : ArrowAt (embedSite pXCall .result)
-        (embedSite (.arg pFirstApp) .result) (embedSite pFirstApp .result) := by
-      exact liftArrowAt pFirstApp ArrowAt.app
-    have lamK : ArrowAt (embedSite pK .result)
-        (embedSite pK .binder) (embedSite pKInner .result) := by
-      exact liftArrowAt pK ArrowAt.lam
-    exact Same.output (L := L) sameHead sameHead
-      (show LambdaSite (embedSite pK .result) from ⟨_, pK, rfl⟩)
-      appFirst lamK
-  have sameKVar : Same L (embedSite pKBodyVar .result)
-      (embedSite pK .binder) := Same.binder kLink
-  let qInner : Q071Principal.Vertex L :=
-    Q071Principal.vertex L (embedSite pInner .result)
-  let xInput : Q071Principal.Vertex L :=
-    Q071Principal.vertex L (embedSite pInner .binder)
-  let bodyOut : Q071Principal.Vertex L :=
-    Q071Principal.vertex L (embedSite pFirstApp .result)
-  have eqXVar : Q071Principal.vertex L (embedSite pXCall .result) = xInput := by
-    exact Quotient.sound sameXVar
-  have eqXK : xInput = Q071Principal.vertex L (embedSite pK .result) := by
-    exact Quotient.sound sameXK
-  have selectedInner : Need (Edge L) (Producer L) (Call L) qInner := by
-    apply Need.call
-    exact ⟨_, _, pApp, rfl⟩
-  have prodInner : Producer L qInner := by
-    exact ⟨_, ⟨_, pInner, rfl⟩, rfl⟩
-  have edgeInner : Edge L qInner xInput bodyOut := by
-    refine .site ?_
-    exact lamInner
-  have selectedX : Need (Edge L) (Producer L) (Call L) xInput := by
-    exact eqXVar.symm ▸ Need.call ⟨_, _, pFirstApp, rfl⟩
-  have selectedK : Need (Edge L) (Producer L) (Call L) xInput := selectedX
-  have prodK : Producer L xInput := by
-    refine ⟨_, ⟨_, pK, rfl⟩, ?_⟩
-    exact eqXK.symm
-  let qKInner : Q071Principal.Vertex L :=
-    Q071Principal.vertex L (embedSite pKInner .result)
-  have eqCallK : bodyOut = qKInner := by
-    exact Quotient.sound sameCallK
-  have selectedKInner : Need (Edge L) (Producer L) (Call L) qKInner := by
-    exact eqCallK.symm ▸ Need.result selectedInner prodInner edgeInner
-  have prodKInner : Producer L qKInner := by
-    exact ⟨_, ⟨_, pKInner, rfl⟩, rfl⟩
-  let qKBody : Q071Principal.Vertex L :=
-    Q071Principal.vertex L (embedSite pKBodyVar .result)
-  have edgeKInner : Edge L qKInner
-      (Q071Principal.vertex L (embedSite pKInner .binder)) qKBody := by
-    refine .site ?_
-    exact liftArrowAt pKInner ArrowAt.lam
-  have selectedKBody : Need (Edge L) (Producer L) (Call L) qKBody :=
-    Need.result selectedKInner prodKInner edgeKInner
-  have eqKVar : qKBody =
-      Q071Principal.vertex L (embedSite pK .binder) := by
-    exact Quotient.sound sameKVar
-  have selectedKBinder : Need (Edge L) (Producer L) (Call L)
-      (Q071Principal.vertex L (embedSite pK .binder)) :=
-    eqKVar.symm ▸ selectedKBody
-  have innerConflict : ConflictAt (Edge L) (Producer L) (Selected M)
-      qInner xInput bodyOut :=
-    ⟨prodInner, selectedInner, edgeInner, selectedX⟩
-  have edgeK : Edge L xInput
-      (Q071Principal.vertex L (embedSite pK .binder)) qKInner := by
-    have edgeK0 : Edge L
-        (Q071Principal.vertex L (embedSite pK .result))
-        (Q071Principal.vertex L (embedSite pK .binder)) qKInner := by
-      refine .site ?_
-      exact liftArrowAt pK ArrowAt.lam
-    exact eqXK.symm ▸ edgeK0
-  have kConflict : ConflictAt (Edge L) (Producer L) (Selected M)
-      xInput (Q071Principal.vertex L (embedSite pK .binder)) qKInner :=
-    ⟨prodK, selectedK, edgeK, selectedKBinder⟩
-  have link : Link (Edge L) (Producer L) (Selected M) qInner xInput :=
-    ⟨xInput, bodyOut, (Q071Principal.vertex L (embedSite pK .binder)), qKInner,
-      innerConflict, kConflict, .refl⟩
-  have neq : qInner ≠ xInput := by
-    intro eq
-    obtain ⟨v, _, laws⟩ := Q038SourceSemantics.rawAssignment
-      (Q038SourceSemantics.sourceEquations (positiveIterator (Nat.succ n))
-        (fun _ _ => False))
-    obtain ⟨values, real⟩ := realized L (v := v) laws
-    exact Q071ProducerEdges.noSelfLink (edge := Edge L) (prod := Producer L)
-      (sel := Selected M) (vals := values) (i := qInner) real (eq ▸ link)
-  simpa [M, L, Literal] using ⟨qInner, xInput, neq, link⟩
+  let M := iterator (Nat.succ n)
+  have pos := positiveIterator (Nat.succ n)
+  have ann := annotated (Literal M) (literalWellScoped (rawBoundedOfPositive pos)) literalBinderLinks
+  obtain ⟨i,j,link⟩ := forcedLink ann (deterministic _)
+  obtain ⟨v,_,laws⟩ := Q038SourceSemantics.rawAssignment (Q038SourceSemantics.sourceEquations pos (fun _ _ => False))
+  obtain ⟨values,real⟩ := realized (Literal M) (v := v) laws
+  refine ⟨i,j,?_,link⟩
+  rintro rfl
+  exact noSelfLink (edge := Edge (Literal M)) (prod := Producer (Literal M))
+    (sel := Selected M) (vals := values) (i := i) real link
 
 end Problem5.Work.Q074Iterator

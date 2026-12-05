@@ -25,11 +25,7 @@ It proves:
   supplied `K`. The `Through` witness is `.refl`, because the input class of
   the first conflict is already the head class of `K`.
 
-The link proof names literal syntax paths and uses only the repository's
-`Same` closure, binder links, `Need`, `ConflictAt`, and `Link` definitions.
-Distinctness is checked semantically: `positiveIterator` supplies a source
-assignment, `Q071Principal.realized` realizes the quotient edges, and
-`Q071ProducerEdges.noSelfLink` rules out identifying the two heads.
+The general theorem `forcedLink` inverts any annotation of the literal term. The applied λx shares its input label with the supplied K. The outermost call to x selects that label. Following the two output lambdas of K selects its retained first binder. Both heads therefore conflict. On the principal quotient, `positiveIterator` gives a source realization and `noSelfLink` makes the heads distinct. The [original syntax-path proof](https://github.com/mhenglein/positive-recursive-types/blob/67bb90c/formal/Problem5/Work/Q074Iterator.lean) independently proves the canonical case.
 
 ## Verification
 
