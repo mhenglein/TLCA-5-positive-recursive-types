@@ -76,6 +76,19 @@ def main():
             assert 7 in lambdas & calls and classify(nodes) == ("positive_recursive", [])
         print("discard", n, len(nodes), classify(nodes)[0])
 
+    def post(i):
+        return lam(lam(app(i + 2, app(1, 0))))
+    callback = lam(lam(lam(app(app(2, app(2, 1)), app(1, 0)))))
+    inner = app(app(0, post(2)), 3)
+    body = app(app(app(0, post(3)), inner), 1)
+    client = lam(lam(lam(app(lam(body), callback))))
+    nodes, root, lambdas, calls = term_graph(lam(app(app(client, lam(lam(1))), lam(app(0, 1)))))
+    assert len(nodes) == 12 and root == 11
+    assert [v for v in range(len(nodes)) if returns_to(nodes, v)] == [10]
+    assert nodes[10] == (9, 10) and 10 in lambdas & calls
+    assert classify(nodes) == ("positive_recursive", [])
+    print("shared B", len(nodes), "positive_recursive", (10, 9))
+
 
 if __name__ == "__main__":
     main()
