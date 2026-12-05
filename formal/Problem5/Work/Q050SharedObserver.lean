@@ -53,6 +53,52 @@ theorem forcedCycle {v : Site (subject n) → Value} (laws : RawLaws g (subject 
 
 end Semantic
 
+section Simple
+open Q038SourceSemantics
+open Q014Translation (SimpleTy)
+open Q031FixedObserver (SimplyTyped)
+
+/-- Choose an atom predicate whose output projection is observably different from itself. -/
+private def simpleValue : SimpleTy → Value
+  | .atom _ => fun p => p 0 = true
+  | .arr a b => arrow (simpleValue a) (simpleValue b)
+
+private def output (v : Value) : Value := fun p => v (push p true)
+
+private theorem finiteTail (t : SimpleTy) : output (simpleValue t) ≠ simpleValue t := by
+  induction t with
+  | atom i =>
+    intro eq
+    have clash := congrFun eq (fun _ => false)
+    simp [output,simpleValue,push] at clash
+  | arr a b _ ih =>
+    intro eq
+    exact ih (congrArg output eq)
+
+private theorem simpleEquations (h : SimplyTyped g m a) :
+    Equations (g.map simpleValue) m (simpleValue a) := by
+  induction h with
+  | var loc => simp [Equations,loc]
+  | lam _ ih => exact ⟨_,_,rfl,ih⟩
+  | app _ _ hf hu => exact ⟨_,hf,hu⟩
+
+private theorem simpleK (h : SimplyTyped g Term.kestrel t) : ∃ a z, t = .arr a (.arr z a) := by
+  cases h with | lam inner => cases inner with
+    | lam proj => cases proj with | var loc => cases loc; exact ⟨_,_,rfl⟩
+
+/-- Even allowing arbitrary contexts, no finite ordinary simple typing of this subject exists. -/
+theorem notSimplyTyped (n : Nat) : ¬ SimplyTyped g (subject n) t := by
+  intro h
+  cases h with
+  | app hf hk =>
+    obtain ⟨a,z,rfl⟩ := simpleK hk
+    obtain ⟨x,_,pType,_⟩ := headForces (simpleEquations hf)
+    obtain ⟨dom,cod⟩ := arrowInj pType
+    have cycle : simpleValue a = arrow (simpleValue z) (simpleValue a) := dom.trans cod.symm
+    exact finiteTail a (congrArg output cycle)
+
+end Simple
+
 section Source
 open Positive
 
