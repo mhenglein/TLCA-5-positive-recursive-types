@@ -1223,3 +1223,10 @@ import Problem5
 #print axioms Problem5.Work.Q081Independent.nonnormalArgumentValue
 #print axioms Problem5.Work.Q081Independent.nonnormalSupplierValue
 #print axioms Problem5.Work.Q081IndependentClients.closedArgumentsOriginal
+#print axioms Problem5.Work.Q081InnerQuiet.quietInside
+#print axioms Problem5.Work.Q081HeadScopes.followHere
+#print axioms Problem5.Work.Q081HeadScopes.stackLength
+#print axioms Problem5.Work.Q081HeadScopes.mapStack
+#print axioms Problem5.Work.Q082HeadRedex.noLink
+#print axioms Problem5.Work.Q082HeadRedex.original
+#print axioms Problem5.Work.Q075Origin.pendingSelected

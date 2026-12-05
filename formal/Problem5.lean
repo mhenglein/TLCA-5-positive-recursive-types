@@ -144,3 +144,4 @@ import Problem5.Work.Q081InnerQuiet
 import Problem5.Work.Q081HeadScopes
 import Problem5.Work.Q081Independent
 import Problem5.Work.Q081IndependentClients
+import Problem5.Work.Q082HeadRedex

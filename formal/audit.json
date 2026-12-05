@@ -9379,6 +9379,59 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q081InnerQuiet.quietInside",
+      "module": "Problem5.Work.Q081InnerQuiet",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081HeadScopes.followHere",
+      "module": "Problem5.Work.Q081HeadScopes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q081HeadScopes.stackLength",
+      "module": "Problem5.Work.Q081HeadScopes",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081HeadScopes.mapStack",
+      "module": "Problem5.Work.Q081HeadScopes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q082HeadRedex.noLink",
+      "module": "Problem5.Work.Q082HeadRedex",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q082HeadRedex.original",
+      "module": "Problem5.Work.Q082HeadRedex",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075Origin.pendingSelected",
+      "module": "Problem5.Work.Q075Origin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

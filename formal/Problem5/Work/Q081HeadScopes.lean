@@ -13,6 +13,25 @@ open Q071Principal (Literal Selected vertex)
 open Q076Contraction (slot operand holeOcc follow atHole)
 open Q080NormalTelescopeSyntax (HeadAt binderSite stack)
 
+theorem followHere (q : Occ M u) : follow (.here : Occ M M) q = q := by
+  induction q with
+  | here => rfl
+  | body _ ih => exact congrArg Occ.body ih
+  | fn _ ih => exact congrArg Occ.fn ih
+  | arg _ ih => exact congrArg Occ.arg ih
+
+theorem stackLength (k : Nat) (l : Site (nest k b) → V) (g : List V) :
+    (stack k l g).length = k+g.length := by
+  induction k generalizing g with
+  | zero => simp [stack]
+  | succ k ih => simp only [stack,ih,List.length_cons]; omega
+
+theorem mapStack (k : Nat) (l : Site (nest k b) → V) (g : List V) (f : V → Z) :
+    (stack k l g).map f = stack k (fun s => f (l s)) (g.map f) := by
+  induction k generalizing g with
+  | zero => rfl
+  | succ k ih => exact ih _ _
+
 def belowPrefix (b : Term) : (k : Nat) → Occ V (nest k b) → Occ V b
   | 0, p => p
   | k+1, p => belowPrefix b k (.body p)

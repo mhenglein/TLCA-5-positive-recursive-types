@@ -65,14 +65,14 @@ theorem innerQuiet (pos : Positive.HasType [] M ty) (two : Q073Reduction.AtMostT
   have clash := embedInj root same
   cases clash
 
-/-- A closed subterm anywhere inside the selected operand of a linked two-head
-    term has an ordinary System F typing, even if it contains internal redexes. -/
-theorem closedInside (pos : Positive.HasType [] M ty) (two : Q073Reduction.AtMostTwo M)
+
+/-- In its own graph, each operand subterm also has only unselected statically supplied binders. -/
+theorem quietInside (pos : Positive.HasType [] M ty) (two : Q073Reduction.AtMostTwo M)
     (edge : Linked M i j) (root : Occ M (.app (.lam client) W))
     (need : Selected M (vertex (Literal M) (embedSite (.arg root) .result)))
-    (part : Occ W u) (closed : RawBounded 0 u) :
-    ∃ t, (∀ d, Proper d t) ∧ ∀ {d g}, SystemF d g u t := by
-  apply Q068Quiet.quietUniform closed
+    (part : Occ W u) :
+    ∀ {b} (q : Occ u (.lam b)), 0 < pending q →
+      ¬ Selected u (vertex (Literal u) (embedSite q .binder)) := by
   intro b q live used
   let whole := follow (.arg root) part
   have mapped := selectedAt (Q062PrincipalGraph.rawBoundedOfPositive pos) whole _ used
@@ -80,6 +80,16 @@ theorem closedInside (pos : Positive.HasType [] M ty) (two : Q073Reduction.AtMos
     (Nat.lt_of_lt_of_le live (Nat.le_trans (pendingLe part q) (pendingLe (.arg root) (follow part q))))
   apply quiet
   simpa only [whole,atFollow] using mapped
+
+
+/-- A closed subterm anywhere inside the selected operand of a linked two-head
+    term has an ordinary System F typing, even if it contains internal redexes. -/
+theorem closedInside (pos : Positive.HasType [] M ty) (two : Q073Reduction.AtMostTwo M)
+    (edge : Linked M i j) (root : Occ M (.app (.lam client) W))
+    (need : Selected M (vertex (Literal M) (embedSite (.arg root) .result)))
+    (part : Occ W u) (closed : RawBounded 0 u) :
+    ∃ t, (∀ d, Proper d t) ∧ ∀ {d g}, SystemF d g u t := by
+  exact Q068Quiet.quietUniform closed (quietInside pos two edge root need part)
 
 /-- In any counterexample, every closed subterm of a selected redex operand has
     a single strict System F type that works in arbitrary ambient contexts. -/

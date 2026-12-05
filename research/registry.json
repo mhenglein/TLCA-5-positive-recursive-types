@@ -3770,6 +3770,43 @@
       "reviews": [
         "reviews/eighth-parallel-pass.md"
       ]
+    },
+    {
+      "id": "Q082",
+      "title": "Can every selected closed supplier with a redex on its head spine be shared?",
+      "status": "open",
+      "path": "research/questions/Q082.md",
+      "owner": "",
+      "next_step": "Carry a shared declaration through (\u03bbz h.h z) I and arbitrary chains of head redexes.",
+      "depends_on": [
+        "C097"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q082HeadRedex.lean",
+        "research/work/Q082/head-redex/controls.py",
+        "research/work/Q082/head-redex/attempt.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C099",
+      "title": "An inner head redex returning its supplied parameter rules out all links at two heads",
+      "status": "established",
+      "path": "research/claims/C099.md",
+      "owner": "",
+      "next_step": "Track erased or passed inner parameters along a head spine.",
+      "depends_on": [
+        "C097",
+        "C081"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q082HeadRedex.lean",
+        "research/work/Q082/head-redex/controls.py",
+        "research/work/Q082/head-redex/attempt.md"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
     }
   ]
 }

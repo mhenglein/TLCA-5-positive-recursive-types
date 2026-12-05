@@ -402,6 +402,10 @@ No records yet.
   - Owner: unassigned
   - Next: Type an internal redex whose argument depends on a leading binder.
 
+- [C099: An inner head redex returning its supplied parameter rules out all links at two heads](../research/claims/C099.md) (established)
+  - Owner: unassigned
+  - Next: Track erased or passed inner parameters along a head spine.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -745,3 +749,7 @@ No records yet.
 - [Q081: Can a selected supplier's head arguments contain internal redexes?](../research/questions/Q081.md) (open)
   - Owner: unassigned
   - Next: Synthesize dependent nonnormal arguments with the distinguished head at a fixed finite prefix type.
+
+- [Q082: Can every selected closed supplier with a redex on its head spine be shared?](../research/questions/Q082.md) (open)
+  - Owner: unassigned
+  - Next: Carry a shared declaration through (λz h.h z) I and arbitrary chains of head redexes.

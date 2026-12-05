@@ -73,7 +73,7 @@ theorem noLinkToPending (bounded : RawBounded 0 M) (p : Occ M (.lam b)) (live : 
   change min (pending p) (capacity b + 1) = 0 at zero
   omega
 
-private theorem pendingSelected (p : Occ M m) (live : 0 < pending p) :
+theorem pendingSelected (p : Occ M m) (live : 0 < pending p) :
     Selected M (vertex (Literal M) (embedSite p .result)) := by
   induction p with
   | here | arg => contradiction
