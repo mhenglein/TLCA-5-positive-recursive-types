@@ -83,14 +83,20 @@ def Observation.term : Observation n → Term
   | .supply i => .app (.var (i.val+1)) (.var 0)
   | .join l r => .app (.app compose l.term) r.term
 
+/-- let b = supplier, c = λt.left(t,b) in λy.c (λz.right(z,y)). -/
+def captureTerm (supplier : Term) (left right : Observation 1) : Term :=
+  .app (.lam (.app (.lam (.lam (.app (.var 1) (.lam right.term)))) (.lam left.term))) supplier
+
 inductive Callback : Nat → Type where
   | seed : Callback n
+  | capture (left right : Observation 1) : Callback n
   | ref (i : Fin n) : Callback n
   | observe (b : Observation n) : Callback n
   | share (v : Callback n) (body : Callback (n+1)) : Callback n
 
 def Callback.term : Callback n → Term
   | .seed => .lam Term.identity
+  | .capture l r => captureTerm (.lam Term.identity) l r
   | .ref i => .var i.val
   | .observe b => .lam b.term
   | .share v b => .app (.lam b.term) v.term
@@ -102,6 +108,7 @@ def Observation.bound (ranks : Fin n → Nat) : Observation n → Nat
 def Callback.rank (v : Callback n) (ranks : Fin n → Nat) : Nat :=
   match v with
   | .seed => 1
+  | .capture _ _ => 3
   | .ref i => ranks i
   | .observe b => b.bound ranks + 2
   | .share a b => b.rank (Fin.cases (a.rank ranks) ranks)
@@ -173,6 +180,42 @@ private theorem observationTyping (b : Observation n) (ranks : Fin n → Nat)
     exact .app (.app (composeAt pk) (il (Nat.le_trans (Nat.le_max_left ..) enough)))
       (ir (Nat.le_trans (Nat.le_max_right ..) enough))
 
+private theorem singleObservation (b : Observation 1)
+    (forward : HasType d g (.app (.var 0) (.var 1)) answer)
+    (backward : HasType d g (.app (.var 1) (.var 0)) answer) : HasType d g b.term answer := by
+  induction b with
+  | call i => simpa [Observation.term, show i.val = 0 by omega] using forward
+  | supply i => simpa [Observation.term, show i.val = 0 by omega] using backward
+  | join _ _ il ir => exact .app (.app (composeAt pk) il) ir
+
+/-- The inner observation may capture the outer y in either role any number
+    of times. Give the intermediate c an input that itself accepts a scheme. -/
+theorem captureTyping (l r : Observation 1) (seed : HasType d g b (scheme 1)) :
+    HasType d g (captureTerm b l r) (scheme 3) := by
+  let base := scheme 1
+  let test := Ty.arr base answer
+  let intermediate := Ty.arr test answer
+  have kb : HasKind d base .star := schemeKind 1
+  have kt : HasKind d test .star := .arr kb answerKind
+  have kc : HasKind d intermediate .star := .arr kt answerKind
+  apply HasType.app _ seed
+  apply HasType.lam kb
+  have t : HasType d (test :: base :: g) (.var 0) test := .var rfl kt
+  have old : HasType d (test :: base :: g) (.var 1) base := .var rfl kb
+  have first := HasType.lam kt (singleObservation l (.app t old) (.app (.inst old kt) t))
+  apply HasType.app _ first
+  apply HasType.lam kc
+  apply HasType.gen
+  let x := Ty.var 0
+  have kx : HasKind (.star :: d) x .star := .var rfl
+  have ky := towerKind 2 kx
+  apply HasType.lam ky
+  apply HasType.app (a := test) (.var rfl (.arr (.arr (schemeKind 1) answerKind) answerKind))
+  apply HasType.lam (schemeKind 1)
+  apply singleObservation r
+  · exact .app (.inst (.var rfl (schemeKind 1)) ky) (.var rfl ky)
+  · exact .app (.var rfl ky) (.inst (.var rfl (schemeKind 1)) kx)
+
 /-- Every finite acyclic collection of these observers, including literal let
     sharing, has a scheme computed from the referenced values. -/
 theorem callbackTyping (v : Callback n) (ranks : Fin n → Nat)
@@ -180,6 +223,7 @@ theorem callbackTyping (v : Callback n) (ranks : Fin n → Nat)
     HasType d g v.term (scheme (v.rank ranks)) := by
   induction v generalizing d g with
   | seed => exact .gen (.lam (.var rfl) (.lam pk (.var rfl pk)))
+  | capture l r => exact captureTyping l r (.gen (.lam (.var rfl) (.lam pk (.var rfl pk))))
   | ref i => exact .var (old i) (schemeKind _)
   | observe b =>
     apply HasType.gen
@@ -273,6 +317,9 @@ abbrev stream := Positive.Ty.mu streamBody
 abbrev receive := Positive.Ty.arr result (.arr result stream)
 abbrev foldInput := Positive.Ty.arr (.arr continuation stream) stream
 
+private theorem composeSource : Positive.HasType g compose (.arr result (.arr result result)) :=
+  .lam rfl (.lam rfl (.lam rfl (.app (.var rfl rfl) (.app (.var rfl rfl) (.var rfl rfl)))))
+
 private theorem observationSource (b : Observation n)
     (old : ∀ i : Fin n, g[i.val]? = some value) :
     Positive.HasType (continuation :: g) b.term result := by
@@ -282,15 +329,39 @@ private theorem observationSource (b : Observation n)
   induction b with
   | call i => exact .app y (previous i)
   | supply i => exact .app (.unfold (previous i)) y
-  | join _ _ il ir =>
-    have comp : Positive.HasType (continuation :: g) compose (.arr result (.arr result result)) :=
-      .lam rfl (.lam rfl (.lam rfl (.app (.var rfl rfl) (.app (.var rfl rfl) (.var rfl rfl)))))
-    exact .app (.app comp il) ir
+  | join _ _ il ir => exact .app (.app composeSource il) ir
+
+private theorem singleSource (b : Observation 1)
+    (forward : Positive.HasType g (.app (.var 0) (.var 1)) result)
+    (backward : Positive.HasType g (.app (.var 1) (.var 0)) result) :
+    Positive.HasType g b.term result := by
+  induction b with
+  | call i => simpa [Observation.term, show i.val = 0 by omega] using forward
+  | supply i => simpa [Observation.term, show i.val = 0 by omega] using backward
+  | join _ _ il ir => exact .app (.app composeSource il) ir
+
+theorem captureSource (l r : Observation 1) (seed : Positive.HasType g b value) :
+    Positive.HasType g (captureTerm b l r) value := by
+  apply Positive.HasType.app _ seed
+  apply Positive.HasType.lam rfl
+  have t : Positive.HasType (continuation :: value :: g) (.var 0) continuation := .var rfl rfl
+  have old : Positive.HasType (continuation :: value :: g) (.var 1) value := .var rfl rfl
+  have first := Positive.HasType.fold (b := valueBody) rfl
+    (.lam rfl (singleSource l (.app t old) (.app (.unfold old) t)))
+  apply Positive.HasType.app _ first
+  apply Positive.HasType.lam rfl
+  apply Positive.HasType.fold rfl
+  apply Positive.HasType.lam rfl
+  apply Positive.HasType.app (a := continuation) (.unfold (b := valueBody) (.var rfl rfl))
+  apply Positive.HasType.lam rfl
+  exact singleSource r (.app (.unfold (b := valueBody) (.var rfl rfl)) (.var rfl rfl))
+    (.app (.var rfl rfl) (.var rfl rfl))
 
 theorem callbackSource (v : Callback n) (old : ∀ i : Fin n, g[i.val]? = some value) :
     Positive.HasType g v.term value := by
   induction v generalizing g with
   | seed => exact .fold rfl (.lam rfl (.lam rfl (.var rfl rfl)))
+  | capture l r => exact captureSource l r (.fold rfl (.lam rfl (.lam rfl (.var rfl rfl))))
   | ref i => exact .var (old i) rfl
   | observe b => exact .fold rfl (.lam rfl (observationSource b old))
   | share a b ia ib =>

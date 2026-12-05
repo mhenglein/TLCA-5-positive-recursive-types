@@ -39,16 +39,26 @@ compose = lam("p q z", app("p", app("q", "z")))
 witness = lam("z", app("z", seed))
 
 
-def sample(rows):
-    value = "v" + str(len(rows))
+def observe(row, fresh, previous):
+    def cut(choice):
+        direction, index = choice
+        old = previous[index]
+        return app(fresh, old) if direction == "call" else app(old, fresh)
+    return cut(row[0]) if len(row) == 1 else app(compose, cut(row[0]), cut(row[1]))
+
+
+def captured(left, right):
+    inner = lam("z", observe(right, "z", ["y"]))
+    return bind("b", seed, bind("c", lam("t", observe(left, "t", ["b"])),
+                                lam("y", app("c", inner))))
+
+
+def sample(rows, initial):
+    names = [f"v{i}" for i in range(len(rows) + 1)]
+    value = names[-1]
     for j, row in reversed(list(enumerate(rows, 1))):
-        def cut(choice):
-            direction, index = choice
-            old = "v" + str(index)
-            return app("y", old) if direction == "call" else app(old, "y")
-        answer = cut(row[0]) if len(row) == 1 else app(compose, cut(row[0]), cut(row[1]))
-        value = bind("v" + str(j), lam("y", answer), value)
-    value = bind("v0", seed, value)
+        value = bind(names[j], lam("y", observe(row, "y", names[:j])), value)
+    value = bind("v0", initial, value)
     callback = lam("y", app("h", app("y", "v"), app("v", "y")))
     final = bind("s", lam("r", app("r", witness)), app("s", app("s", app("u", callback))))
     return literal(app(lam("u h", bind("v", value, final)), identity))
@@ -79,21 +89,22 @@ def main():
     statuses = Counter()
     filters = Counter()
     ranks = Counter()
-    for rows in circuits:
-        levels = [1]
+    initial_values = [(seed, 1)] + [(captured(l, r), 3) for l, r in product(choices(1), repeat=2)]
+    for rows, (initial, rank) in product(circuits, initial_values):
+        levels = [rank]
         for row in rows:
             levels.append(2 + max(levels[i] for _, i in row))
         ranks[levels[-1]] += 1
-        nodes, _, lambdas, calls = term_graph(sample(rows))
+        nodes, _, lambdas, calls = term_graph(sample(rows, initial))
         statuses[classify(nodes)[0]] += 1
         filters[omega_filter(nodes, lambdas, calls)] += 1
         assert classify(nodes)[0] == "positive_recursive"
     # Certificate size grows rapidly. Replay one instance that shares both old values.
     example = ((("call", 0), ("supply", 0)), (("call", 0), ("supply", 1)))
-    nodes, root, lambdas, calls = term_graph(sample(example))
+    nodes, root, lambdas, calls = term_graph(sample(example, captured(example[0], example[0])))
     verify(nodes, certificate(nodes))
     cyc = cyclic_nodes(nodes)
-    print(f"{len(circuits)} programs; source {dict(statuses)}; role filter {dict(filters)}")
+    print(f"{len(circuits) * len(initial_values)} programs; source {dict(statuses)}; role filter {dict(filters)}")
     print(f"Final callback ranks {dict(sorted(ranks.items()))}")
     print(f"Representative: {len(nodes)} nodes, root {root}, cyclic arrows "
           f"{[(i, nodes[i]) for i in sorted(cyc)]}, mixed cyclic nodes {sorted(cyc & lambdas & calls)}")

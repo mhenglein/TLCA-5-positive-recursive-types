@@ -15,3 +15,7 @@ Test whether both calls `y v` and `v y` on the same bound argument force a bad i
 ## Falsification and review
 
 Compare finite generated callback graphs against the independent Q004 checker, including a term with a cyclic graph made entirely of vertices that are both lambda results and function operands. Kernel-check the universal target argument. The remaining obligation is whether an operator can force the shared-answer obstruction in all its arrow typings.
+
+## Checked outcome
+
+The source fold and both target results hold. The first circuit proof applied a rank to each let-bound callback. Extending it to a nested captured y required a different declaration for the intermediate function c. Giving c type (S₁→Q)→Q makes its new z polymorphic. This supports every observation tree on z and y. The exact grammar, the finite graph results and the case in which both uses of c would have to share a declaration are in the [completed attempt](attempt.md).
