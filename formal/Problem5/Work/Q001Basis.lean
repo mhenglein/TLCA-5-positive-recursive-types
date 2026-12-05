@@ -377,7 +377,7 @@ theorem closePositive (h : HasType g m a) (ok : ∀ b ∈ g, valid b = true) :
   | cons b g ih =>
     exact ih (.lam (ok b (by simp)) h) (fun t ht => ok t (by simp [ht]))
 
-private theorem kindRen (h : Omega.HasKind d t k)
+theorem kindRen (h : Omega.HasKind d t k)
     (keep : ∀ i j, d[i]? = some j → d'[r i]? = some j) :
     Omega.HasKind d' (t.rename r) k := by
   induction h generalizing d' r with
@@ -651,7 +651,7 @@ private theorem instSub (a b : Omega.Ty) (s : Nat → Omega.Ty) :
   | zero => rfl
   | succ i => simp [Omega.liftSub, tySR, tyIdentity, Omega.Ty.subst]
 
-private theorem kindSub (h : Omega.HasKind d t k)
+theorem kindSub (h : Omega.HasKind d t k)
     (keep : ∀ i j, d[i]? = some j → Omega.HasKind d' (s i) j) :
     Omega.HasKind d' (t.subst s) k := by
   induction h generalizing d' s with
@@ -666,7 +666,7 @@ private theorem kindSub (h : Omega.HasKind d t k)
     | zero => exact .var entry
     | succ i => exact kindRen (keep i j entry) (fun _ _ eq => eq)
 
-private theorem convSub (h : Omega.Conv a b) (s : Nat → Omega.Ty) :
+theorem convSub (h : Omega.Conv a b) (s : Nat → Omega.Ty) :
     Omega.Conv (a.subst s) (b.subst s) := by
   induction h generalizing s with
   | refl => exact .refl

@@ -8,3 +8,4 @@ ACP93	ACP93.pdf	b3be2aae2cdbcd41d2d50333f43d530c721ca76b812ca372a4151ec7c933e1f1
 STUMP14	STUMP14.pdf	022c902ac9c5d75c3ff8ce761712a0c23c172fb5c4a827edaf23d54c1377273b	https://cshub.bc.edu/stumpaa/notes/system-f-with-pos-rec-types.pdf	Figures 1–3, extends System F with μ
 BLRU97	BLRU97.pdf	938a94f97a1d8526d1cbf80ba9b37f829211cc493501983f35aa425c5bab4703	https://www.doc.ic.ac.uk/~svb/Research/Papers/APAL97.pdf	Lemma 2.8(ii), Lemma 2.17, proof of Theorem 2.18 and Theorem 2.21, generation and normalization in Q005
 KOZEN10	KOZEN10.pdf	291ecf1e7653e0079533fea61f35f44670a3cad820d14e5611870903b63f36d3	https://www.cs.cornell.edu/kozen/Papers/ChurchRosser.pdf	Section 3, Theorem 3.1, constructor normal-form comparison in Q002
+DUD25	DUD25.pdf	002395244a18b7185201e693ed0db02e26f324cf8553d5ac033c5e979b7e168f	https://drops.dagstuhl.de/storage/00lipics/lipics-vol337-fscd2025/LIPIcs.FSCD.2025.17/LIPIcs.FSCD.2025.17.pdf	Section 2 and mechanization of pure higher-order beta matching
