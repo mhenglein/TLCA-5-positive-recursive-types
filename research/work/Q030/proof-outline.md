@@ -1,0 +1,5 @@
+# Exact finite assignment for a saturated abstraction
+
+Master thread, Q030, #32, base `d505f9e`. Exploratory outline.
+
+Collect a list of argument types while reading a typing of a fully supplied lambda prefix. The innermost binder is first in both the argument and the type list. A collected derivation consists of an open body typed under that list, or an outstanding constructor generalization or conversion of such a derivation. Instantiating an outstanding generalization substitutes the same constructor through the whole list and its argument derivations. If the next result is an arrow and the remaining body is a lambda, exact arrow inversion adds the next binder and argument. Each inversion handles constructor conversion. A witness at any kind context can finally be closed with one seed per kind. The converse abstracts and reapplies the arguments in reverse list order. Look for a counterexample at interleaved polymorphism. Specialize to literal identity arguments and replace each argument typing by the checked constructor spectrum. The conclusion asks for an existential final result type. No decision algorithm for body typing follows.
