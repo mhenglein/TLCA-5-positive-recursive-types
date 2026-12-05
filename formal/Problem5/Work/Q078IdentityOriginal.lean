@@ -118,17 +118,31 @@ private theorem remainingClass {M : Term} {h x y : Vertex (Literal M)}
   · exact ⟨r,fun conf => by have v := old conf; grind⟩
   · exact ⟨l,fun conf => by have v := old conf; grind⟩
 
-private theorem lawsInHole (C : Context) {l : Site (C.fill m) → V}
-    (laws : Laws e prod use g (C.fill m) l) :
-    ∃ ctx, Laws e prod use ctx m (fun s => l (slot C s)) := by
-  induction C generalizing g with
-  | hole => exact ⟨g,laws⟩
-  | lam C ih => exact ih laws.2.2
-  | left C _ ih => exact ih laws.2.2.1
-  | right _ C ih => exact ih laws.2.2.2
+/-- Number of term binders in scope at the hole of a raw context. -/
+def holeDepth : Context → Nat
+  | .hole => 0
+  | .lam c => holeDepth c + 1
+  | .left c _ | .right _ c => holeDepth c
 
-/-- A uniform first-call interface at the actual supplier class suffices in arbitrary surrounding syntax. -/
-theorem supplierOriginal (c : Context) (pos : Positive.HasType [] (c.fill (redex b u)) ty)
+private theorem slotInjective (c : Context) {m : Term} : Function.Injective (slot (m := m) c) := by
+  induction c with
+  | hole => exact fun _ _ h => h
+  | lam _ ih => exact fun _ _ h => ih (Site.body.inj h)
+  | left _ _ ih => exact fun _ _ h => ih (Site.fn.inj h)
+  | right _ _ ih => exact fun _ _ h => ih (Site.arg.inj h)
+
+private theorem lawsInHole (c : Context) {l : Site (c.fill m) → V}
+    (laws : Laws e prod use g (c.fill m) l) :
+    ∃ ctx, ctx.length = holeDepth c + g.length ∧ Laws e prod use ctx m (fun s => l (slot c s)) := by
+  induction c generalizing g with
+  | hole => exact ⟨g,by simp [holeDepth],laws⟩
+  | lam c ih =>
+    obtain ⟨ctx,len,inner⟩ := ih laws.2.2
+    exact ⟨ctx,by simpa [holeDepth,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using len,inner⟩
+  | left _ _ ih => exact ih laws.2.2.1
+  | right _ _ ih => exact ih laws.2.2.2
+
+private theorem packageFillings (c : Context) (pos : Positive.HasType [] (c.fill (redex b u)) ty)
     (two : Q073Reduction.AtMostTwo (c.fill (redex b u)))
     (needed : Selected (c.fill (redex b u)) (operand c b u))
     (scheme : PackageCaller t) (value : ∀ {d g}, SystemF d g u t)
@@ -136,7 +150,9 @@ theorem supplierOriginal (c : Context) (pos : Positive.HasType [] (c.fill (redex
       (fun v => Producer (Literal (c.fill (redex b u))) v ∧
         v ≠ vertex (Literal (c.fill (redex b u))) (slot c (.fn .result)))
       (Call (Literal (c.fill (redex b u)))) (operand c b u)) :
-    ∃ out, Proper [] out ∧ SystemF [] [] (c.fill (redex b u)) out := by
+    (∃ out, Proper [] out ∧ SystemF [] [] (c.fill (redex b u)) out) ∧
+    (∃ out, Proper [] out ∧ SystemF [] (List.replicate (holeDepth c) (Q048OpenTails.packageTy 0))
+      (redex b u) out) := by
   let M := c.fill (redex b u)
   let p := holeOcc (redex b u) c
   let h := Q075RedexSites.redexHead p
@@ -160,17 +176,36 @@ theorem supplierOriginal (c : Context) (pos : Positive.HasType [] (c.fill (redex
     obtain rfl : i = j := (onlyConflict head).trans (onlyConflict last).symm
     exact noSelfLink (vals := values) real ⟨_,_,_,_,head,last,path⟩
   obtain ⟨_,rules⟩ := splitOfNoLink none
-  exact Q078IdentityTyping.typing ann (fun made => deterministic (Literal M) made.1) rules
+  constructor
+  · exact Q078IdentityTyping.typing ann (fun made => deterministic (Literal M) made.1) rules
+  · have allLaws := lawsAt (Q062PrincipalGraph.rawBoundedOfPositive pos) .here .root
+    obtain ⟨g,len,localLaws⟩ := lawsInHole c allLaws
+    have inside := markLaws .hole localLaws (deterministic (Literal M)) scheme value
+      (heq.symm ▸ first) (by intro s eq; exact slotInjective c (only _ eq))
+    have inner := Q078IdentityTyping.typing inside (fun made => deterministic (Literal M) made.1) rules
+    simpa [List.map_const',len,Context.fill] using inner
 
-/-- The literal identity satisfies the first-call condition, including occurrences under binders. -/
-theorem identityOriginal (c : Context) (pos : Positive.HasType [] (c.fill (redex b Term.identity)) ty)
-    (two : Q073Reduction.AtMostTwo (c.fill (redex b Term.identity)))
-    (needed : Selected (c.fill (redex b Term.identity)) (operand c b Term.identity)) :
-    ∃ out, Proper [] out ∧ SystemF [] [] (c.fill (redex b Term.identity)) out := by
+/-- A uniform first-call interface at the actual supplier class suffices in arbitrary surrounding syntax. -/
+theorem supplierOriginal (c : Context) (pos : Positive.HasType [] (c.fill (redex b u)) ty)
+    (two : Q073Reduction.AtMostTwo (c.fill (redex b u)))
+    (needed : Selected (c.fill (redex b u)) (operand c b u))
+    (scheme : PackageCaller t) (value : ∀ {d g}, SystemF d g u t)
+    (first : FirstInput (Edge (Literal (c.fill (redex b u))))
+      (fun v => Producer (Literal (c.fill (redex b u))) v ∧
+        v ≠ vertex (Literal (c.fill (redex b u))) (slot c (.fn .result)))
+      (Call (Literal (c.fill (redex b u)))) (operand c b u)) :
+    ∃ out, Proper [] out ∧ SystemF [] [] (c.fill (redex b u)) out :=
+  (packageFillings c pos two needed scheme value first).1
+
+private theorem identityFirst (c : Context) (pos : Positive.HasType [] (c.fill (redex b Term.identity)) ty) :
+    FirstInput (Edge (Literal (c.fill (redex b Term.identity))))
+      (fun v => Producer (Literal (c.fill (redex b Term.identity))) v ∧
+        v ≠ vertex (Literal (c.fill (redex b Term.identity))) (slot c (.fn .result)))
+      (Call (Literal (c.fill (redex b Term.identity)))) (operand c b Term.identity) := by
   let M := c.fill (redex b Term.identity)
   let l := Literal M
   have laws := lawsAt (Q062PrincipalGraph.rawBoundedOfPositive pos) .here .root
-  obtain ⟨g,localLaws⟩ := lawsInHole c laws
+  obtain ⟨g,_,localLaws⟩ := lawsInHole c laws
   let atI := fun (s : Site Term.identity) => vertex l (slot c (.arg s))
   have idLaws : Laws (Edge l) (Producer l) (Call l) g Term.identity atI := localLaws.2.2.2
   have diagonal : atI .binder = atI (.body .result) := Option.some.inj idLaws.2.2
@@ -182,14 +217,24 @@ theorem identityOriginal (c : Context) (pos : Positive.HasType [] (c.fill (redex
     have heq : vertex l (slot c (.fn .result)) = Q075RedexSites.redexHead p :=
       congrArg (vertex l) (atHole c _).symm
     have clash := (Q075RedexSites.redexClass (eq.trans heq)).trans (atHole c _)
-    have inj (C : Context) {m : Term} : Function.Injective (slot (m := m) C) := by
-      induction C with
-      | hole => exact fun _ _ h => h
-      | lam _ ih => exact fun _ _ h => ih (Site.body.inj h)
-      | left _ _ ih => exact fun _ _ h => ih (Site.fn.inj h)
-      | right _ _ ih => exact fun _ _ h => ih (Site.arg.inj h)
-    cases inj c clash
-  apply supplierOriginal c pos two needed identityCaller identityAtScheme
-  exact diagonalInput ⟨idLaws.1,distinct⟩ edge (fun made => deterministic l made.1)
+    cases slotInjective c clash
+  intro S L rules yes
+  exact diagonalInput (prod := fun v => Producer l v ∧ v ≠ vertex l (slot c (.fn .result)))
+    (use := Call l) ⟨idLaws.1,distinct⟩ edge (fun made => deterministic l made.1) rules yes
+
+/-- The literal identity satisfies the first-call condition, including occurrences under binders. -/
+theorem identityOriginal (c : Context) (pos : Positive.HasType [] (c.fill (redex b Term.identity)) ty)
+    (two : Q073Reduction.AtMostTwo (c.fill (redex b Term.identity)))
+    (needed : Selected (c.fill (redex b Term.identity)) (operand c b Term.identity)) :
+    ∃ out, Proper [] out ∧ SystemF [] [] (c.fill (redex b Term.identity)) out :=
+  supplierOriginal c pos two needed identityCaller identityAtScheme (identityFirst c pos)
+
+/-- At the occurrence itself every surrounding free declaration can be bottom simultaneously. -/
+theorem identityOpen (c : Context) (pos : Positive.HasType [] (c.fill (redex b Term.identity)) ty)
+    (two : Q073Reduction.AtMostTwo (c.fill (redex b Term.identity)))
+    (needed : Selected (c.fill (redex b Term.identity)) (operand c b Term.identity)) :
+    ∃ out, Proper [] out ∧ SystemF [] (List.replicate (holeDepth c) (Q048OpenTails.packageTy 0))
+      (redex b Term.identity) out :=
+  (packageFillings c pos two needed identityCaller identityAtScheme (identityFirst c pos)).2
 
 end Problem5.Work.Q078IdentityOriginal
