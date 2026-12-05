@@ -2949,7 +2949,7 @@
       "status": "open",
       "path": "research/questions/Q068.md",
       "owner": "",
-      "next_step": "Handle an exceptional supply with internal redexes, captured variables, or an argument pending across surrounding syntax.",
+      "next_step": "Handle open suppliers, head redexes, or a supply pending across other syntax. Canonical separating H K applications need three heads or more.",
       "depends_on": [
         "C070"
       ],
@@ -2978,7 +2978,9 @@
         "formal/Problem5/Work/Q078UnarySuppliers.lean",
         "formal/Problem5/Work/Q078UnaryPackage.lean",
         "research/work/Q078/unary-package/attempt.md",
-        "formal/Problem5/Work/Q080NormalClients.lean"
+        "formal/Problem5/Work/Q080NormalClients.lean",
+        "formal/Problem5/Work/Q068NormalPair.lean",
+        "formal/Problem5/Work/Q081HeadNormal.lean"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -3711,10 +3713,10 @@
     {
       "id": "Q081",
       "title": "Can a selected supplier's head arguments contain internal redexes?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q081.md",
       "owner": "",
-      "next_step": "Synthesize dependent nonnormal arguments with the distinguished head at a fixed finite prefix type.",
+      "next_step": "Use headNormalOriginal. Issue #84 covers head redexes.",
       "depends_on": [
         "C090",
         "C095",
@@ -3727,9 +3729,13 @@
         "formal/Problem5/Work/Q081IndependentClients.lean",
         "formal/Problem5/Work/Q081Independent.lean",
         "formal/Problem5/Work/Q081HeadScopes.lean",
-        "research/work/Q081/independent/attempt.md"
+        "research/work/Q081/independent/attempt.md",
+        "formal/Problem5/Work/Q081HeadNormal.lean",
+        "formal/Problem5/Work/Q081FiniteArguments.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
     },
     {
       "id": "C097",
@@ -3756,7 +3762,7 @@
       "status": "established",
       "path": "research/claims/C098.md",
       "owner": "",
-      "next_step": "Type an internal redex whose argument depends on a leading binder.",
+      "next_step": "C101 now allows arbitrary dependent head arguments.",
       "depends_on": [
         "C096",
         "C097"
@@ -3803,6 +3809,47 @@
         "formal/Problem5/Work/Q082HeadRedex.lean",
         "research/work/Q082/head-redex/controls.py",
         "research/work/Q082/head-redex/attempt.md"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C100",
+      "title": "A canonical normal-operator K separator needs at least three conflicting heads",
+      "status": "established",
+      "path": "research/claims/C100.md",
+      "owner": "",
+      "next_step": "Search canonical K witnesses with three or more heads.",
+      "depends_on": [
+        "C062",
+        "C096"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q068NormalPair.lean",
+        "formal/Problem5/Work/Q054KCompleteness.lean"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C101",
+      "title": "Every selected closed supplier in head normal form works in its original two-head term",
+      "status": "established",
+      "path": "research/claims/C101.md",
+      "owner": "",
+      "next_step": "Treat captured variables, head redexes and supplies across intervening syntax.",
+      "depends_on": [
+        "C095",
+        "C096",
+        "C097",
+        "C098"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q081HeadNormal.lean",
+        "formal/Problem5/Work/Q081FiniteArguments.lean",
+        "formal/Problem5/Work/Q081HeadScopes.lean"
       ],
       "reviews": [
         "reviews/eighth-parallel-pass.md"

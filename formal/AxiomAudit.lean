@@ -1230,3 +1230,12 @@ import Problem5
 #print axioms Problem5.Work.Q082HeadRedex.noLink
 #print axioms Problem5.Work.Q082HeadRedex.original
 #print axioms Problem5.Work.Q075Origin.pendingSelected
+#print axioms Problem5.Work.Q066NormalProjection.closedNormalLam
+#print axioms Problem5.Work.Q068NormalPair.normalPair
+#print axioms Problem5.Work.Q068NormalPair.needsThree
+#print axioms Problem5.Work.Q068NormalPair.separationIffNormalKThree
+#print axioms Problem5.Work.Q081FiniteArguments.applyStep
+#print axioms Problem5.Work.Q081FiniteArguments.bottomAccepts
+#print axioms Problem5.Work.Q081FiniteArguments.prefixAccepts
+#print axioms Problem5.Work.Q081FiniteArguments.synthesize
+#print axioms Problem5.Work.Q081HeadNormal.headNormalOriginal

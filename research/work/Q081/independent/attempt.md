@@ -80,3 +80,5 @@ provide a concrete positive graph/client instance; `unaryOriginal` and
 `headOriginal`.  The next source-side integration should supply the uniform
 argument typings for closed subterms of the supplier, then invoke
 `leadingUnaryOriginal`.  Internally head-dependent arguments remain open.
+
+The integrated proof first removed all target-typing assumptions for closed head arguments in [C098](../../../claims/C098.md). The general [C101](../../../claims/C101.md) then removed closure and independence of the individual arguments as well.

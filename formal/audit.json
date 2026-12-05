@@ -9432,6 +9432,75 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q066NormalProjection.closedNormalLam",
+      "module": "Problem5.Work.Q066NormalProjection",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q068NormalPair.normalPair",
+      "module": "Problem5.Work.Q068NormalPair",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068NormalPair.needsThree",
+      "module": "Problem5.Work.Q068NormalPair",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068NormalPair.separationIffNormalKThree",
+      "module": "Problem5.Work.Q068NormalPair",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081FiniteArguments.applyStep",
+      "module": "Problem5.Work.Q081FiniteArguments",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081FiniteArguments.bottomAccepts",
+      "module": "Problem5.Work.Q081FiniteArguments",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q081FiniteArguments.prefixAccepts",
+      "module": "Problem5.Work.Q081FiniteArguments",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081FiniteArguments.synthesize",
+      "module": "Problem5.Work.Q081FiniteArguments",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081HeadNormal.headNormalOriginal",
+      "module": "Problem5.Work.Q081HeadNormal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

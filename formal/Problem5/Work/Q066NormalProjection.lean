@@ -272,7 +272,7 @@ theorem projectionNotPSystemF {n : Nat} (large : 1 ≤ n) :
   intro typed
   exact projectionNotP large (Q043ConsumerSets.embed typed)
 
-private theorem closedNormalLam (m : Term) (sc : InScope 0 m) (hn : Normal m) :
+theorem closedNormalLam (m : Term) (sc : InScope 0 m) (hn : Normal m) :
     ∃ b, m = .lam b := by
   induction m with
   | var => exact False.elim (Nat.not_lt_zero _ sc)

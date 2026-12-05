@@ -400,11 +400,19 @@ No records yet.
 
 - [C098: Every selected variable-headed supplier with closed head arguments works in strict System F](../research/claims/C098.md) (established)
   - Owner: unassigned
-  - Next: Type an internal redex whose argument depends on a leading binder.
+  - Next: C101 now allows arbitrary dependent head arguments.
 
 - [C099: An inner head redex returning its supplied parameter rules out all links at two heads](../research/claims/C099.md) (established)
   - Owner: unassigned
   - Next: Track erased or passed inner parameters along a head spine.
+
+- [C100: A canonical normal-operator K separator needs at least three conflicting heads](../research/claims/C100.md) (established)
+  - Owner: unassigned
+  - Next: Search canonical K witnesses with three or more heads.
+
+- [C101: Every selected closed supplier in head normal form works in its original two-head term](../research/claims/C101.md) (established)
+  - Owner: unassigned
+  - Next: Treat captured variables, head redexes and supplies across intervening syntax.
 
 ## Experiments
 
@@ -696,7 +704,7 @@ No records yet.
 
 - [Q068: Can every positive term with exactly two linked conflicting classes be typed in Fω?](../research/questions/Q068.md) (open)
   - Owner: unassigned
-  - Next: Handle an exceptional supply with internal redexes, captured variables, or an argument pending across surrounding syntax.
+  - Next: Handle open suppliers, head redexes, or a supply pending across other syntax. Canonical separating H K applications need three heads or more.
 
 - [Q069: Do conflicts ending only at immediately applied lambdas extend the graph criterion?](../research/questions/Q069.md) (resolved)
   - Owner: unassigned
@@ -746,9 +754,9 @@ No records yet.
   - Owner: unassigned
   - Next: Use closedNormalOriginal for any selected closed normal operand. Issue #69 still includes open and nonnormal suppliers.
 
-- [Q081: Can a selected supplier's head arguments contain internal redexes?](../research/questions/Q081.md) (open)
+- [Q081: Can a selected supplier's head arguments contain internal redexes?](../research/questions/Q081.md) (resolved)
   - Owner: unassigned
-  - Next: Synthesize dependent nonnormal arguments with the distinguished head at a fixed finite prefix type.
+  - Next: Use headNormalOriginal. Issue #84 covers head redexes.
 
 - [Q082: Can every selected closed supplier with a redex on its head spine be shared?](../research/questions/Q082.md) (open)
   - Owner: unassigned

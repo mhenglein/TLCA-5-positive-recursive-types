@@ -145,3 +145,6 @@ import Problem5.Work.Q081HeadScopes
 import Problem5.Work.Q081Independent
 import Problem5.Work.Q081IndependentClients
 import Problem5.Work.Q082HeadRedex
+import Problem5.Work.Q068NormalPair
+import Problem5.Work.Q081FiniteArguments
+import Problem5.Work.Q081HeadNormal
