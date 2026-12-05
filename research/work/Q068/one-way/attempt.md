@@ -1,0 +1,13 @@
+# Reconstructing a shared polymorphic argument
+
+**Proved.** Consider a raw client B of a shared parameter k. Require every occurrence of k to have an immediate argument. Other applications and lambdas are unrestricted. Replace each marked k U by λz.U′, where z is fresh and U′ is the recursively transformed U. Call the result E. In any well-kinded term environment, (λk.B) K has **exactly the same Fω types** as E. A single declaration ∀X Y.X→Y→X suffices across all uses, including calls whose results escape as functions. [Lean proof](../../../../formal/Problem5/Work/Q068OneWayK.lean)
+
+## Terms and proof
+
+The grammar of B has ordinary variables, unrestricted application and abstraction, and a marked call on an arbitrary client operand. The k binder is separate from ordinary indices. The function `surface` inserts it at its actual depth. The function `expanded` shifts the old variables past each fresh z. Neither operation duplicates U. The two type variables X,Y have kind *. Every surrounding target generalization can choose an arbitrary finite kind.
+
+For the backward direction, replay a derivation for E. At the arrow introduction for a marked λz.U′, the original derivation types U′ at some T in the extra z:A environment. Transport the lookup of every retained variable past z. In the rebuilt environment, reconstruct U:T, instantiate the shared k at T and A, and apply it to U. The result is A→T. If the requested type involves outer generalizations, instantiations or conversions, replay those rules in order. Under kind generalization the shared declaration is closed, and the other variables shift together. Ordinary applications and abstractions retain their rules. The enclosing lambda and application can now accept **any** supplier having that declaration. The forward implication for the literal K uses capture-avoiding β-contraction and Q015 subject reduction, with the same result type and environment. No subject expansion axiom is needed.
+
+For closed E whose least producer graph has no links, `ofNoLinks` applies Q071 to E and reconstructs the original application. This criterion allows arbitrary nonnormal client syntax and any number of uses. It supplies an Fω result for the original literal term even if the original graph itself has links. The original `Q074Iterator` family uses the marked-call rule repeatedly. [One-way family](../../../claims/C085.md)
+
+The unrestricted positive two-head question is open. The graph hypothesis alone does not place all occurrences of a chosen parameter under application as a function, nor does it provide the shared K declaration for an arbitrary supplier. The argument only transfers an available typing of E. It does not establish that every E is typable.
