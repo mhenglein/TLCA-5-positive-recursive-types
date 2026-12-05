@@ -68,4 +68,4 @@ All three checks pass with no errors and no `sorry` declarations.
 
 ## Combined result
 
-The lower bound from `linkedIterator` and the orientation proof in `Q074Direction` give exactly two distinct heads and one ordered link for n ≥ 1. [Complete claim](../../claims/C085.md)
+At zero, only the applied λx is called. A separate annotation proves that its input and the inner lambda’s input are unselected, which rules out every conflict. The lower bound from `linkedIterator` and the orientation proof in `Q074Direction` give exactly two distinct heads and one ordered link for n ≥ 1. [Complete claim](../../claims/C085.md)

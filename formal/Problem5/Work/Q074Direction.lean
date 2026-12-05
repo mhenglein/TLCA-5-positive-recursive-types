@@ -57,4 +57,37 @@ theorem uniqueLink (n : Nat) :
   rintro ⟨rfl,rfl⟩
   exact path
 
+open Q071Principal (Edge Literal Producer Selected)
+open Q074Anchors (functional)
+
+private def calledAtZero (v : Anchor) := v = .loop
+
+private theorem zeroAnnotation : Annotations arrow producer calledAtZero [] (iterator 0) .outer := by
+  apply Annotations.lam (a := .value) (b := .value) (by trivial) (by simp [arrow])
+  apply Annotations.app (use := calledAtZero) (v := .loop) (a := .kestrel) rfl (by simp [arrow])
+  · exact .lam (a := .kestrel) (b := .value) (by trivial) (by simp [arrow]) (.var rfl)
+  · exact .lam (a := .value) (b := .value) (by trivial) (by simp [arrow])
+      (.lam (a := .bottom) (b := .value) (by trivial) (by simp [arrow]) (.var rfl))
+
+private theorem selectedAtZero (h : Need arrow producer calledAtZero i) :
+    i = .loop ∨ i = .value := by
+  induction h with
+  | call h => exact Or.inl h
+  | result _ _ edge _ => exact Or.inr (outputValue edge)
+
+private theorem zeroLabelsHaveNoConflict {i a b : Anchor} :
+    ¬ ConflictAt arrow producer (Need arrow producer calledAtZero) i a b := by
+  rintro ⟨_,head,edge,input⟩
+  have h := selectedAtZero head
+  have k := selectedAtZero input
+  rcases edge with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;> simp_all
+
+/-- With no calls to the supplied K, every principal head is conflict-free. -/
+theorem zeroHasNoConflict {i a b} :
+    ¬ ConflictAt (Edge (Literal (iterator 0))) (Producer (Literal (iterator 0)))
+      (Selected (iterator 0)) i a b := by
+  intro bad
+  obtain ⟨f⟩ := Q072CanonicalCut.factor zeroAnnotation functional
+  exact zeroLabelsHaveNoConflict (Q072CanonicalCut.mapConflict f bad)
+
 end Problem5.Work.Q074Direction

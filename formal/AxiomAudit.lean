@@ -1049,3 +1049,4 @@ import Problem5
 #print axioms Problem5.Work.Q074Anchors.iteratorAtMostTwo
 #print axioms Problem5.Work.Q074Direction.onlyDirection
 #print axioms Problem5.Work.Q074Direction.uniqueLink
+#print axioms Problem5.Work.Q074Direction.zeroHasNoConflict

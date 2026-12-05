@@ -8016,6 +8016,15 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q074Direction.zeroHasNoConflict",
+      "module": "Problem5.Work.Q074Direction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
