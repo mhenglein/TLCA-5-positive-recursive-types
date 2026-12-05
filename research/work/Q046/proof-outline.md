@@ -7,7 +7,9 @@ Status: reviewed proof
 
 ## Exact input and conclusion
 
-Input is `Colored S g m a` with `Inputs S d g e`.  The formal conclusion is
+Input is `Colored S g m a` with `Inputs S d g e`.  The explicit bound is
+`demand(var)=0`, `demand(lam b)=demand(b)+1`, and
+`demand(app f u)=demand(f)-1`.  The formal conclusion is
 
 ```lean
 ∃ t, Proper d t ∧ SystemF d e m t ∧
@@ -41,6 +43,11 @@ with an arrow ending in `U₀`.
 5. Induct over a finite list of cofinal predicates, taking the maximum of the
    head and tail thresholds.  Package terms with separate environments in
    `SelectedWitness` for the common-rung corollary.
+6. Independently induct on `Colored` with an all-unselected context.  A
+   selected application follows its selected function; a selected lambda
+   creates the binder contradiction.  The empty context is a special case.
+7. The open projection `λx.y` in context `y:U₀` is typed at every successor
+   rung, but `Q020Spine.leadingLambdaBoundAt` rules out `U₀`.
 
 Every step preserves the literal term.  The only imported semantic premise is
 the Q043 `Colored`/`Inputs` judgment; no positivity or graph finiteness is
@@ -48,7 +55,7 @@ used here.
 
 ## Stronger claims to avoid
 
-Do not call the threshold minimal.  Do not infer Fω untypability from the
+Do not call the `demand` threshold minimal.  Do not infer Fω untypability from the
 absence of an admissible coloring.  Do not infer that several monomorphic
 term-variable declarations can be assigned different types in one derivation.
 
@@ -57,12 +64,12 @@ term-variable declarations can be assigned different types in one derivation.
 The selected-variable control checks independent instantiation of one `U₀`
 declaration at arbitrary proper targets.  The selected-lambda branch checks
 that repeated binder use remains at one fresh type-variable declaration.  A
-future Q047 counterexample must therefore involve the interaction between
+future Q045 (#47) counterexample must therefore involve the interaction between
 several contexts or a required type outside the cofinal spine family.
 
 ## Review and formalization
 
 The named Lean module compiles with the pinned toolchain using
 `lake build +Problem5.Work.Q046CofinalSpines`.  The next review should map
-`commonWitnessRung` into the Q047 one-conflict context and check that its
+`commonWitnessRung` into the Q045 (#47) one-conflict context and check that its
 environment is still an `Inputs` witness after all captures are shifted.

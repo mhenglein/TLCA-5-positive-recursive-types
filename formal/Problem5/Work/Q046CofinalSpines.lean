@@ -6,6 +6,86 @@ open Omega
 open Q043ConsumerSets
 open Q042SingleConsumer (spine)
 
+def demand : Term → Nat
+  | .var _ => 0
+  | .lam b => demand b + 1
+  | .app f _ => demand f - 1
+
+theorem selectedNeedsSelectedContext (h : Colored S g m a) (selected : S a)
+    (unselected : ∀ v, v ∈ g → ¬ S v) : False := by
+  revert selected unselected
+  induction h with
+  | var loc =>
+    intro selected unselected
+    exact (unselected _ (List.mem_of_getElem? loc)) selected
+  | @lam c a b g m rule body ih =>
+    intro selected unselected
+    obtain ⟨outside, inside⟩ := rule selected
+    apply ih inside
+    intro v found
+    simp only [List.mem_cons] at found
+    cases found with
+    | inl equal => exact equal ▸ outside
+    | inr tail => exact unselected v tail
+  | @app c g f u a b yes hf hu ihf ihu =>
+    intro selected unselected
+    exact ihf yes unselected
+
+theorem selectedImpossibleEmpty (h : Colored S [] m a) (selected : S a) : False := by
+  exact selectedNeedsSelectedContext h selected (by simp)
+
+def projection : Term := .lam (.var 1)
+
+theorem projectionAt (n : Nat) :
+    HasType [] [spine 0] projection (spine (n + 1)) := by
+  have typed : SystemF [] [spine 0] projection (spine (n + 1)) := by
+    simpa [projection, spine, instantiate, Ty.subst] using
+      (SystemF.gen
+        (SystemF.lam (.var rfl)
+          (SystemF.inst
+            (SystemF.var (by rfl) (pureSpine (d := [.star]) 0))
+            (pureSpine (d := [.star]) n))))
+  exact embed typed
+
+theorem projectionNotAtZero : ¬HasType [] [spine 0] projection (spine 0) := by
+  intro typed
+  have normal : Q020Spine.BetaNormal (spine 0) := by
+    change Q020Spine.BetaNormal (.all .star (.var 0))
+    exact .all .var
+  have bound := Q020Spine.leadingLambdaBoundAt typed normal
+  change 1 ≤ 0 at bound
+  omega
+
+theorem selectedAtDemand (h : Colored S g m a) (selected : S a)
+    (ctx : Inputs S d g e) :
+    ∀ n, demand m ≤ n → SystemF d e m (spine n) := by
+  induction h generalizing d e with
+  | var loc =>
+    intro n _
+    obtain ⟨t, found, p, ok⟩ := ctx _ _ loc
+    have raw := SystemF.var found p
+    exact .inst (by simpa [spine, ok selected] using raw) (pureSpine n)
+  | @lam c a b g m rule body ih =>
+    intro n large
+    obtain ⟨outside, inside⟩ := rule selected
+    simp [demand] at large
+    cases n with
+    | zero => omega
+    | succ k =>
+      have lower : demand m ≤ k := by omega
+      have input := extendInputs (liftInputs ctx) (t := .var 0) (.var rfl)
+        (fun bad => False.elim (outside bad))
+      simpa [spine] using
+        (SystemF.gen (SystemF.lam (.var rfl) (ih inside input k lower)))
+  | @app c g f u a b yes hf hu ihf ihu =>
+    intro n large
+    have headLower : demand f ≤ n + 1 := by
+      simp [demand] at large
+      omega
+    have fn := ihf yes ctx (n + 1) headLower
+    obtain ⟨_, argType, arg, _⟩ := synthesize hu ctx
+    simpa using (consume fn arg argType)
+
 /-- A selected result has every sufficiently large finite universal spine type.
 The threshold is constructive but intentionally not claimed minimal. -/
 theorem synthesizeCofinal (h : Colored S g m a) (ctx : Inputs S d g e) :
@@ -60,8 +140,7 @@ theorem synthesizeCofinal (h : Colored S g m a) (ctx : Inputs S d g e) :
 theorem selectedCofinal (h : Colored S g m a) (selected : S a)
     (ctx : Inputs S d g e) :
     ∃ N, ∀ n, N ≤ n → SystemF d e m (spine n) := by
-  obtain ⟨_, _, _, cofinal⟩ := synthesizeCofinal h ctx
-  exact cofinal selected
+  exact ⟨demand m, selectedAtDemand h selected ctx⟩
 
 theorem finiteCofinal {ι : Type} (xs : List ι) (P : ι → Nat → Prop)
     (cofinal : ∀ i, i ∈ xs → ∃ N, ∀ n, N ≤ n → P i n) :
