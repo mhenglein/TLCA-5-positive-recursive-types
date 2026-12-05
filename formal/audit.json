@@ -3207,6 +3207,58 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q026Telescope.rigidElim",
+      "module": "Problem5.Work.Q026Telescope",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q026Telescope.rigidMatch",
+      "module": "Problem5.Work.Q026Telescope",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q026Telescope.selectorInterfaceRejectsIdentity",
+      "module": "Problem5.Work.Q026Telescope",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q026Telescope.prefixSub",
+      "module": "Problem5.Work.Q026Telescope",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q026Telescope.manyArrow",
+      "module": "Problem5.Work.Q026Telescope",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q026Telescope.dependentTwoBinderArrow",
+      "module": "Problem5.Work.Q026Telescope",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q026Telescope.sharedTwoBinderRejectsDistinct",
+      "module": "Problem5.Work.Q026Telescope",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

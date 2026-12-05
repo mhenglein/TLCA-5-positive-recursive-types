@@ -438,3 +438,10 @@ import Problem5
 #print axioms Problem5.Work.Q034NeutralObserver.siteCriterion
 #print axioms Problem5.Work.Q034NeutralObserver.neutralFirstControl
 #print axioms Problem5.Work.Q034NeutralObserver.siteCanType
+#print axioms Problem5.Work.Q026Telescope.rigidElim
+#print axioms Problem5.Work.Q026Telescope.rigidMatch
+#print axioms Problem5.Work.Q026Telescope.selectorInterfaceRejectsIdentity
+#print axioms Problem5.Work.Q026Telescope.prefixSub
+#print axioms Problem5.Work.Q026Telescope.manyArrow
+#print axioms Problem5.Work.Q026Telescope.dependentTwoBinderArrow
+#print axioms Problem5.Work.Q026Telescope.sharedTwoBinderRejectsDistinct

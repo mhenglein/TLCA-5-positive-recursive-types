@@ -42,3 +42,5 @@ import Problem5.Work.Q031FixedObserver
 import Problem5.Work.Q031NumeralControl
 import Problem5.Work.Q032JoinedCallback
 import Problem5.Work.Q034NeutralObserver
+import Problem5.Work.Q026Telescope
+import Problem5.Work.Q033SmallObservers
