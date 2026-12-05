@@ -82,6 +82,14 @@ private theorem pendingSelected (p : Occ M m) (live : 0 < pending p) :
     have prev : 0 < pending p := by change 0 < (pending p).pred at live; simp only [Nat.pred_eq_sub_one] at live; omega
     exact .result (ih prev) ⟨_,⟨_,p,rfl⟩,rfl⟩ (.site (Q062PrincipalGraph.liftArrowAt p .lam))
 
+/-- Selection of the binder makes the syntactically supplied lambda a conflict. -/
+theorem pendingConflict (p : Occ M (.lam b)) (live : 0 < pending p)
+    (inside : Selected M (vertex (Literal M) (embedSite p .binder))) :
+    ConflictAt (Edge (Literal M)) (Producer (Literal M)) (Selected M)
+      (vertex (Literal M) (embedSite p .result)) (vertex (Literal M) (embedSite p .binder))
+      (vertex (Literal M) (embedSite (.body p) .result)) :=
+  ⟨⟨_,⟨_,p,rfl⟩,rfl⟩,pendingSelected p live,.site (Q062PrincipalGraph.liftArrowAt p .lam),inside⟩
+
 /-- With only two reciprocal conflict heads, every lambda reached with a
     pending argument must bind an unselected class, even in a nested telescope. -/
 theorem binderUnselected (pos : Positive.HasType [] M ty) (two : Q073Reduction.AtMostTwo M)
@@ -90,9 +98,7 @@ theorem binderUnselected (pos : Positive.HasType [] M ty) (two : Q073Reduction.A
   intro inside
   have bounds := Q062PrincipalGraph.rawBoundedOfPositive pos
   let h := vertex (Literal M) (embedSite p .result)
-  have bad : ConflictAt (Edge (Literal M)) (Producer (Literal M)) (Selected M) h
-      (vertex (Literal M) (embedSite p .binder)) (vertex (Literal M) (embedSite (.body p) .result)) :=
-    ⟨⟨_,⟨_,p,rfl⟩,rfl⟩,pendingSelected p live,.site (Q062PrincipalGraph.liftArrowAt p .lam),inside⟩
+  have bad := pendingConflict p live inside
   have hi : i ≠ h := fun eq => noLinkToPending bounds p live (eq ▸ ji)
   have hj : j ≠ h := fun eq => noLinkToPending bounds p live (eq ▸ ij)
   obtain ⟨v,_,laws⟩ := Q038SourceSemantics.rawAssignment (Q038SourceSemantics.sourceEquations pos (fun _ _ => False))

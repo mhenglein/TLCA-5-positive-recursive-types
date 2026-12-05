@@ -118,6 +118,27 @@ theorem rankedIfQuiet (bounded : RawBounded 0 M)
   obtain ⟨f⟩ := Q072CanonicalCut.factor ann determ
   exact ⟨fun i => sizeOf (f.map i), fun h => decreases (Q072CanonicalCut.mapLink f h)⟩
 
+/-- Every directed cycle on a closed raw subject requires a literal conflicting
+    lambda with no incoming link at all. The new head is outside the cycle. -/
+theorem cycleForcesOrigin (bounded : RawBounded 0 M) (cycle : Relation.TransGen (Linked M) i i) :
+    ∃ (b : Term) (p : Occ M (.lam b)), 0 < pending p ∧
+      ConflictAt (Edge (Literal M)) (Producer (Literal M)) (Selected M)
+        (vertex (Literal M) (embedSite p .result)) (vertex (Literal M) (embedSite p .binder))
+        (vertex (Literal M) (embedSite (.body p) .result)) ∧
+      ∀ j, ¬ Linked M j (vertex (Literal M) (embedSite p .result)) := by
+  classical
+  apply Classical.byContradiction
+  intro absent
+  have quiet {b} (p : Occ M (.lam b)) (live : 0 < pending p) :
+      ¬ Selected M (atSite p .binder) := fun inside =>
+    absent ⟨b,p,live,Q075Origin.pendingConflict p live inside,fun _ => Q075Origin.noLinkToPending bounded p live⟩
+  obtain ⟨rank,drop⟩ := rankedIfQuiet bounded quiet
+  have drops {a b} (path : Relation.TransGen (Linked M) a b) : rank b < rank a := by
+    induction path with
+    | single e => exact drop e
+    | tail _ e ih => exact Nat.lt_trans (drop e) ih
+  exact Nat.lt_irrefl _ (drops cycle)
+
 /-- A closed positive term with at most two principal conflict heads has no
     pair of opposite links on its literal producer-only quotient. -/
 theorem noReciprocal (pos : Positive.HasType [] M ty) (two : Q073Reduction.AtMostTwo M)
