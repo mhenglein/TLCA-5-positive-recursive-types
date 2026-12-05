@@ -107,3 +107,12 @@ import Problem5.Work.Q075Reciprocal
 import Problem5.Work.Q074Iterator
 import Problem5.Work.Q074Anchors
 import Problem5.Work.Q074Direction
+import Problem5.Work.Q075RedexSites
+import Problem5.Work.Q075Origin
+import Problem5.Work.Q075OriginTrees
+import Problem5.Work.Q075OriginControls
+import Problem5.Work.Q068Height
+import Problem5.Work.Q068Shape
+import Problem5.Work.Q068OneWayK
+import Problem5.Work.Q076Contraction
+import Problem5.Work.Q068OneWaySuffix

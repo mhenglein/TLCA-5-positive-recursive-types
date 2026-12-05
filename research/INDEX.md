@@ -344,7 +344,7 @@ No records yet.
 
 - [C084: A nonlinear redex with exactly two linked producer conflicts types in strict System F](../research/claims/C084.md) (established)
   - Owner: unassigned
-  - Next: Handle an arbitrary one-way link or exhibit opposite links with only two total conflict heads.
+  - Next: Type arbitrary one-way clients or rule out a new supplier class. C087 settles the reciprocal two-head question.
 
 - [C085: Every nonzero iterator has exactly two conflicts and one ordered link, with strict System F typings at every depth](../research/claims/C085.md) (established)
   - Owner: unassigned
@@ -352,7 +352,19 @@ No records yet.
 
 - [C086: A positive four-conflict control has reciprocal producer links in every admissible annotation](../research/claims/C086.md) (established)
   - Owner: unassigned
-  - Next: Prove a further head is needed to supply the pair, or give a positive example with exactly two heads.
+  - Next: The universal lower bound for the literal reciprocal example is three heads. Determine whether three suffice.
+
+- [C087: Two positive principal conflict heads cannot link both ways, and no reduct subterm supports successive links](../research/claims/C087.md) (established)
+  - Owner: unassigned
+  - Next: Use the unique direction and its three-level grading to type the original term.
+
+- [C088: A selected redex removes all links on contraction, and every fixed-observer separator needs at least three heads](../research/claims/C088.md) (established)
+  - Owner: unassigned
+  - Next: Type the original term across a nonlinear non-variable binder using one declaration for all copies.
+
+- [C089: Guarded calls to a shared K admit exact Fω reconstruction at every result type](../research/claims/C089.md) (established)
+  - Owner: unassigned
+  - Next: Reconstruct more suppliers or permit bare occurrences under an explicit common interface.
 
 ## Experiments
 
@@ -644,7 +656,7 @@ No records yet.
 
 - [Q068: Can every positive term with exactly two linked conflicting classes be typed in Fω?](../research/questions/Q068.md) (open)
   - Owner: unassigned
-  - Next: Test one-way and mutual links separately on terms with exactly two conflicts.
+  - Next: Every linked pair in a closed positive two-head term has only one direction. Recover a shared target typing across the exceptional binder.
 
 - [Q069: Do conflicts ending only at immediately applied lambdas extend the graph criterion?](../research/questions/Q069.md) (resolved)
   - Owner: unassigned
@@ -670,6 +682,10 @@ No records yet.
   - Owner: unassigned
   - Next: Type an arbitrary positive term with two heads and one directed link, or find a separator in that class.
 
-- [Q075: Can two opposite producer links occur with exactly two total conflict classes?](../research/questions/Q075.md) (open)
+- [Q075: Can two opposite producer links occur with exactly two total conflict classes?](../research/questions/Q075.md) (resolved)
   - Owner: unassigned
-  - Next: Prove a further head is needed to supply the pair, or give a positive example with exactly two heads.
+  - Next: Seek an Fω typing for the remaining one-way case in Q068.
+
+- [Q076: Does contracting a selected redex make the entire two-conflict term typable in strict System F?](../research/questions/Q076.md) (resolved)
+  - Owner: unassigned
+  - Next: Type the original term across a nonlinear non-variable binder using one declaration for all copies.

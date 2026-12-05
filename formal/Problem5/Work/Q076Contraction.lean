@@ -1,5 +1,6 @@
 import Problem5.Work.Q075RedexSites
 import Problem5.Work.Q061AliasExpansion
+import Problem5.Work.Q068OneWayK
 
 namespace Problem5.Work.Q076Contraction
 
@@ -233,5 +234,57 @@ theorem separationIffObserverThree : Target.Separation ↔
     exact ⟨b,j,a,one,normal,simple,pos,observerNeedsThree pos excluded,excluded⟩
   · rintro ⟨b,j,a,one,normal,simple,pos,_,excluded⟩
     exact Q031FixedObserver.fixedObserver.mpr ⟨b,j,a,one,normal,simple,pos,excluded⟩
+
+open Q068OneWayK (Client)
+
+/-- At least one occurrence of the guarded parameter is actually called. -/
+def usesShared : Client → Prop
+  | .var _ => False
+  | .lam b => usesShared b
+  | .app f u => usesShared f ∨ usesShared u
+  | .call _ => True
+
+private theorem demandsShared (c : Client) (yes : usesShared c)
+    {l : Site (c.surface j r) → V} (laws : Laws e prod use g (c.surface j r) l)
+    (loc : g[j]? = some value) : use value := by
+  induction c generalizing j r g with
+  | var => contradiction
+  | lam b ih => exact ih yes laws.2.2 (j := j+1) (by exact loc)
+  | app f u ihf ihu =>
+    rcases yes with hf | hu
+    · exact ihf hf laws.2.2.1 loc
+    · exact ihu hu laws.2.2.2 loc
+  | call u _ =>
+    have seen := laws.1
+    have found := laws.2.2.1
+    change g[j]? = some (l (.fn .result)) at found
+    rwa [Option.some.inj (found.symm.trans loc)] at seen
+
+private theorem lawsInHole (C : Context) {l : Site (C.fill m) → V}
+    (laws : Laws e prod use g (C.fill m) l) :
+    ∃ ctx, Laws e prod use ctx m (fun s => l (slot C s)) := by
+  induction C generalizing g with
+  | hole => exact ⟨g,laws⟩
+  | lam C ih => exact ih laws.2.2
+  | left C _ ih => exact ih laws.2.2.1
+  | right _ C ih => exact ih laws.2.2.2
+
+/-- The unchanged two-conflict term is typable when a shared K only occurs as the head of a call. -/
+theorem guardedKOriginal (C : Context) (c : Client) (yes : usesShared c)
+    (pos : Positive.HasType [] (C.fill (c.bind Term.kestrel)) ty)
+    (two : Q073Reduction.AtMostTwo (C.fill (c.bind Term.kestrel))) :
+    ∃ t, Proper [] t ∧ Omega.HasType [] [] (C.fill (c.bind Term.kestrel)) t := by
+  let M := C.fill (c.bind Term.kestrel)
+  let label := vertex (Literal M)
+  have old : Laws (Edge (Literal M)) (Producer (Literal M)) (Call (Literal M)) [] M label :=
+    lawsAt (Q062PrincipalGraph.rawBoundedOfPositive pos) .here .root
+  obtain ⟨ctx,localRules⟩ := lawsInHole C old
+  have fn := localRules.2.2.1
+  have call := demandsShared c yes fn.2.2 (j := 0) rfl
+  have input := (deterministic (Literal M) fn.1 fn.2.1 localRules.2.1).1
+  rw [input] at call
+  have need : Selected M (operand C (c.surface 0 Nat.succ) Term.kestrel) := .call call
+  obtain ⟨t,proper,typed⟩ := typedAfterContraction C pos two need
+  exact ⟨t,proper,Q068OneWayK.inverseKContraction C c (by simp [Q015Reduction.Good]) (Q043ConsumerSets.embed typed)⟩
 
 end Problem5.Work.Q076Contraction

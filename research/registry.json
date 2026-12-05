@@ -2949,7 +2949,7 @@
       "status": "open",
       "path": "research/questions/Q068.md",
       "owner": "",
-      "next_step": "Test one-way and mutual links separately on terms with exactly two conflicts.",
+      "next_step": "Every linked pair in a closed positive two-head term has only one direction. Recover a shared target typing across the exceptional binder.",
       "depends_on": [
         "C070"
       ],
@@ -3258,7 +3258,7 @@
       "status": "established",
       "path": "research/claims/C084.md",
       "owner": "",
-      "next_step": "Handle an arbitrary one-way link or exhibit opposite links with only two total conflict heads.",
+      "next_step": "Type arbitrary one-way clients or rule out a new supplier class. C087 settles the reciprocal two-head question.",
       "depends_on": [
         "C080",
         "C082"
@@ -3299,10 +3299,10 @@
     {
       "id": "Q075",
       "title": "Can two opposite producer links occur with exactly two total conflict classes?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q075.md",
       "owner": "",
-      "next_step": "Prove a further head is needed to supply the pair, or give a positive example with exactly two heads.",
+      "next_step": "Seek an F\u03c9 typing for the remaining one-way case in Q068.",
       "depends_on": [
         "C081",
         "C084"
@@ -3310,10 +3310,19 @@
       "evidence": [
         "formal/Problem5/Work/Q075Reciprocal.lean",
         "research/work/Q075/attempt.md",
-        "research/work/Q075/controls.py"
+        "research/work/Q075/controls.py",
+        "formal/Problem5/Work/Q075Origin.lean",
+        "formal/Problem5/Work/Q075OriginTrees.lean",
+        "formal/Problem5/Work/Q075OriginControls.lean",
+        "formal/Problem5/Work/Q075RedexSites.lean",
+        "formal/Problem5/Work/Q068Height.lean",
+        "formal/Problem5/Work/Q068Shape.lean",
+        "research/work/Q075/origin/attempt.md",
+        "research/work/Q075/redex-sites.md"
       ],
       "reviews": [
-        "reviews/seventh-parallel-pass.md"
+        "reviews/seventh-parallel-pass.md",
+        "reviews/eighth-parallel-pass.md"
       ]
     },
     {
@@ -3345,7 +3354,7 @@
       "status": "established",
       "path": "research/claims/C086.md",
       "owner": "",
-      "next_step": "Prove a further head is needed to supply the pair, or give a positive example with exactly two heads.",
+      "next_step": "The universal lower bound for the literal reciprocal example is three heads. Determine whether three suffice.",
       "depends_on": [
         "C081",
         "C084"
@@ -3357,6 +3366,92 @@
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C087",
+      "title": "Two positive principal conflict heads cannot link both ways, and no reduct subterm supports successive links",
+      "status": "established",
+      "path": "research/claims/C087.md",
+      "owner": "",
+      "next_step": "Use the unique direction and its three-level grading to type the original term.",
+      "depends_on": [
+        "C081",
+        "C082",
+        "C086"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q075Origin.lean",
+        "formal/Problem5/Work/Q075OriginTrees.lean",
+        "formal/Problem5/Work/Q075OriginControls.lean",
+        "formal/Problem5/Work/Q075RedexSites.lean",
+        "formal/Problem5/Work/Q068Height.lean",
+        "formal/Problem5/Work/Q068Shape.lean",
+        "research/work/Q075/origin/attempt.md",
+        "research/work/Q075/redex-sites.md"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C088",
+      "title": "A selected redex removes all links on contraction, and every fixed-observer separator needs at least three heads",
+      "status": "established",
+      "path": "research/claims/C088.md",
+      "owner": "",
+      "next_step": "Type the original term across a nonlinear non-variable binder using one declaration for all copies.",
+      "depends_on": [
+        "C081",
+        "C082",
+        "C069",
+        "C037"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q076Contraction.lean",
+        "research/work/Q076/contraction.md"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q076",
+      "title": "Does contracting a selected redex make the entire two-conflict term typable in strict System F?",
+      "status": "resolved",
+      "path": "research/questions/Q076.md",
+      "owner": "",
+      "next_step": "Type the original term across a nonlinear non-variable binder using one declaration for all copies.",
+      "depends_on": [
+        "C081",
+        "C082"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q076Contraction.lean",
+        "research/work/Q076/contraction.md"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C089",
+      "title": "Guarded calls to a shared K admit exact F\u03c9 reconstruction at every result type",
+      "status": "established",
+      "path": "research/claims/C089.md",
+      "owner": "",
+      "next_step": "Reconstruct more suppliers or permit bare occurrences under an explicit common interface.",
+      "depends_on": [
+        "C085"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q068OneWayK.lean",
+        "research/work/Q068/one-way/attempt.md",
+        "formal/Problem5/Work/Q068OneWaySuffix.lean",
+        "formal/Problem5/Work/Q076Contraction.lean"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
       ]
     }
   ]

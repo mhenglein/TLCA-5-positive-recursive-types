@@ -8025,6 +8025,418 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.Context.liftStep",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q061AliasExpansion.inContext",
+      "module": "Problem5.Work.Q061AliasExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q073Reduction.substitution",
+      "module": "Problem5.Work.Q073Reduction",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075RedexSites.redexClass",
+      "module": "Problem5.Work.Q075RedexSites",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075RedexSites.missesRedex",
+      "module": "Problem5.Work.Q075RedexSites",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075RedexSites.noIncoming",
+      "module": "Problem5.Work.Q075RedexSites",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075RedexSites.reciprocalForcesUnselected",
+      "module": "Problem5.Work.Q075RedexSites",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075Origin.noLinkToPending",
+      "module": "Problem5.Work.Q075Origin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075Origin.pendingConflict",
+      "module": "Problem5.Work.Q075Origin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075Origin.binderUnselected",
+      "module": "Problem5.Work.Q075Origin",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075OriginTrees.rankedIfQuiet",
+      "module": "Problem5.Work.Q075OriginTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075OriginTrees.cycleForcesOrigin",
+      "module": "Problem5.Work.Q075OriginTrees",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075OriginTrees.noReciprocal",
+      "module": "Problem5.Work.Q075OriginTrees",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075OriginControls.abstractControl",
+      "module": "Problem5.Work.Q075OriginControls",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075OriginControls.controlExceedsTwo",
+      "module": "Problem5.Work.Q075OriginControls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075OriginControls.iteratorOneWay",
+      "module": "Problem5.Work.Q075OriginControls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068Height.Through.trans",
+      "module": "Problem5.Work.Q068Height",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q068Height.gradingLinkDecreases",
+      "module": "Problem5.Work.Q068Height",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q068Height.threeLevelGrading",
+      "module": "Problem5.Work.Q068Height",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068Height.noReciprocalFromGrading",
+      "module": "Problem5.Work.Q068Height",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068Shape.onlyDirection",
+      "module": "Problem5.Work.Q068Shape",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068Shape.graded",
+      "module": "Problem5.Work.Q068Shape",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068Shape.noChainAt",
+      "module": "Problem5.Work.Q068Shape",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068Shape.orientedAt",
+      "module": "Problem5.Work.Q068Shape",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayK.schemeKind",
+      "module": "Problem5.Work.Q068OneWayK",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayK.kestrelScheme",
+      "module": "Problem5.Work.Q068OneWayK",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayK.restoreSupplier",
+      "module": "Problem5.Work.Q068OneWayK",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayK.contracts",
+      "module": "Problem5.Work.Q068OneWayK",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayK.kestrelIff",
+      "module": "Problem5.Work.Q068OneWayK",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayK.ofNoLinks",
+      "module": "Problem5.Work.Q068OneWayK",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q076Contraction.noLinksAfterContraction",
+      "module": "Problem5.Work.Q076Contraction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q076Contraction.typedAfterContraction",
+      "module": "Problem5.Work.Q076Contraction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q076Contraction.reversibleOriginal",
+      "module": "Problem5.Work.Q076Contraction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q076Contraction.aliasOriginal",
+      "module": "Problem5.Work.Q076Contraction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q076Contraction.observerNeedsThree",
+      "module": "Problem5.Work.Q076Contraction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q076Contraction.separationIffObserverThree",
+      "module": "Problem5.Work.Q076Contraction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayK.Replay.restore",
+      "module": "Problem5.Work.Q068OneWayK",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayK.Replay.steps",
+      "module": "Problem5.Work.Q068OneWayK",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayK.Replay.ofNoLinks",
+      "module": "Problem5.Work.Q068OneWayK",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayK.Replay.inContext",
+      "module": "Problem5.Work.Q068OneWayK",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayK.inverseKContraction",
+      "module": "Problem5.Work.Q068OneWayK",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWaySuffix.packKind",
+      "module": "Problem5.Work.Q068OneWaySuffix",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWaySuffix.middleKind",
+      "module": "Problem5.Work.Q068OneWaySuffix",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWaySuffix.applyOffset",
+      "module": "Problem5.Work.Q068OneWaySuffix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWaySuffix.push",
+      "module": "Problem5.Work.Q068OneWaySuffix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWaySuffix.pop",
+      "module": "Problem5.Work.Q068OneWaySuffix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWaySuffix.kestrelMiddle",
+      "module": "Problem5.Work.Q068OneWaySuffix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWaySuffix.peelMiddle",
+      "module": "Problem5.Work.Q068OneWaySuffix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWaySuffix.numeralMiddle",
+      "module": "Problem5.Work.Q068OneWaySuffix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWaySuffix.opaqueNotArrow",
+      "module": "Problem5.Work.Q068OneWaySuffix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q076Contraction.guardedKOriginal",
+      "module": "Problem5.Work.Q076Contraction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
