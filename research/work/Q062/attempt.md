@@ -37,6 +37,13 @@ proves:
 - `Control.repeatedExceptionalBinder`: the body `x x` is typed with repeated
   uses of the exceptional binder, giving a concrete target control.
 
+The same file also defines `TypedArgs`, `consumeArgs`, `bottomVariableArgs`,
+and `packageVariableArgs`. These are the pending-spine interface for the graph
+proof: a bottom variable accepts any finite list of independently typed
+operands and any result spine; a package variable accepts the same list after
+its package prefix is long enough. This avoids forcing one global target type
+for all future uses of a high variable.
+
 The earlier `finitePackageRankAtLeast` theorem also shows that finitely many
 selected requests in package-valued contexts have one common rank after their
 demands are known. For the hybrid route, outer selected requests instead use

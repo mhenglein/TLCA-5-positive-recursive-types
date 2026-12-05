@@ -289,6 +289,56 @@ theorem exceptionalHybridLambda {S : V → Prop}
   .lam (properPackage p)
     (exceptionalHybridAtTail (a := a) ctx selectedB body tail large)
 
+/-! Pending operand stacks make the high/low distinction operational. -/
+
+def applyArgs : Term → List Term → Term
+  | m, [] => m
+  | m, u :: us => applyArgs (.app m u) us
+
+inductive TypedArgs (d : List Kind) (e : List Ty) : List Term → Prop where
+  | nil : TypedArgs d e []
+  | cons {u : Term} {a : Ty} {us : List Term} :
+      Proper d a → SystemF d e u a → TypedArgs d e us →
+      TypedArgs d e (u :: us)
+
+theorem consumeArgs {d : List Kind} {e : List Ty} {m : Term} {n : Nat}
+    (args : List Term) (typed : TypedArgs d e args)
+    (head : SystemF d e m (spine (args.length + n))) :
+    SystemF d e (applyArgs m args) (spine n) := by
+  induction typed generalizing m n with
+  | nil => simpa [applyArgs] using head
+  | @cons u a us argProper argTyped tail ih =>
+      have aligned : SystemF d e m (spine (us.length + n + 1)) := by
+        simpa [List.length_cons, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+          using head
+      have popped := consume aligned argTyped argProper
+      have rest : SystemF d e (applyArgs (.app m u) us) (spine n) := by
+        apply ih
+        simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using popped
+      simpa [applyArgs] using rest
+
+theorem bottomVariableArgs {d : List Kind} {e : List Ty}
+    {i : Nat} {args : List Term} (found : e[i]? = some (spine 0))
+    (typed : TypedArgs d e args) (n : Nat) :
+    SystemF d e (applyArgs (.var i) args) (spine n) := by
+  have head : SystemF d e (.var i) (spine (args.length + n)) := by
+    have raw := SystemF.var found (pureSpine (d := d) 0)
+    simpa [spine, instantiate, Ty.subst] using
+      (SystemF.inst raw (pureSpine (d := d) (args.length + n)))
+  exact consumeArgs args typed head
+
+theorem packageVariableArgs {d : List Kind} {e : List Ty}
+    {i : Nat} {p : Nat} {args : List Term}
+    (found : e[i]? = some (packageTy p)) (typed : TypedArgs d e args)
+    (n : Nat) (large : p ≤ args.length + n) :
+    SystemF d e (applyArgs (.var i) args) (spine n) := by
+  have opened := openPackage
+    (.var found (properPackage p))
+    (pureSpine (d := d) (args.length + n - p))
+  have head : SystemF d e (.var i) (spine (args.length + n)) := by
+    simpa [prefixSpine, Nat.sub_add_cancel large] using opened
+  exact consumeArgs args typed head
+
 namespace Control
 
 private abbrev allLabels : Bool → Prop := fun _ => True
