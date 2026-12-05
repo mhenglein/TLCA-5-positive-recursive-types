@@ -55,8 +55,25 @@ introduction.  No signed-graph rejection is used as a target conclusion.
 
 ## Limits
 
-This is one reusable scheme class, not yet a proof for all 35 S17 residuals.
-The remaining IDs and raw syntax are pinned by the coordinator in
-`research/work/Q035/inputs.py` at commit `a4df351`.  Extend this file with
-additional independently checked ordinary schemes or explicit derivations;
-failed synthesis must remain an open target case.
+The same checked scheme class covers these pinned K-client IDs:
+
+| ID | Lean operand | resulting operand type |
+|---|---|---|
+| S17-01 | `residual` | `polyId → B → B → B → B` |
+| S17-02 | `residual02` | `polyId → B → B → B → B` |
+| S17-07 | `residual07` | `polyId → B → B → B → B` |
+| S17-08 | `residual08` | `polyId → B → B → B → B` |
+| S17-13 | `residual13` | `polyId → B → B → B` |
+| S17-17 | `residual17` | `polyId → B → B → B → B` |
+| S17-18 | `residual18` | `polyId → B → B → B → B` |
+| S17-19 | `residual19` | `polyId → B → B → B` |
+| S17-27 | `residual27` | `polyId → B → B → B → B` |
+| S17-28 | `residual28` | `polyId → B → B → B → B` |
+| S17-29 | `residual29` | `polyId → B → B → B` |
+
+Each corresponding `residualXXFomega` theorem proves the original literal
+application `L residualXX : result`, not a beta-reduced subject.  The
+remaining 24 S17 IDs are not claimed here.  Their raw syntax is pinned by
+the coordinator in `research/work/Q035/inputs.py` at commit `a4df351`.
+Extend this file with additional independently checked ordinary schemes or
+explicit derivations; failed synthesis must remain an open target case.
