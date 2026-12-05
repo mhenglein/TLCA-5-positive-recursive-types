@@ -286,9 +286,21 @@ No records yet.
   - Owner: unassigned
   - Next: For a least separator seek nonlinear redexes with non-variable arguments or proper open erasures with non-variable arguments.
 
+- [C071: Every normal stream client accepts the literal Church numeral pair applied to K](../research/claims/C071.md) (established)
+  - Owner: unassigned
+  - Next: Extend beyond β-normal clients or suppliers whose exponent gives this finite projection.
+
 - [C072: One identity declaration supplies the generic endomorphism and a set of arrows exactly when all their endpoints are convertible](../research/claims/C072.md) (established)
   - Owner: unassigned
   - Next: Test the actual consumer against every possible input declaration, including padded endpoints.
+
+- [C073: Forcing the generic identity at every Fω input of an operator is equivalent to forcing every closed proper type](../research/claims/C073.md) (established)
+  - Owner: unassigned
+  - Next: Find a nonnormal positive identity client and prove the property across every possible closed arrow typing.
+
+- [C074: One nonlinear let with a real stream seed and normal components admits a strict System F typing](../research/claims/C074.md) (established)
+  - Owner: unassigned
+  - Next: Extend the seeded theorem to nested lets or higher-order element types.
 
 ## Experiments
 
@@ -538,9 +550,9 @@ No records yet.
   - Owner: unassigned
   - Next: Pursue nonnormal fillings and higher-kinded suppliers on #16 and #63.
 
-- [Q058: Can a nonlinear stream argument be shared under a real stream input?](../research/questions/Q058.md) (open)
+- [Q058: Can a nonlinear stream argument be shared under a real stream input?](../research/questions/Q058.md) (resolved)
   - Owner: unassigned
-  - Next: Type a duplicated normal producer beneath a real positive stream input.
+  - Next: Extend the seeded theorem to nested lets or higher-order element types.
 
 - [Q059: Can an endomorphism over a finite homogeneous arrow prefix accept K?](../research/questions/Q059.md) (resolved)
   - Owner: unassigned
@@ -558,14 +570,14 @@ No records yet.
   - Owner: unassigned
   - Next: Type the upper-level operator at a pending call, or exhibit an incompatible family.
 
-- [Q063: Can every normal stream client accept every Church numeral pair applied to K?](../research/questions/Q063.md) (open)
+- [Q063: Can every normal stream client accept every Church numeral pair applied to K?](../research/questions/Q063.md) (resolved)
   - Owner: unassigned
-  - Next: Construct and match the iterated fixed input for a closed normal operator.
+  - Next: Extend beyond β-normal clients or suppliers whose exponent gives this finite projection.
 
 - [Q064: Can one identity declaration supply a generic endomorphism and a non-diagonal arrow?](../research/questions/Q064.md) (resolved)
   - Owner: unassigned
   - Next: Test the actual consumer against every possible input declaration, including padded endpoints.
 
-- [Q065: Can existential Fω typability always protect both arrow endpoints with a universal?](../research/questions/Q065.md) (open)
+- [Q065: Can existential Fω typability always protect both arrow endpoints with a universal?](../research/questions/Q065.md) (resolved)
   - Owner: unassigned
-  - Next: Translate the whole Curry derivation and test all arrow instances of its common identity input.
+  - Next: Find a nonnormal positive identity client and prove the property across every possible closed arrow typing.

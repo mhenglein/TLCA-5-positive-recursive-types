@@ -6234,6 +6234,376 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q058StreamLet.nonlinearLetSeed",
+      "module": "Problem5.Work.Q058StreamLet",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q058StreamLet.sourceNonlinearLetSeed",
+      "module": "Problem5.Work.Q058StreamLet",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q058StreamLet.nonlinearLet",
+      "module": "Problem5.Work.Q058StreamLet",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q058StreamLet.sourceNonlinearLet",
+      "module": "Problem5.Work.Q058StreamLet",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q058StreamLet.Control.bodyTyping",
+      "module": "Problem5.Work.Q058StreamLet",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q058StreamLet.Control.producerTyping",
+      "module": "Problem5.Work.Q058StreamLet",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q058StreamLet.Control.bodyNormal",
+      "module": "Problem5.Work.Q058StreamLet",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q058StreamLet.Control.producerNormal",
+      "module": "Problem5.Work.Q058StreamLet",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q058StreamLet.Control.source",
+      "module": "Problem5.Work.Q058StreamLet",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q058StreamLet.Control.target",
+      "module": "Problem5.Work.Q058StreamLet",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062OneConflict.packageAtPackage",
+      "module": "Problem5.Work.Q062OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062OneConflict.finitePackageRank",
+      "module": "Problem5.Work.Q062OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062OneConflict.finitePackageRankAtLeast",
+      "module": "Problem5.Work.Q062OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062OneConflict.exceptionalAtFiniteRank",
+      "module": "Problem5.Work.Q062OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062OneConflict.exceptionalHybridAtTail",
+      "module": "Problem5.Work.Q062OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062OneConflict.exceptionalHybridLambda",
+      "module": "Problem5.Work.Q062OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062OneConflict.consumeArgs",
+      "module": "Problem5.Work.Q062OneConflict",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062OneConflict.bottomVariableArgs",
+      "module": "Problem5.Work.Q062OneConflict",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062OneConflict.packageVariableArgs",
+      "module": "Problem5.Work.Q062OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062OneConflict.Control.repeatedExceptionalBinder",
+      "module": "Problem5.Work.Q062OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062LowLabels.Outputs.snoc",
+      "module": "Problem5.Work.Q062LowLabels",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q062LowLabels.noOutputReturn",
+      "module": "Problem5.Work.Q062LowLabels",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062LowLabels.partition",
+      "module": "Problem5.Work.Q062LowLabels",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062LowLabels.positivePartition",
+      "module": "Problem5.Work.Q062LowLabels",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q057SimpleStream.elementProper",
+      "module": "Problem5.Work.Q057SimpleStream",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q057SimpleStream.elementSub",
+      "module": "Problem5.Work.Q057SimpleStream",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q057SimpleStream.towerProper",
+      "module": "Problem5.Work.Q057SimpleStream",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q057SimpleStream.normalClientAt",
+      "module": "Problem5.Work.Q057SimpleStream",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q063IteratedSupplier.schemeAction",
+      "module": "Problem5.Work.Q063IteratedSupplier",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q063IteratedSupplier.operator",
+      "module": "Problem5.Work.Q063IteratedSupplier",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q063IteratedSupplier.supplierAt",
+      "module": "Problem5.Work.Q063IteratedSupplier",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q063IteratedSupplier.sourceSupplier",
+      "module": "Problem5.Work.Q063IteratedSupplier",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q063IteratedSupplier.normalApplication",
+      "module": "Problem5.Work.Q063IteratedSupplier",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q063IteratedSupplier.Control.identityTwoTwo",
+      "module": "Problem5.Work.Q063IteratedSupplier",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q063IteratedSupplier.Control.observesTwoTwo",
+      "module": "Problem5.Work.Q063IteratedSupplier",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q063IteratedSupplier.Control.higherTwoTwo",
+      "module": "Problem5.Work.Q063IteratedSupplier",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q065VacuousPadding.padRen",
+      "module": "Problem5.Work.Q065VacuousPadding",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q065VacuousPadding.padSub",
+      "module": "Problem5.Work.Q065VacuousPadding",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q065VacuousPadding.padKind",
+      "module": "Problem5.Work.Q065VacuousPadding",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q065VacuousPadding.padConv",
+      "module": "Problem5.Work.Q065VacuousPadding",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q065VacuousPadding.padTyping",
+      "module": "Problem5.Work.Q065VacuousPadding",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q065VacuousPadding.commonWithoutGeneric",
+      "module": "Problem5.Work.Q065VacuousPadding",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q065VacuousPadding.forcesGenericIffAll",
+      "module": "Problem5.Work.Q065VacuousPadding",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q065VacuousPadding.forcesGenericIffBottom",
+      "module": "Problem5.Work.Q065VacuousPadding",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q065VacuousPadding.noLambdaOperand",
+      "module": "Problem5.Work.Q065VacuousPadding",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q065VacuousPadding.separatorOfGeneric",
+      "module": "Problem5.Work.Q065VacuousPadding",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

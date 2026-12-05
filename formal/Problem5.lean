@@ -79,3 +79,8 @@ import Problem5.Work.Q061AliasExpansion
 import Problem5.Work.Q017CommonArrows
 import Problem5.Work.Q058StreamOrigin
 import Problem5.Work.Q060NonlinearEscape
+import Problem5.Work.Q058StreamLet
+import Problem5.Work.Q062OneConflict
+import Problem5.Work.Q062LowLabels
+import Problem5.Work.Q063IteratedSupplier
+import Problem5.Work.Q065VacuousPadding

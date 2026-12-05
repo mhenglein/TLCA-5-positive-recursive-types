@@ -2685,18 +2685,21 @@
     {
       "id": "Q063",
       "title": "Can every normal stream client accept every Church numeral pair applied to K?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q063.md",
       "owner": "",
-      "next_step": "Construct and match the iterated fixed input for a closed normal operator.",
+      "next_step": "Extend beyond \u03b2-normal clients or suppliers whose exponent gives this finite projection.",
       "depends_on": [
         "C065"
       ],
       "evidence": [
-        "research/questions/Q063.md"
+        "research/questions/Q063.md",
+        "formal/Problem5/Work/Q063IteratedSupplier.lean",
+        "research/work/Q063/attempt.md"
       ],
       "reviews": [
-        "reviews/sixth-parallel-pass.md"
+        "reviews/sixth-parallel-pass.md",
+        "reviews/seventh-parallel-pass.md"
       ]
     },
     {
@@ -2755,20 +2758,23 @@
     {
       "id": "Q058",
       "title": "Can a nonlinear stream argument be shared under a real stream input?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q058.md",
       "owner": "",
-      "next_step": "Type a duplicated normal producer beneath a real positive stream input.",
+      "next_step": "Extend the seeded theorem to nested lets or higher-order element types.",
       "depends_on": [
         "C066",
         "C065"
       ],
       "evidence": [
         "formal/Problem5/Work/Q058StreamOrigin.lean",
-        "research/work/Q058/source-origin.md"
+        "research/work/Q058/source-origin.md",
+        "formal/Problem5/Work/Q058StreamLet.lean",
+        "research/work/Q058/attempt.md"
       ],
       "reviews": [
-        "reviews/sixth-parallel-pass.md"
+        "reviews/sixth-parallel-pass.md",
+        "reviews/seventh-parallel-pass.md"
       ]
     },
     {
@@ -2791,18 +2797,75 @@
     {
       "id": "Q065",
       "title": "Can existential F\u03c9 typability always protect both arrow endpoints with a universal?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q065.md",
       "owner": "",
-      "next_step": "Translate the whole Curry derivation and test all arrow instances of its common identity input.",
+      "next_step": "Find a nonnormal positive identity client and prove the property across every possible closed arrow typing.",
       "depends_on": [
         "C072"
       ],
       "evidence": [
-        "research/questions/Q065.md"
+        "research/questions/Q065.md",
+        "formal/Problem5/Work/Q065VacuousPadding.lean",
+        "research/work/Q065/attempt.md"
       ],
       "reviews": [
-        "reviews/sixth-parallel-pass.md"
+        "reviews/sixth-parallel-pass.md",
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C071",
+      "title": "Every normal stream client accepts the literal Church numeral pair applied to K",
+      "status": "established",
+      "path": "research/claims/C071.md",
+      "owner": "",
+      "next_step": "Extend beyond \u03b2-normal clients or suppliers whose exponent gives this finite projection.",
+      "depends_on": [
+        "C065"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q063IteratedSupplier.lean",
+        "research/work/Q063/attempt.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C073",
+      "title": "Forcing the generic identity at every F\u03c9 input of an operator is equivalent to forcing every closed proper type",
+      "status": "established",
+      "path": "research/claims/C073.md",
+      "owner": "",
+      "next_step": "Find a nonnormal positive identity client and prove the property across every possible closed arrow typing.",
+      "depends_on": [
+        "C072"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q065VacuousPadding.lean",
+        "research/work/Q065/attempt.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C074",
+      "title": "One nonlinear let with a real stream seed and normal components admits a strict System F typing",
+      "status": "established",
+      "path": "research/claims/C074.md",
+      "owner": "",
+      "next_step": "Extend the seeded theorem to nested lets or higher-order element types.",
+      "depends_on": [
+        "C066"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q058StreamLet.lean",
+        "research/work/Q058/attempt.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
       ]
     }
   ]
