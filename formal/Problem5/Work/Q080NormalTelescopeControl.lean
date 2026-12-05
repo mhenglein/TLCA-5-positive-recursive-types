@@ -1,7 +1,9 @@
 import Problem5.Work.Q080NormalTelescopeSyntax
 import Problem5.Work.Q074Direction
 
-namespace Problem5.Work.Q080NormalTelescope
+namespace Problem5.Work.Q080NormalTelescopeControl
+
+open Q080NormalTelescopeSyntax
 
 open Q071Principal Q074Iterator Q074Anchors
 
@@ -16,4 +18,4 @@ theorem iteratorBinders (n i : Nat) (hi : i < 2) :
     (.lam .hole) (HeadAt.var (j := 1)) (by decide) (positiveIterator (n+1)) (iteratorAtMostTwo _)
     destination.2.1 hi
 
-end Problem5.Work.Q080NormalTelescope
+end Problem5.Work.Q080NormalTelescopeControl

@@ -92,3 +92,5 @@ closed supplier can use the same scheme, and it does not remove the selected
 operand or `AtMostTwo` hypotheses. The graph interface is isolated in
 `kestrelFirstInput`; the translation/typing argument remains in
 `Q078IdentityOriginal.supplierOriginal`.
+
+The integrated proof reuses the common head-route theorem. Its `kestrelCall` exposes the exact n+1 rank, and `kestrelOriginal` applies it to the original client. [Integrated module](../../../../formal/Problem5/Work/Q078Kestrel.lean)

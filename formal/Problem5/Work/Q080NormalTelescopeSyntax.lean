@@ -2,7 +2,9 @@ import Problem5.Work.Q080NormalTelescope
 import Problem5.Work.Q076Contraction
 import Problem5.Work.Q066NormalProjection
 
-namespace Problem5.Work.Q080NormalTelescope
+namespace Problem5.Work.Q080NormalTelescopeSyntax
+
+open Q080NormalTelescope
 
 open Q038SourceSemantics (Site Value arrow)
 open Q016Identity (nest)
@@ -234,4 +236,4 @@ theorem nestedCallNeedsThree (C : Context) (client : Term) :
   have bad := (binderSelectedIff (k := 2) (i := 0) C head (by decide) pos two yes (by decide)).mp sel
   contradiction
 
-end Problem5.Work.Q080NormalTelescope
+end Problem5.Work.Q080NormalTelescopeSyntax

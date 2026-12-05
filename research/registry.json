@@ -3700,11 +3700,31 @@
         "formal/Problem5/Work/Q080DelayedOriginal.lean",
         "formal/Problem5/Work/Q080DelayedHeads.lean",
         "formal/Problem5/Work/Q080DelayedControl.lean",
-        "research/work/Q080/delayed/proof.md"
+        "research/work/Q080/delayed/proof.md",
+        "formal/Problem5/Work/Q078Kestrel.lean",
+        "research/work/Q078/kestrel/attempt.md"
       ],
       "reviews": [
         "reviews/eighth-parallel-pass.md"
       ]
+    },
+    {
+      "id": "Q081",
+      "title": "Can a selected supplier's head arguments contain internal redexes?",
+      "status": "open",
+      "path": "research/questions/Q081.md",
+      "owner": "",
+      "next_step": "Type a nonnormal independent operand, then handle operands that use a leading binder in an internal redex.",
+      "depends_on": [
+        "C090",
+        "C095",
+        "C096"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q068Quiet.lean",
+        "formal/Problem5/Work/Q080NormalClients.lean"
+      ],
+      "reviews": []
     }
   ]
 }

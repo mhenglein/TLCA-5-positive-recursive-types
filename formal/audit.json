@@ -8867,7 +8867,7 @@
       ]
     },
     {
-      "name": "Problem5.Work.Q080NormalTelescope.lookupBinder",
+      "name": "Problem5.Work.Q080NormalTelescopeSyntax.lookupBinder",
       "module": "Problem5.Work.Q080NormalTelescopeSyntax",
       "allowed_axioms": [
         "propext",
@@ -8876,19 +8876,19 @@
       ]
     },
     {
-      "name": "Problem5.Work.Q080NormalTelescope.bodyLaws",
+      "name": "Problem5.Work.Q080NormalTelescopeSyntax.bodyLaws",
       "module": "Problem5.Work.Q080NormalTelescopeSyntax",
       "allowed_axioms": [
         "propext"
       ]
     },
     {
-      "name": "Problem5.Work.Q080NormalTelescope.findHead",
+      "name": "Problem5.Work.Q080NormalTelescopeSyntax.findHead",
       "module": "Problem5.Work.Q080NormalTelescopeSyntax",
       "allowed_axioms": []
     },
     {
-      "name": "Problem5.Work.Q080NormalTelescope.binderSelectedIff",
+      "name": "Problem5.Work.Q080NormalTelescopeSyntax.binderSelectedIff",
       "module": "Problem5.Work.Q080NormalTelescopeSyntax",
       "allowed_axioms": [
         "propext",
@@ -8897,7 +8897,7 @@
       ]
     },
     {
-      "name": "Problem5.Work.Q080NormalTelescope.normalSelection",
+      "name": "Problem5.Work.Q080NormalTelescopeSyntax.normalSelection",
       "module": "Problem5.Work.Q080NormalTelescopeSyntax",
       "allowed_axioms": [
         "propext",
@@ -8906,12 +8906,12 @@
       ]
     },
     {
-      "name": "Problem5.Work.Q080NormalTelescope.maximalPrefix",
+      "name": "Problem5.Work.Q080NormalTelescopeSyntax.maximalPrefix",
       "module": "Problem5.Work.Q080NormalTelescopeSyntax",
       "allowed_axioms": []
     },
     {
-      "name": "Problem5.Work.Q080NormalTelescope.closedNormalSelection",
+      "name": "Problem5.Work.Q080NormalTelescopeSyntax.closedNormalSelection",
       "module": "Problem5.Work.Q080NormalTelescopeSyntax",
       "allowed_axioms": [
         "propext",
@@ -8920,7 +8920,7 @@
       ]
     },
     {
-      "name": "Problem5.Work.Q080NormalTelescope.nestedCallNeedsThree",
+      "name": "Problem5.Work.Q080NormalTelescopeSyntax.nestedCallNeedsThree",
       "module": "Problem5.Work.Q080NormalTelescopeSyntax",
       "allowed_axioms": [
         "propext",
@@ -8929,7 +8929,7 @@
       ]
     },
     {
-      "name": "Problem5.Work.Q080NormalTelescope.iteratorBinders",
+      "name": "Problem5.Work.Q080NormalTelescopeControl.iteratorBinders",
       "module": "Problem5.Work.Q080NormalTelescopeControl",
       "allowed_axioms": [
         "propext",
@@ -9136,6 +9136,43 @@
     {
       "name": "Problem5.Work.Q080NormalClients.closedNormalOriginal",
       "module": "Problem5.Work.Q080NormalClients",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078Kestrel.kestrelAtScheme",
+      "module": "Problem5.Work.Q078Kestrel",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078Kestrel.kestrelCall",
+      "module": "Problem5.Work.Q078Kestrel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078Kestrel.kestrelCaller",
+      "module": "Problem5.Work.Q078Kestrel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078Kestrel.kestrelFirstInput",
+      "module": "Problem5.Work.Q078Kestrel",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q078Kestrel.kestrelOriginal",
+      "module": "Problem5.Work.Q078Kestrel",
       "allowed_axioms": [
         "propext",
         "Classical.choice",

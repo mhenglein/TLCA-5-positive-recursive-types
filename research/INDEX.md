@@ -733,3 +733,7 @@ No records yet.
 - [Q080: Can every closed normal supplier be shared in an arbitrary positive two-head client?](../research/questions/Q080.md) (resolved)
   - Owner: unassigned
   - Next: Use closedNormalOriginal for any selected closed normal operand. Issue #69 still includes open and nonnormal suppliers.
+
+- [Q081: Can a selected supplier's head arguments contain internal redexes?](../research/questions/Q081.md) (open)
+  - Owner: unassigned
+  - Next: Type a nonnormal independent operand, then handle operands that use a leading binder in an internal redex.
