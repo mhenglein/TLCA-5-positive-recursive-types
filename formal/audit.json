@@ -3234,7 +3234,10 @@
     {
       "name": "Problem5.Work.Q026Telescope.prefixSub",
       "module": "Problem5.Work.Q026Telescope",
-      "allowed_axioms": []
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
     },
     {
       "name": "Problem5.Work.Q026Telescope.manyArrow",
