@@ -140,6 +140,31 @@ theorem graphSystemF (h : Incidence edges producer consumer g m a) (ok : Admissi
     ∃ t, Proper [] t ∧ SystemF [] (g.map (fun _ => spine 0)) m t :=
   systemFTyping (fromGraph h ok)
 
+/-- The least closed set contains the consumers and follows output edges of selected producers. -/
+inductive Required {V : Type} (edges : V → Option (V × V)) (producer consumer : V → Prop) : V → Prop where
+  | used : consumer v → Required edges producer consumer v
+  | body : Required edges producer consumer v → producer v → edges v = some (a,b) →
+      Required edges producer consumer b
+
+theorem requiredLeast (ok : Admissible edges producer consumer S) (h : Required edges producer consumer v) :
+    S v := by
+  induction h with
+  | used hc => exact ok.consumers _ hc
+  | body _ hp edge ih => exact (ok.lambda _ _ _ hp ih edge).2
+
+/-- Existence of a colour set is equivalent to a conflict test on the least set.
+    The theorem also applies to infinite label types; the finite graph algorithm is separate. -/
+theorem admissibleIff {V : Type} (edges : V → Option (V × V)) (producer consumer : V → Prop) :
+    (∃ S, Admissible edges producer consumer S) ↔
+      ∀ v a b, producer v → Required edges producer consumer v → edges v = some (a,b) →
+        ¬ Required edges producer consumer a := by
+  constructor
+  · rintro ⟨S,ok⟩ v a b prod atV edge atA
+    exact (ok.lambda _ _ _ prod (requiredLeast ok atV) edge).1 (requiredLeast ok atA)
+  · intro safe
+    exact ⟨Required edges producer consumer, fun _ => Required.used,
+      fun _ _ _ prod need edge => ⟨safe _ _ _ prod need edge, .body need prod edge⟩⟩
+
 open Q038SourceSemantics
 
 def SiteColors (S : Value → Prop) : (m : Term) → (Site m → Value) → Prop
@@ -154,5 +179,90 @@ theorem fromSites (laws : RawLaws g m v) (sites : SiteColors S m v) : Colored S 
   | var => exact .var laws
   | lam b ih => exact .lam sites.1 (ih laws.2 sites.2)
   | app f u hf hu => exact .app sites.1 (hf laws.2.1 sites.2.1) (hu laws.2.2 sites.2.2)
+
+/-- λf g b.((f g) (g b)) (λz.g z). The binder g occurs both as an argument and as an operator. -/
+def twoConsumers : Term := .lam (.lam (.lam (.app
+  (.app (.app (.var 2) (.var 1)) (.app (.var 1) (.var 0)))
+  (.lam (.app (.var 2) (.var 0))))))
+
+namespace Control
+inductive Vertex where
+  | f | g | b | inner | middle | root
+  deriving DecidableEq
+
+def edges : Vertex → Option (Vertex × Vertex)
+  | .f => some (.g,.f)
+  | .g => some (.b,.g)
+  | .b => none
+  | .inner => some (.b,.f)
+  | .middle => some (.g,.inner)
+  | .root => some (.f,.middle)
+
+def selected : Vertex → Bool
+  | .f | .g => true
+  | _ => false
+
+def made : Vertex → Bool
+  | .g | .inner | .middle | .root => true
+  | _ => false
+
+theorem incidence : Incidence edges (fun v => made v) (fun v => selected v) [] twoConsumers .root := by
+  refine .lam rfl rfl ?_
+  refine .lam rfl rfl ?_
+  refine .lam rfl rfl ?_
+  refine .app (v := .f) rfl rfl ?_ ?_
+  · refine .app (v := Vertex.f) rfl rfl ?_ ?_
+    · exact .app (v := .f) rfl rfl (.var rfl) (.var rfl)
+    · exact .app (v := .g) rfl rfl (.var rfl) (.var rfl)
+  · exact .lam rfl rfl (.app (v := .g) rfl rfl (.var rfl) (.var rfl))
+
+theorem admissible : Admissible edges (fun v => made v) (fun v => selected v) (fun v => selected v) := by
+  refine ⟨fun _ h => h, ?_⟩
+  intro v x y produced used edge
+  cases v <;> try contradiction
+  all_goals cases edge; decide
+
+/-- The witness has two distinct output loops, and g is both produced and consumed. -/
+theorem typed : ∃ t, Proper [] t ∧ SystemF [] [] twoConsumers t :=
+  graphSystemF incidence admissible
+end Control
+
+/-- In (f x) (x u), the two sites of x force it to be both the consumer and the consumer's input. -/
+theorem sharedArgumentConflict (h : Q042SingleConsumer.Uses F g (.app (.app f (.var j)) (.app (.var j) u)) a) :
+    False := by
+  cases h with
+  | app _ lhs rhs =>
+    cases lhs with
+    | app outer _ operand =>
+      cases rhs with
+      | app _ fn _ =>
+        cases operand with
+        | var readArg =>
+          cases fn with
+          | var readFn =>
+            have same := Option.some.inj (readArg.symm.trans readFn)
+            exact noInputLoop (same ▸ outer)
+
+theorem noSingleControl : ¬ Q042SingleConsumer.Uses F g twoConsumers a := by
+  intro h
+  cases h with | lam h => cases h with | lam h => cases h with
+    | lam h => cases h with | app _ left _ => exact sharedArgumentConflict left
+
+private abbrev item := Positive.Ty.var 0
+private abbrev stream (t : Positive.Ty) := Positive.Ty.mu (.arr (t.rename Nat.succ) (.var 0))
+private abbrev innerStream := stream item
+private abbrev outerStream := stream innerStream
+
+theorem positiveControl : Positive.HasType [] twoConsumers
+    (.arr outerStream (.arr innerStream (.arr item outerStream))) := by
+  have g : Positive.HasType [item,innerStream,outerStream] (.var 1) innerStream := .var rfl rfl
+  have fg : Positive.HasType [item,innerStream,outerStream] (.app (.var 2) (.var 1)) outerStream :=
+    .app (.unfold (b := .arr (innerStream.rename Nat.succ) (.var 0)) (.var rfl rfl)) g
+  have gb : Positive.HasType [item,innerStream,outerStream] (.app (.var 1) (.var 0)) innerStream :=
+    .app (.unfold g) (.var rfl rfl)
+  have eta : Positive.HasType [item,innerStream,outerStream] (.lam (.app (.var 2) (.var 0))) innerStream :=
+    .fold rfl (.lam rfl (.app (.unfold (b := .arr (.var 1) (.var 0)) (.var rfl rfl)) (.var rfl rfl)))
+  have both := Positive.HasType.app (Positive.HasType.unfold fg) gb
+  exact .lam rfl (.lam rfl (.lam rfl (.app (.unfold both) eta)))
 
 end Problem5.Work.Q043ConsumerSets
