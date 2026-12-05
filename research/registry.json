@@ -3205,6 +3205,48 @@
       "reviews": [
         "reviews/seventh-parallel-pass.md"
       ]
+    },
+    {
+      "id": "Q073",
+      "title": "Can a positive two-conflict term reduce to a term containing the Church pair 2 2?",
+      "status": "resolved",
+      "path": "research/questions/Q073.md",
+      "owner": "",
+      "next_step": "Look for a new two-conflict obstruction whose reducts avoid all forced triangles.",
+      "depends_on": [
+        "C081",
+        "C082"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q073Reduction.lean",
+        "formal/Problem5/Work/Q073Triangle.lean",
+        "research/work/Q073/reduction.md",
+        "research/work/Q073/triangle.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C083",
+      "title": "Every reduct subterm of a closed positive two-conflict subject has a two-colorable conflict graph",
+      "status": "established",
+      "path": "research/claims/C083.md",
+      "owner": "",
+      "next_step": "Look for a new two-conflict obstruction whose reducts avoid all forced triangles.",
+      "depends_on": [
+        "C081",
+        "C082"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q073Reduction.lean",
+        "formal/Problem5/Work/Q073Triangle.lean",
+        "research/work/Q073/reduction.md",
+        "research/work/Q073/triangle.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
     }
   ]
 }

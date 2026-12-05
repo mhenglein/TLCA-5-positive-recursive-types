@@ -338,6 +338,10 @@ No records yet.
   - Owner: unassigned
   - Next: For genuinely linked terms use a target typing argument beyond the two-level scheme in Q068.
 
+- [C083: Every reduct subterm of a closed positive two-conflict subject has a two-colorable conflict graph](../research/claims/C083.md) (established)
+  - Owner: unassigned
+  - Next: Look for a new two-conflict obstruction whose reducts avoid all forced triangles.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -645,3 +649,7 @@ No records yet.
 - [Q072: Can any admissible labeling remove a link in the least producer-only quotient?](../research/questions/Q072.md) (resolved)
   - Owner: unassigned
   - Next: For genuinely linked terms use a target typing argument beyond the two-level scheme in Q068.
+
+- [Q073: Can a positive two-conflict term reduce to a term containing the Church pair 2 2?](../research/questions/Q073.md) (resolved)
+  - Owner: unassigned
+  - Next: Look for a new two-conflict obstruction whose reducts avoid all forced triangles.

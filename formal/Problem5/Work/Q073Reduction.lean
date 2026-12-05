@@ -1,4 +1,5 @@
 import Problem5.Work.Q072CanonicalCut
+import Problem5.Work.Q073Triangle
 
 namespace Problem5.Work.Q073Reduction
 
@@ -117,6 +118,28 @@ def AtMostTwo (M : Term) : Prop :=
   ∃ x y : Vertex (Literal M), ∀ {i a b},
     ConflictAt (Edge (Literal M)) (Producer (Literal M)) (Selected M) i a b → i = x ∨ i = y
 
+/-- Any orientation of the links must be two-colorable throughout every reduction. -/
+theorem twoColorsAt (pos : Positive.HasType [] M ty) (two : AtMostTwo M)
+    (steps : Steps M N) (site : Q062PrincipalGraph.Occ N T) :
+    ∃ color : Vertex (Literal T) → Bool, ∀ {i j}, Linked T i j → color i ≠ color j := by
+  classical
+  obtain ⟨x,y,cover⟩ := two
+  obtain ⟨f⟩ := mapToAncestorAt (Q062PrincipalGraph.rawBoundedOfPositive pos) steps site
+  obtain ⟨v,_,laws⟩ := Q038SourceSemantics.rawAssignment (Q038SourceSemantics.sourceEquations pos (fun _ _ => False))
+  obtain ⟨values,real⟩ := Q071Principal.realized (Literal M) (v := v) laws
+  refine ⟨fun i => decide (f.map i = x),?_⟩
+  intro i j e
+  have p := Q072CanonicalCut.mapLink f e
+  have different : f.map i ≠ f.map j := by
+    intro same
+    have loop : Linked M (f.map i) (f.map i) := same ▸ p
+    exact Q071ProducerEdges.noSelfLink (edge := Edge (Literal M)) (prod := Producer (Literal M))
+      (sel := Selected M) (vals := values) (i := f.map i) real loop
+  obtain ⟨_,_,_,_,first,last,_⟩ := p
+  have left := cover first
+  have right := cover last
+  by_cases hx : f.map i = x <;> by_cases hy : f.map j = x <;> simp_all
+
 theorem triangleExcludesTwo (pos : Positive.HasType [] M ty) (steps : Steps M N)
     (site : Q062PrincipalGraph.Occ N T) (tri : Triangle T) : ¬ AtMostTwo M := by
   obtain ⟨i,j,k,ij,jk,ik,p,q,_⟩ := triangleInAncestor pos steps site tri
@@ -127,5 +150,39 @@ theorem triangleExcludesTwo (pos : Positive.HasType [] M ty) (steps : Steps M N)
   have hj := only middle
   have hk := only last
   grind
+
+/-- This condition on a fragment also makes sense when it refers to outer binders. -/
+def ForcesTriangle (T : Term) : Prop :=
+  ∀ {V : Type} {e : V → V → V → Prop} {prod use : V → Prop} {g : List V} {v : V},
+    FunctionalOn e prod → Annotations e prod use g T v → Q073Triangle.Triangle e prod use
+
+theorem forcedTriangleExcludesTwo (pos : Positive.HasType [] M ty) (steps : Steps M N)
+    (site : Q062PrincipalGraph.Occ N T) (forced : ForcesTriangle T) : ¬ AtMostTwo M := by
+  have ann := Q071Principal.annotated (Literal M)
+    (Q062PrincipalGraph.literalWellScoped (Q062PrincipalGraph.rawBoundedOfPositive pos))
+    Q062PrincipalGraph.literalBinderLinks
+  have det : FunctionalOn (Edge (Literal M)) (Producer (Literal M)) :=
+    Q071Principal.deterministic (Literal M)
+  obtain ⟨_,_,atSite⟩ := annotationAt (annotationSteps steps ann det) site
+  have tri : Triangle M := forced det atSite
+  exact triangleExcludesTwo pos .refl .here tri
+
+theorem excludesTwoTwoPrefix (pos : Positive.HasType [] M ty) (steps : Steps M N)
+    (site : Q062PrincipalGraph.Occ N (.app Term.two Term.two)) : ¬ AtMostTwo M :=
+  forcedTriangleExcludesTwo pos steps site (fun det ann => Q073Triangle.twoTwoTriangle det ann)
+
+/-- The two tails may refer to surrounding binders. -/
+theorem excludesDoubleCalls (pos : Positive.HasType [] M ty) (steps : Steps M N)
+    (site : Q062PrincipalGraph.Occ N (.app (Q073Triangle.doubleCall t) (Q073Triangle.doubleCall u))) :
+    ¬ AtMostTwo M :=
+  forcedTriangleExcludesTwo pos steps site (fun det ann => Q073Triangle.doubleCallTriangle det ann)
+
+theorem excludesNumeralPair (pos : Positive.HasType [] M ty) (steps : Steps M N)
+    (hi : 2 ≤ i) (hj : 2 ≤ j)
+    (site : Q062PrincipalGraph.Occ N (.app (Q010.numeral i) (Q010.numeral j))) : ¬ AtMostTwo M :=
+  forcedTriangleExcludesTwo pos steps site (fun det ann => Q073Triangle.numeralPairTriangle i j hi hj det ann)
+
+theorem cannotReduceTo22K (pos : Positive.HasType [] M ty) (two : AtMostTwo M) :
+    ¬ Steps M Term.twoTwoK := fun steps => excludesTwoTwoPrefix pos steps (.fn .here) two
 
 end Problem5.Work.Q073Reduction

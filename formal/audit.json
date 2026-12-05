@@ -7634,6 +7634,135 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q073Reduction.subjectReduction",
+      "module": "Problem5.Work.Q073Reduction",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q073Reduction.annotationSteps",
+      "module": "Problem5.Work.Q073Reduction",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q073Reduction.mapToAncestorAt",
+      "module": "Problem5.Work.Q073Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q073Reduction.triangleInAncestor",
+      "module": "Problem5.Work.Q073Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q073Reduction.twoColorsAt",
+      "module": "Problem5.Work.Q073Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q073Reduction.triangleExcludesTwo",
+      "module": "Problem5.Work.Q073Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q073Reduction.forcedTriangleExcludesTwo",
+      "module": "Problem5.Work.Q073Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q073Reduction.excludesTwoTwoPrefix",
+      "module": "Problem5.Work.Q073Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q073Reduction.excludesDoubleCalls",
+      "module": "Problem5.Work.Q073Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q073Reduction.excludesNumeralPair",
+      "module": "Problem5.Work.Q073Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q073Reduction.cannotReduceTo22K",
+      "module": "Problem5.Work.Q073Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q073Triangle.doubleCallTriangle",
+      "module": "Problem5.Work.Q073Triangle",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q073Triangle.numeralPairTriangle",
+      "module": "Problem5.Work.Q073Triangle",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q073Triangle.twoTwoTriangle",
+      "module": "Problem5.Work.Q073Triangle",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q073Triangle.twoTwoKTriangle",
+      "module": "Problem5.Work.Q073Triangle",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q073Triangle.twoTwoSimple",
+      "module": "Problem5.Work.Q073Triangle",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }
