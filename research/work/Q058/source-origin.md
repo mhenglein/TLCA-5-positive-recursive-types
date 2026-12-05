@@ -1,0 +1,5 @@
+# Why a stream producer needs an input
+
+Interpret source type variables as Boolean truth values and arrows as material implication. For a positive μ expression, use its least Boolean fixed point. For a monotone Boolean F this is F(false). Positive occurrence gives the required monotonicity, including through inner μ binders. Substitution and the fixed-point equation validate both subject-preserving recursive rules. `sound` proves this model valid for **all** positive derivations, including ones using types outside the one-stream grammar. A false conclusion in one valuation excludes a derivation. Truth alone does not construct an inhabitant.
+
+Set every atom to true. Every simple D is true, R=μX.D→X is false, and R→R is true. Hence even [k:R→R] cannot prove u:R. The initially proposed closed outermost let with only k in scope has an empty producer premise for every simple D. Placing the same let beneath a genuine stream input changes this: k s is a positive producer when s:R. [Boolean model and no-producer theorem](../../../formal/Problem5/Work/Q058StreamOrigin.lean) · [Issue #60](https://github.com/mhenglein/positive-recursive-types/issues/60)
