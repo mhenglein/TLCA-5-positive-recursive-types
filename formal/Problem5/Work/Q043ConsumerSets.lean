@@ -46,7 +46,7 @@ theorem pureSpine (n : Nat) : Proper d (spine n) := by
   | zero => exact .all (.var rfl)
   | succ n ih => exact .all (.arr (.var rfl) ih)
 
-private theorem properRen (h : Proper d t) (lift : ∀ i, d[i]? = some .star → d'[r i]? = some .star) :
+theorem properRen (h : Proper d t) (lift : ∀ i, d[i]? = some .star → d'[r i]? = some .star) :
     Proper d' (t.rename r) := by
   induction h generalizing d' r with
   | var loc => exact .var (lift _ loc)

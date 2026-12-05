@@ -42,6 +42,12 @@ The path interpretation at `69998c0` now rules out the encoded K in Lean. The co
 
 The cofinal-spine proof was checked against the strict System F judgment at the same raw term and in the supplied environment. Its finite-family argument takes the maximum of the individual bounds. It can compare arguments across different environments. Typing subsequent uses of the exceptional binder remains open. [C053](../research/claims/C053.md) · [Issue #48](https://github.com/mhenglein/positive-recursive-types/issues/48)
 
+## Shared tails and the K obstruction
+
+The coordinator checked substitution and renaming under every prefix binder, target generation at a fresh tail, and two distinct instantiations of a single declaration inside a closed program. The raw head-demand threshold from Q046 supplies a numeric bound. [C055](../research/claims/C055.md)
+
+For K, the cycle argument uses a variable at the starting type, so target consistency or the existence of a closed inhabitant is unnecessary. Each edge adds exactly one literal lambda. A finite positive-length cycle would violate the type normalization bound at its starting type. Independently, the closed domain interface and the previous higher-kinded numeral derivation produce a noncyclic input for every two-numeral client. [C056](../research/claims/C056.md) · [C057](../research/claims/C057.md)
+
 ## Reproduction
 
 Run `python3.11 scripts/check.py --experiments`, `python3.11 scripts/check_formal.py`, and the three independent controls under Q018/joint-observer, Q022/callbacks and Q031. A clean committed checkout runs `python3.11 scripts/reproduce.py --formal --output /tmp/tlca5-fresh` with a fresh output directory. The [coordination issue](https://github.com/mhenglein/positive-recursive-types/issues/13) records exact integration revisions, receipts and hosted checks.

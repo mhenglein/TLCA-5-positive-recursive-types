@@ -112,7 +112,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Force incoming expressions and uses of one binder to have incompatible F\u03c9 types.",
+      "next_step": "Force one of the cycles excluded by C056 and rule out every escape domain of the operator.",
       "depends_on": [],
       "evidence": [
         "research/work/Q005/third-argument.md",
@@ -141,7 +141,11 @@
         "research/work/Q018/joint-observer/attempt.md",
         "formal/Problem5/Work/Q045ConflictOrder.lean",
         "research/work/Q045/attempt.md",
-        "research/work/Q045/check_controls.py"
+        "research/work/Q045/check_controls.py",
+        "formal/Problem5/Work/Q049KCycle.lean",
+        "research/work/Q049/attempt.md",
+        "formal/Problem5/Work/Q050CycleConsumer.lean",
+        "research/work/Q050/attempt.md"
       ],
       "reviews": [
         "reviews/first-parallel-pass.md",
@@ -673,7 +677,7 @@
       "status": "open",
       "path": "research/questions/Q018.md",
       "owner": "",
-      "next_step": "Constrain the declared selector input across all specializations, beyond the checked Both term.",
+      "next_step": "Test an observer forcing cyclic variable instances across all constructor choices.",
       "depends_on": [
         "C017"
       ],
@@ -686,7 +690,9 @@
         "research/work/Q018/graph.py",
         "formal/Problem5/Work/Q023Normalization.lean",
         "formal/Problem5/Work/Q018JointObserver.lean",
-        "research/work/Q018/joint-observer/attempt.md"
+        "research/work/Q018/joint-observer/attempt.md",
+        "formal/Problem5/Work/Q050CycleConsumer.lean",
+        "research/work/Q050/attempt.md"
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md",
@@ -1957,7 +1963,7 @@
       "status": "open",
       "path": "research/questions/Q045.md",
       "owner": "",
-      "next_step": "Handle one conflicting binder. Common types exist for admissibly colored incoming expressions; the binder uses and captures remain.",
+      "next_step": "Use the single universally quantified package for large demands, then test whether one binder must reproduce its own type after adding a lambda.",
       "depends_on": [
         "C050",
         "C052"
@@ -1967,7 +1973,9 @@
         "research/work/Q045/attempt.md",
         "research/work/Q045/check_controls.py",
         "formal/Problem5/Work/Q046CofinalSpines.lean",
-        "research/work/Q046/attempt.md"
+        "research/work/Q046/attempt.md",
+        "formal/Problem5/Work/Q048OpenTails.lean",
+        "research/work/Q048/attempt.md"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"
@@ -2097,13 +2105,125 @@
       "status": "resolved",
       "path": "research/questions/Q046.md",
       "owner": "",
-      "next_step": "Use the common-type construction at the arguments of a single conflicting input.",
+      "next_step": "Use the quantified-tail strengthening C055 at one shared binder.",
       "depends_on": [
         "C053"
       ],
       "evidence": [
         "formal/Problem5/Work/Q046CofinalSpines.lean",
-        "research/work/Q046/attempt.md"
+        "research/work/Q046/attempt.md",
+        "formal/Problem5/Work/Q048OpenTails.lean",
+        "research/work/Q048/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C055",
+      "title": "A universally quantified tail packages all sufficiently long inputs at a single declaration",
+      "status": "established",
+      "path": "research/claims/C055.md",
+      "owner": "",
+      "next_step": "Determine whether the conflicting binder demands a smaller or recursively preserved input.",
+      "depends_on": [
+        "C050",
+        "C053"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q048OpenTails.lean",
+        "research/work/Q048/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q048",
+      "title": "Can several lengths be packaged once and reused through the same term declaration?",
+      "status": "resolved",
+      "path": "research/questions/Q048.md",
+      "owner": "",
+      "next_step": "Use the package in a source-positive graph with a selected input.",
+      "depends_on": [
+        "C055"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q048OpenTails.lean",
+        "research/work/Q048/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C056",
+      "title": "K can preserve a positive type and cannot cycle through any finite sequence of F\u03c9 types",
+      "status": "established",
+      "path": "research/claims/C056.md",
+      "owner": "",
+      "next_step": "Make an actual positive consumer force a target cycle under every permitted domain.",
+      "depends_on": [
+        "C025"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q049KCycle.lean",
+        "research/work/Q049/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q049",
+      "title": "Can K advance around a finite nonempty cycle of F\u03c9 types?",
+      "status": "resolved",
+      "path": "research/questions/Q049.md",
+      "owner": "",
+      "next_step": "Force the cyclic requirement on a shared target input of a positive program.",
+      "depends_on": [
+        "C056"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q049KCycle.lean",
+        "research/work/Q049/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C057",
+      "title": "An operator forcing cyclic input instances would separate and all two-numeral operators escape",
+      "status": "established",
+      "path": "research/claims/C057.md",
+      "owner": "",
+      "next_step": "Construct a target-typable positive operator beyond the Church selectors that forces the cycle.",
+      "depends_on": [
+        "C056",
+        "C009"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q050CycleConsumer.lean",
+        "research/work/Q050/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q050",
+      "title": "Can a closed positive consumer force a type cycle at every target input?",
+      "status": "open",
+      "path": "research/questions/Q050.md",
+      "owner": "",
+      "next_step": "Try a closed operator with at least one target arrow; prove generation for all its input types.",
+      "depends_on": [
+        "C057"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q050CycleConsumer.lean",
+        "research/work/Q050/attempt.md"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"

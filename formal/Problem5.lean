@@ -60,3 +60,6 @@ import Problem5.Work.Q044OneConflict
 import Problem5.Work.Q041SingleProducer
 import Problem5.Work.Q041TwoValues
 import Problem5.Work.Q046CofinalSpines
+import Problem5.Work.Q048OpenTails
+import Problem5.Work.Q049KCycle
+import Problem5.Work.Q050CycleConsumer

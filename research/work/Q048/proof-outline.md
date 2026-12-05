@@ -1,0 +1,3 @@
+# A universally quantified tail at one shared binder
+
+Keep the exact Q043 System F and environment. Define a prefix by adding a fresh proper-type argument at each step, lifting the rest under its binder. Prove that substitution and renaming commute with this operation. Induct on a term's coloring for any well-formed tail T. A selected variable can specialize bottom at the desired prefix. A selected lambda generalizes a fresh argument and an application removes a step. Generalize over a fresh tail R at the end to give a single type. Instantiate the same declaration at different ends and check a literal program that uses that declaration twice. Compare the remaining obligation at a conflicting graph class with the new quantified declaration.

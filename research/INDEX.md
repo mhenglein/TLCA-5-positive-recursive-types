@@ -222,6 +222,18 @@ No records yet.
   - Owner: unassigned
   - Next: Find a binder declaration that supports all demanded uses at the sole graph conflict.
 
+- [C055: A universally quantified tail packages all sufficiently long inputs at a single declaration](../research/claims/C055.md) (established)
+  - Owner: unassigned
+  - Next: Determine whether the conflicting binder demands a smaller or recursively preserved input.
+
+- [C056: K can preserve a positive type and cannot cycle through any finite sequence of Fω types](../research/claims/C056.md) (established)
+  - Owner: unassigned
+  - Next: Make an actual positive consumer force a target cycle under every permitted domain.
+
+- [C057: An operator forcing cyclic input instances would separate and all two-numeral operators escape](../research/claims/C057.md) (established)
+  - Owner: unassigned
+  - Next: Construct a target-typable positive operator beyond the Church selectors that forces the cycle.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -260,7 +272,7 @@ No records yet.
 
 - [Q005: Extract the necessary constraints from the published Fω counterexample](../research/questions/Q005.md) (open)
   - Owner: unassigned
-  - Next: Force incoming expressions and uses of one binder to have incompatible Fω types.
+  - Next: Force one of the cycles excluded by C056 and rule out every escape domain of the operator.
 
 - [Q006: Check correspondence of the Lean Fω judgment with Urzyczyn’s calculus](../research/questions/Q006.md) (open)
   - Owner: unassigned
@@ -312,7 +324,7 @@ No records yet.
 
 - [Q018: Force zero and successor at one common input of the stream consumer](../research/questions/Q018.md) (open)
   - Owner: unassigned
-  - Next: Constrain the declared selector input across all specializations, beyond the checked Both term.
+  - Next: Test an observer forcing cyclic variable instances across all constructor choices.
 
 - [Q019: Reduce separation to one fixed closed Fω judgment](../research/questions/Q019.md) (resolved)
   - Owner: unassigned
@@ -420,8 +432,20 @@ No records yet.
 
 - [Q045: Can every positive graph with one conflicting input class be typed in Fω?](../research/questions/Q045.md) (open)
   - Owner: unassigned
-  - Next: Handle one conflicting binder. Common types exist for admissibly colored incoming expressions; the binder uses and captures remain.
+  - Next: Use the single universally quantified package for large demands, then test whether one binder must reproduce its own type after adding a lambda.
 
 - [Q046: Do admissible System F colorings give a common finite-spine type to several arguments?](../research/questions/Q046.md) (resolved)
   - Owner: unassigned
-  - Next: Use the common-type construction at the arguments of a single conflicting input.
+  - Next: Use the quantified-tail strengthening C055 at one shared binder.
+
+- [Q048: Can several lengths be packaged once and reused through the same term declaration?](../research/questions/Q048.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the package in a source-positive graph with a selected input.
+
+- [Q049: Can K advance around a finite nonempty cycle of Fω types?](../research/questions/Q049.md) (resolved)
+  - Owner: unassigned
+  - Next: Force the cyclic requirement on a shared target input of a positive program.
+
+- [Q050: Can a closed positive consumer force a type cycle at every target input?](../research/questions/Q050.md) (open)
+  - Owner: unassigned
+  - Next: Try a closed operator with at least one target arrow; prove generation for all its input types.

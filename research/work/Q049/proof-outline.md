@@ -1,0 +1,3 @@
+# No cyclic use of K at fixed Fω types
+
+A term at A is also available when A has no closed inhabitants: put x:A in an otherwise empty term context. Use the closed K at every arrow in a proposed finite cycle. One β step adds a literal leading lambda each time while retaining the next endpoint type. Repeating a nonempty cycle exceeds the constructor-normal-form bound on leading lambdas at the original type. Check the contrasting positive stream endomorphism and the literal 22K in both systems. To settle separation one must force the same target types to repeat using the syntax of an actual positive term.

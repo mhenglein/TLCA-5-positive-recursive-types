@@ -4643,6 +4643,242 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.properRen",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q046CofinalSpines.selectedNeedsSelectedContext",
+      "module": "Problem5.Work.Q046CofinalSpines",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q046CofinalSpines.selectedImpossibleEmpty",
+      "module": "Problem5.Work.Q046CofinalSpines",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q046CofinalSpines.projectionAt",
+      "module": "Problem5.Work.Q046CofinalSpines",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q046CofinalSpines.projectionNotAtZero",
+      "module": "Problem5.Work.Q046CofinalSpines",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q046CofinalSpines.selectedAtDemand",
+      "module": "Problem5.Work.Q046CofinalSpines",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q048OpenTails.properPrefix",
+      "module": "Problem5.Work.Q048OpenTails",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q048OpenTails.properPackage",
+      "module": "Problem5.Work.Q048OpenTails",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q048OpenTails.atTail",
+      "module": "Problem5.Work.Q048OpenTails",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q048OpenTails.packaged",
+      "module": "Problem5.Work.Q048OpenTails",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q048OpenTails.openPackage",
+      "module": "Problem5.Work.Q048OpenTails",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q048OpenTails.prefixSpine",
+      "module": "Problem5.Work.Q048OpenTails",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q048OpenTails.reusable",
+      "module": "Problem5.Work.Q048OpenTails",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q048OpenTails.finitePackages",
+      "module": "Problem5.Work.Q048OpenTails",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q048OpenTails.applyAtPackage",
+      "module": "Problem5.Work.Q048OpenTails",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q048OpenTails.Control.twoUses",
+      "module": "Problem5.Work.Q048OpenTails",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q049KCycle.advance",
+      "module": "Problem5.Work.Q049KCycle",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q049KCycle.chainRaises",
+      "module": "Problem5.Work.Q049KCycle",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q049KCycle.noCycle",
+      "module": "Problem5.Work.Q049KCycle",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q049KCycle.noEndomorphism",
+      "module": "Problem5.Work.Q049KCycle",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q049KCycle.finitePaths",
+      "module": "Problem5.Work.Q049KCycle",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q049KCycle.positiveEndomorphism",
+      "module": "Problem5.Work.Q049KCycle",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q049KCycle.numeralControl",
+      "module": "Problem5.Work.Q049KCycle",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050CycleConsumer.transfer",
+      "module": "Problem5.Work.Q050CycleConsumer",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050CycleConsumer.rejectsK",
+      "module": "Problem5.Work.Q050CycleConsumer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050CycleConsumer.noTarget",
+      "module": "Problem5.Work.Q050CycleConsumer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050CycleConsumer.separatorOfConsumer",
+      "module": "Problem5.Work.Q050CycleConsumer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050CycleConsumer.numeralDomainsEscape",
+      "module": "Problem5.Work.Q050CycleConsumer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050CycleConsumer.numeralConsumersExcluded",
+      "module": "Problem5.Work.Q050CycleConsumer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
