@@ -303,4 +303,15 @@ theorem typableSubjectReduction {m n : Term} (hred : Beta m n)
   obtain ⟨d, g, a, ok, typed⟩ := ht
   exact ⟨d, g, a, ok, subjectReduction typed (goodFromMembership ok) hred⟩
 
+theorem q001BasisSeparation : Target.Separation ↔
+    ∃ t a, Q001Basis.SK [] t a ∧ ¬ Omega.Typable t.term :=
+  Q001Basis.basisSeparation typableSubjectReduction
+
+theorem q001ClosedDomainCriterion : Target.Separation ↔
+    ∃ f u b c, Q001Basis.SK [] f (.arr b c) ∧
+      Q001Basis.SK [] u b ∧ Omega.Typable f.term ∧ Omega.Typable u.term ∧
+      ¬ ∃ a z, Omega.HasType [] [] f.term (.arr a z) ∧
+        Omega.HasType [] [] u.term a :=
+  Q001Basis.closedDomainCriterion typableSubjectReduction
+
 end Problem5.Work.Q015Reduction

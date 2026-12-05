@@ -57,7 +57,8 @@ normal-form assumption is made in Q015.
    beta steps and preserves conversion wrappers. **Proved here.**
 8. `goodFromMembership` turns the existential typability context invariant
    into `Good`; `typableSubjectReduction` retains the original witnesses.
-   **Proved here.**
+   `q001BasisSeparation` and `q001ClosedDomainCriterion` instantiate the
+   existing basis corollaries with that wrapper. **Proved here.**
 
 ## Stronger claims to avoid
 
@@ -83,6 +84,6 @@ using raw-head preservation would be unsound.
 The constructor facts are independently checked in
 `formal/Problem5/Work/Q006Confluence.lean`. The Q015 module builds with
 `lake build Problem5.Work.Q015Reduction`, and `git diff --check` passes. The
-remaining integration obligation is to remove the old `SubjectReduction`
-premise from Q001Basis or instantiate it with `typableSubjectReduction` in the
-coordinator-owned shared file.
+remaining integration obligation is a coordinator-owned choice: use these
+exported corollaries directly, or remove the old `SubjectReduction` premise
+from Q001Basis in the shared file.

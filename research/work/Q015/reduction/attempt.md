@@ -59,6 +59,8 @@ typableSubjectReduction
 `subjectReduction` preserves the exact `d`, `g`, and result type `a` when
 given `Good d g`; `typableSubjectReduction` preserves the same witness
 context and discharges the ordinary membership-form context invariant.
+The public `q001BasisSeparation` and `q001ClosedDomainCriterion` declarations
+instantiate the existing Q001Basis corollaries with this wrapper.
 
 The Q006 dependency was built first with
 `lake build Problem5.Work.Q006Confluence`. `git diff --check` passes, and the
@@ -67,11 +69,10 @@ module has no `sorry`, `native_decide`, or custom axiom.
 ## Limits
 
 This commit does not edit `Q001Basis.lean` or its shared audit ledgers. The
-coordinator must pass `typableSubjectReduction` into the existing Q001 basis
-and closed-domain corollaries, or replace their `SubjectReduction` premise
-with this theorem during integration. The theorem is for the implemented
-Omega judgment; the published-rule correspondence remains a separate Q006
-scope item.
+coordinator can use the two exported Q001 corollaries directly, or replace the
+existing `SubjectReduction` premise in the shared basis file during
+integration. The theorem is for the implemented Omega judgment; the
+published-rule correspondence remains a separate Q006 scope item.
 
 ## Next question
 
