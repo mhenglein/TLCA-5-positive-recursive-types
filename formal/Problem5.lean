@@ -64,3 +64,5 @@ import Problem5.Work.Q048OpenTails
 import Problem5.Work.Q049KCycle
 import Problem5.Work.Q050CycleConsumer
 import Problem5.Work.Q050SharedObserver
+import Problem5.Work.Q047SpineVariable
+import Problem5.Work.Q050ClosedObserver

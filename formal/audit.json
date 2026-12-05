@@ -4962,6 +4962,119 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q047SpineVariable.spineVariable",
+      "module": "Problem5.Work.Q047SpineVariable",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q047SpineVariable.spineVariableBottom",
+      "module": "Problem5.Work.Q047SpineVariable",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q047SpineVariable.spineVariableRejectsPositiveDistinct",
+      "module": "Problem5.Work.Q047SpineVariable",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050SharedObserver.equationsAt",
+      "module": "Problem5.Work.Q050SharedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050SharedObserver.notSimpleWithK",
+      "module": "Problem5.Work.Q050SharedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050SharedObserver.notSimplyTyped",
+      "module": "Problem5.Work.Q050SharedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050ClosedObserver.forcesSource",
+      "module": "Problem5.Work.Q050ClosedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050ClosedObserver.atLiteralK",
+      "module": "Problem5.Work.Q050ClosedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050ClosedObserver.notSimplyTyped",
+      "module": "Problem5.Work.Q050ClosedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050ClosedObserver.positiveHead",
+      "module": "Problem5.Work.Q050ClosedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050ClosedObserver.positive",
+      "module": "Problem5.Work.Q050ClosedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050ClosedObserver.targetHead",
+      "module": "Problem5.Work.Q050ClosedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050ClosedObserver.target",
+      "module": "Problem5.Work.Q050ClosedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050ClosedObserver.noForcedCycle",
+      "module": "Problem5.Work.Q050ClosedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

@@ -59,7 +59,7 @@ intermediate constructor types and arbitrary ambient term/context entries.
 
 ## Limits and handoff
 
-The theorem concerns the literal variable subject only.  It does not classify
+The integrated theorem uses the same `Q042SingleConsumer.spine` definition as Q046 and Q048. The theorem concerns the literal variable subject only.  It does not classify
 terms whose syntax is not `.var x`, and it does not by itself prove the full
 same-term translation or the central separation theorem.  Q048 can use it as
 the exact obstruction for a single bound variable that must serve two distinct

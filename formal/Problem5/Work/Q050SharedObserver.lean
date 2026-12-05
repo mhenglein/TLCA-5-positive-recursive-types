@@ -26,7 +26,7 @@ theorem headForces (h : Equations g (head n) (arrow p result)) : ∃ x tail, p =
   have sameInput := (arrowInj (h1.symm.trans h2)).1
   exact ⟨x,rx,by rw [sameP, applyP, ← read2, ← sameInput, ← read1],sameResult.trans hx⟩
 
-private theorem equationsAt (laws : RawLaws g m v) : Equations g m (v .result) := by
+theorem equationsAt (laws : RawLaws g m v) : Equations g m (v .result) := by
   induction m generalizing g with
   | var => exact laws
   | lam b ih => exact ⟨_,_,laws.1,ih laws.2⟩
@@ -86,16 +86,24 @@ private theorem simpleK (h : SimplyTyped g Term.kestrel t) : ∃ a z, t = .arr a
   cases h with | lam inner => cases inner with
     | lam proj => cases proj with | var loc => cases loc; exact ⟨_,_,rfl⟩
 
-/-- Even allowing arbitrary contexts, no finite ordinary simple typing of this subject exists. -/
-theorem notSimplyTyped (n : Nat) : ¬ SimplyTyped g (subject n) t := by
+/-- A source operator forcing an endomorphism rejects literal K in ordinary simple types. -/
+theorem notSimpleWithK {f : Term}
+    (forces : ∀ {g p r}, Equations g f (arrow p r) → ∃ x, p = arrow x x) :
+    ¬ SimplyTyped g (.app f Term.kestrel) t := by
   intro h
   cases h with
   | app hf hk =>
     obtain ⟨a,z,rfl⟩ := simpleK hk
-    obtain ⟨x,_,pType,_⟩ := headForces (simpleEquations hf)
+    obtain ⟨x,pType⟩ := forces (simpleEquations hf)
     obtain ⟨dom,cod⟩ := arrowInj pType
     have cycle : simpleValue a = arrow (simpleValue z) (simpleValue a) := dom.trans cod.symm
     exact finiteTail a (congrArg output cycle)
+
+theorem notSimplyTyped (n : Nat) : ¬ SimplyTyped g (subject n) t := by
+  apply notSimpleWithK
+  intro _ _ _ h
+  obtain ⟨x, _, eq, _⟩ := headForces h
+  exact ⟨x, eq⟩
 
 end Simple
 

@@ -1964,7 +1964,7 @@
       "status": "open",
       "path": "research/questions/Q045.md",
       "owner": "",
-      "next_step": "Use the single universally quantified package for large demands, then test whether one binder must reproduce its own type after adding a lambda.",
+      "next_step": "Try the open-tail package of C055 in place of a fixed positive rung. Check all uses, including low or cyclic demands.",
       "depends_on": [
         "C050",
         "C052"
@@ -1976,7 +1976,9 @@
         "formal/Problem5/Work/Q046CofinalSpines.lean",
         "research/work/Q046/attempt.md",
         "formal/Problem5/Work/Q048OpenTails.lean",
-        "research/work/Q048/attempt.md"
+        "research/work/Q048/attempt.md",
+        "formal/Problem5/Work/Q047SpineVariable.lean",
+        "research/work/Q047/attempt.md"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"
@@ -2218,14 +2220,17 @@
       "status": "open",
       "path": "research/questions/Q050.md",
       "owner": "",
-      "next_step": "Constrain the target observer beyond independent specialization at x, p x and arbitrarily many iterates.",
+      "next_step": "Find a positive operator that forces a cyclic input across every target typing, including polymorphic inputs and heterogeneous result fields.",
       "depends_on": [
         "C057"
       ],
       "evidence": [
         "formal/Problem5/Work/Q050CycleConsumer.lean",
         "research/work/Q050/attempt.md",
-        "formal/Problem5/Work/Q050SharedObserver.lean"
+        "formal/Problem5/Work/Q050SharedObserver.lean",
+        "research/work/Q050/shared-observer/attempt.md",
+        "research/work/Q050/shared-observer/criterion-check.lean",
+        "formal/Problem5/Work/Q050ClosedObserver.lean"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"
@@ -2237,7 +2242,7 @@
       "status": "established",
       "path": "research/claims/C058.md",
       "owner": "",
-      "next_step": "Force repeated uses to share their input on the target side as well.",
+      "next_step": "Find a positive operator that forces a cyclic input across every target typing, including polymorphic inputs and heterogeneous result fields.",
       "depends_on": [
         "C045",
         "C056",
@@ -2246,7 +2251,47 @@
       "evidence": [
         "formal/Problem5/Work/Q050SharedObserver.lean",
         "formal/Problem5/Work/Q050CycleConsumer.lean",
-        "research/work/Q050/attempt.md"
+        "research/work/Q050/attempt.md",
+        "research/work/Q050/shared-observer/attempt.md",
+        "research/work/Q050/shared-observer/criterion-check.lean",
+        "formal/Problem5/Work/Q050ClosedObserver.lean"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C054",
+      "title": "A variable declared at finite spine i has finite spine j exactly when i is zero or i equals j",
+      "status": "established",
+      "path": "research/claims/C054.md",
+      "owner": "",
+      "next_step": "Use a different declaration such as C055 when the consumer requires multiple positive lengths.",
+      "depends_on": [
+        "C038",
+        "C053"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q047SpineVariable.lean",
+        "research/work/Q047/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q047",
+      "title": "Can a variable with one finite-spine declaration change its length in full F\u03c9?",
+      "status": "resolved",
+      "path": "research/questions/Q047.md",
+      "owner": "",
+      "next_step": "Use the fixed-tail obstruction when checking assumptions on a conflicting binder.",
+      "depends_on": [
+        "C054"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q047SpineVariable.lean",
+        "research/work/Q047/attempt.md"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"

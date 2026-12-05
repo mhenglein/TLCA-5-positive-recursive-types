@@ -222,6 +222,10 @@ No records yet.
   - Owner: unassigned
   - Next: Find a binder declaration that supports all demanded uses at the sole graph conflict.
 
+- [C054: A variable declared at finite spine i has finite spine j exactly when i is zero or i equals j](../research/claims/C054.md) (established)
+  - Owner: unassigned
+  - Next: Use a different declaration such as C055 when the consumer requires multiple positive lengths.
+
 - [C055: A universally quantified tail packages all sufficiently long inputs at a single declaration](../research/claims/C055.md) (established)
   - Owner: unassigned
   - Next: Determine whether the conflicting binder demands a smaller or recursively preserved input.
@@ -236,7 +240,7 @@ No records yet.
 
 - [C058: A shared observer forces the actual source type cycle in every assignment and admits System F for every iterate](../research/claims/C058.md) (established)
   - Owner: unassigned
-  - Next: Force repeated uses to share their input on the target side as well.
+  - Next: Find a positive operator that forces a cyclic input across every target typing, including polymorphic inputs and heterogeneous result fields.
 
 ## Experiments
 
@@ -436,11 +440,15 @@ No records yet.
 
 - [Q045: Can every positive graph with one conflicting input class be typed in Fω?](../research/questions/Q045.md) (open)
   - Owner: unassigned
-  - Next: Use the single universally quantified package for large demands, then test whether one binder must reproduce its own type after adding a lambda.
+  - Next: Try the open-tail package of C055 in place of a fixed positive rung. Check all uses, including low or cyclic demands.
 
 - [Q046: Do admissible System F colorings give a common finite-spine type to several arguments?](../research/questions/Q046.md) (resolved)
   - Owner: unassigned
   - Next: Use the quantified-tail strengthening C055 at one shared binder.
+
+- [Q047: Can a variable with one finite-spine declaration change its length in full Fω?](../research/questions/Q047.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the fixed-tail obstruction when checking assumptions on a conflicting binder.
 
 - [Q048: Can several lengths be packaged once and reused through the same term declaration?](../research/questions/Q048.md) (resolved)
   - Owner: unassigned
@@ -452,4 +460,4 @@ No records yet.
 
 - [Q050: Can a closed positive consumer force a type cycle at every target input?](../research/questions/Q050.md) (open)
   - Owner: unassigned
-  - Next: Constrain the target observer beyond independent specialization at x, p x and arbitrarily many iterates.
+  - Next: Find a positive operator that forces a cyclic input across every target typing, including polymorphic inputs and heterogeneous result fields.

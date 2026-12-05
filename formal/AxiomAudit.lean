@@ -659,3 +659,17 @@ import Problem5
 #print axioms Problem5.Work.Q050SharedObserver.systemFTarget
 #print axioms Problem5.Work.Q050SharedObserver.omegaTarget
 #print axioms Problem5.Work.Q050CycleConsumer.sharedObserverEscape
+#print axioms Problem5.Work.Q047SpineVariable.spineVariable
+#print axioms Problem5.Work.Q047SpineVariable.spineVariableBottom
+#print axioms Problem5.Work.Q047SpineVariable.spineVariableRejectsPositiveDistinct
+#print axioms Problem5.Work.Q050SharedObserver.equationsAt
+#print axioms Problem5.Work.Q050SharedObserver.notSimpleWithK
+#print axioms Problem5.Work.Q050SharedObserver.notSimplyTyped
+#print axioms Problem5.Work.Q050ClosedObserver.forcesSource
+#print axioms Problem5.Work.Q050ClosedObserver.atLiteralK
+#print axioms Problem5.Work.Q050ClosedObserver.notSimplyTyped
+#print axioms Problem5.Work.Q050ClosedObserver.positiveHead
+#print axioms Problem5.Work.Q050ClosedObserver.positive
+#print axioms Problem5.Work.Q050ClosedObserver.targetHead
+#print axioms Problem5.Work.Q050ClosedObserver.target
+#print axioms Problem5.Work.Q050ClosedObserver.noForcedCycle

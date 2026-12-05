@@ -4,6 +4,8 @@ This repository investigates [TLCA Problem 5](research/problem.md). Can positive
 
 Start with the [current state](STATE.md), the [source guide and bibliography](sources/README.md), and the [hypothesis index](research/INDEX.md). Each [open research issue](https://github.com/mhenglein/positive-recursive-types/issues) gives an independent first task, its source material, write scope and evidence needed to finish it.
 
+The current obstruction uses K=λx.λz.x. Positive recursive types let K map a type back to itself. Lean proves that Fω cannot type any nonempty sequence of K applications that returns to its starting type. A positive program that forces this cycle in every target typing would solve the problem. A tested family forces the cycle in every source assignment. System F still types the whole program, even when closed functions forward all three observed values. [Cycle proof](research/claims/C056.md) · [Tested family](research/claims/C058.md) · [Open proof obligation](https://github.com/mhenglein/positive-recursive-types/issues/52)
+
 ## Check the workspace
 
 Install Python 3.11+ and Lean 4.33.1 with Lake. Use the two commands below from the repository root.

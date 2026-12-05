@@ -1,4 +1,5 @@
 import Problem5.Work.Q026Telescope
+import Problem5.Work.Q043ConsumerSets
 
 namespace Problem5.Work.Q047SpineVariable
 
@@ -6,7 +7,7 @@ open Problem5
 open Problem5.Omega
 open Problem5.Work.Q001Basis
 open Problem5.Work.Q006Confluence
-open Problem5.Work.Q024OrderedInstances
+open Q042SingleConsumer (spine spineSub)
 
 /-! # Q047: a declared finite-spine variable
 
@@ -14,10 +15,6 @@ open Problem5.Work.Q024OrderedInstances
 universal.  The theorem at the end is indexed by an arbitrary term context
 entry, so it does not assume a singleton context or a first de Bruijn index.
 -/
-
-def spine : Nat -> Ty
-  | 0 => .all .star (.var 0)
-  | n + 1 => .all .star (.arr (.var 0) (spine n))
 
 private theorem singleton (h : HasType d g m t) (subject : m = .var i)
     (entry : g[i]? = some a) :
@@ -33,16 +30,8 @@ private theorem singleton (h : HasType d g m t) (subject : m = .var i)
   | inst _ k ih => exact .inst (ih subject entry) k
   | conv _ eq k ih => exact .conv (ih subject entry) eq k
 
-private theorem proper (n : Nat) : HasKind d (spine n) .star := by
-  induction n generalizing d with
-  | zero => exact .all (.var rfl)
-  | succ n ih => exact .all (.arr (.var rfl) (ih (d := .star :: d)))
-
-private theorem spineSub (n : Nat) (s : Nat -> Ty) :
-    (spine n).subst s = spine n := by
-  induction n generalizing s with
-  | zero => rfl
-  | succ n ih => simp [spine, Ty.subst, liftSub, ih]
+private theorem proper (n : Nat) : HasKind d (spine n) .star :=
+  Q043ConsumerSets.kindOf (Q043ConsumerSets.pureSpine n)
 
 private theorem normal (n : Nat) : Q020Spine.BetaNormal (spine n) := by
   induction n with
