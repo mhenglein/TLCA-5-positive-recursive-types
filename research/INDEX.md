@@ -398,6 +398,10 @@ No records yet.
   - Owner: unassigned
   - Next: Combine these independent operand typings in a single declaration for the original client.
 
+- [C098: Every selected variable-headed supplier with closed head arguments works in strict System F](../research/claims/C098.md) (established)
+  - Owner: unassigned
+  - Next: Type an internal redex whose argument depends on a leading binder.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -740,4 +744,4 @@ No records yet.
 
 - [Q081: Can a selected supplier's head arguments contain internal redexes?](../research/questions/Q081.md) (open)
   - Owner: unassigned
-  - Next: Type a nonnormal independent operand, then handle operands that use a leading binder in an internal redex.
+  - Next: Synthesize dependent nonnormal arguments with the distinguished head at a fixed finite prefix type.

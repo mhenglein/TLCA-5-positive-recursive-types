@@ -9,7 +9,7 @@ open Q006Confluence (tySR tyIdentity)
 open Q073Reduction (AtMostTwo)
 open Q076Contraction (operand)
 open Q071Principal (Selected)
-open Q080DelayedHeads (Head headOriginal leading)
+open Q080DelayedHeads (Head headOriginal leading leadingNest)
 open Q080PrefixContexts (around)
 open Q016Identity (nest)
 open Q078UnaryPackage (callerScheme generalCaller)
@@ -87,11 +87,6 @@ private theorem headApps (us : List Term) :
       apply ih
       exact .app h
 
-private theorem leading_eq_nest (n : Nat) (b : Term) : leading n b = nest n b := by
-  induction n with
-  | zero => rfl
-  | succ n ih => exact congrArg Term.lam ih
-
 /- The `around` wrapper supplies all other leading formal parameters with
    fresh proper types.  The selected head is the one input at index `post`. -/
 theorem leadingUnaryValue (pre post : Nat) {us : List Term} {m : Nat}
@@ -120,7 +115,7 @@ theorem leadingUnaryValue (pre post : Nat) {us : List Term} {m : Nat}
     have body := applyIndependent us m length head args'
     change SystemF _ _ (apps (.var post) us) tail
     exact body)
-  simpa [leading_eq_nest,Nat.add_zero] using wrapped
+  simpa [leadingNest,Nat.add_zero] using wrapped
 
 /-! The same construction in the original redex API.  This is the uniform
     input theorem used by source-side arguments for arbitrary leading binders. -/

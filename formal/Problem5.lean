@@ -141,3 +141,6 @@ import Problem5.Work.Q080NormalClients
 import Problem5.Work.Q080NormalValue
 import Problem5.Work.Q078Kestrel
 import Problem5.Work.Q081InnerQuiet
+import Problem5.Work.Q081HeadScopes
+import Problem5.Work.Q081Independent
+import Problem5.Work.Q081IndependentClients

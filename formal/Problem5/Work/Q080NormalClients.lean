@@ -11,6 +11,7 @@ open Q072CanonicalCut (Laws)
 open Q076Contraction (slot operand)
 open Q039LinearExpansion (Context redex)
 open Q016Identity (nest)
+open Q080DelayedHeads (leadingNest)
 open Q080NormalTelescopeSyntax (HeadAt binderSite)
 
 /-- All outer parameters other than the returned one may be used freely as values. -/
@@ -37,22 +38,17 @@ theorem allowedBody (C : Context) (head : HeadAt j b) (scope : Q001Basis.InScope
   dsimp [index] at matchIndex
   omega
 
-private theorem nestAround (pre post : Nat) (b : Term) :
+theorem nestAround (pre post : Nat) (b : Term) :
     nest (pre+1+post) b = nest pre (.lam (nest post b)) := by
   induction pre with
   | zero => simp [nest,Nat.succ_add]
   | succ pre ih => simpa only [Nat.succ_add,nest] using congrArg Term.lam ih
 
 
-private theorem asDelayedHead (h : HeadAt j b) : Q080DelayedHeads.Head j b := by
+theorem asDelayedHead (h : HeadAt j b) : Q080DelayedHeads.Head j b := by
   induction h with
   | var => exact .var
   | app _ ih => exact .app ih
-
-private theorem leadingNest (k : Nat) (b : Term) : Q080DelayedHeads.leading k b = nest k b := by
-  induction k with
-  | zero => rfl
-  | succ n ih => exact congrArg Term.lam ih
 
 private theorem headIndex (h : HeadAt j b) : Q080HeadUse.headVar b = some j := by
   induction h with

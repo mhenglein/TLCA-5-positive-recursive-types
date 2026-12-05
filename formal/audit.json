@@ -9251,6 +9251,134 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedHeads.leadingNest",
+      "module": "Problem5.Work.Q080DelayedHeads",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q080NormalClients.nestAround",
+      "module": "Problem5.Work.Q080NormalClients",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080NormalClients.asDelayedHead",
+      "module": "Problem5.Work.Q080NormalClients",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q081HeadScopes.prefixScope",
+      "module": "Problem5.Work.Q081HeadScopes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q081HeadScopes.spineSites",
+      "module": "Problem5.Work.Q081HeadScopes",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081HeadScopes.headApps",
+      "module": "Problem5.Work.Q081HeadScopes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q081HeadScopes.scopeArgs",
+      "module": "Problem5.Work.Q081HeadScopes",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081HeadScopes.spineBudget",
+      "module": "Problem5.Work.Q081HeadScopes",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081HeadScopes.selectedIndex",
+      "module": "Problem5.Work.Q081HeadScopes",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081Independent.applyIndependent",
+      "module": "Problem5.Work.Q081Independent",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081Independent.unaryValue",
+      "module": "Problem5.Work.Q081Independent",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081Independent.leadingUnaryValue",
+      "module": "Problem5.Work.Q081Independent",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081Independent.leadingUnaryOriginal",
+      "module": "Problem5.Work.Q081Independent",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081Independent.unaryOriginal",
+      "module": "Problem5.Work.Q081Independent",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081Independent.nonnormalArgumentValue",
+      "module": "Problem5.Work.Q081Independent",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081Independent.nonnormalSupplierValue",
+      "module": "Problem5.Work.Q081Independent",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081IndependentClients.closedArgumentsOriginal",
+      "module": "Problem5.Work.Q081IndependentClients",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

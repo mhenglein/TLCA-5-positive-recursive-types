@@ -16,6 +16,11 @@ def leading : Nat → Term → Term
   | 0, b => b
   | k+1, b => .lam (leading k b)
 
+theorem leadingNest (n : Nat) (b : Term) : leading n b = Q016Identity.nest n b := by
+  induction n with
+  | zero => rfl
+  | succ n ih => exact congrArg Term.lam ih
+
 theorem leading_eq_closeTerm (k : Nat) (b : Term) : leading k b = Q001Basis.closeTerm k b := by
   induction k generalizing b with
   | zero => rfl

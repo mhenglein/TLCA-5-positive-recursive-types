@@ -3714,7 +3714,7 @@
       "status": "open",
       "path": "research/questions/Q081.md",
       "owner": "",
-      "next_step": "Type a nonnormal independent operand, then handle operands that use a leading binder in an internal redex.",
+      "next_step": "Synthesize dependent nonnormal arguments with the distinguished head at a fixed finite prefix type.",
       "depends_on": [
         "C090",
         "C095",
@@ -3723,7 +3723,11 @@
       "evidence": [
         "formal/Problem5/Work/Q068Quiet.lean",
         "formal/Problem5/Work/Q080NormalClients.lean",
-        "formal/Problem5/Work/Q081InnerQuiet.lean"
+        "formal/Problem5/Work/Q081InnerQuiet.lean",
+        "formal/Problem5/Work/Q081IndependentClients.lean",
+        "formal/Problem5/Work/Q081Independent.lean",
+        "formal/Problem5/Work/Q081HeadScopes.lean",
+        "research/work/Q081/independent/attempt.md"
       ],
       "reviews": []
     },
@@ -3741,6 +3745,27 @@
       "evidence": [
         "formal/Problem5/Work/Q081InnerQuiet.lean",
         "formal/Problem5/Work/Q068Quiet.lean"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C098",
+      "title": "Every selected variable-headed supplier with closed head arguments works in strict System F",
+      "status": "established",
+      "path": "research/claims/C098.md",
+      "owner": "",
+      "next_step": "Type an internal redex whose argument depends on a leading binder.",
+      "depends_on": [
+        "C096",
+        "C097"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q081IndependentClients.lean",
+        "formal/Problem5/Work/Q081Independent.lean",
+        "formal/Problem5/Work/Q081HeadScopes.lean",
+        "research/work/Q081/independent/attempt.md"
       ],
       "reviews": [
         "reviews/eighth-parallel-pass.md"
