@@ -26,12 +26,9 @@ packageTy p → spine q
 ```
 
 `exceptionalLambdaAtTail` gives the stronger type
-`packageTy p → prefixTy n t` under the same demand bound.
-
-for some finite q.  It extends the context with the package declaration and
+`packageTy p → prefixTy n t` under the same demand bound, with q finite in the first statement.  It extends the context with the package declaration and
 uses the selected-body derivation.  `Control.closedExceptional` wraps a
-literal body with two repeated uses of the selected binder.  Its body has one
-`Counted` conflict, and the closed term has a checked System F typing.
+literal body with two repeated uses of the selected binder.  The inner lambda has one raw `Counted` conflict in its supplied coloring. This particular control contains direct self-application and supplies no positive graph witness. The separate [graph control](uniform-input.md) is source-positive and checks the quotient.
 
 ## Formal evidence
 
