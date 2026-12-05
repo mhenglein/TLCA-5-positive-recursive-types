@@ -127,3 +127,14 @@ import Problem5.Work.Q078IdentityTyping
 import Problem5.Work.Q078IdentityOriginal
 import Problem5.Work.Q078UnarySuppliers
 import Problem5.Work.Q078UnaryPackage
+import Problem5.Work.Q078PackageInterface
+import Problem5.Work.Q080NormalTelescope
+import Problem5.Work.Q080NormalTelescopeSyntax
+import Problem5.Work.Q080NormalTelescopeControl
+import Problem5.Work.Q080DelayedTyping
+import Problem5.Work.Q080DelayedOriginal
+import Problem5.Work.Q080DelayedHeads
+import Problem5.Work.Q080DelayedControl
+import Problem5.Work.Q080HeadUse
+import Problem5.Work.Q080PrefixContexts
+import Problem5.Work.Q080NormalClients

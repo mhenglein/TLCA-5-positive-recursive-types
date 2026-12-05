@@ -10,11 +10,13 @@ open Q066NormalProjection (headArity maxSpine)
 open Q006Confluence (tySR tyRS tyIdentity)
 
 /-- R is bound before the arrow. Both prefixes end at this same R. -/
-def scheme (D m : Nat) : Ty :=
-  .all .star (.arr (prefixTy D (.var 0)) (prefixTy (D-m) (.var 0)))
+def callerScheme (D H : Nat) : Ty :=
+  .all .star (.arr (prefixTy D (.var 0)) (prefixTy H (.var 0)))
 
-private theorem stable (D m : Nat) : (scheme D m).rename Nat.succ = scheme D m := by
-  simp [scheme,Ty.rename,prefixRen,upRen]
+abbrev scheme (D m : Nat) : Ty := callerScheme D (D-m)
+
+private theorem stable (D H : Nat) : (callerScheme D H).rename Nat.succ = callerScheme D H := by
+  simp [callerScheme,Ty.rename,prefixRen,upRen]
 
 private theorem prefixSub (n : Nat) (b : Ty) (s : Nat → Ty) :
     (prefixTy n b).subst s = prefixTy n (b.subst s) := by
@@ -22,15 +24,15 @@ private theorem prefixSub (n : Nat) (b : Ty) (s : Nat → Ty) :
   | zero => rfl
   | succ _ ih => simp only [prefixTy,Ty.subst,liftSub,tySR,← ih b s,tyRS]
 
-private theorem prefixAdd (n p : Nat) (t : Ty) : prefixTy n (prefixTy p t) = prefixTy (n+p) t := by
+theorem prefixAdd (n p : Nat) (t : Ty) : prefixTy n (prefixTy p t) = prefixTy (n+p) t := by
   induction n with
   | zero => simp [prefixTy]
   | succ n ih => simp [prefixTy,Nat.succ_add,ih]
 
 /-- One application has an explicit residual package rank, even when the actual
     operand has fewer slots than the declaration's input prefix. -/
-theorem callAt (hf : SystemF d g f (scheme D m)) (hu : SystemF d g u (packageTy n)) :
-    SystemF d g (.app f u) (packageTy ((D-m)+(n-D))) := by
+theorem callerApply (hf : SystemF d g f (callerScheme D H)) (hu : SystemF d g u (packageTy n)) :
+    SystemF d g (.app f u) (packageTy (H+(n-D))) := by
   apply SystemF.gen
   have fn := Q062SpineReplay.liftGen hf
   rw [stable] at fn
@@ -44,9 +46,14 @@ theorem callAt (hf : SystemF d g f (scheme D m)) (hu : SystemF d g u (packageTy 
   rw [prefixAdd,equal] at operand
   exact op.app operand
 
-theorem packageCaller (D m : Nat) : PackageCaller (scheme D m) :=
-  ⟨stable D m,.all (.arr (properPrefix D (.var rfl)) (properPrefix (D-m) (.var rfl))),
-    fun hf hu => ⟨_,callAt hf hu⟩⟩
+theorem generalCaller (D H : Nat) : PackageCaller (callerScheme D H) :=
+  ⟨stable D H,.all (.arr (properPrefix D (.var rfl)) (properPrefix H (.var rfl))),
+    fun hf hu => ⟨_,callerApply hf hu⟩⟩
+
+theorem callAt (hf : SystemF d g f (scheme D m)) (hu : SystemF d g u (packageTy n)) :
+    SystemF d g (.app f u) (packageTy ((D-m)+(n-D))) := callerApply hf hu
+
+theorem packageCaller (D m : Nat) : PackageCaller (scheme D m) := generalCaller D (D-m)
 
 private def Available (g : List Ty) (k : Nat) (input : Ty) : Prop :=
   ∀ i, i < k → g[i]? = some input ∨ g[i]? = some (packageTy 0)

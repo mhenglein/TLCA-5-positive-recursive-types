@@ -386,6 +386,10 @@ No records yet.
   - Owner: unassigned
   - Next: Handle partially applied closed normal suppliers with several leading lambdas.
 
+- [C095: Only the returned head parameter can be selected in a closed normal supplier in a positive two-head term](../research/claims/C095.md) (established)
+  - Owner: unassigned
+  - Next: Use arbitrary types for the other leading parameters and track partial applications in the client.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)

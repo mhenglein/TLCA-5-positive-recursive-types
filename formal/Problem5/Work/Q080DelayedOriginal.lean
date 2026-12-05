@@ -12,7 +12,7 @@ open Q039LinearExpansion (Context contract redex)
 open Q043ConsumerSets (SystemF Proper)
 
 open Q076Contraction (slot operand holeOcc atHole lawsAt remainingClass)
-open Q078IdentityTyping (PackageCaller)
+open Q078PackageInterface (PackageCaller)
 open Q080DelayedTyping
 open Q048OpenTails (prefixTy)
 

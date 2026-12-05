@@ -1,9 +1,9 @@
-import Problem5.Work.Q078IdentityTyping
+import Problem5.Work.Q078PackageInterface
 
 namespace Problem5.Work.Q080DelayedTyping
 
 open Omega Q043ConsumerSets Q048OpenTails Q062OneConflict Q071ProducerEdges
-open Q078IdentityTyping (PackageCaller FirstInput)
+open Q078PackageInterface (PackageCaller FirstInput)
 open Q013 (renameTerm)
 open Q062SpineReplay (apps liftGen spineReplay)
 

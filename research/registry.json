@@ -3642,9 +3642,33 @@
       "evidence": [
         "formal/Problem5/Work/Q078UnarySuppliers.lean",
         "formal/Problem5/Work/Q078UnaryPackage.lean",
-        "research/work/Q078/unary-package/attempt.md"
+        "research/work/Q078/unary-package/attempt.md",
+        "formal/Problem5/Work/Q080NormalTelescope.lean",
+        "formal/Problem5/Work/Q080NormalTelescopeSyntax.lean",
+        "research/work/Q080/normal-telescope/attempt.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "C095",
+      "title": "Only the returned head parameter can be selected in a closed normal supplier in a positive two-head term",
+      "status": "established",
+      "path": "research/claims/C095.md",
+      "owner": "",
+      "next_step": "Use arbitrary types for the other leading parameters and track partial applications in the client.",
+      "depends_on": [
+        "C087",
+        "C088",
+        "C094"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q080NormalTelescope.lean",
+        "formal/Problem5/Work/Q080NormalTelescopeSyntax.lean",
+        "research/work/Q080/normal-telescope/attempt.md"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
     }
   ]
 }

@@ -8807,6 +8807,323 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q078UnaryPackage.prefixAdd",
+      "module": "Problem5.Work.Q078UnaryPackage",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078UnaryPackage.callerApply",
+      "module": "Problem5.Work.Q078UnaryPackage",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078UnaryPackage.generalCaller",
+      "module": "Problem5.Work.Q078UnaryPackage",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080NormalTelescope.outputOfArrow",
+      "module": "Problem5.Work.Q080NormalTelescope",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q080NormalTelescope.rightAdd",
+      "module": "Problem5.Work.Q080NormalTelescope",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q080NormalTelescope.returnFromLater",
+      "module": "Problem5.Work.Q080NormalTelescope",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080NormalTelescope.excludesPeriodicInput",
+      "module": "Problem5.Work.Q080NormalTelescope",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080NormalTelescope.distinctAtHead",
+      "module": "Problem5.Work.Q080NormalTelescope",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080NormalTelescope.lookupBinder",
+      "module": "Problem5.Work.Q080NormalTelescopeSyntax",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080NormalTelescope.bodyLaws",
+      "module": "Problem5.Work.Q080NormalTelescopeSyntax",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080NormalTelescope.findHead",
+      "module": "Problem5.Work.Q080NormalTelescopeSyntax",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q080NormalTelescope.binderSelectedIff",
+      "module": "Problem5.Work.Q080NormalTelescopeSyntax",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080NormalTelescope.normalSelection",
+      "module": "Problem5.Work.Q080NormalTelescopeSyntax",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080NormalTelescope.maximalPrefix",
+      "module": "Problem5.Work.Q080NormalTelescopeSyntax",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q080NormalTelescope.closedNormalSelection",
+      "module": "Problem5.Work.Q080NormalTelescopeSyntax",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080NormalTelescope.nestedCallNeedsThree",
+      "module": "Problem5.Work.Q080NormalTelescopeSyntax",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080NormalTelescope.iteratorBinders",
+      "module": "Problem5.Work.Q080NormalTelescopeControl",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedTyping.Route.high",
+      "module": "Problem5.Work.Q080DelayedTyping",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedTyping.typing",
+      "module": "Problem5.Work.Q080DelayedTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedOriginal.delayedOriginal",
+      "module": "Problem5.Work.Q080DelayedOriginal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedOriginal.supplierLaws",
+      "module": "Problem5.Work.Q080DelayedOriginal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedHeads.leading_eq_closeTerm",
+      "module": "Problem5.Work.Q080DelayedHeads",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedHeads.headRoute",
+      "module": "Problem5.Work.Q080DelayedHeads",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedHeads.headOriginal",
+      "module": "Problem5.Work.Q080DelayedHeads",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedHeads.ignoredPrefix",
+      "module": "Problem5.Work.Q080DelayedHeads",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedHeads.projectionOriginal",
+      "module": "Problem5.Work.Q080DelayedHeads",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedHeads.forwardScheme",
+      "module": "Problem5.Work.Q080DelayedHeads",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedHeads.forwardOriginal",
+      "module": "Problem5.Work.Q080DelayedHeads",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedControl.positive",
+      "module": "Problem5.Work.Q080DelayedControl",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedControl.atMostTwo",
+      "module": "Problem5.Work.Q080DelayedControl",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedControl.selected",
+      "module": "Problem5.Work.Q080DelayedControl",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedControl.strict",
+      "module": "Problem5.Work.Q080DelayedControl",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080HeadUse.callsOfLaws",
+      "module": "Problem5.Work.Q080HeadUse",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080PrefixContexts.close",
+      "module": "Problem5.Work.Q080PrefixContexts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080PrefixContexts.liftProper",
+      "module": "Problem5.Work.Q080PrefixContexts",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080PrefixContexts.existing",
+      "module": "Problem5.Work.Q080PrefixContexts",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080PrefixContexts.introduced",
+      "module": "Problem5.Work.Q080PrefixContexts",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080PrefixContexts.liftPrefix",
+      "module": "Problem5.Work.Q080PrefixContexts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080PrefixContexts.liftClosed",
+      "module": "Problem5.Work.Q080PrefixContexts",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q080PrefixContexts.around",
+      "module": "Problem5.Work.Q080PrefixContexts",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080NormalClients.allowedBody",
+      "module": "Problem5.Work.Q080NormalClients",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

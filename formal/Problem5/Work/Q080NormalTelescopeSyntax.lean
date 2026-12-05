@@ -25,11 +25,11 @@ private def lambdaSite (b : Term) : (k i : Nat) → Site (nest k b)
   | _+1, 0 => .result
   | k+1, i+1 => .body (lambdaSite b k i)
 
-private def inside {b : Term} : (k : Nat) → Site b → Site (nest k b)
+def inside {b : Term} : (k : Nat) → Site b → Site (nest k b)
   | 0, s => s
   | k+1, s => .body (inside k s)
 
-private def stack {b : Term} : (k : Nat) → (Site (nest k b) → V) → List V → List V
+def stack {b : Term} : (k : Nat) → (Site (nest k b) → V) → List V → List V
   | 0, _, g => g
   | k+1, l, g => stack k (fun s => l (.body s)) (l .binder :: g)
 
@@ -41,7 +41,7 @@ private theorem stackOutside (l : Site (nest k b) → V) (g : List V) (n : Nat) 
     rw [show k+1+n = k+(n+1) by omega]
     exact ih _ _ (n+1)
 
-private theorem lookupBinder (l : Site (nest k b) → V) (g : List V) (hi : i < k) :
+theorem lookupBinder (l : Site (nest k b) → V) (g : List V) (hi : i < k) :
     (stack k l g)[k-1-i]? = some (l (binderSite b k i)) := by
   induction k generalizing g i with
   | zero => omega
@@ -58,6 +58,12 @@ private theorem liftRight (eq : v = arrow a b) (n : Nat) :
     right n b = right (n+1) v := by
   have step : right 1 v = b := eq ▸ outputOfArrow _ _
   rw [← step,rightAdd,Nat.add_comm 1 n]
+
+theorem bodyLaws {l : Site (nest k b) → V} (h : Laws e p u g (nest k b) l) :
+    Laws e p u (stack k l g) b (fun s => l (inside k s)) := by
+  induction k generalizing g with
+  | zero => exact h
+  | succ k ih => exact ih h.2.2
 
 private theorem bodyFacts {l : Site (nest k b) → V} (h : Laws e p u g (nest k b) l)
     (real : Realized e vals) (sel : Need e p u (l .result)) :
@@ -186,7 +192,7 @@ theorem normalSelection (C : Context) (norm : Q029NormalSpine.Normal b) (sc : Q0
   exact ⟨j,lt,head,fun _ hi => binderSelectedIff C head lt pos two yes hi⟩
 
 
-private theorem maximalPrefix (W : Term) (norm : Q029NormalSpine.Normal W) (scope : Q001Basis.InScope n W) :
+theorem maximalPrefix (W : Term) (norm : Q029NormalSpine.Normal W) (scope : Q001Basis.InScope n W) :
     ∃ k b, W = nest k b ∧ Q029NormalSpine.Normal b ∧ Q001Basis.InScope (k+n) b ∧ ∀ z, b ≠ .lam z := by
   induction W generalizing n with
   | var j => exact ⟨0,_,rfl,norm,by simpa using scope,by intro _ eq; cases eq⟩
