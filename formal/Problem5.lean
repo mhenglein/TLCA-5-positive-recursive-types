@@ -148,3 +148,5 @@ import Problem5.Work.Q082HeadRedex
 import Problem5.Work.Q068NormalPair
 import Problem5.Work.Q081FiniteArguments
 import Problem5.Work.Q081HeadNormal
+import Problem5.Work.Q081HeadNormalControl
+import Problem5.Work.Q081DependentControl

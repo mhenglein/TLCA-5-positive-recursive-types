@@ -9501,6 +9501,71 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q081HeadNormalControl.positive",
+      "module": "Problem5.Work.Q081HeadNormalControl",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081HeadNormalControl.dependent",
+      "module": "Problem5.Work.Q081HeadNormalControl",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q081HeadNormalControl.containsRedex",
+      "module": "Problem5.Work.Q081HeadNormalControl",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q081HeadNormalControl.atMostTwo",
+      "module": "Problem5.Work.Q081HeadNormalControl",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081HeadNormalControl.selected",
+      "module": "Problem5.Work.Q081HeadNormalControl",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081HeadNormalControl.link",
+      "module": "Problem5.Work.Q081HeadNormalControl",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081HeadNormalControl.strict",
+      "module": "Problem5.Work.Q081HeadNormalControl",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081DependentControl.sourceTyping",
+      "module": "Problem5.Work.Q081DependentControl",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081DependentControl.strictTyping",
+      "module": "Problem5.Work.Q081DependentControl",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }

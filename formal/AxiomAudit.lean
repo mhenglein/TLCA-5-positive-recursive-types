@@ -1239,3 +1239,12 @@ import Problem5
 #print axioms Problem5.Work.Q081FiniteArguments.prefixAccepts
 #print axioms Problem5.Work.Q081FiniteArguments.synthesize
 #print axioms Problem5.Work.Q081HeadNormal.headNormalOriginal
+#print axioms Problem5.Work.Q081HeadNormalControl.positive
+#print axioms Problem5.Work.Q081HeadNormalControl.dependent
+#print axioms Problem5.Work.Q081HeadNormalControl.containsRedex
+#print axioms Problem5.Work.Q081HeadNormalControl.atMostTwo
+#print axioms Problem5.Work.Q081HeadNormalControl.selected
+#print axioms Problem5.Work.Q081HeadNormalControl.link
+#print axioms Problem5.Work.Q081HeadNormalControl.strict
+#print axioms Problem5.Work.Q081DependentControl.sourceTyping
+#print axioms Problem5.Work.Q081DependentControl.strictTyping

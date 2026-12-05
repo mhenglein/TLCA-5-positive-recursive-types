@@ -3731,7 +3731,13 @@
         "formal/Problem5/Work/Q081HeadScopes.lean",
         "research/work/Q081/independent/attempt.md",
         "formal/Problem5/Work/Q081HeadNormal.lean",
-        "formal/Problem5/Work/Q081FiniteArguments.lean"
+        "formal/Problem5/Work/Q081FiniteArguments.lean",
+        "formal/Problem5/Work/Q081HeadNormalControl.lean",
+        "formal/Problem5/Work/Q081DependentControl.lean",
+        "research/work/Q081/dependent-control/attempt.md",
+        "research/work/Q081/dependent-control/graph_check.py",
+        "research/work/Q081/quiet-body/attempt.md",
+        "research/work/Q081/quiet-body/replay.py"
       ],
       "reviews": [
         "reviews/eighth-parallel-pass.md"
@@ -3849,7 +3855,13 @@
       "evidence": [
         "formal/Problem5/Work/Q081HeadNormal.lean",
         "formal/Problem5/Work/Q081FiniteArguments.lean",
-        "formal/Problem5/Work/Q081HeadScopes.lean"
+        "formal/Problem5/Work/Q081HeadScopes.lean",
+        "formal/Problem5/Work/Q081HeadNormalControl.lean",
+        "formal/Problem5/Work/Q081DependentControl.lean",
+        "research/work/Q081/dependent-control/attempt.md",
+        "research/work/Q081/dependent-control/graph_check.py",
+        "research/work/Q081/quiet-body/attempt.md",
+        "research/work/Q081/quiet-body/replay.py"
       ],
       "reviews": [
         "reviews/eighth-parallel-pass.md"

@@ -54,3 +54,5 @@ jobs:
           python3 -E -B research/work/Q068/residual/check.py --lean
           python3 -E -B research/work/Q068/refined-cycles.py
           python3 -E -B research/work/Q075/controls.py --through 12 --lean
+          python3 -E -B research/work/Q081/dependent-control/graph_check.py
+          python3 -E -B research/work/Q082/head-redex/controls.py
