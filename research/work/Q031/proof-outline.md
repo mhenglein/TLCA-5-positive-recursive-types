@@ -1,0 +1,5 @@
+# One fixed observer and one root redex
+
+Master thread, Q031, #33, base `c65cf83`. Exploratory outline.
+
+Let H be a closed β-normal ordinary head from Q029 with the entire positive spine H I … I untypable in Fω. Put V=λz.z H I … I, with z fresh. Because H and all I are closed their original indices work underneath z. The term V is β-normal and z occurs once. It has an ordinary simple type by assigning z a function that accepts H and each ordinary identity independently. For the positive judgment assign z the plain endomorphism τ→τ, where H:τ in its source derivation. V I then takes two steps to the original spine. With L=λk.k I, L V takes one further step to V I. Relate these steps at the literal terms by capture-avoiding substitution. Q015 makes either putative typing contradict the failed source spine. The reverse implication just uses the established positive typing and target failure of the proposed witness. For a sharp common-domain test, mark the single occurrence z H with z:P and prove replay of any original target typing. Check whether the result can be phrased as one exact judgment. Test zero supplied identities and an ordinarily typable head.

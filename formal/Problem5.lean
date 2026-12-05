@@ -34,3 +34,8 @@ import Problem5.Work.IdentitySpectrum
 import Problem5.Work.Q028PrefixObstruction
 import Problem5.Work.Q027NormalTest
 import Problem5.Work.Q006Published
+import Problem5.Work.Q018JointObserver
+import Problem5.Work.Q022Callbacks
+import Problem5.Work.Q030SpineAssignments
+import Problem5.Work.Q029NormalSpine
+import Problem5.Work.Q031FixedObserver

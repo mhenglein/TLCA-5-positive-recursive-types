@@ -2617,6 +2617,427 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.unshare",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.splitAtSameArrow",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.jointSource",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.mixedReduction",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.jointDiagonal",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.mixedSpine",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.countDiameter",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.jointTarget",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.everyCountHasItsDomain",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.atMostOneCount",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.rigidCriterion",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.jointIdentity",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.chooseAt",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.twoSeparateSelectors",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.noJointSelectors",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.bothChoicesTarget",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.chooseSource",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.bothChoicesSource",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q022Callbacks.rigidNormalSize",
+      "module": "Problem5.Work.Q022Callbacks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q022Callbacks.noAnswerContraction",
+      "module": "Problem5.Work.Q022Callbacks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q022Callbacks.excludesApplication",
+      "module": "Problem5.Work.Q022Callbacks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q022Callbacks.captureTyping",
+      "module": "Problem5.Work.Q022Callbacks",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q022Callbacks.callbackTyping",
+      "module": "Problem5.Work.Q022Callbacks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q022Callbacks.operatorAtP",
+      "module": "Problem5.Work.Q022Callbacks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q022Callbacks.everyApplication",
+      "module": "Problem5.Work.Q022Callbacks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q022Callbacks.Source.captureSource",
+      "module": "Problem5.Work.Q022Callbacks",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q022Callbacks.Source.callbackSource",
+      "module": "Problem5.Work.Q022Callbacks",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q022Callbacks.Source.everyPositiveApplication",
+      "module": "Problem5.Work.Q022Callbacks",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q030SpineAssignments.applyInputs",
+      "module": "Problem5.Work.Q030SpineAssignments",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q030SpineAssignments.simultaneousInputs",
+      "module": "Problem5.Work.Q030SpineAssignments",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q030SpineAssignments.identityAssignments",
+      "module": "Problem5.Work.Q030SpineAssignments",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.normalVar",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.normalLam",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.normalApp",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q029NormalSpine.protect",
+      "module": "Problem5.Work.Q029NormalSpine",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q029NormalSpine.normalNoBeta",
+      "module": "Problem5.Work.Q029NormalSpine",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q029NormalSpine.protectedHeadNormal",
+      "module": "Problem5.Work.Q029NormalSpine",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q029NormalSpine.normalLibraryBoundary",
+      "module": "Problem5.Work.Q029NormalSpine",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q029NormalSpine.normalIdentityBoundary",
+      "module": "Problem5.Work.Q029NormalSpine",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.clientReductions",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.observerStep",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.clientNormal",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.observerNormal",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.uniqueObserverStep",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.usedOnce",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.clientOrdinary",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.observerOrdinary",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.positiveClient",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.principalMarker",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.simplyTypedOfOrdinary",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.singleIdentity",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.fixedObserver",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.completeMarkerCriterion",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.normalBodyAssignments",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q019FixedType.closedTarget",
+      "module": "Problem5.Work.Q019FixedType",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

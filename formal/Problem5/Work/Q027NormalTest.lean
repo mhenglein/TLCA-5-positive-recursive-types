@@ -159,10 +159,10 @@ theorem twoIff (sc : InScope 0 m) : HasType [] [] (two m) (.arr P (.arr P P)) �
 /-- Term normality uses the same full beta relation as the subject-reduction theorem. -/
 def Normal (m : Term) : Prop := ∀ v, ¬ Q013.Beta m v
 
-private theorem normalVar : Normal (.var i) := by intro _ step; cases step
-private theorem normalLam (h : Normal b) : Normal (.lam b) := by
+theorem normalVar : Normal (.var i) := by intro _ step; cases step
+theorem normalLam (h : Normal b) : Normal (.lam b) := by
   intro _ step; cases step with | lam red => exact h _ red
-private theorem normalApp (hf : Normal f) (neutral : ∀ b, f ≠ .lam b) (hu : Normal u) :
+theorem normalApp (hf : Normal f) (neutral : ∀ b, f ≠ .lam b) (hu : Normal u) :
     Normal (.app f u) := by
   intro _ step
   cases step with

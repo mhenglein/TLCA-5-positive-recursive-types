@@ -69,7 +69,8 @@ private theorem quantifyEmpty (h : Omega.HasType d [] m a) : ∃ b, Omega.HasTyp
   | nil => exact ⟨_,h⟩
   | cons k d ih => exact ih (.gen h)
 
-private theorem closedTarget (hs : InScope 0 m) (h : Omega.Typable m) :
+/-- Close both contexts for an already closed target subject. -/
+theorem closedTarget (hs : InScope 0 m) (h : Omega.Typable m) :
     ∃ a, Omega.HasType [] [] m a := by
   obtain ⟨_,_,_,_,p⟩ := h
   exact quantifyEmpty (restrictTerm (g' := []) p hs (by omega))
