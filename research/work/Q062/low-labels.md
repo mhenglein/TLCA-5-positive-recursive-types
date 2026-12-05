@@ -1,0 +1,5 @@
+# What the source graph gives the pending-call proof
+
+Let r be the only selected producer with selected input a. Mark every output-edge descendant of a as low. All edges count here, including nodes without any lambda producer. A path from a back to r using only outputs would complete a closed walk containing exactly one input edge. The signed assignment of the positive source rules excludes it. Thus r is high and a is low.
+
+In every annotated application, a low function class has a low result. In every annotated selected lambda, its body is selected. If its domain is also selected, that lambda's class must be the unique r and its binder the low input a. The theorem `positivePartition` derives all these properties about the literal syntax from its positive derivation and a supported incidence graph. It applies even if the same graph class labels many distinct lambdas. `Layered` retains the assumptions needed by an induction on the syntax. This source theorem does not itself type any pending application spine. [Kernel bridge](../../../formal/Problem5/Work/Q062LowLabels.lean) · [Issue #67](https://github.com/mhenglein/positive-recursive-types/issues/67)
