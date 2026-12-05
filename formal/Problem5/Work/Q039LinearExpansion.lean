@@ -1,4 +1,4 @@
-import Problem5.Work.Q037UniversalObserver
+import Problem5.Work.Q031FixedObserver
 import Problem5.Work.IdentitySpectrum
 
 namespace Problem5.Work.Q039LinearExpansion
@@ -501,6 +501,102 @@ theorem erasingTypableIff (zero : occurrences 0 b = 0) :
       intro v mem
       obtain ⟨_,rfl⟩ := List.mem_replicate.mp mem
       exact Q025UniversalDomains.bottomKind,erasingExpansion zero arg body⟩
+
+/-- A raw one-hole context. Filling it keeps the site's local de Bruijn indices. -/
+inductive Context where
+  | hole
+  | lam (c : Context)
+  | left (c : Context) (arg : Term)
+  | right (fn : Term) (c : Context)
+
+def Context.fill : Context → Term → Term
+  | .hole, m => m
+  | .lam c, m => .lam (c.fill m)
+  | .left c arg, m => .app (c.fill m) arg
+  | .right fn c, m => .app fn (c.fill m)
+
+private theorem Context.liftStep (c : Context) (h : Step m n) : Step (c.fill m) (c.fill n) := by
+  induction c with
+  | hole => exact h
+  | lam _ ih => exact .lam ih
+  | left _ _ ih => exact .left ih
+  | right _ _ ih => exact .right ih
+
+private theorem Context.sizeBound (c : Context) (m : Term) : nodes m ≤ nodes (c.fill m) := by
+  induction c <;> simp_all [Context.fill,nodes] <;> omega
+
+private inductive Child : Term → Term → Prop
+  | lam : Child b (.lam b)
+  | left : Child f (.app f u)
+  | right : Child u (.app f u)
+
+private theorem sourceChild (pos : Positive.Typable m) (step : Child u m) : Positive.Typable u := by
+  obtain ⟨g,a,ok,h⟩ := pos
+  induction h generalizing u with
+  | var => cases step
+  | lam valid hb _ =>
+    cases step
+    exact ⟨_,_,by simpa only [List.forall_mem_cons] using And.intro valid ok,hb⟩
+  | app hf hu _ _ =>
+    cases step with
+    | left => exact ⟨_,_,ok,hf⟩
+    | right => exact ⟨_,_,ok,hu⟩
+  | fold _ _ ih | unfold _ ih => exact ih step ok
+
+private theorem Context.sourceInside (c : Context) (pos : Positive.Typable (c.fill m)) :
+    Positive.Typable m := by
+  induction c with
+  | hole => exact pos
+  | lam _ ih => exact ih (sourceChild pos .lam)
+  | left _ _ ih => exact ih (sourceChild pos .left)
+  | right _ _ ih => exact ih (sourceChild pos .right)
+
+def Minimal (m : Term) := Separates m ∧ ∀ w, Separates w → nodes m ≤ nodes w
+
+/-- Least size exists if there is any separator, with no reduction-normalization premise. -/
+theorem existsMinimal (sep : Separates m) : ∃ w, Minimal w := by
+  classical
+  have descend (k : Nat) : ∀ z, nodes z = k → Separates z → ∃ w, Minimal w := by
+    induction k using Nat.strongRecOn with
+    | ind k ih =>
+      intro z size hz
+      by_cases small : ∃ s, Separates s ∧ nodes s < k
+      · obtain ⟨s,hs,lt⟩ := small
+        exact ih (nodes s) lt s rfl hs
+      · exact ⟨z,hz,fun s hs => Nat.le_of_not_gt (fun lt => small ⟨s,hs,size ▸ lt⟩)⟩
+  exact descend _ m rfl sep
+
+private theorem typesSmaller (least : Minimal m) (pos : Positive.Typable u) (lt : nodes u < nodes m) :
+    Omega.Typable u := Classical.byContradiction fun neg =>
+  (Nat.not_le_of_lt lt) (least.2 u ⟨pos,neg⟩)
+
+/-- Every actual redex of a globally smallest separator duplicates, or it is a
+    proper erasing site whose local argument is open. -/
+theorem minimalRedex (c : Context) (least : Minimal (c.fill (redex b u))) :
+    2 ≤ occurrences 0 b ∨ (occurrences 0 b = 0 ∧ ¬ Q001Basis.InScope 0 u ∧ c ≠ .hole) := by
+  classical
+  by_cases dup : 2 ≤ occurrences 0 b
+  · exact Or.inl dup
+  have no := minimalHasNoStep least.1 least.2
+  have zero : occurrences 0 b = 0 := by
+    apply Classical.byContradiction
+    intro one
+    exact no _ (c.liftStep (Step.linear (by omega)))
+  have pu : Positive.Typable u := sourceChild (c.sourceInside least.1.1) .right
+  have hu := typesSmaller least pu (by
+    have bound := c.sizeBound (redex b u)
+    change nodes u < nodes (c.fill (redex b u))
+    exact Nat.lt_of_lt_of_le (by change nodes u < nodes b + 1 + nodes u + 1; omega) bound)
+  refine Or.inr ⟨zero,fun sc => no _ (c.liftStep (Step.erase zero (fun _ _ => closedArgument sc hu))),?_⟩
+  rintro rfl
+  change Minimal (redex b u) at least
+  obtain ⟨g,a,ok,ht⟩ := least.1.1
+  have positive : Positive.Typable (contract b u) := ⟨g,a,ok,Source.reduction ht Beta.root⟩
+  have sz := nodesSub b (betaSub u) 0 (by intro j h; cases j <;> simp_all [betaSub,nodes])
+  change nodes (contract b u) + occurrences 0 b = _ at sz
+  simp only [zero,Nat.zero_mul,Nat.add_zero] at sz
+  have body := typesSmaller least positive (by simp only [nodes,sz]; omega)
+  exact least.1.2 ((erasingTypableIff zero).mpr ⟨body,hu⟩)
 
 namespace Control
 
