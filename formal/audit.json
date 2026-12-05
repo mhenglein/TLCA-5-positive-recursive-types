@@ -7283,6 +7283,325 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.principalEqEquivalence",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.edgeRelFunctional",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.principalEdgeSpec",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.edgeRelOfPrincipalEdge",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.classRepresentativeExists",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.representativeSpec",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.rawArrowOf",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.principalEqSound",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.principalValue",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.principalFits",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.principalSupported",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.liftArrowAt",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.lamEdge",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.appEdge",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.rawScopeOfSiteScope",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.rawBoundedOfEquations",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.rawBoundedOfPositive",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.rawScopeBounded",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.rawScopeVarLookup",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.rawLawsAt",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.rawLawsLiteralLink",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.siteScopeOfScope",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.literalWellScoped",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.literalBinderLinks",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.varResolvedOfBinderLinks",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.buildSyntaxWitness",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.syntaxIncidence",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.principalIncidence",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.literalVarResolvedOfPositive",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.literalIncidenceOfPositive",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062PrincipalGraph.positivePrincipalOneConflict",
+      "module": "Problem5.Work.Q062PrincipalGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q071Principal.least",
+      "module": "Problem5.Work.Q071Principal",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q071Principal.toFull",
+      "module": "Problem5.Work.Q071Principal",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q071Principal.deterministic",
+      "module": "Problem5.Work.Q071Principal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q071Principal.realized",
+      "module": "Problem5.Work.Q071Principal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q071Principal.annotated",
+      "module": "Problem5.Work.Q071Principal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q071Principal.closedNoLinks",
+      "module": "Problem5.Work.Q071Principal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q071Principal.closedOneConflict",
+      "module": "Problem5.Work.Q071Principal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q071Principal.closedSeparator",
+      "module": "Problem5.Work.Q071Principal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q071Principal.separationIffLinked",
+      "module": "Problem5.Work.Q071Principal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

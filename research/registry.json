@@ -1982,7 +1982,9 @@
         "formal/Problem5/Work/Q062LowLabels.lean",
         "formal/Problem5/Work/Q062SpineReplay.lean",
         "formal/Problem5/Work/Q062LayeredTyping.lean",
-        "research/work/Q062/full-graph-proof.md"
+        "research/work/Q062/full-graph-proof.md",
+        "formal/Problem5/Work/Q062PrincipalGraph.lean",
+        "research/work/Q062/principal-graph.md"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md",
@@ -2896,7 +2898,9 @@
         "formal/Problem5/Work/Q062LayeredTyping.lean",
         "research/work/Q062/full-graph-proof.md",
         "formal/Problem5/Work/Q062CheckedCut.lean",
-        "research/work/Q062/check-cut.py"
+        "research/work/Q062/check-cut.py",
+        "formal/Problem5/Work/Q062PrincipalGraph.lean",
+        "research/work/Q062/principal-graph.md"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -3114,7 +3118,8 @@
         "research/work/Q071/typing.md",
         "research/work/Q071/graph.py",
         "research/work/Q071/graphs.md",
-        "research/work/Q071/replay.py"
+        "research/work/Q071/replay.py",
+        "formal/Problem5/Work/Q071Principal.lean"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -3136,6 +3141,29 @@
         "research/work/Q071/typing.md",
         "research/work/Q071/graph.py",
         "research/work/Q071/graphs.md",
+        "research/work/Q071/replay.py",
+        "formal/Problem5/Work/Q071Principal.lean"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C081",
+      "title": "Closing any separator gives a term with two linked conflicts in its own producer-only quotient",
+      "status": "established",
+      "path": "research/claims/C081.md",
+      "owner": "",
+      "next_step": "Classify closed positive terms with exactly two conflicts joined by a genuine producer-only link.",
+      "depends_on": [
+        "C070",
+        "C080"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q062PrincipalGraph.lean",
+        "research/work/Q062/principal-graph.md",
+        "formal/Problem5/Work/Q071Principal.lean",
+        "formal/Problem5/Work/Q071ProducerEdges.lean",
         "research/work/Q071/replay.py"
       ],
       "reviews": [

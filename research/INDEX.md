@@ -330,6 +330,10 @@ No records yet.
   - Owner: unassigned
   - Next: Construct a positive term with exactly two distinct producer conflicts that retain a link, and test its target typings.
 
+- [C081: Closing any separator gives a term with two linked conflicts in its own producer-only quotient](../research/claims/C081.md) (established)
+  - Owner: unassigned
+  - Next: Classify closed positive terms with exactly two conflicts joined by a genuine producer-only link.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
