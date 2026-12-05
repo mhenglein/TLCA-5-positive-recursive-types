@@ -3814,6 +3814,80 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q040UniformShape.normal_of_different",
+      "module": "Problem5.Work.Q040UniformShape",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q040UniformShape.dichotomy",
+      "module": "Problem5.Work.Q040UniformShape",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q040UniformObserver.inputNe",
+      "module": "Problem5.Work.Q040UniformObserver",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q040UniformObserver.uniformLabels",
+      "module": "Problem5.Work.Q040UniformObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q040UniformObserver.sourceMarkers",
+      "module": "Problem5.Work.Q040UniformObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q040UniformObserver.typingOfDichotomy",
+      "module": "Problem5.Work.Q040UniformObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q040UniformObserver.normalOrSimple",
+      "module": "Problem5.Work.Q040UniformObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q040UniformObserver.inclusion",
+      "module": "Problem5.Work.Q040UniformObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q040UniformObserver.outsideEncoding",
+      "module": "Problem5.Work.Q040UniformObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

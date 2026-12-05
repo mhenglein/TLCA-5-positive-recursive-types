@@ -49,3 +49,5 @@ import Problem5.Work.Q035LetReplay
 import Problem5.Work.Q036MarkerRemoval
 import Problem5.Work.Q035SchemeTyping
 import Problem5.Work.Q038SourceSemantics
+import Problem5.Work.Q040UniformShape
+import Problem5.Work.Q040UniformObserver

@@ -515,3 +515,12 @@ import Problem5
 #print axioms Problem5.Work.Q038SourceSemantics.bareSelfExcluded
 #print axioms Problem5.Work.Q038SourceSemantics.evenControl
 #print axioms Problem5.Work.Q038SourceSemantics.mixedOddControl
+#print axioms Problem5.Work.Q040UniformShape.normal_of_different
+#print axioms Problem5.Work.Q040UniformShape.dichotomy
+#print axioms Problem5.Work.Q040UniformObserver.inputNe
+#print axioms Problem5.Work.Q040UniformObserver.uniformLabels
+#print axioms Problem5.Work.Q040UniformObserver.sourceMarkers
+#print axioms Problem5.Work.Q040UniformObserver.typingOfDichotomy
+#print axioms Problem5.Work.Q040UniformObserver.normalOrSimple
+#print axioms Problem5.Work.Q040UniformObserver.inclusion
+#print axioms Problem5.Work.Q040UniformObserver.outsideEncoding
