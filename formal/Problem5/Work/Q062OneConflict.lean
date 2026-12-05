@@ -1,4 +1,5 @@
 import Problem5.Work.Q051ConflictPackages
+import Problem5.Work.Q062SpineReplay
 
 namespace Problem5.Work.Q062OneConflict
 
@@ -7,13 +8,7 @@ open Q046CofinalSpines (demand)
 open Q006Confluence (tyRR tyRS tySR tyIdentity)
 open Q042SingleConsumer (spine)
 
-private theorem prefixRen (n : Nat) (t : Ty) (r : Nat → Nat) :
-    (prefixTy n t).rename r = prefixTy n (t.rename r) := by
-  induction n generalizing t r with
-  | zero => rfl
-  | succ n ih => simp [prefixTy, Ty.rename, ← ih t r, tyRR, upRen]
-
-private theorem packageRen (p : Nat) :
+theorem packageRen (p : Nat) :
     (packageTy p).rename Nat.succ = packageTy p := by
   simp only [packageTy, Ty.rename]
   rw [prefixRen]
@@ -291,9 +286,7 @@ theorem exceptionalHybridLambda {S : V → Prop}
 
 /-! Pending operand stacks make the high/low distinction operational. -/
 
-def applyArgs : Term → List Term → Term
-  | m, [] => m
-  | m, u :: us => applyArgs (.app m u) us
+abbrev applyArgs := Q062SpineReplay.apps
 
 inductive TypedArgs (d : List Kind) (e : List Ty) : List Term → Prop where
   | nil : TypedArgs d e []

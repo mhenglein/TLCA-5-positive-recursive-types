@@ -13,7 +13,7 @@ def prefixTy : Nat → Ty → Ty
 
 def packageTy (n : Nat) := Ty.all .star (prefixTy n (.var 0))
 
-private theorem prefixRen (n : Nat) (t : Ty) (r : Nat → Nat) :
+theorem prefixRen (n : Nat) (t : Ty) (r : Nat → Nat) :
     (prefixTy n t).rename r = prefixTy n (t.rename r) := by
   induction n generalizing t r with
   | zero => rfl

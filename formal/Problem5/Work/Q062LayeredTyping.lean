@@ -6,6 +6,7 @@ namespace Problem5.Work.Q062LayeredTyping
 
 open Omega Q043ConsumerSets Q048OpenTails Q062OneConflict
 open Q013 (renameTerm)
+open Q062SpineReplay (apps liftGen spineReplay)
 open Q062LowLabels (Outputs)
 open Q045ConflictOrder (OnlyConflict)
 
@@ -31,25 +32,8 @@ private theorem envTermRen (h : SystemF d e m t)
     exact ⟨b,keep _ _ old,rfl⟩
   | inst _ p ih => exact .inst (ih keep) p
 
-private def LiftTyping := ∀ {d e m t}, SystemF d e m t →
-  SystemF (.star :: d) (e.map (Ty.rename Nat.succ)) m (t.rename Nat.succ)
-
-private def Replay := ∀ {d a e b us t u},
-  SystemF d (a :: e) (applyArgs b (us.map (renameTerm Nat.succ))) t →
-  SystemF d e u a → Proper d a → SystemF d e (applyArgs (.app (.lam b) u) us) t
-
-private theorem prefixRename (n : Nat) (t : Ty) (r : Nat → Nat) :
-    (prefixTy n t).rename r = prefixTy n (t.rename r) := by
-  induction n generalizing t r with
-  | zero => rfl
-  | succ n ih => simp [prefixTy,Ty.rename,← ih t r,Q006Confluence.tyRR,upRen]
-
-private theorem packageRename (n : Nat) : (packageTy n).rename Nat.succ = packageTy n := by
-  simp only [packageTy,Ty.rename,prefixRename]
-  rfl
-
 /-- A finite list of arbitrary typed operands preserves the existence of a package. -/
-private theorem packageStep (lift : LiftTyping) (h : SystemF d e f (packageTy n))
+private theorem packageStep (h : SystemF d e f (packageTy n))
     (hu : SystemF d e u t) (pt : Proper d t) :
     ∃ j, SystemF d e (.app f u) (packageTy j) := by
   cases n with
@@ -57,11 +41,11 @@ private theorem packageStep (lift : LiftTyping) (h : SystemF d e f (packageTy n)
     exact ⟨0, .app (openPackage h (.arr pt (properPackage 0))) hu⟩
   | succ n =>
     refine ⟨n, .gen ?_⟩
-    have h' := lift h
-    rw [packageRename] at h'
+    have h' := liftGen h
+    rw [packageRen] at h'
     have opened := openPackage h' (t := Ty.var 0) (.var rfl)
     have pu : Proper (.star :: d) (t.rename Nat.succ) := properRen (r := Nat.succ) pt (fun _ h => h)
-    have applied := (SystemF.inst opened pu).app (lift hu)
+    have applied := (SystemF.inst opened pu).app (liftGen hu)
     simpa [prefixTy,instantiate,Ty.subst,Q006Confluence.tySR,Q006Confluence.tyIdentity] using applied
 
 private def Ready {V : Type} (sel low : V → Prop) (d : List Kind) (e : List Ty)
@@ -81,7 +65,7 @@ private theorem envLift (ctx : Env S d g e) : Env S (.star :: d) g (e.map (Ty.re
   refine ⟨_,by simp [atT],properRen (r := Nat.succ) proper (fun _ h => h),?_⟩
   intro yes
   obtain ⟨n,rfl⟩ := hs yes
-  exact ⟨n,packageRename n⟩
+  exact ⟨n,packageRen n⟩
 
 private theorem envExtend (ctx : Env S d g e) (p : Proper d t) (allow : S a → ∃ n, t = packageTy n) :
     Env S d (a :: g) (t :: e) := by
@@ -108,13 +92,13 @@ private theorem pendingWeaken (tail : Pending edges S L d e b us z) (t : Ty) :
       obtain ⟨n,typed⟩ := ready.2 ha lo
       exact ⟨n,envTermRen typed (fun _ _ atI => atI)⟩
 
-private theorem consumePackage (lift : LiftTyping) (tail : Pending edges S L d e v us z)
-    (h : SystemF d e m (packageTy n)) : ∃ k, SystemF d e (applyArgs m us) (packageTy k) := by
+private theorem consumePackage (tail : Pending edges S L d e v us z)
+    (h : SystemF d e m (packageTy n)) : ∃ k, SystemF d e (apps m us) (packageTy k) := by
   induction tail generalizing m n with
   | nil => exact ⟨n,h⟩
   | cons _ _ ready _ ih =>
     obtain ⟨_,pt,hu⟩ := ready.1
-    obtain ⟨j,hj⟩ := packageStep lift h hu pt
+    obtain ⟨j,hj⟩ := packageStep h hu pt
     exact ih hj
 
 /-- A two-level assignment to the arrow-equation graph. Only an input used
@@ -125,10 +109,10 @@ structure Split {V : Type} (edges : V → Option (V × V)) (prod use S L : V →
   output : ∀ {v a b}, L v → edges v = some (a,b) → L b
   input : ∀ {v a b}, prod v → S v → edges v = some (a,b) → S a → ¬L v ∧ L a
 
-private theorem synth (lift : LiftTyping) (replay : Replay)
+private theorem synth
     (rules : Split edges prod use S L) (source : Incidence edges prod use g m v)
     (ctx : Env S d g e) (tail : Pending edges S L d e v us z) :
-    Ready S L d e (applyArgs m us) z := by
+    Ready S L d e (apps m us) z := by
   classical
   induction source generalizing d e us z with
   | @var g i v found =>
@@ -141,7 +125,7 @@ private theorem synth (lift : LiftTyping) (replay : Replay)
       exact ⟨p,.var whereAt proper⟩
     | cons sel edge ready rest =>
       obtain ⟨p,rfl⟩ := decl sel
-      obtain ⟨k,h⟩ := consumePackage lift (.cons sel edge ready rest)
+      obtain ⟨k,h⟩ := consumePackage (.cons sel edge ready rest)
         (SystemF.var whereAt proper)
       exact packed h
   | @app v a b g f u called edge _ _ ihf ihu =>
@@ -160,7 +144,7 @@ private theorem synth (lift : LiftTyping) (replay : Replay)
         apply SystemF.gen
         apply SystemF.gen
         apply SystemF.lam (Proper.var rfl)
-        simpa only [prefixRename,applyArgs,Ty.rename] using opened
+        simpa only [prefixRen,apps,Ty.rename] using opened
       · have bodyCtx := envExtend ctx (a := a) (properPackage 0) (fun _ => ⟨0,rfl⟩)
         obtain ⟨t,pt,hb⟩ := (ih bodyCtx (.nil (v := b))).1
         exact ⟨⟨_, .arr (properPackage 0) pt, .lam (properPackage 0) hb⟩,
@@ -177,10 +161,10 @@ private theorem synth (lift : LiftTyping) (replay : Replay)
       obtain ⟨t,pt,hu,decl⟩ := supplier
       have body := ih (envExtend ctx pt decl) (pendingWeaken rest t)
       obtain ⟨outTy,pout,hout⟩ := body.1
-      refine ⟨⟨outTy,pout,replay hout hu pt⟩,?_⟩
+      refine ⟨⟨outTy,pout,spineReplay hout hu pt⟩,?_⟩
       intro hs hl
       obtain ⟨n,hn⟩ := body.2 hs hl
-      exact ⟨n,replay hn hu pt⟩
+      exact ⟨n,spineReplay hn hu pt⟩
 
 /-- A selected lambda class with a selected binder. -/
 def Conflict (edges : V → Option (V × V)) (prod S : V → Prop) (v : V) :=
@@ -221,28 +205,14 @@ private theorem uniqueApart {V : Type} {edges : V → Option (V × V)} {prod S :
   obtain rfl : u = v := ur.trans vr.symm
   exact noSelf fits dep
 
-private theorem synthAtRoot (lift : LiftTyping) (replay : Replay) (rules : Split edges prod use S L)
-    (term : Incidence edges prod use g m v) :
+/-- Direct System F typing for any two-level assignment and any literal incidence derivation. -/
+theorem graphSplit (source : Incidence edges prod use g m v) (rules : Split edges prod use S L) :
     ∃ t, Proper [] t ∧ SystemF [] (g.map (fun _ => packageTy 0)) m t := by
   have env : Env S [] g (g.map (fun _ => packageTy 0)) := by
     intro i v found
     exact ⟨_,by simp [found],properPackage 0,fun _ => ⟨0,rfl⟩⟩
-  exact (synth lift replay rules term env .nil).1
+  exact (synth rules source env .nil).1
 
-private theorem appsEq (m : Term) (us : List Term) : applyArgs m us = Q062SpineReplay.apps m us := by
-  induction us generalizing m with
-  | nil => rfl
-  | cons u us ih => exact ih (.app m u)
-
-private theorem replayTyping : Replay := by
-  intro d a e b us t u hb hu pt
-  rw [appsEq] at hb ⊢
-  exact Q062SpineReplay.spineReplay hb hu pt
-
-/-- Direct System F typing for any two-level assignment and any literal incidence derivation. -/
-theorem graphSplit (source : Incidence edges prod use g m v) (rules : Split edges prod use S L) :
-    ∃ t, Proper [] t ∧ SystemF [] (g.map (fun _ => packageTy 0)) m t :=
-  synthAtRoot (fun h => Q062SpineReplay.liftGen h) replayTyping rules source
 /-- The graph may have any number of conflicts as long as their inputs do not
     reach any conflicting class along output-only paths. All raw redexes stay in place. -/
 theorem graphSeparated (source : Incidence edges prod use g m v)
