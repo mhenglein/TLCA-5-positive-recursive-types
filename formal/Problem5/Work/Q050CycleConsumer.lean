@@ -1,5 +1,5 @@
 import Problem5.Work.Q049KCycle
-import Problem5.Work.Q001Basis
+import Problem5.Work.Q050SharedObserver
 
 namespace Problem5.Work.Q050CycleConsumer
 
@@ -56,5 +56,13 @@ theorem numeralConsumersExcluded (m n : Nat) :
     ¬ForcesCycle (.app (Q010.numeral m) (Q010.numeral n)) := by
   obtain ⟨y,z,op,_,no⟩ := numeralDomainsEscape m n
   exact fun all => no (all y z op)
+
+/-- This input escapes even when every source assignment forces the actual K to be an endomorphism. -/
+theorem sharedObserverEscape (n : Nat) :
+    HasType [] [] (Q050SharedObserver.head n) (.arr Q050SharedObserver.supplier Q050SharedObserver.resultTy) ∧
+      ¬CycleDomain [] Q050SharedObserver.supplier ∧ ¬ ForcesCycle (Q050SharedObserver.head n) := by
+  have typed := Q043ConsumerSets.embed (Q050SharedObserver.headTarget n)
+  have no := fun cyc => rejectsK cyc (Q043ConsumerSets.embed Q050SharedObserver.kestrelTarget)
+  exact ⟨typed,no,fun all => no (all _ _ typed)⟩
 
 end Problem5.Work.Q050CycleConsumer

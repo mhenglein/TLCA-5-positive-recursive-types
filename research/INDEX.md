@@ -234,6 +234,10 @@ No records yet.
   - Owner: unassigned
   - Next: Construct a target-typable positive operator beyond the Church selectors that forces the cycle.
 
+- [C058: A shared observer forces the actual source type cycle in every assignment and admits System F for every iterate](../research/claims/C058.md) (established)
+  - Owner: unassigned
+  - Next: Force repeated uses to share their input on the target side as well.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -272,7 +276,7 @@ No records yet.
 
 - [Q005: Extract the necessary constraints from the published Fω counterexample](../research/questions/Q005.md) (open)
   - Owner: unassigned
-  - Next: Force one of the cycles excluded by C056 and rule out every escape domain of the operator.
+  - Next: Force a target declaration to cycle in every domain of the operator; the actual source cycle alone still admits System F.
 
 - [Q006: Check correspondence of the Lean Fω judgment with Urzyczyn’s calculus](../research/questions/Q006.md) (open)
   - Owner: unassigned
@@ -448,4 +452,4 @@ No records yet.
 
 - [Q050: Can a closed positive consumer force a type cycle at every target input?](../research/questions/Q050.md) (open)
   - Owner: unassigned
-  - Next: Try a closed operator with at least one target arrow; prove generation for all its input types.
+  - Next: Constrain the target observer beyond independent specialization at x, p x and arbitrarily many iterates.

@@ -48,6 +48,8 @@ The coordinator checked substitution and renaming under every prefix binder, tar
 
 For K, the cycle argument uses a variable at the starting type, so target consistency or the existence of a closed inhabitant is unnecessary. Each edge adds exactly one literal lambda. A finite positive-length cycle would violate the type normalization bound at its starting type. Independently, the closed domain interface and the previous higher-kinded numeral derivation produce a noncyclic input for every two-numeral client. [C056](../research/claims/C056.md) · [C057](../research/claims/C057.md)
 
+For the shared observer, the equality is at the literal argument site of K and the actual x binder, for every raw assignment. On the target side the variable h retains one universal declaration. The coordinator checked the positive proof, the unrestricted n, the three uses of h, and the separate noncyclic-domain corollary. [C058](../research/claims/C058.md) · [Submission and review](https://github.com/mhenglein/positive-recursive-types/issues/52)
+
 ## Reproduction
 
 Run `python3.11 scripts/check.py --experiments`, `python3.11 scripts/check_formal.py`, and the three independent controls under Q018/joint-observer, Q022/callbacks and Q031. A clean committed checkout runs `python3.11 scripts/reproduce.py --formal --output /tmp/tlca5-fresh` with a fresh output directory. The [coordination issue](https://github.com/mhenglein/positive-recursive-types/issues/13) records exact integration revisions, receipts and hosted checks.

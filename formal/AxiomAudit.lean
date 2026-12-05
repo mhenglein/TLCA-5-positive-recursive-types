@@ -648,3 +648,14 @@ import Problem5
 #print axioms Problem5.Work.Q050CycleConsumer.separatorOfConsumer
 #print axioms Problem5.Work.Q050CycleConsumer.numeralDomainsEscape
 #print axioms Problem5.Work.Q050CycleConsumer.numeralConsumersExcluded
+#print axioms Problem5.Work.Q050SharedObserver.headForces
+#print axioms Problem5.Work.Q050SharedObserver.forcedCycle
+#print axioms Problem5.Work.Q050SharedObserver.headSource
+#print axioms Problem5.Work.Q050SharedObserver.kestrelSource
+#print axioms Problem5.Work.Q050SharedObserver.positive
+#print axioms Problem5.Work.Q050SharedObserver.iterTarget
+#print axioms Problem5.Work.Q050SharedObserver.headTarget
+#print axioms Problem5.Work.Q050SharedObserver.kestrelTarget
+#print axioms Problem5.Work.Q050SharedObserver.systemFTarget
+#print axioms Problem5.Work.Q050SharedObserver.omegaTarget
+#print axioms Problem5.Work.Q050CycleConsumer.sharedObserverEscape

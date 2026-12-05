@@ -4879,6 +4879,89 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q050SharedObserver.headForces",
+      "module": "Problem5.Work.Q050SharedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050SharedObserver.forcedCycle",
+      "module": "Problem5.Work.Q050SharedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050SharedObserver.headSource",
+      "module": "Problem5.Work.Q050SharedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050SharedObserver.kestrelSource",
+      "module": "Problem5.Work.Q050SharedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050SharedObserver.positive",
+      "module": "Problem5.Work.Q050SharedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050SharedObserver.iterTarget",
+      "module": "Problem5.Work.Q050SharedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050SharedObserver.headTarget",
+      "module": "Problem5.Work.Q050SharedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050SharedObserver.kestrelTarget",
+      "module": "Problem5.Work.Q050SharedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050SharedObserver.systemFTarget",
+      "module": "Problem5.Work.Q050SharedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050SharedObserver.omegaTarget",
+      "module": "Problem5.Work.Q050SharedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q050CycleConsumer.sharedObserverEscape",
+      "module": "Problem5.Work.Q050CycleConsumer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

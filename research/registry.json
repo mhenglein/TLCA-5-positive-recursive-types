@@ -112,7 +112,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Force one of the cycles excluded by C056 and rule out every escape domain of the operator.",
+      "next_step": "Force a target declaration to cycle in every domain of the operator; the actual source cycle alone still admits System F.",
       "depends_on": [],
       "evidence": [
         "research/work/Q005/third-argument.md",
@@ -145,7 +145,8 @@
         "formal/Problem5/Work/Q049KCycle.lean",
         "research/work/Q049/attempt.md",
         "formal/Problem5/Work/Q050CycleConsumer.lean",
-        "research/work/Q050/attempt.md"
+        "research/work/Q050/attempt.md",
+        "formal/Problem5/Work/Q050SharedObserver.lean"
       ],
       "reviews": [
         "reviews/first-parallel-pass.md",
@@ -2217,11 +2218,33 @@
       "status": "open",
       "path": "research/questions/Q050.md",
       "owner": "",
-      "next_step": "Try a closed operator with at least one target arrow; prove generation for all its input types.",
+      "next_step": "Constrain the target observer beyond independent specialization at x, p x and arbitrarily many iterates.",
       "depends_on": [
         "C057"
       ],
       "evidence": [
+        "formal/Problem5/Work/Q050CycleConsumer.lean",
+        "research/work/Q050/attempt.md",
+        "formal/Problem5/Work/Q050SharedObserver.lean"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C058",
+      "title": "A shared observer forces the actual source type cycle in every assignment and admits System F for every iterate",
+      "status": "established",
+      "path": "research/claims/C058.md",
+      "owner": "",
+      "next_step": "Force repeated uses to share their input on the target side as well.",
+      "depends_on": [
+        "C045",
+        "C056",
+        "C057"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q050SharedObserver.lean",
         "formal/Problem5/Work/Q050CycleConsumer.lean",
         "research/work/Q050/attempt.md"
       ],
