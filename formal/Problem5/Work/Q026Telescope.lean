@@ -69,35 +69,55 @@ theorem selectorInterfaceRejectsIdentity (b : Ty) :
     Q020Spine.normalArrView (selectorNeutralNormal b) exact
   cases bad
 
-/-! The finite witness used below records all genuine outer instantiations.
-Conversions may occur before each instantiation.  The ambient context `d` is
-fixed throughout, so the witness is a single kinded substitution tuple rather
-than a succession of newly chosen contexts. -/
+/-! Genuine dependent telescopes are formed without shifting their body.
+Shifts appear only when a selected outer argument is substituted under the
+remaining binders. -/
 
-/-- A prescribed telescope of outer universal binders. -/
-def allTelescope : List Kind → Ty → Ty
-  | [], body => body
-  | k :: ks, body => .all k (allTelescope ks (body.rename Nat.succ))
+/-- A telescope of outer universal binders, with no formation-time shifts. -/
+def telescope (ks : List Kind) (t : Ty) : Ty := ks.foldr Ty.all t
 
-/-- The finite simultaneous matching certificate for a telescope. -/
-def OuterInst (d : List Kind) : List Kind → Ty → Ty → Prop
-  | [], u, v => Conv u v
-  | k :: ks, u, v =>
-      ∃ body arg,
-        Conv u (.all k body) ∧
-        HasKind d (.all k body) .star ∧
-        HasKind d arg k ∧
-        OuterInst d ks (instantiate body arg) v
+/-- Iterate constructor substitution lifting under a telescope of binders. -/
+def liftN : Nat → (Nat → Ty) → Nat → Ty
+  | 0, s => s
+  | n + 1, s => liftN n (liftSub s)
 
-private def outerInstSubTy (arg : Ty) : Nat → Ty
+def instantiateSub (arg : Ty) : Nat → Ty
   | 0 => arg
   | i + 1 => .var i
+
+private theorem outerUnshift (t arg : Ty) :
+    (t.rename Nat.succ).subst (instantiateSub arg) = t := by
+  simp [instantiateSub, tySR, tyIdentity]
+
+/-- Substitute while leaving `ks` residual binders open. -/
+def substUnder (ks : List Kind) (s : Nat → Ty) (t : Ty) : Ty :=
+  t.subst (liftN ks.length s)
+
+/-- The shared finite matching certificate for a dependent telescope. -/
+def Match (d : List Kind) : List Kind → Ty → Ty → Ty → Ty → Prop
+  | [], a, b, c, e => Conv a c ∧ Conv b e
+  | k :: ks, a, b, c, e =>
+      ∃ x, HasKind d x k ∧
+        Match d ks
+          (substUnder ks (instantiateSub x) a)
+          (substUnder ks (instantiateSub x) b) c e
+
+theorem prefixSub (ks : List Kind) (t : Ty) (s : Nat → Ty) :
+    (telescope ks t).subst s = telescope ks (t.subst (liftN ks.length s)) := by
+  induction ks generalizing t s with
+  | nil => rfl
+  | cons k ks ih =>
+      simp only [telescope, List.foldr, Ty.subst]
+      congr 1
+      change Ty.subst (liftSub s) (telescope ks t) =
+        telescope ks (t.subst (liftN ks.length (liftSub s)))
+      rw [ih (t := t) (s := liftSub s)]
 
 private theorem kindInstantiateAny {d : List Kind} {k j : Kind}
     {body arg : Ty} (hb : HasKind (k :: d) body j)
     (ha : HasKind d arg k) :
     HasKind d (instantiate body arg) j := by
-  apply Q001Basis.kindSub hb (d' := d) (s := outerInstSubTy arg)
+  apply Q001Basis.kindSub hb (d' := d) (s := instantiateSub arg)
   intro i l entry
   cases i with
   | zero =>
@@ -113,9 +133,9 @@ private theorem elimAppend {d : List Kind} {u v w : Ty}
   | conv _ eq hw ih => exact .conv (ih h₁) eq hw
   | inst _ ha ih => exact .inst (ih h₁) ha
 
-/-! A first-instantiation view.  This is the key finite decomposition: an
-elimination path is either conversion-only, or begins with conversion to one
-universal followed by one kinded argument and a residual path. -/
+/-! A first-instantiation view.  It separates conversion-only paths from the
+first genuine instantiation while retaining the kind of a conversion endpoint.
+-/
 private theorem exposeInst {d : List Kind} {u v : Ty}
     (hu : HasKind d u .star) : Elim d u v →
     (Conv u v ∧ HasKind d v .star) ∨
@@ -137,147 +157,174 @@ private theorem exposeInst {d : List Kind} {u v : Ty}
           .inr ⟨k, body, arg, hstart, hbody, harg₀,
             elimAppend rest (.inst .base harg)⟩
 
-private theorem outerUnshift (t arg : Ty) :
-    (t.rename Nat.succ).subst (outerInstSubTy arg) = t := by
-  simp [outerInstSubTy, tySR, tyIdentity]
+private theorem prefixSpecializeKind {d : List Kind} {k : Kind}
+    (ks : List Kind) (t x : Ty)
+    (ht : HasKind (k :: d) (telescope ks t) .star)
+    (hx : HasKind d x k) :
+    HasKind d (telescope ks (t.subst (liftN ks.length (instantiateSub x)))) .star := by
+  have h := Q001Basis.kindSub ht (d' := d) (s := instantiateSub x) (by
+    intro i j entry
+    cases i with
+    | zero =>
+        have eq : k = j := by simpa using entry
+        cases eq
+        exact hx
+    | succ i => exact .var (by simpa using entry))
+  rw [prefixSub] at h
+  exact h
 
-private theorem allTelescopeRename (ks : List Kind) (body : Ty)
-    (r : Nat → Nat) :
-    (allTelescope ks body).rename r = allTelescope ks (body.rename r) := by
-  induction ks generalizing body r with
-  | nil => rfl
-  | cons k ks ih =>
-      simp only [allTelescope, Ty.rename]
-      congr 2
-      rw [ih (body := body.rename Nat.succ) (r := upRen r)]
-      have e : (body.rename Nat.succ).rename (upRen r) =
-          (body.rename r).rename Nat.succ := by
-        calc
-          (body.rename Nat.succ).rename (upRen r) =
-              body.rename (fun i => upRen r (Nat.succ i)) :=
-            tyRR body Nat.succ (upRen r)
-          _ = body.rename (fun i => Nat.succ (r i)) := by
-            congr 1
-          _ = (body.rename r).rename Nat.succ :=
-            (tyRR body r Nat.succ).symm
-      rw [e]
-
-private theorem shiftSubOuter (t : Ty) (s : Nat → Ty) :
-    (t.rename Nat.succ).subst (liftSub s) =
-      (t.subst s).rename Nat.succ := by
-  simp only [tyRS, tySR]
-  rfl
-
-private theorem telescopeOpen (ks : List Kind) (body arg : Ty) :
-    instantiate (allTelescope ks (body.rename Nat.succ)) arg =
-      allTelescope ks body := by
-  induction ks generalizing body arg with
-  | nil =>
-      exact outerUnshift body arg
-  | cons k ks ih =>
-      simp only [allTelescope, instantiate, Ty.subst]
-      change Ty.all k
-        ((allTelescope ks ((body.rename Nat.succ).rename Nat.succ)).subst
-          (liftSub (outerInstSubTy arg))) = _
-      rw [← allTelescopeRename ks (body.rename Nat.succ) Nat.succ]
-      rw [shiftSubOuter]
-      have h := ih (body := body) (arg := arg)
-      congr 1
-      rw [show (allTelescope ks (body.rename Nat.succ)).subst
-          (outerInstSubTy arg) = allTelescope ks body by
-        change (allTelescope ks (body.rename Nat.succ)).subst
-          (fun | 0 => arg | n + 1 => .var n) = allTelescope ks body
-        exact h]
-      exact allTelescopeRename ks body Nat.succ
-
-private theorem outerInstToElim {d : List Kind} {ks : List Kind}
-    {u v : Ty} (hv : HasKind d v .star) :
-    OuterInst d ks u v → Elim d u v := by
-  induction ks generalizing u v with
-  | nil =>
-      intro hconv
-      exact .conv .base hconv hv
-  | cons k ks ih =>
-      intro h
-      rcases h with ⟨body, arg, hconv, hbody, harg, rest⟩
-      exact elimAppend (.inst (.conv .base hconv hbody) harg)
-        (ih hv rest)
-
-private theorem outerInstConvLeft {d : List Kind} {ks : List Kind}
-    {u u' v : Ty} (eq : Conv u u') :
-    OuterInst d ks u' v → OuterInst d ks u v := by
-  induction ks generalizing u u' v with
+private theorem matchConvLeft {d : List Kind} {ks : List Kind}
+    {a b a' b' c e : Ty} (ha : Conv a a') (hb : Conv b b') :
+    Match d ks a' b' c e → Match d ks a b c e := by
+  induction ks generalizing a b a' b' with
   | nil =>
       intro h
-      exact eq.trans h
+      exact ⟨ha.trans h.1, hb.trans h.2⟩
   | cons k ks ih =>
       intro h
-      rcases h with ⟨body, arg, hstart, hbody, harg, rest⟩
-      exact ⟨body, arg, eq.trans hstart, hbody, harg, rest⟩
+      rcases h with ⟨x, hx, rest⟩
+      refine ⟨x, hx, ih ?_ ?_ rest⟩
+      · exact Q001Basis.convSub ha (liftN ks.length (instantiateSub x))
+      · exact Q001Basis.convSub hb (liftN ks.length (instantiateSub x))
 
-private theorem elimToOuterInst {d : List Kind} {ks : List Kind}
+private theorem elimToMatch {d : List Kind} {ks : List Kind}
     {a b c e : Ty}
-    (h : Elim d (allTelescope ks (.arr a b)) (.arr c e))
-    (hs : HasKind d (allTelescope ks (.arr a b)) .star) :
-    OuterInst d ks (allTelescope ks (.arr a b)) (.arr c e) := by
-  induction ks with
+    (h : Elim d (telescope ks (.arr a b)) (.arr c e))
+    (hs : HasKind d (telescope ks (.arr a b)) .star) :
+    Match d ks a b c e := by
+  induction ks generalizing a b with
   | nil =>
-      exact rigidElim h (by
-        intro k t eq
-        exact arrNotAll eq)
+      exact arrInjective (rigidElim h (arrowNoUniversal a b))
   | cons k ks ih =>
       have view := exposeInst hs h
       cases view with
       | inl hconv =>
           have first := hconv.1
-          change Conv (.all k (allTelescope ks ((Ty.arr a b).rename Nat.succ)))
-            (Ty.arr c e) at first
+          change Conv (.all k (telescope ks (.arr a b))) (.arr c e) at first
           exact False.elim (allNotArr first)
       | inr hview =>
-          obtain ⟨k', body', arg, hstart, hbody, harg, rest⟩ := hview
+          obtain ⟨k', body', x, hstart, hbody, hx, rest⟩ := hview
           have binders := allBinderKind hstart
           have same : k = k' := binders.1
           cases same
-          have hbodyConv :
-              Conv (allTelescope ks ((Ty.arr a b).rename Nat.succ)) body' :=
-            binders.2
-          have hbodyKind : HasKind d (.all k body') .star := hbody
-          have hargKind : HasKind d (instantiate body' arg) .star :=
-            kindInstantiateAny (by
-              cases hbodyKind with
-              | all hb => exact hb) harg
-          have hstartRest :
-              Conv (allTelescope ks (.arr a b)) (instantiate body' arg) := by
-            rw [← telescopeOpen ks (.arr a b) arg]
-            exact Q001Basis.convSub hbodyConv (outerInstSubTy arg)
-          have hrest :
-              Elim d (allTelescope ks (.arr a b)) (.arr c e) :=
-            elimAppend (.conv .base hstartRest hargKind) rest
-          have hsRest : HasKind d (allTelescope ks (.arr a b)) .star := by
-            have inner :
-                HasKind (k :: d) (allTelescope ks ((Ty.arr a b).rename Nat.succ))
-                  .star := by
-              cases hs with
-              | all hb => exact hb
-            have applied := kindInstantiateAny inner harg
-            rw [telescopeOpen ks (.arr a b) arg] at applied
-            exact applied
-          exact ⟨body', arg, hstart, hbodyKind, harg,
-            outerInstConvLeft (Conv.sym hstartRest) (ih hrest hsRest)⟩
+          have bodyConv : Conv (telescope ks (.arr a b)) body' := binders.2
+          let a' := substUnder ks (instantiateSub x) a
+          let b' := substUnder ks (instantiateSub x) b
+          have startRest : Conv (telescope ks (.arr a' b'))
+              (instantiate body' x) := by
+            have transported := Q001Basis.convSub bodyConv (instantiateSub x)
+            rw [prefixSub] at transported
+            change Conv (telescope ks (.arr a' b')) (instantiate body' x) at transported
+            exact transported
+          have bodyKind : HasKind (k :: d) body' .star := by
+            cases hbody with
+            | all hb => exact hb
+          have instKind : HasKind d (instantiate body' x) .star :=
+            kindInstantiateAny bodyKind hx
+          have residual : Elim d (telescope ks (.arr a' b')) (.arr c e) := by
+            exact elimAppend (.conv .base startRest instKind) rest
+          have innerKind : HasKind (k :: d) (telescope ks (.arr a b)) .star := by
+            cases hs with
+            | all hb => exact hb
+          have residualKind : HasKind d (telescope ks (.arr a' b')) .star := by
+            simpa [a', b', substUnder, Ty.subst] using
+              prefixSpecializeKind ks (.arr a b) x innerKind hx
+          exact ⟨x, hx, ih residual residualKind⟩
 
-/-- Arbitrarily many prescribed outer binders reduce to one shared finite
-tuple of kinded substitutions when the endpoint is an arrow. -/
+private theorem matchToElim {d : List Kind} {ks : List Kind}
+    {a b c e : Ty}
+    (hs : HasKind d (telescope ks (.arr a b)) .star)
+    (hc : HasKind d c .star) (he : HasKind d e .star) :
+    Match d ks a b c e → Elim d (telescope ks (.arr a b)) (.arr c e) := by
+  induction ks generalizing a b with
+  | nil =>
+      intro h
+      exact .conv .base (.arr h.1 h.2) (.arr hc he)
+  | cons k ks ih =>
+      intro h
+      rcases h with ⟨x, hx, rest⟩
+      let a' := substUnder ks (instantiateSub x) a
+      let b' := substUnder ks (instantiateSub x) b
+      have innerKind : HasKind (k :: d) (telescope ks (.arr a b)) .star := by
+        cases hs with
+        | all hb => exact hb
+      have residualKind : HasKind d (telescope ks (.arr a' b')) .star := by
+        simpa [a', b', substUnder, Ty.subst] using
+          prefixSpecializeKind ks (.arr a b) x innerKind hx
+      have residual := ih residualKind rest
+      have openEq : Conv (instantiate (telescope ks (.arr a b)) x)
+          (telescope ks (.arr a' b')) := by
+        have eq : instantiate (telescope ks (.arr a b)) x =
+            telescope ks (.arr a' b') := by
+          change (telescope ks (.arr a b)).subst (instantiateSub x) = _
+          rw [prefixSub]
+          rfl
+        rw [eq]
+        exact .refl
+      exact elimAppend (.conv (.inst .base hx) openEq residualKind) residual
+
+/-- Arbitrarily many genuine dependent binders reduce to one shared tuple of
+kinded endpoint choices and final conversion. -/
 theorem manyArrow (d : List Kind) (ks : List Kind) (a b c e : Ty)
-    (hs : HasKind d (allTelescope ks (.arr a b)) .star)
+    (hs : HasKind d (telescope ks (.arr a b)) .star)
     (hc : HasKind d c .star) (he : HasKind d e .star) :
     HasType d [] Term.identity
-        (.arr (allTelescope ks (.arr a b)) (.arr c e)) ↔
-      OuterInst d ks (allTelescope ks (.arr a b)) (.arr c e) := by
+        (.arr (telescope ks (.arr a b)) (.arr c e)) ↔
+      Match d ks a b c e := by
   rw [literalArrowElim hs]
   constructor
   · intro h
-    exact elimToOuterInst h hs
+    exact elimToMatch h hs
   · intro h
-    exact outerInstToElim (.arr hc he) h
+    exact matchToElim hs hc he h
+
+/-- The genuinely dependent two-binder telescope can choose distinct endpoint
+types, unlike the shared-endpoint control below. -/
+theorem dependentTwoBinderArrow {d : List Kind} {a b : Ty}
+    (ha : HasKind d a .star) (hb : HasKind d b .star) :
+    HasType d [] Term.identity
+      (.arr (telescope [.star, .star] (.arr (.var 1) (.var 0))) (.arr a b)) := by
+  have hs : HasKind d (telescope [.star, .star] (.arr (.var 1) (.var 0))) .star := by
+    exact .all (.all (.arr (.var rfl) (.var rfl)))
+  apply (manyArrow d [.star, .star] (.var 1) (.var 0) a b hs ha hb).2
+  refine ⟨a, ha, ⟨b, hb, ?_⟩⟩
+  constructor
+  · change Conv ((a.rename Nat.succ).subst (instantiateSub b)) a
+    rw [outerUnshift]
+    exact .refl
+  · change Conv b b
+    exact .refl
+
+private theorem noAllArrConv :
+    ¬Conv Q019FixedType.P (.arr Q019FixedType.P Q019FixedType.P) := by
+  exact allNotArr
+
+/-- The same dependent two-binder source cannot produce distinct endpoints
+when both endpoints are the same bound variable. -/
+theorem sharedTwoBinderRejectsDistinct :
+    ¬HasType [] [] Term.identity
+      (.arr (telescope [.star, .star] (.arr (.var 1) (.var 1)))
+        (.arr Q019FixedType.P (.arr Q019FixedType.P Q019FixedType.P))) := by
+  intro h
+  have hs : HasKind [] (telescope [.star, .star] (.arr (.var 1) (.var 1))) .star := by
+    exact .all (.all (.arr (.var rfl) (.var rfl)))
+  have hm := (manyArrow [] [.star, .star] (.var 1) (.var 1)
+    Q019FixedType.P (.arr Q019FixedType.P Q019FixedType.P) hs
+    (.all (.arr (.var rfl) (.var rfl)))
+    (.arr (.all (.arr (.var rfl) (.var rfl)))
+      (.all (.arr (.var rfl) (.var rfl))))).1 h
+  rcases hm with ⟨x, hx, ⟨y, hy, final⟩⟩
+  have common :
+      (Ty.subst (instantiateSub y) (liftSub (instantiateSub x) 1)) = x := by
+    change (x.rename Nat.succ).subst (instantiateSub y) = x
+    exact outerUnshift x y
+  have final' := final
+  change
+    Conv (Ty.subst (instantiateSub y) (liftSub (instantiateSub x) 1))
+        Q019FixedType.P ∧
+      Conv (Ty.subst (instantiateSub y) (liftSub (instantiateSub x) 1))
+        (.arr Q019FixedType.P Q019FixedType.P) at final'
+  rw [common] at final'
+  exact noAllArrConv ((Conv.sym final'.1).trans final'.2)
 
 end Problem5.Work.Q026Telescope
