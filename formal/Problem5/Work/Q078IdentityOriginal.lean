@@ -11,51 +11,8 @@ open Q072CanonicalCut (Laws)
 open Q039LinearExpansion (Context contract redex)
 open Q043ConsumerSets (SystemF Proper)
 
-open Q076Contraction (slot operand)
+open Q076Contraction (slot operand holeOcc atHole lawsAt remainingClass)
 open Q078IdentityTyping
-
-private def follow (p : Occ M m) : {n : Term} → Occ m n → Occ M n
-  | _, .here => p
-  | _, .body q => .body (follow p q)
-  | _, .fn q => .fn (follow p q)
-  | _, .arg q => .arg (follow p q)
-
-private theorem atFollow (p : Occ M m) (q : Occ m n) (s : Site n) :
-    embedSite (follow p q) s = embedSite p (embedSite q s) := by
-  induction q with
-  | here => rfl
-  | body _ ih => exact ih (.body s)
-  | fn _ ih => exact ih (.fn s)
-  | arg _ ih => exact ih (.arg s)
-
-private def holeOcc (m : Term) : (c : Context) → Occ (c.fill m) m
-  | .hole => .here
-  | .lam c => follow (.body .here) (holeOcc m c)
-  | .left c _ => follow (.fn .here) (holeOcc m c)
-  | .right _ c => follow (.arg .here) (holeOcc m c)
-
-private theorem atHole (c : Context) (s : Site m) : embedSite (holeOcc m c) s = slot c s := by
-  induction c with
-  | hole => rfl
-  | lam c ih => exact (atFollow (.body .here) (holeOcc m c) s).trans (congrArg Site.body ih)
-  | left c arg ih => exact (atFollow (.fn .here) (holeOcc m c) s).trans (congrArg Site.fn ih)
-  | right fn c ih => exact (atFollow (.arg .here) (holeOcc m c) s).trans (congrArg Site.arg ih)
-
-private theorem lawsAt (bound : RawBounded 0 M) (p : Occ M m) (scope : RawScope M p ss) :
-    Laws (Edge (Literal M)) (Producer (Literal M)) (Call (Literal M))
-      (ss.map (vertex (Literal M))) m (fun s => vertex (Literal M) (embedSite p s)) := by
-  induction m generalizing ss with
-  | var i =>
-    obtain ⟨s,loc⟩ := Q062PrincipalGraph.rawScopeVarLookup bound scope
-    have eq : vertex (Literal M) (embedSite p .result) = vertex (Literal M) s :=
-      Quotient.sound (Same.binder ⟨_,p,ss,scope,loc,rfl⟩)
-    simpa [Laws,loc] using (congrArg some eq.symm)
-  | lam b ih =>
-    exact ⟨⟨_,⟨b,p,rfl⟩,rfl⟩,.site (Q062PrincipalGraph.liftArrowAt p ArrowAt.lam),
-      ih (.body p) (.body scope)⟩
-  | app f u ihf ihu =>
-    exact ⟨⟨f,u,p,rfl⟩,.site (Q062PrincipalGraph.liftArrowAt p ArrowAt.app),
-      ihf (.fn p) (.fn scope),ihu (.arg p) (.arg scope)⟩
 
 private theorem without (laws : Laws e prod use g m l) (free : ∀ s, l s ≠ h) :
     Marked e (fun v => prod v ∧ v ≠ h) use g m (l .result) := by
@@ -97,28 +54,6 @@ private theorem markLaws (c : Context) {l : Site (c.fill (redex b u)) → V}
     · exact without laws.2.2.1 (by intro s eq; have bad := only (.fn s) eq; contradiction)
     · exact ih laws.2.2.2 first (by intro s eq; exact Site.arg.inj (only (.arg s) eq))
 
-private theorem restoreNeed
-    (h : Need e (fun v => prod v ∧ v ≠ gone) use i) : Need e prod use i := by
-  induction h with
-  | call used => exact .call used
-  | result _ made edge ih => exact .result ih made.1 edge
-
-/-- Once a conflicting producer is removed, at most one old class can still conflict. -/
-private theorem remainingClass {M : Term} {h x y : Vertex (Literal M)}
-    (two : Q073Reduction.AtMostTwo M)
-    (bad : ConflictAt (Edge (Literal M)) (Producer (Literal M)) (Selected M) h x y) :
-    ∃ r, ∀ {i a b}, ConflictAt (Edge (Literal M)) (fun v => Producer (Literal M) v ∧ v ≠ h)
-      (Need (Edge (Literal M)) (fun v => Producer (Literal M) v ∧ v ≠ h) (Call (Literal M))) i a b → i = r := by
-  obtain ⟨l,r,cover⟩ := two
-  have old {i a b} (conf : ConflictAt (Edge (Literal M)) (fun v => Producer (Literal M) v ∧ v ≠ h)
-      (Need (Edge (Literal M)) (fun v => Producer (Literal M) v ∧ v ≠ h) (Call (Literal M))) i a b) :
-      (i = l ∨ i = r) ∧ i ≠ h :=
-    ⟨cover ⟨conf.1.1,restoreNeed conf.2.1,conf.2.2.1,restoreNeed conf.2.2.2⟩,conf.1.2⟩
-  rcases cover bad with eq | eq
-  · exact ⟨r,fun conf => by have v := old conf; grind⟩
-  · exact ⟨l,fun conf => by have v := old conf; grind⟩
-
-/-- Number of term binders in scope at the hole of a raw context. -/
 def holeDepth : Context → Nat
   | .hole => 0
   | .lam c => holeDepth c + 1

@@ -59,3 +59,5 @@ example (h : SystemF d g u (packageTy n)) :
 ## Scope and next question
 
 The theorem covers exactly one leading lambda and a variable-headed normal body. An open supplier with captured declarations or a supplier with additional leading lambdas needs a separate proof. The remaining integration step for this family is to discharge the graph-side first-input condition and apply the selected-supplier theorem to the whole unreduced client.
+
+The graph premise and the whole-term application are now proved by the coordinator. [C094](../../../claims/C094.md)

@@ -378,6 +378,14 @@ No records yet.
   - Owner: unassigned
   - Next: Type arbitrary clients with partial calls or arguments outside the package family.
 
+- [C093: Every selected identity redex in a closed positive two-head term types on its original syntax in strict System F](../research/claims/C093.md) (established)
+  - Owner: unassigned
+  - Next: Establish the package call and first-input conditions for other suppliers.
+
+- [C094: Every selected closed normal unary supplier types for an arbitrary two-head client in strict System F](../research/claims/C094.md) (established)
+  - Owner: unassigned
+  - Next: Handle partially applied closed normal suppliers with several leading lambdas.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -706,10 +714,14 @@ No records yet.
   - Owner: unassigned
   - Next: Use the unique exceptional binder in Q068.
 
-- [Q078: Does an arbitrary selected identity supplier admit original-term typing in the two-head fragment?](../research/questions/Q078.md) (open)
+- [Q078: Does an arbitrary selected identity supplier admit original-term typing in the two-head fragment?](../research/questions/Q078.md) (resolved)
   - Owner: unassigned
-  - Next: Reconstruct an existential typing using the identity at each demanded package.
+  - Next: Extend the same existential reconstruction to other suppliers.
 
 - [Q079: Do three conflict heads suffice to realize a reciprocal pair in a closed positive term?](../research/questions/Q079.md) (open)
   - Owner: unassigned
   - Next: Construct a three-head literal term or prove another external head is necessary.
+
+- [Q080: Can every closed normal supplier be shared in an arbitrary positive two-head client?](../research/questions/Q080.md) (open)
+  - Owner: unassigned
+  - Next: Determine how many leading parameters can be selected and type a partially applied supplier.

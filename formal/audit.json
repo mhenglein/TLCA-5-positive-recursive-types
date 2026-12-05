@@ -8635,6 +8635,178 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q076Contraction.atHole",
+      "module": "Problem5.Work.Q076Contraction",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q076Contraction.lawsAt",
+      "module": "Problem5.Work.Q076Contraction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q076Contraction.remainingClass",
+      "module": "Problem5.Work.Q076Contraction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q076Contraction.lawsInHole",
+      "module": "Problem5.Work.Q076Contraction",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078IdentityTyping.identityCaller",
+      "module": "Problem5.Work.Q078IdentityTyping",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078IdentityTyping.identityAtScheme",
+      "module": "Problem5.Work.Q078IdentityTyping",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078IdentityTyping.firstInputOfSelected",
+      "module": "Problem5.Work.Q078IdentityTyping",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q078IdentityTyping.diagonalInput",
+      "module": "Problem5.Work.Q078IdentityTyping",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q078IdentityTyping.typing",
+      "module": "Problem5.Work.Q078IdentityTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078IdentityOriginal.supplierOriginal",
+      "module": "Problem5.Work.Q078IdentityOriginal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078IdentityOriginal.identityOriginal",
+      "module": "Problem5.Work.Q078IdentityOriginal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078IdentityOriginal.identityOpen",
+      "module": "Problem5.Work.Q078IdentityOriginal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078UnarySuppliers.headZeroOfUnary",
+      "module": "Problem5.Work.Q078UnarySuppliers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078UnarySuppliers.declared",
+      "module": "Problem5.Work.Q078UnarySuppliers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078UnarySuppliers.callAtRank",
+      "module": "Problem5.Work.Q078UnarySuppliers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078UnarySuppliers.inputHasNoReachableConflict",
+      "module": "Problem5.Work.Q078UnarySuppliers",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078UnarySuppliers.firstInput",
+      "module": "Problem5.Work.Q078UnarySuppliers",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078UnaryPackage.callAt",
+      "module": "Problem5.Work.Q078UnaryPackage",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078UnaryPackage.packageCaller",
+      "module": "Problem5.Work.Q078UnaryPackage",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078UnaryPackage.supplierAt",
+      "module": "Problem5.Work.Q078UnaryPackage",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078UnaryPackage.unaryPackage",
+      "module": "Problem5.Work.Q078UnaryPackage",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q078UnarySuppliers.unaryOriginal",
+      "module": "Problem5.Work.Q078UnarySuppliers",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

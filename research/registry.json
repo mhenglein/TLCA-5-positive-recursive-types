@@ -2971,7 +2971,13 @@
         "formal/Problem5/Work/Q068OneWayGraph.lean",
         "research/work/Q068/one-way/controls.py",
         "formal/Problem5/Work/Q068NormalSupplier.lean",
-        "formal/Problem5/Work/Q068NormalSupplierUse.lean"
+        "formal/Problem5/Work/Q068NormalSupplierUse.lean",
+        "formal/Problem5/Work/Q078IdentityOriginal.lean",
+        "formal/Problem5/Work/Q078IdentityTyping.lean",
+        "research/work/Q078/identity/proof.md",
+        "formal/Problem5/Work/Q078UnarySuppliers.lean",
+        "formal/Problem5/Work/Q078UnaryPackage.lean",
+        "research/work/Q078/unary-package/attempt.md"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -3543,10 +3549,10 @@
     {
       "id": "Q078",
       "title": "Does an arbitrary selected identity supplier admit original-term typing in the two-head fragment?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q078.md",
       "owner": "",
-      "next_step": "Reconstruct an existential typing using the identity at each demanded package.",
+      "next_step": "Extend the same existential reconstruction to other suppliers.",
       "depends_on": [
         "C088",
         "C090",
@@ -3555,9 +3561,14 @@
       "evidence": [
         "formal/Problem5/Work/Q068OneWayBoundary.lean",
         "formal/Problem5/Work/Q068OneWayGraph.lean",
-        "research/work/Q068/one-way/controls.py"
+        "research/work/Q068/one-way/controls.py",
+        "formal/Problem5/Work/Q078IdentityOriginal.lean",
+        "formal/Problem5/Work/Q078IdentityTyping.lean",
+        "research/work/Q078/identity/proof.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
     },
     {
       "id": "Q079",
@@ -3573,6 +3584,65 @@
       "evidence": [
         "research/work/Q075/witness/census.py",
         "research/work/Q075/witness/attempt.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C093",
+      "title": "Every selected identity redex in a closed positive two-head term types on its original syntax in strict System F",
+      "status": "established",
+      "path": "research/claims/C093.md",
+      "owner": "",
+      "next_step": "Establish the package call and first-input conditions for other suppliers.",
+      "depends_on": [
+        "C088",
+        "C091"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q078IdentityOriginal.lean",
+        "formal/Problem5/Work/Q078IdentityTyping.lean",
+        "research/work/Q078/identity/proof.md"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C094",
+      "title": "Every selected closed normal unary supplier types for an arbitrary two-head client in strict System F",
+      "status": "established",
+      "path": "research/claims/C094.md",
+      "owner": "",
+      "next_step": "Handle partially applied closed normal suppliers with several leading lambdas.",
+      "depends_on": [
+        "C087",
+        "C092",
+        "C093"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q078UnarySuppliers.lean",
+        "formal/Problem5/Work/Q078UnaryPackage.lean",
+        "research/work/Q078/unary-package/attempt.md"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q080",
+      "title": "Can every closed normal supplier be shared in an arbitrary positive two-head client?",
+      "status": "open",
+      "path": "research/questions/Q080.md",
+      "owner": "",
+      "next_step": "Determine how many leading parameters can be selected and type a partially applied supplier.",
+      "depends_on": [
+        "C092",
+        "C094"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q078UnarySuppliers.lean",
+        "formal/Problem5/Work/Q078UnaryPackage.lean",
+        "research/work/Q078/unary-package/attempt.md"
       ],
       "reviews": []
     }

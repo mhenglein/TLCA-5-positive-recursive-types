@@ -123,3 +123,7 @@ import Problem5.Work.Q068OneWayGraph
 import Problem5.Work.Q068NormalSupplier
 import Problem5.Work.Q068NormalSupplierUse
 import Problem5.Work.Q068NormalSupplierCalls
+import Problem5.Work.Q078IdentityTyping
+import Problem5.Work.Q078IdentityOriginal
+import Problem5.Work.Q078UnarySuppliers
+import Problem5.Work.Q078UnaryPackage

@@ -34,20 +34,20 @@ private theorem atFollow (p : Occ M m) (q : Occ m n) (s : Site n) :
   | fn _ ih => exact ih (.fn s)
   | arg _ ih => exact ih (.arg s)
 
-private def holeOcc (m : Term) : (c : Context) → Occ (c.fill m) m
+def holeOcc (m : Term) : (c : Context) → Occ (c.fill m) m
   | .hole => .here
   | .lam c => follow (.body .here) (holeOcc m c)
   | .left c _ => follow (.fn .here) (holeOcc m c)
   | .right _ c => follow (.arg .here) (holeOcc m c)
 
-private theorem atHole (c : Context) (s : Site m) : embedSite (holeOcc m c) s = slot c s := by
+theorem atHole (c : Context) (s : Site m) : embedSite (holeOcc m c) s = slot c s := by
   induction c with
   | hole => rfl
   | lam c ih => exact (atFollow (.body .here) (holeOcc m c) s).trans (congrArg Site.body ih)
   | left c arg ih => exact (atFollow (.fn .here) (holeOcc m c) s).trans (congrArg Site.fn ih)
   | right fn c ih => exact (atFollow (.arg .here) (holeOcc m c) s).trans (congrArg Site.arg ih)
 
-private theorem lawsAt (bound : RawBounded 0 M) (p : Occ M m) (scope : RawScope M p ss) :
+theorem lawsAt (bound : RawBounded 0 M) (p : Occ M m) (scope : RawScope M p ss) :
     Laws (Edge (Literal M)) (Producer (Literal M)) (Call (Literal M))
       (ss.map (vertex (Literal M))) m (fun s => vertex (Literal M) (embedSite p s)) := by
   induction m generalizing ss with
@@ -120,7 +120,7 @@ private theorem restoreNeed
   | result _ made edge ih => exact .result ih made.1 edge
 
 /-- Once a conflicting producer is removed, at most one old class can still conflict. -/
-private theorem remainingClass {M : Term} {h x y : Vertex (Literal M)}
+theorem remainingClass {M : Term} {h x y : Vertex (Literal M)}
     (two : Q073Reduction.AtMostTwo M)
     (bad : ConflictAt (Edge (Literal M)) (Producer (Literal M)) (Selected M) h x y) :
     ∃ r, ∀ {i a b}, ConflictAt (Edge (Literal M)) (fun v => Producer (Literal M) v ∧ v ≠ h)
@@ -260,7 +260,7 @@ private theorem demandsShared (c : Client) (yes : usesShared c)
     change g[j]? = some (l (.fn .result)) at found
     rwa [Option.some.inj (found.symm.trans loc)] at seen
 
-private theorem lawsInHole (C : Context) {l : Site (C.fill m) → V}
+theorem lawsInHole (C : Context) {l : Site (C.fill m) → V}
     (laws : Laws e prod use g (C.fill m) l) :
     ∃ ctx, Laws e prod use ctx m (fun s => l (slot C s)) := by
   induction C generalizing g with
