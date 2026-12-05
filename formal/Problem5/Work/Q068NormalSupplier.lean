@@ -135,4 +135,29 @@ theorem supplierScheme (hn : Normal b) (head : ∀ u, b ≠ .lam u) (sc : InScop
     HasType d [] (Q001Basis.closeTerm k b) (scheme D (headArity b) (headIndex b) k []) :=
   introduce hn head sc bound k [] (by simp) (by simp [Families])
 
+private theorem closeLam (k : Nat) (m : Term) :
+    Q001Basis.closeTerm k (.lam m) = .lam (Q001Basis.closeTerm k m) := by
+  induction k generalizing m with
+  | zero => rfl
+  | succ k ih => exact ih (.lam m)
+
+private theorem expose (hn : Normal m) (sc : InScope n m) :
+    ∃ k b, m = Q001Basis.closeTerm k b ∧ Normal b ∧ (∀ u, b ≠ .lam u) ∧ InScope (k+n) b := by
+  induction m generalizing n with
+  | var i => exact ⟨0,_,rfl,hn,(by intro u h; cases h),by simpa using sc⟩
+  | app f u _ _ => exact ⟨0,_,rfl,hn,(by intro v h; cases h),by simpa using sc⟩
+  | lam b ih =>
+    obtain ⟨k,t,eq,norm,head,inside⟩ := ih hn sc
+    refine ⟨k+1,t,?_,norm,head,?_⟩
+    · exact (congrArg Term.lam eq).trans (closeLam k t).symm
+    · simpa only [Nat.add_assoc,Nat.add_comm 1 n] using inside
+
+/-- Maximal leading lambdas and the finite bound are obtained from the given
+    literal normal term. This covers every closed normal subject. -/
+theorem everyClosedNormal (hn : Normal m) (sc : InScope 0 m) :
+    ∃ k b, m = Q001Basis.closeTerm k b ∧
+      HasType d [] m (scheme (maxSpine b) (headArity b) (headIndex b) k []) := by
+  obtain ⟨k,b,rfl,norm,head,inside⟩ := expose hn sc
+  exact ⟨k,b,rfl,supplierScheme norm head (by simpa using inside) (Nat.le_refl _)⟩
+
 end Problem5.Work.Q068NormalSupplier
