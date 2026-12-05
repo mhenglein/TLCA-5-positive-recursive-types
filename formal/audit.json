@@ -7602,6 +7602,38 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q071ProducerEdges.splitOfNoLink",
+      "module": "Problem5.Work.Q071ProducerEdges",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q072CanonicalCut.factor",
+      "module": "Problem5.Work.Q072CanonicalCut",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q072CanonicalCut.mapLink",
+      "module": "Problem5.Work.Q072CanonicalCut",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q072CanonicalCut.linkForbidsSplit",
+      "module": "Problem5.Work.Q072CanonicalCut",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q072CanonicalCut.cutIffNoPrincipalLink",
+      "module": "Problem5.Work.Q072CanonicalCut",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

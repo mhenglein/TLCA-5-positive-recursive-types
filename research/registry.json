@@ -3169,6 +3169,42 @@
       "reviews": [
         "reviews/seventh-parallel-pass.md"
       ]
+    },
+    {
+      "id": "Q072",
+      "title": "Can any admissible labeling remove a link in the least producer-only quotient?",
+      "status": "resolved",
+      "path": "research/questions/Q072.md",
+      "owner": "",
+      "next_step": "For genuinely linked terms use a target typing argument beyond the two-level scheme in Q068.",
+      "depends_on": [
+        "C081"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q072CanonicalCut.lean",
+        "research/work/Q072/attempt.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C082",
+      "title": "The principal no-link test exactly characterizes existence of a two-level annotation",
+      "status": "established",
+      "path": "research/claims/C082.md",
+      "owner": "",
+      "next_step": "For genuinely linked terms use a target typing argument beyond the two-level scheme in Q068.",
+      "depends_on": [
+        "C081"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q072CanonicalCut.lean",
+        "research/work/Q072/attempt.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
     }
   ]
 }

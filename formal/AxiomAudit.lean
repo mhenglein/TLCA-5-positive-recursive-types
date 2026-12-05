@@ -992,3 +992,8 @@ import Problem5
 #print axioms Problem5.Work.Q071Principal.closedOneConflict
 #print axioms Problem5.Work.Q071Principal.closedSeparator
 #print axioms Problem5.Work.Q071Principal.separationIffLinked
+#print axioms Problem5.Work.Q071ProducerEdges.splitOfNoLink
+#print axioms Problem5.Work.Q072CanonicalCut.factor
+#print axioms Problem5.Work.Q072CanonicalCut.mapLink
+#print axioms Problem5.Work.Q072CanonicalCut.linkForbidsSplit
+#print axioms Problem5.Work.Q072CanonicalCut.cutIffNoPrincipalLink

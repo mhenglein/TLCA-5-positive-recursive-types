@@ -334,6 +334,10 @@ No records yet.
   - Owner: unassigned
   - Next: Classify closed positive terms with exactly two conflicts joined by a genuine producer-only link.
 
+- [C082: The principal no-link test exactly characterizes existence of a two-level annotation](../research/claims/C082.md) (established)
+  - Owner: unassigned
+  - Next: For genuinely linked terms use a target typing argument beyond the two-level scheme in Q068.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -637,3 +641,7 @@ No records yet.
 - [Q071: Can separate calls to a variable keep different arrow pairs in the System F proof?](../research/questions/Q071.md) (resolved)
   - Owner: unassigned
   - Next: Construct a positive term with exactly two distinct producer conflicts that retain a link, and test its target typings.
+
+- [Q072: Can any admissible labeling remove a link in the least producer-only quotient?](../research/questions/Q072.md) (resolved)
+  - Owner: unassigned
+  - Next: For genuinely linked terms use a target typing argument beyond the two-level scheme in Q068.

@@ -99,3 +99,4 @@ import Problem5.Work.Q071ProducerEdges
 import Problem5.Work.Q071CheckedEdges
 import Problem5.Work.Q062PrincipalGraph
 import Problem5.Work.Q071Principal
+import Problem5.Work.Q072CanonicalCut
