@@ -172,4 +172,155 @@ theorem encodedI : HasType [] (Q037UniversalObserver.subject Term.identity) (.ar
     .lam rfl (.app (.app (.app (.var rfl rfl) head) (.lam rfl (.var rfl rfl))) (.lam rfl (.var rfl rfl)))
   exact .app (.lam rfl (.app (.var rfl rfl) (.lam rfl (.var rfl rfl)))) op
 
+/-- An entry records the ordered input and output of a graph vertex. -/
+def Fits {ν : Type} (edges : ν → Option (ν × ν)) (v : ν → Value) :=
+  ∀ i l r, edges i = some (l,r) → v i = arrow (v l) (v r)
+
+inductive Walk {ν : Type} (edges : ν → Option (ν × ν)) : ν → List Bool → ν → Prop where
+  | nil : Walk edges i [] i
+  | input : edges i = some (l,r) → Walk edges l w j → Walk edges i (false :: w) j
+  | output : edges i = some (l,r) → Walk edges r w j → Walk edges i (true :: w) j
+
+def oddInputs : List Bool → Bool
+  | [] => false
+  | false :: w => !(oddInputs w)
+  | true :: w => oddInputs w
+
+def prependPath : List Bool → Path → Path
+  | [], p => p
+  | b :: w, p => push (prependPath w p) b
+
+private theorem prefixAt (w : List Bool) (p : Path) (n : Nat) :
+    prependPath w p n = if n < w.length then w[n]?.getD false else p (n - w.length) := by
+  induction w generalizing n with
+  | nil => simp [prependPath]
+  | cons b w ih =>
+    cases n with
+    | zero => simp [prependPath,push]
+    | succ n => simpa [prependPath,push] using ih n
+
+private def periodic (w : List Bool) : Path := fun n => w[n % w.length]?.getD false
+
+private theorem prefixPeriodic (w : List Bool) : prependPath w (periodic w) = periodic w := by
+  funext n
+  rw [prefixAt]
+  by_cases lt : n < w.length
+  · simp [lt,periodic,Nat.mod_eq_of_lt lt]
+  · rw [if_neg lt]
+    have eq : (n - w.length) % w.length = n % w.length := by
+      calc
+        _ = ((n - w.length) + w.length) % w.length := (Nat.add_mod_right _ _).symm
+        _ = _ := by rw [Nat.sub_add_cancel (Nat.le_of_not_lt lt)]
+    simp [periodic,eq]
+
+theorem walkValue (fits : Fits edges v) (walk : Walk edges i w j) (p : Path) :
+    v i (prependPath w p) ↔ (if oddInputs w then ¬ v j p else v j p) := by
+  classical
+  induction walk with
+  | nil => simp [oddInputs,prependPath]
+  | input edge _ ih =>
+    rw [fits _ _ _ edge]
+    simpa [arrow,prependPath,push,oddInputs, Bool.not_eq_true',
+      apply_ite (fun q : Prop => ¬q)] using not_congr ih
+  | output edge _ ih =>
+    rw [fits _ _ _ edge]
+    exact ih
+
+/-- Every actual directed closed walk in a graph admitting an assignment has even input parity. -/
+theorem noOddCycle (fits : Fits edges v) (walk : Walk edges i w i) (odd : oddInputs w = true) : False := by
+  have loop := walkValue fits walk (periodic w)
+  rw [prefixPeriodic,odd,if_pos rfl] at loop
+  exact (fun hn => hn (loop.mpr hn)) (fun ha => loop.mp ha ha)
+
+/-- A raw source graph names literal occurrences and lambda inputs separately. -/
+inductive Site : Term → Type where
+  | result : Site m
+  | binder : Site (.lam b)
+  | body : Site b → Site (.lam b)
+  | fn : Site f → Site (.app f u)
+  | arg : Site u → Site (.app f u)
+
+/-- The equations before any merger: every variable occurrence reads its own declaration. -/
+def RawLaws (g : List Value) : (m : Term) → (Site m → Value) → Prop
+  | .var i, v => g[i]? = some (v .result)
+  | .lam b, v => v .result = arrow (v .binder) (v (.body .result)) ∧
+      RawLaws (v .binder :: g) b (fun q => v (.body q))
+  | .app f u, v => v (.fn .result) = arrow (v (.arg .result)) (v .result) ∧
+      RawLaws g f (fun q => v (.fn q)) ∧ RawLaws g u (fun q => v (.arg q))
+
+private def lamValues (a x : Value) (body : Site b → Value) : Site (.lam b) → Value
+  | .result => a
+  | .binder => x
+  | .body q => body q
+
+private def appValues (a : Value) (fn : Site f → Value) (arg : Site u → Value) :
+    Site (.app f u) → Value
+  | .result => a
+  | .fn q => fn q
+  | .arg q => arg q
+
+theorem rawAssignment (real : Equations g m a) :
+    ∃ v : Site m → Value, v .result = a ∧ RawLaws g m v := by
+  induction m generalizing g a with
+  | var => exact ⟨fun _ => a, rfl, real⟩
+  | lam b ih =>
+    obtain ⟨x,y,eq,body⟩ := real
+    obtain ⟨v,root,laws⟩ := ih body
+    exact ⟨lamValues a x v, rfl, eq.trans (congrArg (arrow x) root.symm), laws⟩
+  | app f u hf hu =>
+    obtain ⟨x,fn,arg⟩ := real
+    obtain ⟨v,froot,flaws⟩ := hf fn
+    obtain ⟨w,uroot,ulaws⟩ := hu arg
+    exact ⟨appValues a v w, rfl, froot.trans (congrArg (arrow · a) uroot.symm), flaws, ulaws⟩
+
+/-- Justify each graph edge from raw source equations, naming a literal representative
+    for each vertex. A quotient identifying arbitrary sites does not supply this proof. -/
+def Supported {ν : Type} (m : Term) (repr : ν → Site m) (edges : ν → Option (ν × ν)) :=
+  ∀ g v, RawLaws g m v → Fits edges (fun i => v (repr i))
+
+theorem excludesByCycle {ν : Type} {m : Term} {repr : ν → Site m}
+    {edges : ν → Option (ν × ν)} {i : ν} (cert : Supported m repr edges) (walk : Walk edges i w i)
+    (odd : oddInputs w = true) : ¬ HasType g m t := by
+  intro h
+  obtain ⟨v,_,laws⟩ := rawAssignment (sourceEquations h (fun _ _ => False))
+  exact noOddCycle (cert _ v laws) walk odd
+
+/-- One checked quotient-edge certificate: both occurrences of x in λx.x x
+    denote the binder. The result of x x supplies the output vertex. -/
+private def selfSites : Bool → Site Term.selfApp
+  | false => .binder
+  | true => .body .result
+
+private def selfEdges : Bool → Option (Bool × Bool)
+  | false => some (false,true)
+  | true => none
+
+private theorem selfSupported : Supported Term.selfApp selfSites selfEdges := by
+  intro g v laws i l r edge
+  obtain ⟨_,call,fn,arg⟩ := laws
+  have f : v .binder = v (.body (.fn .result)) := Option.some.inj fn
+  have u : v .binder = v (.body (.arg .result)) := Option.some.inj arg
+  cases i with
+  | false =>
+    cases edge
+    exact f.trans (call.trans (congrArg (arrow · _) u.symm))
+  | true => cases edge
+
+theorem bareSelfExcluded : ¬ HasType g Term.selfApp a :=
+  excludesByCycle selfSupported (.input (i := false) rfl .nil) rfl
+
+/-- Two input steps are consistent. Merging these distinct vertices would give a false exclusion. -/
+theorem evenControl : ∃ v : Bool → Value, Fits (fun i => some (!i,i)) v := by
+  refine ⟨fun i _ => i = false, ?_⟩
+  intro i l r edge
+  cases edge
+  funext p
+  cases i <;> cases bit : p 0 <;> simp [arrow,bit]
+
+/-- An output followed by an input suffices, even without a direct input self-edge. -/
+theorem mixedOddControl : ¬ ∃ v : Bool → Value,
+    Fits (fun i => some (!i,true)) v := by
+  rintro ⟨v,fits⟩
+  exact noOddCycle fits (.output (i := false) rfl (.input rfl .nil)) rfl
+
 end Problem5.Work.Q038SourceSemantics
