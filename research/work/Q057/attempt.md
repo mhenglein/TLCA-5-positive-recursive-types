@@ -32,7 +32,7 @@ Every term in the induction has some target type, every term exposing a simple t
 
 ## The two casts in #16
 
-Give the fold parameter source type U→R, and the unfold parameter R→U. Their domains and codomains all expose the same head U. Give each parameter the closed target declaration P. When one is applied, its actual operand is cofinal. At any available Tⱼ, instantiate the parameter at Tⱼ→Tⱼ using P. This passes through the very same tower, even with nested calls and different instantiations at other occurrences.
+Give the fold parameter source type U→R, and the unfold parameter R→U. Their domains and codomains all expose the same head U. Give each parameter the closed target declaration P. When one is applied, its actual operand is cofinal. Instantiate P at the available Tⱼ to give the parameter type Tⱼ→Tⱼ. This passes through the very same tower, even with nested calls and different instantiations at other occurrences.
 
 Therefore, whenever b is β-normal and H=λup down.b has the positive type (U→R)→(R→U)→a, there is some proper T with H:P→P→T and H I I:T in System F. There is no bound on either parameter's uses. Here up and down are the *identity casts* for folding and unfolding. The K theorem separately treats the stream operation that adds an argument. [`normalCastClient`](../../../formal/Problem5/Work/Q057SimpleStream.lean)
 
