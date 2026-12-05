@@ -70,15 +70,28 @@ private theorem notStreamArrow (a d : SimpleTy) (x : Positive.Ty) : src a ≠ .a
   | atom => cases eq
   | arr a b => exact notMu b d (Positive.Ty.arr.inj eq).2
 
-private theorem streamView (d : SimpleTy) : View (streamCode d) (outR d) := by
+private theorem noSimpleStreamInput (s d : SimpleTy) (e : src s = .arr x y)
+    (vx : View x (outR d)) : False := by
+  cases s with
+  | atom => cases e
+  | arr a b =>
+    have ex := (Positive.Ty.arr.inj e).1
+    exact notStreamArrow a d _ (unique (simpleView a) (ex ▸ vx))
+
+private abbrev streamBody (d : SimpleTy) := Positive.Ty.arr (d.code Nat.succ) (.var 0)
+
+private theorem opened (d : SimpleTy) : Positive.unfoldBody (streamBody d) = outR d := by
   have shift (a : SimpleTy) (s : Nat → Positive.Ty) (off : ∀ i, s (i+1) = .var i) :
       (a.code Nat.succ).subst s = src a := by
     induction a with
     | atom i => exact off i
     | arr a b ha hb => simp only [src,SimpleTy.code,Positive.Ty.subst] at ha hb ⊢; rw [ha,hb]
-  apply View.mu
-  change View (.arr ((d.code Nat.succ).subst _) (streamCode d)) (outR d)
+  change Positive.Ty.arr ((d.code Nat.succ).subst _) (streamCode d) = outR d
   rw [shift d _ (fun _ => rfl)]
+
+private theorem streamView (d : SimpleTy) : View (streamCode d) (outR d) := by
+  apply View.mu
+  rw [opened d]
   exact .arr
 
 private def tower (d : SimpleTy) : Nat → Ty
@@ -101,6 +114,8 @@ private inductive Info (d : SimpleTy) (g : List Ty) (m : Term) (t : Positive.Ty)
   | flex : Flexible g m → Info d g m t
   | simple (a : SimpleTy) : View t (src a) → SystemF [] g m (element a) → Info d g m t
   | marker : View t (endR d) → SystemF [] g m (selector d) → Info d g m t
+  | cast : View t (.arr x y) → View x (outR d) → View y (outR d) →
+      SystemF [] g m Q027NormalTest.P → Info d g m t
   | tail : View t (outR d) → Cofinal d g m → Info d g m t
   | lam : (∃ b, m = .lam b) → Typed g m →
       (∀ a, View t (src a) → SystemF [] g m (element a)) →
@@ -111,6 +126,7 @@ private theorem transport (h : Info d g m t) (eq : ∀ z, View t z ↔ View u z)
   | flex use => exact .flex use
   | simple a v ty => exact .simple a ((eq _).mp v) ty
   | marker v use => exact .marker ((eq _).mp v) use
+  | cast v x y p => exact .cast ((eq _).mp v) x y p
   | tail v cof => exact .tail ((eq _).mp v) cof
   | lam shape ty simple cof =>
     exact .lam shape ty (fun a v => simple a ((eq _).mpr v)) (fun v => cof ((eq _).mpr v))
@@ -120,6 +136,7 @@ private theorem someType (h : Info d g m t) : Typed g m := by
   | flex use => exact ⟨B,pb,use B pb⟩
   | simple a _ ty => exact ⟨_,elementProper a,ty⟩
   | marker _ ty => exact ⟨_,selProper d,ty⟩
+  | cast _ _ _ ty => exact ⟨_,.all (.arr (.var rfl) (.var rfl)),ty⟩
   | tail _ cof => obtain ⟨j,_,ty⟩ := cof 0; exact ⟨_,towerProper d j,ty⟩
   | lam _ ty _ _ => exact ty
 
@@ -129,6 +146,7 @@ private theorem atSimple (h : Info d g m t) (a : SimpleTy) (view : View t (src a
   | flex use => exact use _ (elementProper a)
   | simple b v ty => exact srcInj (unique v view) ▸ ty
   | marker v _ | tail v _ => exact False.elim (notStreamArrow a d _ (unique view v))
+  | cast v x _ _ => exact False.elim (noSimpleStreamInput a d (unique view v) x)
   | lam _ _ simple _ => exact simple a view
 
 private theorem atStream (h : Info d g m t) (view : View t (outR d)) : Cofinal d g m := by
@@ -136,12 +154,17 @@ private theorem atStream (h : Info d g m t) (view : View t (outR d)) : Cofinal d
   | flex use => exact fun n => ⟨n,Nat.le_refl _,use _ (towerProper d n)⟩
   | simple a v _ => exact False.elim (notStreamArrow a d _ (unique v view))
   | marker v _ => exact False.elim (notMu d d (Positive.Ty.arr.inj (unique view v)).1)
-  | tail _ cof | lam _ _ _ cof => first | exact cof | exact cof view
+  | cast v x _ _ =>
+    have ex := (Positive.Ty.arr.inj (unique view v)).1
+    exact False.elim (notStreamArrow d d _ (unique (simpleView d) (ex ▸ x)))
+  | tail _ cof => exact cof
+  | lam _ _ _ cof => exact cof view
 
 private inductive Entry (d : SimpleTy) : Positive.Ty → Ty → Prop where
   | flex : Entry d a B
   | simple (a : SimpleTy) : Entry d (src a) (element a)
   | marker : Entry d (endR d) (selector d)
+  | cast : View x (outR d) → View y (outR d) → Entry d (.arr x y) Q027NormalTest.P
 
 private def Env (d : SimpleTy) (s : List Positive.Ty) (g : List Ty) :=
   ∀ (i : Nat) a, s[i]? = some a → ∃ t, g[i]? = some t ∧ Entry d a t
@@ -163,6 +186,7 @@ private theorem interpret (ht : Positive.HasType s m t) (hn : Q029NormalSpine.No
       exact .flex (fun _ p => .inst v p)
     | simple a => exact .simple a (simpleView a) (.var slot (elementProper a))
     | marker => exact .marker .arr (.var slot (selProper d))
+    | cast vx vy => exact .cast .arr vx vy (.var slot (.all (.arr (.var rfl) (.var rfl))))
   | @lam a s b c _ _ ih =>
     obtain ⟨_,pt,body⟩ := someType (ih hn (more env (.flex (a := a))))
     refine .lam ⟨_,rfl⟩ ⟨_,.arr pb pt,.lam pb body⟩ ?_ ?_
@@ -196,6 +220,11 @@ private theorem interpret (ht : Positive.HasType s m t) (hn : Q029NormalSpine.No
       have op : SystemF [] g f (.arr (tower d j) (.arr (element d) (tower d j))) := by
         simpa [selector,Omega.instantiate,Omega.Ty.subst,elementSub] using k.inst (towerProper d j)
       exact ⟨j+1,by omega,.app op arg⟩
+    | cast v vx vy idAt =>
+      cases v
+      refine .tail vy (fun n => ?_)
+      obtain ⟨j,lower,arg⟩ := atStream hu vx n
+      exact ⟨j,lower,.app (.inst idAt (towerProper d j)) arg⟩
     | tail v cof =>
       cases v
       refine .tail (streamView d) ?_
@@ -251,6 +280,55 @@ theorem oneStreamClient (d : SimpleTy) (hn : Q029NormalSpine.Normal h)
   obtain ⟨t,_,_,hk⟩ := normalClient d hn (Q014Translation.sourcePositive hp)
   exact ⟨t,hk⟩
 
+/-- The two source casts have one shared declaration each. Both are supplied
+    with the literal I. Arbitrarily many uses, including nested uses, are allowed. -/
+theorem normalCastClient (d : SimpleTy) (hn : Q029NormalSpine.Normal b)
+    (hp : Positive.HasType [] (.lam (.lam b))
+      (.arr (.arr (outR d) (streamCode d)) (.arr (.arr (streamCode d) (outR d)) a))) :
+    ∃ t, Proper [] t ∧
+      SystemF [] [] (.lam (.lam b)) (.arr Q027NormalTest.P (.arr Q027NormalTest.P t)) ∧
+      SystemF [] [] (.app (.app (.lam (.lam b)) Term.identity) Term.identity) t := by
+  have pk : Proper [] Q027NormalTest.P := .all (.arr (.var rfl) (.var rfl))
+  have idp : SystemF [] [] Term.identity Q027NormalTest.P := .gen (.lam (.var rfl) (.var rfl (.var rfl)))
+  have env := more (more (emptyEnv d) (Entry.cast View.arr (streamView d)))
+    (Entry.cast (streamView d) View.arr)
+  obtain ⟨t,p,body⟩ := someType (interpret (bodyAt (bodyAt hp rfl .arr) rfl .arr) hn d env)
+  have op := SystemF.lam pk (SystemF.lam pk body)
+  exact ⟨t,p,op,.app (.app op idp) idp⟩
+
+open Q016Identity (Client Slot)
+
+/-- Fold and unfold occupy the two nearest slots in a Q016 normality test.
+    Index 1 is the outer fold binder; index 0 is the inner unfold binder. -/
+def slotIndex (o : Slot) := if o.fold then 1 else 0
+
+private theorem validStream (d : SimpleTy) : Positive.valid (streamCode d) = true :=
+  Q001Basis.resultValid (Q014Translation.sourcePositive
+    (show Q014Translation.Source d [.stream] (.var 0) .stream from .var rfl))
+
+private def slots (d : SimpleTy) :=
+  [Q016Identity.operation (streamBody d) (validStream d) false,
+   Q016Identity.operation (streamBody d) (validStream d) true]
+
+/-- A check on the original one-body source certificate. It suffices that
+    filling the actual shared cast slots with variables yields a normal body. -/
+theorem normalFilling (d : SimpleTy) (h : Q016Identity.Typed [] c a)
+    (one : Q016Identity.OneBody (streamBody d) c)
+    (hn : Q029NormalSpine.Normal (c.fill 0 2 slotIndex)) : Omega.Typable c.erase := by
+  have cover (s : Slot) (mem : s ∈ c.slots) : (slots d)[slotIndex s]? = some s := by
+    obtain ⟨f,b,ok⟩ := s
+    have e : b = streamBody d := one _ mem
+    subst b
+    cases f <;> rfl
+  have pos := Q002.toPositive (Q016Identity.ordinaryUnfold (Q016Identity.headOrdinary h cover))
+  change Positive.HasType [] (.lam (.lam (c.fill 0 2 slotIndex)))
+    (.arr (.arr (Positive.unfoldBody (streamBody d)) (streamCode d))
+      (.arr (.arr (streamCode d) (Positive.unfoldBody (streamBody d))) a)) at pos
+  rw [opened d] at pos
+  obtain ⟨_,_,_,typed⟩ := normalCastClient d hn pos
+  exact Q001Basis.stepsKeep Q015Reduction.typableSubjectReduction
+    (Q016Identity.recoverSource h (slots d) slotIndex) ⟨[],[],_,by simp,Q043ConsumerSets.embed typed⟩
+
 namespace Control
 
 /-- An element takes a function, D = (o → o) → o. -/
@@ -283,6 +361,26 @@ theorem finalArgNotBottom : ¬HasType d g arg B := by
   intro h
   have bound := Q020Spine.leadingLambdaBoundAt h (.all .var)
   exact Nat.not_succ_le_zero _ bound
+
+private def op (fold : Bool) := Q016Identity.operation (streamBody higher) (validStream higher) fold
+
+/-- λr u. (down (up (λx.r))) u, with two actual calls on the one stream. -/
+def castExample : Client := .lam (.lam (.app (.call (op false) (.call (op true) (.lam (.var 2)))) (.var 0)))
+
+theorem nonnormalErasure :
+    ¬Q029NormalSpine.Normal castExample.erase ∧
+    Q029NormalSpine.Normal (castExample.fill 0 2 slotIndex) ∧
+    Omega.Typable castExample.erase := by
+  have srcTy : Q016Identity.Typed [] castExample
+      (.arr (streamCode higher) (.arr (src higher) (streamCode higher))) :=
+    .lam rfl (.lam rfl (.app (.call (op false) (.call (op true) (.lam rfl (.var rfl rfl)))) (.var rfl rfl)))
+  have one : Q016Identity.OneBody (streamBody higher) castExample := by
+    intro slot mem
+    simp [castExample,Client.slots] at mem
+    rcases mem with rfl | rfl <;> rfl
+  have hn : Q029NormalSpine.Normal (castExample.fill 0 2 slotIndex) := by
+    simp [castExample,Client.fill,op,Q016Identity.operation,slotIndex,Q029NormalSpine.Normal]
+  exact ⟨fun normal => normal.2.2 _ rfl,hn,normalFilling higher srcTy one hn⟩
 
 end Control
 end Problem5.Work.Q057SimpleStream
