@@ -56,6 +56,8 @@ class Inference(Unify):
 
     def infer(self, e, env=()):
         if type(e) is int:
+            if not 0 <= e < len(env):
+                raise ValueError(f"variable {e} outside the unmarked environment")
             scheme = env[e]
             args = {p: self.fresh() for p in scheme.params}
             proof = ("var", e)
@@ -114,20 +116,20 @@ def render_evidence(proof, run):
         t = run.norm(t)
         if type(t) is int:
             return f"(.var {scope.index(t) if t in scope else len(scope)})"
-        return f"(.arr {mono(t[0],scope)} {mono(t[1],scope)})"
+        return f"(.arr {mono(t[0], scope)} {mono(t[1], scope)})"
 
     def render(p, scope):
         op = p[0]
         if op == "var":
             return f"(.var {p[1]})"
         if op == "mark":
-            return f"(.mark {render(p[1],scope)})"
+            return f"(.mark {render(p[1], scope)})"
         if op == "lam":
             decl, body = p[1:]
             ty = mono(decl.body, decl.params[::-1] + scope)
             for _ in decl.params:
                 ty = f"(.all .star {ty})"
-            return f"(.lam {ty} {render(body,scope)})"
+            return f"(.lam {ty} {render(body, scope)})"
         if op == "generalize":
             params, expr = p[1:]
             body = render(expr, params[::-1] + scope)
@@ -135,9 +137,9 @@ def render_evidence(proof, run):
                 body = f"(.gen {body})"
             return body
         if op == "inst":
-            return f"(.inst {render(p[1],scope)} {mono(p[2],scope)})"
+            return f"(.inst {render(p[1], scope)} {mono(p[2], scope)})"
         if op == "app":
-            return f"(.app {render(p[1],scope)} {render(p[2],scope)})"
+            return f"(.app {render(p[1], scope)} {render(p[2], scope)})"
         raise ValueError(op)
 
     return render(proof, ())
@@ -163,7 +165,9 @@ def main():
             failures.append(key)
             continue
         widths[tuple(len(s.params) for s in run.lets)] += 1
-        rows.append(f"  -- {key}\n  ({render_raw(operand)},\n   {render_evidence(proof,run)})")
+        rows.append(f"  -- {key}\n  ({render_raw(operand)},\n   {render_evidence(proof, run)})")
+    if args.input is None and len(rows) + len(failures) != 35:
+        raise ValueError("expected 35 residuals at the pinned revision")
     if not rows and not failures:
         raise ValueError("input has no residual terms")
     table = "private def rows : List (Term × Evidence) := [\n" + ",\n".join(rows) + "\n]"
