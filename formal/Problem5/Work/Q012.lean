@@ -307,12 +307,12 @@ def family : Ty → Omega.Ty
 
 abbrev atIndex (a : Ty) (i : Omega.Ty) := Omega.Ty.app (family a) i
 
-private theorem familyKind (a : Ty) : Omega.HasKind d (family a) (.arr (indexKind a) .star) := by
+theorem familyKind (a : Ty) : Omega.HasKind d (family a) (.arr (indexKind a) .star) := by
   induction a generalizing d with
   | var | mu => exact .abs (.var rfl)
   | arr a b ha hb => exact .abs (.all (.arr (.app ha (.var rfl)) (.app hb (.app (.var rfl) (.var rfl)))))
 
-private theorem familyRen (a : Ty) (r : Nat → Nat) : (family a).rename r = family a := by
+theorem familyRen (a : Ty) (r : Nat → Nat) : (family a).rename r = family a := by
   induction a generalizing r with
   | var | mu => rfl
   | arr a b ha hb => simp [family, Omega.Ty.rename, upRen, ha, hb]
@@ -343,7 +343,7 @@ private theorem liftKind (k : Omega.HasKind d t j) : Omega.HasKind (l :: d) (t.r
 private def view (a b : Ty) (f : Omega.Ty) : Omega.Ty :=
   .all (indexKind a) (.arr (atIndex a (.var 0)) (atIndex b (.app (f.rename Nat.succ) (.var 0))))
 
-private theorem openArrow (a b : Ty) (f : Omega.Ty) :
+theorem openArrow (a b : Ty) (f : Omega.Ty) :
     Omega.Conv (atIndex (.arr a b) f) (view a b f) := by
   apply Omega.Conv.trans Omega.Conv.beta
   simp only [view, atIndex, Omega.instantiate, Omega.Ty.subst, Omega.liftSub, familySub]
@@ -353,19 +353,25 @@ private theorem viewKind (hf : Omega.HasKind d f (.arr (indexKind a) (indexKind 
     Omega.HasKind d (view a b f) .star :=
   .all (.arr (.app (familyKind a) (.var rfl)) (.app (familyKind b) (.app (liftKind hf) (.var rfl))))
 
-private theorem useArrow (hf : Omega.HasType d g m (atIndex (.arr a b) f))
+/-- Specialize an indexed function at the actual argument constructor before supplying a term. -/
+theorem indexedArrowAt (hf : Omega.HasType d g m (atIndex (.arr a b) f))
     (kf : Omega.HasKind d f (.arr (indexKind a) (indexKind b)))
-    (hu : Omega.HasType d g u (atIndex a i)) (ki : Omega.HasKind d i (indexKind a)) :
-    Omega.HasType d g (.app m u) (atIndex b (.app f i)) := by
+    (ki : Omega.HasKind d i (indexKind a)) :
+    Omega.HasType d g m (.arr (atIndex a i) (atIndex b (.app f i))) := by
   have opened := Omega.HasType.conv hf (openArrow a b f) (viewKind kf)
   have applied := Omega.HasType.inst opened ki
   have back : Omega.instantiate (f.rename Nat.succ) i = f :=
     cancelRen f Nat.succ _ (fun _ => rfl)
   simp only [Omega.instantiate] at back
-  simp only [Omega.instantiate, Omega.Ty.subst, familySub, back] at applied
-  exact .app applied hu
+  simpa only [Omega.instantiate, Omega.Ty.subst, familySub, back] using applied
 
-private theorem closeArrow {j : Omega.Ty}
+private theorem useArrow (hf : Omega.HasType d g m (atIndex (.arr a b) f))
+    (kf : Omega.HasKind d f (.arr (indexKind a) (indexKind b)))
+    (hu : Omega.HasType d g u (atIndex a i)) (ki : Omega.HasKind d i (indexKind a)) :
+    Omega.HasType d g (.app m u) (atIndex b (.app f i)) :=
+  .app (indexedArrowAt hf kf ki) hu
+
+theorem closeArrow {j : Omega.Ty}
     (kj : Omega.HasKind (indexKind a :: d) j (indexKind b))
     (bodyProof : Omega.HasType (indexKind a :: d)
       (atIndex a (.var 0) :: g.map (Omega.Ty.rename Nat.succ)) m (atIndex b j)) :

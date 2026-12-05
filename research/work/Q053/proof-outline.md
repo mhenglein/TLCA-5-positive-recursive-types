@@ -1,7 +1,5 @@
-# A constructor interpretation of an ordinary client
+# A common target input
 
-Translate the shape of each simple type into an Fω kind. An index F at an arrow shape is realized by a term with type ∀X. R₁(X)→R₂(F X). Prove renaming, substitution, well-kinding and conversion for the interpretation by induction on the simple type.
+Use Q012's fold-only interpretation at the source type (R→R)→τ. Give the R→R argument the index λX.D→X. Open the indexed arrow at that constructor and use constructor β conversion to obtain ∀X.X→D→X as its domain. Type K at this domain and apply the operator. Interpret every simple atom as R to transfer any ordinary H:(o→o)→τ into this case. The positive application uses the source judgment K:R→R.
 
-Induct on an ordinary typing derivation, producing a well-kinded index and a typing of its literal subject. The application case instantiates the function at the argument index. The lambda case generalizes over a fresh constructor variable for the argument and abstracts the term argument at the realized type. Extend the environments using weakening; use constructor β conversion only.
-
-Apply the result to an operator H at (o→o)→τ with an atomic carrier. Take the function index X ↦ D→X. Its realizer K=λx.λz.x has type ∀X.X→D→X. β-convert the resulting arrow to the interpretation at that index. The hypothetical cyclic input would reject this very K, which gives an explicit counterexample input for H. Check the quantifiers on every cross-issue implication. Test arbitrary numeral application trees by induction on their literal structure. Try extending the theorem to positive clients that treat the stream as an opaque carrier.
+The known numeral-tree translation already established a target typing in its fragment. The common-domain conclusion works for all fold-only clients at this specified input. [Q012](../../../formal/Problem5/Work/Q012.lean) · [Q053](../../../formal/Problem5/Work/Q053IndexedClients.lean)
