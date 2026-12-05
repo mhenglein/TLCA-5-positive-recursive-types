@@ -84,3 +84,8 @@ import Problem5.Work.Q062OneConflict
 import Problem5.Work.Q062LowLabels
 import Problem5.Work.Q063IteratedSupplier
 import Problem5.Work.Q065VacuousPadding
+import Problem5.Work.Q062SpineReplay
+import Problem5.Work.Q062LayeredTyping
+import Problem5.Work.Q068ConflictChains
+import Problem5.Work.Q066NormalProjection
+import Problem5.Work.Q067ErasingProbe

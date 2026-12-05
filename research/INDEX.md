@@ -286,6 +286,10 @@ No records yet.
   - Owner: unassigned
   - Next: For a least separator seek nonlinear redexes with non-variable arguments or proper open erasures with non-variable arguments.
 
+- [C070: Every positive term with at most one conflicting class types in strict System F](../research/claims/C070.md) (established)
+  - Owner: unassigned
+  - Next: Study exactly two linked conflicts, allowing distinct packages at different calls.
+
 - [C071: Every normal stream client accepts the literal Church numeral pair applied to K](../research/claims/C071.md) (established)
   - Owner: unassigned
   - Next: Extend beyond β-normal clients or suppliers whose exponent gives this finite projection.
@@ -301,6 +305,14 @@ No records yet.
 - [C074: One nonlinear let with a real stream seed and normal components admits a strict System F typing](../research/claims/C074.md) (established)
   - Owner: unassigned
   - Next: Extend the seeded theorem to nested lets or higher-order element types.
+
+- [C075: Every closed beta-normal operator accepts a sufficiently long erasing projection in System F](../research/claims/C075.md) (established)
+  - Owner: unassigned
+  - Next: Test nonnormal consumers using the erasing probe in Q067.
+
+- [C076: Generic forcing is equivalent to failure of one erasing probe and has an exact two-context test for lambdas](../research/claims/C076.md) (established)
+  - Owner: unassigned
+  - Next: Find a nonnormal body with a typing at bottom and no result type at the universal arrow.
 
 ## Experiments
 
@@ -498,9 +510,9 @@ No records yet.
   - Owner: unassigned
   - Next: Address the positive-source equation imposing the one shared declaration.
 
-- [Q045: Can every positive graph with one conflicting input class be typed in Fω?](../research/questions/Q045.md) (open)
+- [Q045: Can every positive graph with one conflicting input class be typed in Fω?](../research/questions/Q045.md) (resolved)
   - Owner: unassigned
-  - Next: Allow different input instances at the sole conflicting class; the same-declaration choice fails on the positive ten-class graph.
+  - Next: Study exactly two linked conflicts, allowing distinct packages at different calls.
 
 - [Q046: Do admissible System F colorings give a common finite-spine type to several arguments?](../research/questions/Q046.md) (resolved)
   - Owner: unassigned
@@ -566,9 +578,9 @@ No records yet.
   - Owner: unassigned
   - Next: For a least separator seek nonlinear redexes with non-variable arguments or proper open erasures with non-variable arguments.
 
-- [Q062: Can a pending call choose the input package for a sole conflicting class?](../research/questions/Q062.md) (open)
+- [Q062: Can a pending call choose the input package for a sole conflicting class?](../research/questions/Q062.md) (resolved)
   - Owner: unassigned
-  - Next: Type the upper-level operator at a pending call, or exhibit an incompatible family.
+  - Next: Study exactly two linked conflicts, allowing distinct packages at different calls.
 
 - [Q063: Can every normal stream client accept every Church numeral pair applied to K?](../research/questions/Q063.md) (resolved)
   - Owner: unassigned
@@ -581,3 +593,15 @@ No records yet.
 - [Q065: Can existential Fω typability always protect both arrow endpoints with a universal?](../research/questions/Q065.md) (resolved)
   - Owner: unassigned
   - Next: Find a nonnormal positive identity client and prove the property across every possible closed arrow typing.
+
+- [Q066: Does every closed normal operator accept some finite erasing projection?](../research/questions/Q066.md) (resolved)
+  - Owner: unassigned
+  - Next: Test nonnormal consumers using the erasing probe in Q067.
+
+- [Q067: Does one erasing lambda test generic forcing for arbitrary nonnormal operators?](../research/questions/Q067.md) (resolved)
+  - Owner: unassigned
+  - Next: Find a nonnormal body with a typing at bottom and no result type at the universal arrow.
+
+- [Q068: Can every positive term with exactly two linked conflicting classes be typed in Fω?](../research/questions/Q068.md) (open)
+  - Owner: unassigned
+  - Next: Test one-way and mutual links separately on terms with exactly two conflicts.

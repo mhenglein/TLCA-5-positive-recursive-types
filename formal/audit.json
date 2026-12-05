@@ -6604,6 +6604,412 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q048OpenTails.prefixRen",
+      "module": "Problem5.Work.Q048OpenTails",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062OneConflict.packageRen",
+      "module": "Problem5.Work.Q062OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062SpineReplay.apps_append",
+      "module": "Problem5.Work.Q062SpineReplay",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062SpineReplay.reverseInduction",
+      "module": "Problem5.Work.Q062SpineReplay",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062SpineReplay.liftGen",
+      "module": "Problem5.Work.Q062SpineReplay",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062SpineReplay.spineReplay",
+      "module": "Problem5.Work.Q062SpineReplay",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062LayeredTyping.graphSplit",
+      "module": "Problem5.Work.Q062LayeredTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062LayeredTyping.graphSeparated",
+      "module": "Problem5.Work.Q062LayeredTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062LayeredTyping.graphOneConflict",
+      "module": "Problem5.Work.Q062LayeredTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062LayeredTyping.positiveOneConflict",
+      "module": "Problem5.Work.Q062LayeredTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062LayeredTyping.separatorNeedsLinkedConflicts",
+      "module": "Problem5.Work.Q062LayeredTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068ConflictChains.chainParity",
+      "module": "Problem5.Work.Q068ConflictChains",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068ConflictChains.everyConflictCycleEven",
+      "module": "Problem5.Work.Q068ConflictChains",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068ConflictChains.positiveCycleEven",
+      "module": "Problem5.Work.Q068ConflictChains",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068ConflictChains.splitExcludesLinks",
+      "module": "Problem5.Work.Q068ConflictChains",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q066NormalProjection.reserveProper",
+      "module": "Problem5.Work.Q066NormalProjection",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q066NormalProjection.projectionTyping",
+      "module": "Problem5.Work.Q066NormalProjection",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q066NormalProjection.builtTyping",
+      "module": "Problem5.Work.Q066NormalProjection",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q066NormalProjection.builtProper",
+      "module": "Problem5.Work.Q066NormalProjection",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q066NormalProjection.buildNormal",
+      "module": "Problem5.Work.Q066NormalProjection",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q066NormalProjection.buildNeutral",
+      "module": "Problem5.Work.Q066NormalProjection",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q066NormalProjection.projectionScope",
+      "module": "Problem5.Work.Q066NormalProjection",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q066NormalProjection.projectionNotP",
+      "module": "Problem5.Work.Q066NormalProjection",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q066NormalProjection.projectionNotPSystemF",
+      "module": "Problem5.Work.Q066NormalProjection",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q066NormalProjection.normalOperatorAccepts",
+      "module": "Problem5.Work.Q066NormalProjection",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q066NormalProjection.closedNormalOperatorAccepts",
+      "module": "Problem5.Work.Q066NormalProjection",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q066NormalProjection.normalCannotForceGeneric",
+      "module": "Problem5.Work.Q066NormalProjection",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.arrowsKind",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.forcesIffProbe",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.paddedEscape",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.forcesLambdaIff",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.nonvacuousIff",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.sourceProbe",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.calledInput",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.calledPrecludesForcing",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.Mixed.outsideCalled",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.Mixed.atArrows",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.Mixed.acceptsIdentity",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.Mixed.notForcing",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.Mixed.acceptsPositive",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.FixedOutput.wrapSteps",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.FixedOutput.wrapTyping",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.FixedOutput.arrowIff",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.FixedOutput.fixedForces",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.FixedOutput.hasFixedInput",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.FixedOutput.noGlobalForcing",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.FixedOutput.sourceAtI",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.FixedOutput.positiveAtI",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.FixedOutput.twoDirectionsControl",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q067ErasingProbe.vacuousBoundary",
+      "module": "Problem5.Work.Q067ErasingProbe",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

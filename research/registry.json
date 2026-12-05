@@ -1961,10 +1961,10 @@
     {
       "id": "Q045",
       "title": "Can every positive graph with one conflicting input class be typed in F\u03c9?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q045.md",
       "owner": "",
-      "next_step": "Allow different input instances at the sole conflicting class; the same-declaration choice fails on the positive ten-class graph.",
+      "next_step": "Study exactly two linked conflicts, allowing distinct packages at different calls.",
       "depends_on": [
         "C050",
         "C052"
@@ -1978,10 +1978,15 @@
         "formal/Problem5/Work/Q048OpenTails.lean",
         "research/work/Q048/attempt.md",
         "formal/Problem5/Work/Q047SpineVariable.lean",
-        "research/work/Q047/attempt.md"
+        "research/work/Q047/attempt.md",
+        "formal/Problem5/Work/Q062LowLabels.lean",
+        "formal/Problem5/Work/Q062SpineReplay.lean",
+        "formal/Problem5/Work/Q062LayeredTyping.lean",
+        "research/work/Q062/full-graph-proof.md"
       ],
       "reviews": [
-        "reviews/fifth-parallel-pass.md"
+        "reviews/fifth-parallel-pass.md",
+        "reviews/seventh-parallel-pass.md"
       ]
     },
     {
@@ -2780,18 +2785,23 @@
     {
       "id": "Q062",
       "title": "Can a pending call choose the input package for a sole conflicting class?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q062.md",
       "owner": "",
-      "next_step": "Type the upper-level operator at a pending call, or exhibit an incompatible family.",
+      "next_step": "Study exactly two linked conflicts, allowing distinct packages at different calls.",
       "depends_on": [
         "C059"
       ],
       "evidence": [
-        "research/work/Q051/uniform-input.md"
+        "research/work/Q051/uniform-input.md",
+        "formal/Problem5/Work/Q062LowLabels.lean",
+        "formal/Problem5/Work/Q062SpineReplay.lean",
+        "formal/Problem5/Work/Q062LayeredTyping.lean",
+        "research/work/Q062/full-graph-proof.md"
       ],
       "reviews": [
-        "reviews/sixth-parallel-pass.md"
+        "reviews/sixth-parallel-pass.md",
+        "reviews/seventh-parallel-pass.md"
       ]
     },
     {
@@ -2863,6 +2873,120 @@
       "evidence": [
         "formal/Problem5/Work/Q058StreamLet.lean",
         "research/work/Q058/attempt.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C070",
+      "title": "Every positive term with at most one conflicting class types in strict System F",
+      "status": "established",
+      "path": "research/claims/C070.md",
+      "owner": "",
+      "next_step": "Study exactly two linked conflicts, allowing distinct packages at different calls.",
+      "depends_on": [
+        "C050",
+        "C055",
+        "C059"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q062LowLabels.lean",
+        "formal/Problem5/Work/Q062SpineReplay.lean",
+        "formal/Problem5/Work/Q062LayeredTyping.lean",
+        "research/work/Q062/full-graph-proof.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q066",
+      "title": "Does every closed normal operator accept some finite erasing projection?",
+      "status": "resolved",
+      "path": "research/questions/Q066.md",
+      "owner": "",
+      "next_step": "Test nonnormal consumers using the erasing probe in Q067.",
+      "depends_on": [
+        "C073"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q066NormalProjection.lean",
+        "research/work/Q066/attempt.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q067",
+      "title": "Does one erasing lambda test generic forcing for arbitrary nonnormal operators?",
+      "status": "resolved",
+      "path": "research/questions/Q067.md",
+      "owner": "",
+      "next_step": "Find a nonnormal body with a typing at bottom and no result type at the universal arrow.",
+      "depends_on": [
+        "C073"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q067ErasingProbe.lean",
+        "research/work/Q067/attempt.md",
+        "research/work/Q067/graphs.py"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q068",
+      "title": "Can every positive term with exactly two linked conflicting classes be typed in F\u03c9?",
+      "status": "open",
+      "path": "research/questions/Q068.md",
+      "owner": "",
+      "next_step": "Test one-way and mutual links separately on terms with exactly two conflicts.",
+      "depends_on": [
+        "C070"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q068ConflictChains.lean",
+        "research/work/Q068/chains.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C075",
+      "title": "Every closed beta-normal operator accepts a sufficiently long erasing projection in System F",
+      "status": "established",
+      "path": "research/claims/C075.md",
+      "owner": "",
+      "next_step": "Test nonnormal consumers using the erasing probe in Q067.",
+      "depends_on": [
+        "C073"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q066NormalProjection.lean",
+        "research/work/Q066/attempt.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C076",
+      "title": "Generic forcing is equivalent to failure of one erasing probe and has an exact two-context test for lambdas",
+      "status": "established",
+      "path": "research/claims/C076.md",
+      "owner": "",
+      "next_step": "Find a nonnormal body with a typing at bottom and no result type at the universal arrow.",
+      "depends_on": [
+        "C073"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q067ErasingProbe.lean",
+        "research/work/Q067/attempt.md",
+        "research/work/Q067/graphs.py"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"

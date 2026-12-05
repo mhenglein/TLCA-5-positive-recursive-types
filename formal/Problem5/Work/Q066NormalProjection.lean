@@ -1,3 +1,4 @@
+import Problem5.Work.Q065VacuousPadding
 import Problem5.Work.Q043ConsumerSets
 import Problem5.Work.Q029NormalSpine
 import Problem5.Work.Q020Spine
@@ -308,5 +309,15 @@ theorem closedNormalOperatorAccepts
   obtain ⟨b, rfl⟩ := closedNormalLam m sc hn
   apply normalOperatorAccepts b sc hn n
   simpa [maxSpine] using bound
+
+/-- No closed normal operator can force the generic identity at every Fω input.
+    The actual accepted operand is a closed projection and is already a lambda. -/
+theorem normalCannotForceGeneric (sc : InScope 0 h) (hn : Normal h) :
+    ¬ Q065VacuousPadding.Forces h Q017CommonArrows.P := by
+  let n := maxSpine h
+  obtain ⟨t,_,_,applied⟩ := closedNormalOperatorAccepts h sc hn (n+1) (Nat.le_succ _)
+  intro force
+  exact Q065VacuousPadding.noLambdaOperand sc (projectionScope (n+1))
+    (body := projection n) .refl force ⟨[],[],t,by simp,Q043ConsumerSets.embed applied⟩
 
 end Problem5.Work.Q066NormalProjection
