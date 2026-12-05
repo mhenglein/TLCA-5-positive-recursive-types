@@ -8,7 +8,7 @@ open Q071Principal (Literal Vertex vertex Edge LambdaSite Producer Call Selected
 open Q071ProducerEdges (Annotations FunctionalOn Split Need Link Through ConflictAt)
 
 /-- Record all occurrence labels of a single annotation, including bound variables. -/
-private def Laws (e : V → V → V → Prop) (prod use : V → Prop) (g : List V) :
+def Laws (e : V → V → V → Prop) (prod use : V → Prop) (g : List V) :
     (m : Term) → (Site m → V) → Prop
   | .var i, l => g[i]? = some (l .result)
   | .lam b, l => prod (l .result) ∧ e (l .result) (l .binder) (l (.body .result)) ∧
@@ -16,12 +16,12 @@ private def Laws (e : V → V → V → Prop) (prod use : V → Prop) (g : List 
   | .app f u, l => use (l (.fn .result)) ∧ e (l (.fn .result)) (l (.arg .result)) (l .result) ∧
       Laws e prod use g f (fun i => l (.fn i)) ∧ Laws e prod use g u (fun i => l (.arg i))
 
-private def atLam (v a : V) (l : Site b → V) : Site (.lam b) → V
+def atLam (v a : V) (l : Site b → V) : Site (.lam b) → V
   | .result => v
   | .binder => a
   | .body s => l s
 
-private def atApp (b : V) (l : Site f → V) (r : Site u → V) : Site (.app f u) → V
+def atApp (b : V) (l : Site f → V) (r : Site u → V) : Site (.app f u) → V
   | .result => b
   | .fn s => l s
   | .arg s => r s
@@ -85,9 +85,9 @@ structure MapTo (M : Term) (e : V → V → V → Prop) (prod use : V → Prop) 
   producer : ∀ {v}, Producer (Literal M) v → prod (map v)
   call : ∀ {v}, Call (Literal M) v → use (map v)
 
-theorem factor (ann : Annotations e prod use g M v) (det : FunctionalOn e prod) :
-    Nonempty (MapTo M e prod use) := by
-  obtain ⟨l,_,laws⟩ := labelSites ann
+/-- Retain the images of the individual sites for bounds on the number of conflicting heads. -/
+theorem factorSites (laws : Laws e prod use g M l) (det : FunctionalOn e prod) :
+    ∃ f : MapTo M e prod use, ∀ s, f.map (vertex (Literal M) s) = l s := by
   have respects {s t : Site M} (h : Q071Principal.Same (Literal M) s t) : l s = l t := by
     apply Q071Principal.least (R := fun s t => l s = l t) ⟨fun _ => rfl,Eq.symm,Eq.trans⟩
       (fun link => bindLabel laws link) ?_ h
@@ -96,7 +96,7 @@ theorem factor (ann : Annotations e prod use g M v) (det : FunctionalOn e prod) 
     have second : e (l s) (l c) (l d) := same ▸ arrowLabel laws right
     exact det marked (arrowLabel laws left) second
   let f : Vertex (Literal M) → _ := Quotient.lift l (fun _ _ eq => respects eq)
-  refine ⟨⟨f,?_,?_,?_⟩⟩
+  refine ⟨⟨f,?_,?_,?_⟩,fun _ => rfl⟩
   · intro i a b hit
     cases hit with
     | site raw => exact arrowLabel laws raw
@@ -105,6 +105,12 @@ theorem factor (ann : Annotations e prod use g M v) (det : FunctionalOn e prod) 
   · rintro i ⟨fn,arg,p,rfl⟩
     obtain ⟨ss,stack⟩ := scopeAt p
     exact (occurrenceLaws laws stack).1
+
+theorem factor (ann : Annotations e prod use g M v) (det : FunctionalOn e prod) :
+    Nonempty (MapTo M e prod use) := by
+  obtain ⟨_,_,laws⟩ := labelSites ann
+  obtain ⟨f,_⟩ := factorSites laws det
+  exact ⟨f⟩
 
 private theorem mapNeed (f : MapTo M e prod use) (needed : Selected M i) :
     Need e prod use (f.map i) := by
@@ -119,11 +125,27 @@ private theorem mapThrough (f : MapTo M e prod use)
   | refl => exact .refl
   | next made yes hit _ ih => exact .next (f.producer made) (mapNeed f yes) (f.edge hit) ih
 
+theorem mapConflict (f : MapTo M e prod use)
+    (bad : ConflictAt (Edge (Literal M)) (Producer (Literal M)) (Selected M) i a b) :
+    ConflictAt e prod (Need e prod use) (f.map i) (f.map a) (f.map b) :=
+  ⟨f.producer bad.1,mapNeed f bad.2.1,f.edge bad.2.2.1,mapNeed f bad.2.2.2⟩
+
 theorem mapLink (f : MapTo M e prod use) (link : Linked M i j) :
     Link e prod (Need e prod use) (f.map i) (f.map j) := by
   obtain ⟨a,b,c,d,first,last,path⟩ := link
-  exact ⟨_,_,_,_,⟨f.producer first.1,mapNeed f first.2.1,f.edge first.2.2.1,mapNeed f first.2.2.2⟩,
-    ⟨f.producer last.1,mapNeed f last.2.1,f.edge last.2.2.1,mapNeed f last.2.2.2⟩,mapThrough f path⟩
+  exact ⟨_,_,_,_,mapConflict f first,mapConflict f last,mapThrough f path⟩
+
+/-- Restrict possible principal conflicts by naming the allowed literal producer sites. -/
+theorem conflictAtSites (laws : Laws e prod use g M l) (det : FunctionalOn e prod)
+    (allowed : Site M → Prop)
+    (locate : ∀ s, LambdaSite s → ∀ {a b}, ConflictAt e prod (Need e prod use) (l s) a b → allowed s)
+    (bad : ConflictAt (Edge (Literal M)) (Producer (Literal M)) (Selected M) i a b) :
+    ∃ s, allowed s ∧ vertex (Literal M) s = i := by
+  obtain ⟨f,images⟩ := factorSites laws det
+  obtain ⟨s,made,hs⟩ := bad.1
+  have mapped := mapConflict f bad
+  rw [← hs,images] at mapped
+  exact ⟨s,locate s made mapped,hs⟩
 
 private theorem needIn (rules : Split e prod use S L) (needed : Need e prod use i) : S i := by
   induction needed with
