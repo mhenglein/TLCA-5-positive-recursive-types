@@ -1,6 +1,7 @@
 """Infer evidence for literal observer bodies with let-polymorphic redexes."""
 
 import argparse
+from collections import Counter
 from dataclasses import dataclass
 import json
 from pathlib import Path
@@ -94,28 +95,91 @@ def inputs(path=None):
         ["git", "show", f"{PIN}:{DATA}"], cwd=ROOT, text=True)
     for line in data.splitlines():
         row = json.loads(line)
-        for index, term in enumerate(row.get("remaining", []), 1):
+        for index, term in enumerate(row["remaining"], 1):
             yield f"S{row['size']}-{index:02d}", term
+
+
+def render_raw(t):
+    if type(t) is int:
+        return f"(.var {t})"
+    if t[0] == "lam":
+        return f"(.lam {render_raw(t[1])})"
+    return f"(.app {render_raw(t[1])} {render_raw(t[2])})"
+
+
+def render_evidence(proof, run):
+    # Variables generalized at an enclosing let refer to its fresh constructor
+    # binders. All others can share the single ambient proper type variable.
+    def mono(t, scope):
+        t = run.norm(t)
+        if type(t) is int:
+            return f"(.var {scope.index(t) if t in scope else len(scope)})"
+        return f"(.arr {mono(t[0],scope)} {mono(t[1],scope)})"
+
+    def render(p, scope):
+        op = p[0]
+        if op == "var":
+            return f"(.var {p[1]})"
+        if op == "mark":
+            return f"(.mark {render(p[1],scope)})"
+        if op == "lam":
+            decl, body = p[1:]
+            ty = mono(decl.body, decl.params[::-1] + scope)
+            for _ in decl.params:
+                ty = f"(.all .star {ty})"
+            return f"(.lam {ty} {render(body,scope)})"
+        if op == "generalize":
+            params, expr = p[1:]
+            body = render(expr, params[::-1] + scope)
+            for _ in params:
+                body = f"(.gen {body})"
+            return body
+        if op == "inst":
+            return f"(.inst {render(p[1],scope)} {mono(p[2],scope)})"
+        if op == "app":
+            return f"(.app {render(p[1],scope)} {render(p[2],scope)})"
+        raise ValueError(op)
+
+    return render(proof, ())
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, help="JSONL using the coordinator's remaining lists")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--emit", action="store_true", help="print the inferred Lean table")
+    mode.add_argument("--check", action="store_true", help="compare against the committed Lean table")
     args = parser.parse_args()
-    total = success = 0
+    rows = []
+    failures = []
+    widths = Counter()
     for key, operand in inputs(args.input):
         if operand[0] != "lam":
             raise ValueError(f"{key} is not a marker abstraction")
-        total += 1
         run = Inference()
         try:
             _, proof = run.infer(unmark(operand[1]))
         except NoTyping:
-            print(f"{key} UNKNOWN")
-        else:
-            print(key, [len(s.params) for s in run.lets])
-            success += 1
-    print(f"inferred {success}/{total}")
+            failures.append(key)
+            continue
+        widths[tuple(len(s.params) for s in run.lets)] += 1
+        rows.append(f"  -- {key}\n  ({render_raw(operand)},\n   {render_evidence(proof,run)})")
+    if not rows and not failures:
+        raise ValueError("input has no residual terms")
+    table = "private def rows : List (Term × Evidence) := [\n" + ",\n".join(rows) + "\n]"
+    if args.emit:
+        print(table)
+    if args.check:
+        module = ROOT / "formal/Problem5/Work/Q035LetReplay.lean"
+        text = module.read_text()
+        recorded = text.split("-- BEGIN REPLAY TABLE\n", 1)[1].split("\n-- END REPLAY TABLE", 1)[0]
+        if table != recorded:
+            raise SystemExit("reconstructed rows differ from the committed table")
+    print(f"inferred {len(rows)}/{len(rows)+len(failures)}; let quantifier counts {dict(widths)}",
+          file=sys.stderr)
+    if failures:
+        print("UNKNOWN: " + ", ".join(failures), file=sys.stderr)
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
