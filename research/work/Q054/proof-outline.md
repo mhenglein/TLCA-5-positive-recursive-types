@@ -1,0 +1,5 @@
+# Q054 proof outline
+
+Translation chat, 5 December 2026, base `ed69321b04392d69ed662a3ddbe8effbee63308a`. Use Q031.client with one extra supplied identity. Its body is (((k h) I) I … I). Reuse the normality, ordinary simple typing and occurrence theorem. Three capture-avoiding contractions recover Q029's feed. Rebuild any target typing of the feed at its original result by specializing a fixed declaration for k at the head's actual type, including under fresh constructor binders. For the source give K the ordinary selector type s→(o→o)→s with s the source telescope. Separately test a fixed stream endomorphism against the discarded literal I using Q038's arrow equations. Do not infer that the class with prescribed stream input is complete from the class with arbitrary positive input.
+
+The fixed-stream test yielded a stronger positive target theorem. Follow the head variable of each normal application, keep ordinary neutral heads flexible, and assign k-headed results cofinally many finite bottom-arrow types. A source argument at the atom o is forced to be flexible. The checked derivation covers any number of occurrences. [Completed argument](attempt.md)
