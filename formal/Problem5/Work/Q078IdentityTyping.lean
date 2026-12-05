@@ -36,15 +36,23 @@ theorem identityCaller : PackageCaller identityScheme :=
 theorem identityAtScheme : SystemF d g Term.identity identityScheme :=
   .gen (.lam (.var rfl) (.var rfl (.var rfl)))
 
-theorem diagonalInput (made : prod q) (diagonal : edge q a a) (det : FunctionalOn edge prod) :
+/-- To verify a supplier's graph premise, it suffices to propagate selection to
+    its declared domain. The split gives both bounds and functionality covers every call. -/
+theorem firstInputOfSelected (made : prod q) (decl : edge q a b) (det : FunctionalOn edge prod)
+    (selectedInput : ∀ {S L}, Split edge prod use S L → S q → S a) :
     FirstInput edge prod use q := by
   intro S L rules selected
-  have yes := rules.body made selected diagonal
-  have bounds := rules.input made selected diagonal yes
+  have yes := selectedInput rules selected
+  have bounds := rules.input made selected decl yes
   refine ⟨bounds.1,?_⟩
   intro i o call
-  obtain ⟨rfl,_⟩ := det made call diagonal
+  obtain ⟨rfl,_⟩ := det made call decl
   exact ⟨yes,bounds.2⟩
+
+theorem diagonalInput (made : prod q) (diagonal : edge q a a) (det : FunctionalOn edge prod) :
+    FirstInput edge prod use q := by
+  intro S L rules yes
+  exact firstInputOfSelected made diagonal det (fun r h => r.body made h diagonal) rules yes
 
 private theorem envTermRen (h : SystemF d e m t)
     (keep : ∀ i a, e[i]? = some a → e'[r i]? = some a) :
