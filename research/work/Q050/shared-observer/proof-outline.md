@@ -1,0 +1,3 @@
+# Q050 shared-observer proof outline
+
+For every n, retain all three calls h x, h (p x) and h (pⁿ x) in the raw term. Invert the first two semantic uses of the same h under the four binders, giving the label of p the shape X→X. At the literal outer application this is the K argument's label. Invert K to show X=Z→X with the tail of X unchanged. Type the literal source using one positive μ and fold on K's body. For the target instantiate the same polymorphic p at the successive tower types and the same h separately at all three sites, constructing a proper-type-only System F derivation before applying it to K. Check n=0 and n=1 without removing duplicate observations.
