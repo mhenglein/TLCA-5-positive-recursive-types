@@ -1,0 +1,5 @@
+# Guard every application without changing its erasure
+
+Q029, 5 December 2026. Source branch `34778e8`. Completed for the repository judgments. At a function occurrence of type A, choose R=μX.A with the original A lifted below a fresh binder. The fold followed by the unfold preserves the type and the literal source erasure. The two explicit markers keep every filled application variable-headed. Remaining abstractions and variable-headed applications are β-normal.
+
+`normalLibraryBoundary` retains the whole slot list, ordinary typing of the normal head at its source telescope, source-positive typing of the full identity spine, and Fω failure if a separator exists. Its proof transports an assumed target typing back along a specific reduction to the erased source. `normalIdentityBoundary` also gives the first failing prefix. `feedSpineRedexCount` counts the initial redex given a normal lambda head. Q031 applies the checked `Q015Reduction.typableSubjectReduction` to discharge the premise. [Proof outline](proof-outline.md) · [Formalization](../../../formal/Problem5/Work/Q029NormalSpine.lean) · [Next criterion](../Q031/attempt.md).

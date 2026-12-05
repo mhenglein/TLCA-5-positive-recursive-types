@@ -3038,6 +3038,59 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q029NormalSpine.normalRedexCount",
+      "module": "Problem5.Work.Q029NormalSpine",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q029NormalSpine.feedSpineRedexCount",
+      "module": "Problem5.Work.Q029NormalSpine",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.badHeadOrdinary",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.badHeadNormal",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.badFeed",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.badObserver",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q031FixedObserver.goodObserver",
+      "module": "Problem5.Work.Q031FixedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

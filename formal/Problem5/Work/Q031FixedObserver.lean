@@ -281,4 +281,48 @@ theorem normalBodyAssignments : Target.Separation ↔
     have pos := feedPositive lib (Q002.toPositive (ordinaryUnfold hh))
     exact ⟨lib,a,b,hn,hh,pos,fun h => no ((Q030SpineAssignments.identityAssignments (scopeOfPositive pos)).mp h)⟩
 
+private def mask (tag : Term) := Term.lam (.lam (.app (.app tag (.var 1)) (.var 1)))
+private abbrev tripleAtom := Positive.Ty.arr atom (.arr atom atom)
+private abbrev join := Positive.Ty.arr tripleAtom (.arr tripleAtom atom)
+
+/-- A normal simple head whose two marker positions expose W W when fed I. -/
+def badHead := Term.lam (.lam (.app (.app (.var 0) (mask (.var 3))) (mask (.var 3))))
+
+theorem badHeadOrdinary : Ordinary [] badHead (.arr tripleAtom (.arr join atom)) := by
+  have half : Ordinary [join,tripleAtom] (mask (.var 3)) tripleAtom :=
+    .lam rfl (.lam rfl (.app (.app (.var rfl rfl) (.var rfl rfl)) (.var rfl rfl)))
+  exact .lam rfl (.lam rfl (.app (.app (.var rfl rfl) half) half))
+
+theorem badHeadNormal : Normal badHead := by
+  have hn : Q029NormalSpine.Normal badHead := by simp [badHead,mask,Q029NormalSpine.Normal]
+  exact fun _ red => Q029NormalSpine.normalNoBeta hn red
+
+theorem badFeed : Steps (feed 2 badHead) Q028PrefixObstruction.pair := by
+  let d := mask Term.identity
+  let second := Term.lam (.app (.app (.var 0) d) d)
+  have s : Beta (.app badHead Term.identity) second := .root
+  have t : Beta (.app second Term.identity) (.app (.app Term.identity d) d) := .root
+  have w : Beta d Q013.witness := .lam (.lam (.left (Beta.root (b := .var 0) (a := .var 1))))
+  exact .next (.left s) (.next t (.next (.left (Beta.root (b := .var 0) (a := d)))
+    (appSteps (.next w .refl) (.next w .refl))))
+
+/-- The observer already fails unrestricted target typability on a normal simply typed input.
+    This control also fails the positive graph check recorded with the attempt. -/
+theorem badObserver : ¬Omega.Typable (.app observer (client 2 badHead)) := by
+  intro ht
+  have sc := scopeOfPositive (Q002.toPositive (ordinaryUnfold badHeadOrdinary))
+  have spine := (faithful sc).mp (Q015Reduction.typableSubjectReduction (observerStep _) ht)
+  exact Q028PrefixObstruction.pairUntypable (stepsKeep Q015Reduction.typableSubjectReduction badFeed spine)
+
+theorem goodObserver :
+    Positive.HasType [] (.app observer (client 0 Term.identity)) idTy ∧
+    Omega.HasType [] [] (.app observer (client 0 Term.identity)) P := by
+  have ord : Ordinary [] Term.identity idTy := .lam rfl (.var rfl rfl)
+  have kp : Omega.HasKind [] P .star := .all (.arr (.var rfl) (.var rfl))
+  have idp {g} : Omega.HasType [] g Term.identity P := .gen (.lam (.var rfl) (.var rfl (.var rfl)))
+  have positive := positiveClient (lib := []) ord
+  have marked : Omega.HasType [] [] (client 0 Term.identity) (.arr P P) :=
+    .lam kp ((Q017IdentityTypes.saturatedMarker (i := 0) (g := [P]) rfl).mpr idp)
+  exact ⟨positive.2.2, .app (.lam (.arr kp kp) (.app (.var rfl (.arr kp kp)) idp)) marked⟩
+
 end Problem5.Work.Q031FixedObserver

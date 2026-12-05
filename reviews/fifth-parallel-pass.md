@@ -1,0 +1,17 @@
+# Fifth parallel review
+
+Problem 5 remains open. These results concern the repository’s unrestricted-kind Curry Fω and positive recursive type assignments. The fixed observer and its one-use operand have the same literal syntax in both systems.
+
+| Contribution | Review and independent checks |
+| --- | --- |
+| Fixed observer, `8be5dff` | The obstruction chat checked each of the three reductions L V → V I → (I H) I … I → H I … I, the distinct simple and positive typings, occurrence count, direction of the converse and the zero-argument case. The reviewer then rebuilt and kernel-replayed the pinned module, including `fixedObserver`, `singleIdentity`, `principalMarker`, `normalBodyAssignments` and `usedOnce`. The coordinator checked the public iff, direct proof of simply typed derivability using only atoms and arrows, and the unique-reduct theorem. [C037](../research/claims/C037.md) |
+| Normal positive head, `34778e8` | The coordinator checked the lifted body of a vacuous μ, the matched fold/unfold, unchanged client erasure, and exact ordinary telescope. The full feed retains its positive proof. The normality result is for the original head, even if a later prefix is reducible. Q031 discharges the abstract subject-reduction premise. [C036](../research/claims/C036.md) |
+| Normal fixed tests and the W exclusion, `d505f9e` | The translation chat checked marker lookup under binders, arrow inversion, closing kinds, both controls and the difference between a failed test and positivity of its source. It independently built and kernel-replayed the modules. [C030](../research/claims/C030.md) · [C031](../research/claims/C031.md) |
+| Simultaneous list, `89b2dc2` | The translation chat checked the generalization/instantiation cases against the actual argument list, nearest-binder-first order, empty list, closing seed substitution and existential result. It replayed Q030 in Lean. [C032](../research/claims/C032.md) |
+| Joint count observer, `9ec4f5e` | The coordinator checked diagonal versus split-variable reductions, both orders of the count gap, the fixed result and exact singleton realizers. The independent replay checked nine diagonal counts and 81 mixed pairs. The two-choice client has an explicit target typing. [C033](../research/claims/C033.md) |
+| Observing callbacks, `a4c30c3` | The obstruction chat checked the normalization and node comparison for the shared-answer arrow, the quantifier over every operator domain, and the actual capture grammar. The coordinator replayed all 4,699 positive controls and checked the representative finite μ certificate. The new joined use lies outside that grammar. [C034](../research/claims/C034.md) |
+| Published-rule comparison, `bc5151b` | The obstruction chat checked both iff statements against the defined inductive relations. Its review distinguished a weak term declaration appended at the older end from named front weakening requiring a term-index shift. The source note and question record now state this boundary. [C035](../research/claims/C035.md) |
+
+## Reproduction
+
+Run `python3.11 scripts/check.py --experiments`, `python3.11 scripts/check_formal.py`, and the three independent controls under Q018/joint-observer, Q022/callbacks and Q031. A clean committed checkout runs `python3.11 scripts/reproduce.py --formal --output /tmp/tlca5-fresh` with a fresh output directory. The [coordination issue](https://github.com/mhenglein/positive-recursive-types/issues/13) records exact integration revisions, receipts and hosted checks.

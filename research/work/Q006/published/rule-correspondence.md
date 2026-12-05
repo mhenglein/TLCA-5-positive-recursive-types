@@ -37,7 +37,7 @@ indices, and retain constructor-level polymorphism.
 | --- | --- | --- |
 | `Proj` for a term declaration | `PublishedType.proj` | `HasType.var`, with the declaration's `HasKind` premise |
 | `Proj` for a constructor declaration | `PublishedKind.proj` | `HasKind.var` |
-| `Weak` over a term declaration | `PublishedType.weakTerm` | `typeAppendWeak`; checked admissibility by induction on the typing derivation |
+| `Weak` over a term declaration | `PublishedType.weakTerm` | `typeAppendWeak`; an older term declaration is appended with indices unchanged |
 | `Weak` over a kind declaration | `PublishedType.weakKind`, `PublishedKind.weak` | `typeContextWeak`, `kindContextWeak`; contexts are shifted at the de Bruijn front |
 | `I` | `PublishedType.intro` | `HasType.lam` |
 | `E` | `PublishedType.elim` | `HasType.app` |
@@ -66,8 +66,8 @@ publishedKindIff : PublishedKind d t k ↔ HasKind d t k
 publishedTypeIff : PublishedType d g m a ↔ HasType d g m a
 ```
 
-The forward direction handles the extra published `Weak` rules. In particular,
-`typeAppendWeak` appends a well-kinded term declaration, while
+The forward direction handles the two weakening constructors in this interface. In particular,
+`typeAppendWeak` appends an older well-kinded term declaration and keeps term indices unchanged. Inserting the newest term declaration in a translation of a fresh named context requires an index shift. Separately,
 `typeContextWeak` and `kindContextWeak` use the existing substitution and
 renaming admissibility lemmas. The reverse direction maps every `Omega` rule
 to its corresponding published label and never needs an extra weakening step.

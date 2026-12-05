@@ -7,7 +7,7 @@
       "status": "open",
       "path": "research/questions/Q001.md",
       "owner": "",
-      "next_step": "Test one fixed target judgment on a positive conversion client, or use the eleven-leaf starting bound on the separate S/K route.",
+      "next_step": "Search the complete fixed observer class by raw size with the source test and constructor-domain obstruction (issue #35).",
       "depends_on": [],
       "evidence": [
         "research/work/Q001/closed-applications/proof.md",
@@ -16,11 +16,15 @@
         "research/work/Q016/proof.md",
         "formal/Problem5/Work/Q016Identity.lean",
         "research/work/Q019/attempt.md",
-        "formal/Problem5/Work/Q019FixedType.lean"
+        "formal/Problem5/Work/Q019FixedType.lean",
+        "formal/Problem5/Work/Q031FixedObserver.lean",
+        "research/work/Q031/attempt.md",
+        "research/work/Q031/check_controls.py"
       ],
       "reviews": [
         "reviews/third-parallel-pass.md",
-        "reviews/fourth-parallel-pass.md"
+        "reviews/fourth-parallel-pass.md",
+        "reviews/fifth-parallel-pass.md"
       ]
     },
     {
@@ -57,13 +61,17 @@
       "status": "open",
       "path": "research/questions/Q003.md",
       "owner": "",
-      "next_step": "Keep the discarded operand in the typing argument. Every fixed test of one arity has the same immediate reduct.",
+      "next_step": "Use an unrestricted negative certificate on a positive instance of the fixed observer.",
       "depends_on": [],
       "evidence": [
-        "formal/Problem5/Work/Q019FixedType.lean"
+        "formal/Problem5/Work/Q019FixedType.lean",
+        "formal/Problem5/Work/Q031FixedObserver.lean",
+        "research/work/Q031/attempt.md",
+        "research/work/Q031/check_controls.py"
       ],
       "reviews": [
-        "reviews/fourth-parallel-pass.md"
+        "reviews/fourth-parallel-pass.md",
+        "reviews/fifth-parallel-pass.md"
       ]
     },
     {
@@ -89,7 +97,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Use Q022 to force two inconsistent endpoint demands at one shared constructor, or Q018 to force successor closure.",
+      "next_step": "Force every target input to pass a contradictory observer test in the same typing.",
       "depends_on": [],
       "evidence": [
         "research/work/Q005/third-argument.md",
@@ -111,13 +119,18 @@
         "research/work/Q022/attempt.md",
         "formal/Problem5/Work/Q021Matching.lean",
         "research/work/Q021/attempt.md",
-        "sources/originals/DUD25.pdf"
+        "sources/originals/DUD25.pdf",
+        "formal/Problem5/Work/Q028PrefixObstruction.lean",
+        "research/work/Q028/attempt.md",
+        "formal/Problem5/Work/Q018JointObserver.lean",
+        "research/work/Q018/joint-observer/attempt.md"
       ],
       "reviews": [
         "reviews/first-parallel-pass.md",
         "reviews/second-parallel-pass.md",
         "reviews/third-parallel-pass.md",
-        "reviews/fourth-parallel-pass.md"
+        "reviews/fourth-parallel-pass.md",
+        "reviews/fifth-parallel-pass.md"
       ]
     },
     {
@@ -126,16 +139,19 @@
       "status": "open",
       "path": "research/questions/Q006.md",
       "owner": "",
-      "next_step": "Compare the published constructor syntax and contexts in both directions using checked normalization, confluence and subject reduction.",
+      "next_step": "Prove the legal named-context and binder translation for BLRU97 under explicit erasure.",
       "depends_on": [],
       "evidence": [
         "formal/Problem5/Work/Q006Confluence.lean",
         "research/work/Q006/confluence/constructor-confluence.md",
         "formal/Problem5/Work/Q023Normalization.lean",
-        "formal/Problem5/Work/Q025UniversalDomains.lean"
+        "formal/Problem5/Work/Q025UniversalDomains.lean",
+        "formal/Problem5/Work/Q006Published.lean",
+        "research/work/Q006/published/rule-correspondence.md"
       ],
       "reviews": [
-        "reviews/fourth-parallel-pass.md"
+        "reviews/fourth-parallel-pass.md",
+        "reviews/fifth-parallel-pass.md"
       ]
     },
     {
@@ -311,16 +327,19 @@
       "status": "established",
       "path": "research/claims/C004.md",
       "owner": "",
-      "next_step": "Use the concrete replacement to test any transfer of a looping-probe obstruction.",
+      "next_step": "Use the axiom-free-of-term-normalization W-domain proof in C030; the second probe has its own reduction.",
       "depends_on": [
         "C002"
       ],
       "evidence": [
         "research/work/Q013/second-probe.md",
-        "formal/Problem5/Work/Q013.lean"
+        "formal/Problem5/Work/Q013.lean",
+        "formal/Problem5/Work/Q028PrefixObstruction.lean",
+        "research/work/Q028/attempt.md"
       ],
       "reviews": [
-        "reviews/second-parallel-pass.md"
+        "reviews/second-parallel-pass.md",
+        "reviews/fifth-parallel-pass.md"
       ]
     },
     {
@@ -612,7 +631,7 @@
       "status": "open",
       "path": "research/questions/Q018.md",
       "owner": "",
-      "next_step": "Force an unbounded count set and one exported observer-compatible word type in a single typing.",
+      "next_step": "Constrain the declared selector input across all specializations, beyond the checked Both term.",
       "depends_on": [
         "C017"
       ],
@@ -623,10 +642,13 @@
         "formal/Problem5/Work/Q018Successor.lean",
         "research/work/Q018/proof.md",
         "research/work/Q018/graph.py",
-        "formal/Problem5/Work/Q023Normalization.lean"
+        "formal/Problem5/Work/Q023Normalization.lean",
+        "formal/Problem5/Work/Q018JointObserver.lean",
+        "research/work/Q018/joint-observer/attempt.md"
       ],
       "reviews": [
-        "reviews/fourth-parallel-pass.md"
+        "reviews/fourth-parallel-pass.md",
+        "reviews/fifth-parallel-pass.md"
       ]
     },
     {
@@ -882,7 +904,7 @@
       "status": "open",
       "path": "research/questions/Q022.md",
       "owner": "",
-      "next_step": "Constrain the two instantiations through one supplied higher-order value and exclude its alternative F\u03c9 typings.",
+      "next_step": "Resolve the joined circuit sharing the same captured callback at two downstream roles (issue #34).",
       "depends_on": [
         "C015",
         "C024",
@@ -891,10 +913,13 @@
       "evidence": [
         "formal/Problem5/Work/Q022Constraint.lean",
         "research/work/Q022/attempt.md",
-        "formal/Problem5/Work/IdentitySpectrum.lean"
+        "formal/Problem5/Work/IdentitySpectrum.lean",
+        "formal/Problem5/Work/Q022Callbacks.lean",
+        "research/work/Q022/callbacks/attempt.md"
       ],
       "reviews": [
-        "reviews/fourth-parallel-pass.md"
+        "reviews/fourth-parallel-pass.md",
+        "reviews/fifth-parallel-pass.md"
       ]
     },
     {
@@ -1108,6 +1133,256 @@
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C030",
+      "title": "Unbounded leading lambdas among finite reducts exclude every W domain of D",
+      "status": "established",
+      "path": "research/claims/C030.md",
+      "owner": "",
+      "next_step": "Test a source-positive client against a domain forced by its typing.",
+      "depends_on": [
+        "C004",
+        "C020",
+        "C025"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q028PrefixObstruction.lean",
+        "research/work/Q028/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C031",
+      "title": "One fixed F\u03c9 type on closed normal simple tests captures unrestricted closed typability",
+      "status": "established",
+      "path": "research/claims/C031.md",
+      "owner": "",
+      "next_step": "Find a failing prescribed judgment on an originally positive input.",
+      "depends_on": [
+        "C018",
+        "C020",
+        "C021",
+        "C030"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q027NormalTest.lean",
+        "research/work/Q027/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C032",
+      "title": "One simultaneous closed type assignment suffices for every fully supplied lambda prefix",
+      "status": "established",
+      "path": "research/claims/C032.md",
+      "owner": "",
+      "next_step": "Exclude all constructor-admissible contexts of one positive normal body.",
+      "depends_on": [
+        "C020",
+        "C028",
+        "C031"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q030SpineAssignments.lean",
+        "research/work/Q030/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C033",
+      "title": "A shared count observer at a fixed result admits exactly the empty and singleton numeral sets",
+      "status": "established",
+      "path": "research/claims/C033.md",
+      "owner": "",
+      "next_step": "Force one input declaration in both uses despite constructor specialization.",
+      "depends_on": [
+        "C017",
+        "C020",
+        "C025"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q018JointObserver.lean",
+        "research/work/Q018/joint-observer/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C034",
+      "title": "The identity cannot contract an answer type, but observing callback circuits admit a common P input",
+      "status": "established",
+      "path": "research/claims/C034.md",
+      "owner": "",
+      "next_step": "Resolve the literal joined callback in issue #34.",
+      "depends_on": [
+        "C021",
+        "C028",
+        "C029"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q022Callbacks.lean",
+        "research/work/Q022/callbacks/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C035",
+      "title": "The rule-labelled de Bruijn core has the same judgments as the repository F\u03c9 calculus",
+      "status": "established",
+      "path": "research/claims/C035.md",
+      "owner": "",
+      "next_step": "Prove named freshness, context renaming and the restriction from the published rules.",
+      "depends_on": [
+        "C019"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q006Published.lean",
+        "research/work/Q006/published/rule-correspondence.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C036",
+      "title": "Every separator yields a normal ordinary head applied to literal identities",
+      "status": "established",
+      "path": "research/claims/C036.md",
+      "owner": "",
+      "next_step": "Use the actual telescope to combine this reduction with the fixed observer.",
+      "depends_on": [
+        "C015",
+        "C020"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q029NormalSpine.lean",
+        "research/work/Q029/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C037",
+      "title": "One fixed observer applied to a closed simply typed normal term suffices for separation",
+      "status": "established",
+      "path": "research/claims/C037.md",
+      "owner": "",
+      "next_step": "Find one positive input outside F\u03c9 in issue #35 or prove target typings for all eligible inputs.",
+      "depends_on": [
+        "C028",
+        "C032",
+        "C036"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q031FixedObserver.lean",
+        "research/work/Q031/attempt.md",
+        "research/work/Q031/check_controls.py"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q027",
+      "title": "Express unrestricted closed F\u03c9 typability by one prescribed judgment on a normal test",
+      "status": "resolved",
+      "path": "research/questions/Q027.md",
+      "owner": "",
+      "next_step": "Apply the criterion with an actual positive input.",
+      "depends_on": [
+        "C031"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q027NormalTest.lean",
+        "research/work/Q027/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q028",
+      "title": "Discharge the W-domain exclusion without assuming term strong normalization",
+      "status": "resolved",
+      "path": "research/questions/Q028.md",
+      "owner": "",
+      "next_step": "Compare the W proof to the independently excluded asymmetric input in C008.",
+      "depends_on": [
+        "C030"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q028PrefixObstruction.lean",
+        "research/work/Q028/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q029",
+      "title": "Require a normal ordinary head in the identity-spine separator criterion",
+      "status": "resolved",
+      "path": "research/questions/Q029.md",
+      "owner": "",
+      "next_step": "Use the single fixed observer and its positive endomorphism.",
+      "depends_on": [
+        "C036"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q029NormalSpine.lean",
+        "research/work/Q029/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q030",
+      "title": "Collect a simultaneous constructor context for all the supplied identities",
+      "status": "resolved",
+      "path": "research/questions/Q030.md",
+      "owner": "",
+      "next_step": "Use normalBodyAssignments on one positive normal body.",
+      "depends_on": [
+        "C032"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q030SpineAssignments.lean",
+        "research/work/Q030/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q031",
+      "title": "Require one root redex and the fixed observer \u03bbk.k I",
+      "status": "resolved",
+      "path": "research/questions/Q031.md",
+      "owner": "",
+      "next_step": "Test small positive operands with a single outer use; see issue #35.",
+      "depends_on": [
+        "C037"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q031FixedObserver.lean",
+        "research/work/Q031/attempt.md",
+        "research/work/Q031/check_controls.py"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
       ]
     }
   ]

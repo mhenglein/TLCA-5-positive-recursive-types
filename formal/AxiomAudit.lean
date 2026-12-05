@@ -415,3 +415,10 @@ import Problem5
 #print axioms Problem5.Work.Q031FixedObserver.completeMarkerCriterion
 #print axioms Problem5.Work.Q031FixedObserver.normalBodyAssignments
 #print axioms Problem5.Work.Q019FixedType.closedTarget
+#print axioms Problem5.Work.Q029NormalSpine.normalRedexCount
+#print axioms Problem5.Work.Q029NormalSpine.feedSpineRedexCount
+#print axioms Problem5.Work.Q031FixedObserver.badHeadOrdinary
+#print axioms Problem5.Work.Q031FixedObserver.badHeadNormal
+#print axioms Problem5.Work.Q031FixedObserver.badFeed
+#print axioms Problem5.Work.Q031FixedObserver.badObserver
+#print axioms Problem5.Work.Q031FixedObserver.goodObserver

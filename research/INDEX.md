@@ -24,7 +24,7 @@ No records yet.
 
 - [C004: Two closed looping probes inhabit the second shared operand type](../research/claims/C004.md) (established)
   - Owner: unassigned
-  - Next: Use the concrete replacement to test any transfer of a looping-probe obstruction.
+  - Next: Use the axiom-free-of-term-normalization W-domain proof in C030; the second probe has its own reduction.
 
 - [C005: All pairs of Church numerals applied to K have types in both calculi](../research/claims/C005.md) (established)
   - Owner: unassigned
@@ -126,6 +126,38 @@ No records yet.
   - Owner: unassigned
   - Next: Try a higher-order callback that actually reuses the supplied branch argument and prove which input all its typings force.
 
+- [C030: Unbounded leading lambdas among finite reducts exclude every W domain of D](../research/claims/C030.md) (established)
+  - Owner: unassigned
+  - Next: Test a source-positive client against a domain forced by its typing.
+
+- [C031: One fixed Fω type on closed normal simple tests captures unrestricted closed typability](../research/claims/C031.md) (established)
+  - Owner: unassigned
+  - Next: Find a failing prescribed judgment on an originally positive input.
+
+- [C032: One simultaneous closed type assignment suffices for every fully supplied lambda prefix](../research/claims/C032.md) (established)
+  - Owner: unassigned
+  - Next: Exclude all constructor-admissible contexts of one positive normal body.
+
+- [C033: A shared count observer at a fixed result admits exactly the empty and singleton numeral sets](../research/claims/C033.md) (established)
+  - Owner: unassigned
+  - Next: Force one input declaration in both uses despite constructor specialization.
+
+- [C034: The identity cannot contract an answer type, but observing callback circuits admit a common P input](../research/claims/C034.md) (established)
+  - Owner: unassigned
+  - Next: Resolve the literal joined callback in issue #34.
+
+- [C035: The rule-labelled de Bruijn core has the same judgments as the repository Fω calculus](../research/claims/C035.md) (established)
+  - Owner: unassigned
+  - Next: Prove named freshness, context renaming and the restriction from the published rules.
+
+- [C036: Every separator yields a normal ordinary head applied to literal identities](../research/claims/C036.md) (established)
+  - Owner: unassigned
+  - Next: Use the actual telescope to combine this reduction with the fixed observer.
+
+- [C037: One fixed observer applied to a closed simply typed normal term suffices for separation](../research/claims/C037.md) (established)
+  - Owner: unassigned
+  - Next: Find one positive input outside Fω in issue #35 or prove target typings for all eligible inputs.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -140,7 +172,7 @@ No records yet.
 
 - [Q001: Find a separating term by replacing triple self-application](../research/questions/Q001.md) (open)
   - Owner: unassigned
-  - Next: Test one fixed target judgment on a positive conversion client, or use the eleven-leaf starting bound on the separate S/K route.
+  - Next: Search the complete fixed observer class by raw size with the source test and constructor-domain obstruction (issue #35).
 
 - [Q002: Construct a same-term translation from positive derivations into Fω](../research/questions/Q002.md) (open)
   - Owner: unassigned
@@ -148,7 +180,7 @@ No records yet.
 
 - [Q003: Find an Fω untypability certificate using a model or invariant](../research/questions/Q003.md) (open)
   - Owner: unassigned
-  - Next: Keep the discarded operand in the typing argument. Every fixed test of one arity has the same immediate reduct.
+  - Next: Use an unrestricted negative certificate on a positive instance of the fixed observer.
 
 - [Q004: Characterize which signed constraint cycles give positive-recursive typings](../research/questions/Q004.md) (resolved)
   - Owner: unassigned
@@ -156,11 +188,11 @@ No records yet.
 
 - [Q005: Extract the necessary constraints from the published Fω counterexample](../research/questions/Q005.md) (open)
   - Owner: unassigned
-  - Next: Use Q022 to force two inconsistent endpoint demands at one shared constructor, or Q018 to force successor closure.
+  - Next: Force every target input to pass a contradictory observer test in the same typing.
 
 - [Q006: Check correspondence of the Lean Fω judgment with Urzyczyn’s calculus](../research/questions/Q006.md) (open)
   - Owner: unassigned
-  - Next: Compare the published constructor syntax and contexts in both directions using checked normalization, confluence and subject reduction.
+  - Next: Prove the legal named-context and binder translation for BLRU97 under explicit erasure.
 
 - [Q007: Check correspondence of the Lean positive judgment with the TLCA rules](../research/questions/Q007.md) (open)
   - Owner: unassigned
@@ -208,7 +240,7 @@ No records yet.
 
 - [Q018: Force zero and successor at one common input of the stream consumer](../research/questions/Q018.md) (open)
   - Owner: unassigned
-  - Next: Force an unbounded count set and one exported observer-compatible word type in a single typing.
+  - Next: Constrain the declared selector input across all specializations, beyond the checked Both term.
 
 - [Q019: Reduce separation to one fixed closed Fω judgment](../research/questions/Q019.md) (resolved)
   - Owner: unassigned
@@ -224,7 +256,7 @@ No records yet.
 
 - [Q022: Force incompatible constructor choices at every identity-compatible input of a positive operator](../research/questions/Q022.md) (open)
   - Owner: unassigned
-  - Next: Constrain the two instantiations through one supplied higher-order value and exclude its alternative Fω typings.
+  - Next: Resolve the joined circuit sharing the same captured callback at two downstream roles (issue #34).
 
 - [Q023: Prove weak normalization at all finite constructor kinds](../research/questions/Q023.md) (resolved)
   - Owner: unassigned
@@ -241,3 +273,23 @@ No records yet.
 - [Q026: Turn each ordered identity-type test into one finite simultaneous constructor-matching problem](../research/questions/Q026.md) (open)
   - Owner: unassigned
   - Next: Prove the exact number of instantiations for an arrow-ended telescope and check a rigid ambient higher-kinded head.
+
+- [Q027: Express unrestricted closed Fω typability by one prescribed judgment on a normal test](../research/questions/Q027.md) (resolved)
+  - Owner: unassigned
+  - Next: Apply the criterion with an actual positive input.
+
+- [Q028: Discharge the W-domain exclusion without assuming term strong normalization](../research/questions/Q028.md) (resolved)
+  - Owner: unassigned
+  - Next: Compare the W proof to the independently excluded asymmetric input in C008.
+
+- [Q029: Require a normal ordinary head in the identity-spine separator criterion](../research/questions/Q029.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the single fixed observer and its positive endomorphism.
+
+- [Q030: Collect a simultaneous constructor context for all the supplied identities](../research/questions/Q030.md) (resolved)
+  - Owner: unassigned
+  - Next: Use normalBodyAssignments on one positive normal body.
+
+- [Q031: Require one root redex and the fixed observer λk.k I](../research/questions/Q031.md) (resolved)
+  - Owner: unassigned
+  - Next: Test small positive operands with a single outer use; see issue #35.
