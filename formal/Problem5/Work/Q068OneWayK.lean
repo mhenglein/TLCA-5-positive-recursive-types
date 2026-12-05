@@ -1,5 +1,5 @@
 import Problem5.Work.Q071Principal
-import Problem5.Work.Q015Reduction
+import Problem5.Work.Q039LinearExpansion
 
 namespace Problem5.Work.Q068OneWayK
 
@@ -151,5 +151,82 @@ theorem ofNoLinks (c : Client) (scope : Q062PrincipalGraph.RawBounded 0 (c.expan
     (sup : HasType [] [] u scheme) : ∃ t, HasType [] [] (c.bind u) t := by
   obtain ⟨t,_,typed⟩ := Q071Principal.closedNoLinks scope none
   exact ⟨t,restoreSupplier c (Q043ConsumerSets.embed typed) sup⟩
+
+/-- Mark any finite sequence of guarded K contractions under arbitrary term contexts. -/
+inductive Replay : Term → Term → Prop where
+  | keep : Replay m m
+  | guarded (c : Client) : Replay (c.bind Term.kestrel) (c.expanded id)
+  | lam : Replay m n → Replay (.lam m) (.lam n)
+  | app : Replay f f' → Replay u u' → Replay (.app f u) (.app f' u')
+  | trans : Replay m n → Replay n p → Replay m p
+
+private theorem underLam (h : HasType d g z a) (same : z = .lam n)
+    (back : ∀ {d g t}, HasType d g n t → HasType d g m t) : HasType d g (.lam m) a := by
+  induction h with
+  | var | app => cases same
+  | lam ka body => cases same; exact .lam ka (back body)
+  | gen _ ih => exact .gen (ih same)
+  | inst _ ka ih => exact .inst (ih same) ka
+  | conv _ eq ka ih => exact .conv (ih same) eq ka
+
+private theorem underApp (h : HasType d g z a) (same : z = .app f' u')
+    (left : ∀ {d g t}, HasType d g f' t → HasType d g f t)
+    (right : ∀ {d g t}, HasType d g u' t → HasType d g u t) : HasType d g (.app f u) a := by
+  induction h with
+  | var | lam => cases same
+  | app hf hu => cases same; exact .app (left hf) (right hu)
+  | gen _ ih => exact .gen (ih same)
+  | inst _ ka ih => exact .inst (ih same) ka
+  | conv _ eq ka ih => exact .conv (ih same) eq ka
+
+theorem Replay.restore (h : Replay m n) (ht : HasType d g n t) : HasType d g m t := by
+  induction h generalizing d g t with
+  | keep => exact ht
+  | guarded c => exact restoreSupplier c ht kestrelScheme
+  | lam _ ih => exact underLam ht rfl (fun z => ih z)
+  | app _ _ ihf ihu => exact underApp ht rfl (fun z => ihf z) (fun z => ihu z)
+  | trans _ _ ih1 ih2 => exact ih1 (ih2 ht)
+
+theorem Replay.steps (h : Replay m n) : Steps m n := by
+  induction h with
+  | keep => exact .refl
+  | guarded c => exact contracts c
+  | lam _ ih => exact lamSteps ih
+  | app _ _ ihf ihu => exact appSteps ihf ihu
+  | trans _ _ ih1 ih2 => exact appendSteps ih1 ih2
+
+/-- Test a residual's least graph, then reconstruct the original whole term. -/
+theorem Replay.ofNoLinks (h : Replay m n) (scope : Q062PrincipalGraph.RawBounded 0 n)
+    (none : ∀ i j, ¬Q071Principal.Linked n i j) : ∃ t, HasType [] [] m t := by
+  obtain ⟨t,_,typed⟩ := Q071Principal.closedNoLinks scope none
+  exact ⟨t,h.restore (Q043ConsumerSets.embed typed)⟩
+
+open Q039LinearExpansion (Context contract)
+
+theorem Replay.inContext (C : Context) (h : Replay m n) : Replay (C.fill m) (C.fill n) := by
+  induction C with
+  | hole => exact h
+  | lam _ ih => exact .lam ih
+  | left _ _ ih => exact .app ih .keep
+  | right _ _ ih => exact .app .keep ih
+
+private theorem stepsIn (C : Context) (h : Steps m n) : Steps (C.fill m) (C.fill n) := by
+  induction C with
+  | hole => exact h
+  | lam _ ih => exact lamSteps ih
+  | left _ _ ih => exact appSteps ih .refl
+  | right _ _ ih => exact appSteps .refl ih
+
+/-- Invert just the outer beta step at a marked site, at its whole-program result type. -/
+theorem inverseKContraction (C : Context) (c : Client) (good : Q015Reduction.Good d g)
+    (ht : HasType d g (C.fill (contract (c.surface 0 Nat.succ) Term.kestrel)) t) :
+    HasType d g (C.fill (c.bind Term.kestrel)) t := by
+  have localSteps : Steps (contract (c.surface 0 Nat.succ) Term.kestrel) (c.expanded id) :=
+    contracted c _ 0 Nat.succ id rfl (fun _ => rfl)
+  have go {m n} (steps : Steps m n) : HasType d g m t → HasType d g n t := by
+    induction steps with
+    | refl => exact id
+    | next step _ ih => exact fun h => ih (Q015Reduction.subjectReduction h good step)
+  exact (Replay.inContext C (.guarded c)).restore (go (stepsIn C localSteps) ht)
 
 end Problem5.Work.Q068OneWayK
