@@ -36,6 +36,10 @@ Put P=∀X.X→X, O=∀X.X and C=P→(O→P)→P→P. In strict System F, N has 
 
 M still types strictly at P→(E→E→P→P)→P with E=P→P. All three uses then share the monomorphic declaration x:E. Consequently #76's existence of a strict reduct typing cannot justify lifting **every** such typing to the original. The proof leaves open whether at least one compatible result type and environment always exist for arbitrary one-way terms.
 
+The finite labels also have a logical check independent of the table. `atMostTwo` bounds the original principal conflict heads by the applied abstraction and the literal I. `uniqueLink` proves those heads distinct and characterizes every ordered link. `operandSelected` proves selection of I at the exact redex. The proof maps the principal graph to five labels, inspects which actual lambda sites can conflict, and constructs the direct link by annotation inversion. The numerals 5 and 6 and the count of nine total classes come from Python. [Principal graph proof](../../../../formal/Problem5/Work/Q068OneWayGraph.lean)
+
 ## Replay
 
 Base `e9842705a1ba71d612303dc95a6ed1fbf5492d71`. From `formal/`, build the Q068OneWay modules with Lake and run `lake env leanchecker` on each module. From the repository root, run `python3.12 -E -B research/work/Q068/one-way/controls.py --lean`. It checks the numerical graph results and the boundary term's definitional equality with the literal Lean subject. The graph checks range only over the four named inputs. The typing and suffix theorems are unbounded.
+
+For an arbitrary closed supplier, a separate ordinary proof gives an exact-type inverse when the copies in a reduct derivation have syntax-directed three-rule derivations. This covers every simply typed contractum with at least one copy. It permits bare uses and different higher-rank types at different copies. The fixed-input failure above shows why strict System F typability of the contractum alone does not supply this premise. [Construction of the common scheme](simple-copies.md)
