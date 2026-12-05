@@ -216,10 +216,9 @@ def Link (edge : V → V → V → Prop) (prod sel : V → Prop) (i j : V) :=
 private def Low (edge : V → V → V → Prop) (prod sel : V → Prop) (v : V) :=
   ∃ head a b, ConflictAt edge prod sel head a b ∧ Through edge prod sel a v
 
-theorem noLinkTyping (ann : Annotations edge prod use g m v) (det : FunctionalOn edge prod)
-    (none : ∀ i j, ¬Link edge prod (Need edge prod use) i j) :
-    ∃ t, Proper [] t ∧ SystemF [] (g.map (fun _ => packageTy 0)) m t := by
-  apply typing ann det (S := Need edge prod use) (L := Low edge prod (Need edge prod use))
+theorem splitOfNoLink (none : ∀ i j, ¬Link edge prod (Need edge prod use) i j) :
+    ∃ L, Split edge prod use (Need edge prod use) L := by
+  refine ⟨Low edge prod (Need edge prod use),?_⟩
   refine ⟨fun h => .call h,fun made yes hit => .result yes made hit,?_,?_⟩
   · rintro j a b made yes ⟨v,x,y,bad,path⟩ hit
     exact ⟨v,x,y,bad,throughSnoc path made yes hit⟩
@@ -228,6 +227,12 @@ theorem noLinkTyping (ann : Annotations edge prod use g m v) (det : FunctionalOn
     refine ⟨?_,v,a,b,bad,.refl⟩
     rintro ⟨j,x,y,hj,p⟩
     exact none j v ⟨x,y,a,b,hj,bad,p⟩
+
+theorem noLinkTyping (ann : Annotations edge prod use g m v) (det : FunctionalOn edge prod)
+    (none : ∀ i j, ¬Link edge prod (Need edge prod use) i j) :
+    ∃ t, Proper [] t ∧ SystemF [] (g.map (fun _ => packageTy 0)) m t := by
+  obtain ⟨_,rules⟩ := splitOfNoLink none
+  exact typing ann det rules
 
 open Q038SourceSemantics (Value arrow)
 def Realized (edge : V → V → V → Prop) (vals : V → Value) :=
