@@ -1,0 +1,3 @@
+# Q055 proof outline
+
+Assign each unary program a pair (take, give) of natural numbers and one System F declaration ∀X. T^take(X)→T^give(X), where T(X)=D→X. Push gets (0,1), peel (1,0). Compose programs by padding the smaller of the middle heights, and instantiate their closed schemes at the appropriate shifted fresh tail. Let-bind any computed unary program by a literal lambda application; use the polymorphic declaration at every occurrence. Induct on open syntax, including abstractions that capture the surrounding function variables. Construct the positive typing independently. Test a doubler with redexes, nonlinear sharing and unbounded negative or positive intermediate stack heights. Determine exactly which ordinary higher-order binders the construction can handle.
