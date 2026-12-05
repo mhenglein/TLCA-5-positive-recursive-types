@@ -314,6 +314,18 @@ No records yet.
   - Owner: unassigned
   - Next: Find a nonnormal body with a typing at bottom and no result type at the universal arrow.
 
+- [C077: Splitting immediately applied lambda heads restores the unlinked criterion for coarse annotations](../research/claims/C077.md) (established)
+  - Owner: unassigned
+  - Next: Use exposed linked conflicts of the principal graph for the two-conflict search.
+
+- [C078: Splitting type variables proves an instantiation restriction for identity forcing](../research/claims/C078.md) (established)
+  - Owner: unassigned
+  - Next: Find a candidate with an unavoidable universal-headed instantiation or a genuinely higher-kinded derivation.
+
+- [C079: Both directions of a conflict link can coexist with strict System F in a literal nonlinear redex](../research/claims/C079.md) (established)
+  - Owner: unassigned
+  - Next: Investigate arbitrary positive two-conflict graphs beyond these controls.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -605,3 +617,11 @@ No records yet.
 - [Q068: Can every positive term with exactly two linked conflicting classes be typed in Fω?](../research/questions/Q068.md) (open)
   - Owner: unassigned
   - Next: Test one-way and mutual links separately on terms with exactly two conflicts.
+
+- [Q069: Do conflicts ending only at immediately applied lambdas extend the graph criterion?](../research/questions/Q069.md) (resolved)
+  - Owner: unassigned
+  - Next: Work on two linked exposed conflicts in Q068.
+
+- [Q070: Can a strict System F derivation with only variable or arrow instances force the generic identity?](../research/questions/Q070.md) (resolved)
+  - Owner: unassigned
+  - Next: Investigate the higher-kinded and universal-headed cases via Q067 and Q022.

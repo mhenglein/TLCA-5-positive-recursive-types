@@ -42,3 +42,10 @@ jobs:
         run: |
           python3 -E -B research/work/Q043/replay_rings.py
           python3 -E -B research/work/Q045/check_controls.py --lean
+      - name: Verify literal graph certificates and obstruction controls
+        run: |
+          python3 -E -B research/work/Q051/uniform-input.py
+          python3 -E -B research/work/Q062/check-cut.py
+          python3 -E -B research/work/Q062/dependencies.py
+          python3 -E -B research/work/Q067/graphs.py
+          python3 -E -B research/work/Q068/mutual/check.py

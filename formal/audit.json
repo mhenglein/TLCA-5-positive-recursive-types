@@ -7010,6 +7010,133 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q062CheckedCut.splitOfChecks",
+      "module": "Problem5.Work.Q062CheckedCut",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062CheckedCut.certificate",
+      "module": "Problem5.Work.Q062CheckedCut",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068MutualControl.normalForms",
+      "module": "Problem5.Work.Q068MutualControl",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068MutualControl.nonlinearStep",
+      "module": "Problem5.Work.Q068MutualControl",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q068MutualControl.Source.originalTyping",
+      "module": "Problem5.Work.Q068MutualControl",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068MutualControl.Source.reductTyping",
+      "module": "Problem5.Work.Q068MutualControl",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068MutualControl.Source.expandedTyping",
+      "module": "Problem5.Work.Q068MutualControl",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068MutualControl.Target.originalTyping",
+      "module": "Problem5.Work.Q068MutualControl",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068MutualControl.Target.reductTyping",
+      "module": "Problem5.Work.Q068MutualControl",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068MutualControl.Target.expandedTyping",
+      "module": "Problem5.Work.Q068MutualControl",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q069DirectConflicts.everyRefinedLink",
+      "module": "Problem5.Work.Q069DirectConflicts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q069DirectConflicts.directGraph",
+      "module": "Problem5.Work.Q069DirectConflicts",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q070ArrowInstantiation.forget",
+      "module": "Problem5.Work.Q070ArrowInstantiation",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q070ArrowInstantiation.fixedContext",
+      "module": "Problem5.Work.Q070ArrowInstantiation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q070ArrowInstantiation.precludesForcing",
+      "module": "Problem5.Work.Q070ArrowInstantiation",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q070ExactFailure.sourceIdentity",
+      "module": "Problem5.Work.Q070ExactFailure",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q070ExactFailure.translatedIdentityImpossible",
+      "module": "Problem5.Work.Q070ExactFailure",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

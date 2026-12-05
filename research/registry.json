@@ -2894,7 +2894,9 @@
         "formal/Problem5/Work/Q062LowLabels.lean",
         "formal/Problem5/Work/Q062SpineReplay.lean",
         "formal/Problem5/Work/Q062LayeredTyping.lean",
-        "research/work/Q062/full-graph-proof.md"
+        "research/work/Q062/full-graph-proof.md",
+        "formal/Problem5/Work/Q062CheckedCut.lean",
+        "research/work/Q062/check-cut.py"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -2949,7 +2951,11 @@
       ],
       "evidence": [
         "formal/Problem5/Work/Q068ConflictChains.lean",
-        "research/work/Q068/chains.md"
+        "formal/Problem5/Work/Q068MutualControl.lean",
+        "research/work/Q068/chains.md",
+        "research/work/Q068/mutual/check.py",
+        "research/work/Q068/mutual/attempt.md",
+        "research/work/Q062/dependencies.md"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -2987,6 +2993,102 @@
         "formal/Problem5/Work/Q067ErasingProbe.lean",
         "research/work/Q067/attempt.md",
         "research/work/Q067/graphs.py"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C077",
+      "title": "Splitting immediately applied lambda heads restores the unlinked criterion for coarse annotations",
+      "status": "established",
+      "path": "research/claims/C077.md",
+      "owner": "",
+      "next_step": "Use exposed linked conflicts of the principal graph for the two-conflict search.",
+      "depends_on": [
+        "C070"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q069DirectConflicts.lean",
+        "research/work/Q069/refinement.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q069",
+      "title": "Do conflicts ending only at immediately applied lambdas extend the graph criterion?",
+      "status": "resolved",
+      "path": "research/questions/Q069.md",
+      "owner": "",
+      "next_step": "Work on two linked exposed conflicts in Q068.",
+      "depends_on": [
+        "C070"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q069DirectConflicts.lean",
+        "research/work/Q069/refinement.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C078",
+      "title": "Splitting type variables proves an instantiation restriction for identity forcing",
+      "status": "established",
+      "path": "research/claims/C078.md",
+      "owner": "",
+      "next_step": "Find a candidate with an unavoidable universal-headed instantiation or a genuinely higher-kinded derivation.",
+      "depends_on": [
+        "C076"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q070ArrowInstantiation.lean",
+        "formal/Problem5/Work/Q070ExactFailure.lean",
+        "research/work/Q070/attempt.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q070",
+      "title": "Can a strict System F derivation with only variable or arrow instances force the generic identity?",
+      "status": "resolved",
+      "path": "research/questions/Q070.md",
+      "owner": "",
+      "next_step": "Investigate the higher-kinded and universal-headed cases via Q067 and Q022.",
+      "depends_on": [
+        "C076"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q070ArrowInstantiation.lean",
+        "formal/Problem5/Work/Q070ExactFailure.lean",
+        "research/work/Q070/attempt.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C079",
+      "title": "Both directions of a conflict link can coexist with strict System F in a literal nonlinear redex",
+      "status": "established",
+      "path": "research/claims/C079.md",
+      "owner": "",
+      "next_step": "Investigate arbitrary positive two-conflict graphs beyond these controls.",
+      "depends_on": [
+        "C070"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q068ConflictChains.lean",
+        "formal/Problem5/Work/Q068MutualControl.lean",
+        "research/work/Q068/chains.md",
+        "research/work/Q068/mutual/check.py",
+        "research/work/Q068/mutual/attempt.md",
+        "research/work/Q062/dependencies.md"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"

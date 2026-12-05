@@ -89,3 +89,8 @@ import Problem5.Work.Q062LayeredTyping
 import Problem5.Work.Q068ConflictChains
 import Problem5.Work.Q066NormalProjection
 import Problem5.Work.Q067ErasingProbe
+import Problem5.Work.Q062CheckedCut
+import Problem5.Work.Q068MutualControl
+import Problem5.Work.Q069DirectConflicts
+import Problem5.Work.Q070ArrowInstantiation
+import Problem5.Work.Q070ExactFailure
