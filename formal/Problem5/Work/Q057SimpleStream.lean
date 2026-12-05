@@ -1,0 +1,288 @@
+import Problem5.Work.Q043ConsumerSets
+import Problem5.Work.Q050CycleConsumer
+
+namespace Problem5.Work.Q057SimpleStream
+
+open Omega
+open Q014Translation (SimpleTy streamCode)
+open Q043ConsumerSets (Proper SystemF)
+open Q001Basis (InScope)
+
+private abbrev src (a : SimpleTy) := a.code id
+private abbrev endR (d : SimpleTy) := Positive.Ty.arr (streamCode d) (streamCode d)
+private abbrev outR (d : SimpleTy) := Positive.Ty.arr (src d) (streamCode d)
+private abbrev B := Q025UniversalDomains.bottom
+
+def element : SimpleTy → Ty
+  | .atom _ => B
+  | .arr a b => .arr (element a) (element b)
+
+def selector (d : SimpleTy) := Ty.all .star (.arr (.var 0) (.arr (element d) (.var 0)))
+
+private theorem pb : Proper k B := .all (.var rfl)
+private theorem elementProper (d : SimpleTy) : Proper k (element d) := by
+  induction d with
+  | atom => exact pb
+  | arr a b ha hb => exact .arr ha hb
+
+private theorem elementSub (d : SimpleTy) (s : Nat → Ty) : (element d).subst s = element d := by
+  induction d with
+  | atom => rfl
+  | arr a b ha hb => simp [element,Ty.subst,ha,hb]
+
+private theorem selProper (d : SimpleTy) : Proper k (selector d) :=
+  .all (.arr (.var rfl) (.arr (elementProper d) (.var rfl)))
+
+theorem kSelector (d : SimpleTy) : SystemF k g Term.kestrel (selector d) :=
+  .gen (.lam (.var rfl) (.lam (elementProper d) (.var rfl (.var rfl))))
+
+/-- Finite unfolding at the head only. Exposed arrow children keep their source types. -/
+private inductive View : Positive.Ty → Positive.Ty → Prop where
+  | atom : View (.var i) (.var i)
+  | arr : View (.arr a b) (.arr a b)
+  | mu : View (Positive.unfoldBody t) a → View (.mu t) a
+
+private theorem unique (h : View t a) (j : View t b) : a = b := by
+  induction h generalizing b with
+  | atom | arr => cases j; rfl
+  | mu _ ih => cases j with | mu v => exact ih v
+
+private theorem simpleView (a : SimpleTy) : View (src a) (src a) := by
+  cases a with
+  | atom => exact .atom
+  | arr => exact .arr
+
+private theorem srcInj {a b : SimpleTy} (eq : src a = src b) : a = b := by
+  induction a generalizing b with
+  | atom => cases b <;> cases eq; rfl
+  | arr x y ha hb =>
+    cases b with
+    | atom => cases eq
+    | arr c e =>
+      obtain ⟨ac,be⟩ := Positive.Ty.arr.inj eq
+      rw [ha ac,hb be]
+
+private theorem notMu (a d : SimpleTy) : src a ≠ streamCode d := by cases a <;> intro eq <;> cases eq
+
+private theorem notStreamArrow (a d : SimpleTy) (x : Positive.Ty) : src a ≠ .arr x (streamCode d) := by
+  intro eq
+  cases a with
+  | atom => cases eq
+  | arr a b => exact notMu b d (Positive.Ty.arr.inj eq).2
+
+private theorem streamView (d : SimpleTy) : View (streamCode d) (outR d) := by
+  have shift (a : SimpleTy) (s : Nat → Positive.Ty) (off : ∀ i, s (i+1) = .var i) :
+      (a.code Nat.succ).subst s = src a := by
+    induction a with
+    | atom i => exact off i
+    | arr a b ha hb => simp only [src,SimpleTy.code,Positive.Ty.subst] at ha hb ⊢; rw [ha,hb]
+  apply View.mu
+  change View (.arr ((d.code Nat.succ).subst _) (streamCode d)) (outR d)
+  rw [shift d _ (fun _ => rfl)]
+  exact .arr
+
+private def tower (d : SimpleTy) : Nat → Ty
+  | 0 => B
+  | n+1 => .arr (element d) (tower d n)
+
+private theorem towerProper (d : SimpleTy) (n : Nat) : Proper k (tower d n) := by
+  induction n with
+  | zero => exact pb
+  | succ _ ih => exact .arr (elementProper d) ih
+
+private abbrev Flexible (g : List Ty) (m : Term) := ∀ t, Proper [] t → SystemF [] g m t
+private abbrev Cofinal (d : SimpleTy) (g : List Ty) (m : Term) :=
+  ∀ n, ∃ j, n ≤ j ∧ SystemF [] g m (tower d j)
+private abbrev Typed (g : List Ty) (m : Term) := ∃ t, Proper [] t ∧ SystemF [] g m t
+
+/-- The simple case records a neutral head whose declaration is being used
+    at a particular simple type. Its later operands must use its domain. -/
+private inductive Info (d : SimpleTy) (g : List Ty) (m : Term) (t : Positive.Ty) : Prop where
+  | flex : Flexible g m → Info d g m t
+  | simple (a : SimpleTy) : View t (src a) → SystemF [] g m (element a) → Info d g m t
+  | marker : View t (endR d) → SystemF [] g m (selector d) → Info d g m t
+  | tail : View t (outR d) → Cofinal d g m → Info d g m t
+  | lam : (∃ b, m = .lam b) → Typed g m →
+      (∀ a, View t (src a) → SystemF [] g m (element a)) →
+      (View t (outR d) → Cofinal d g m) → Info d g m t
+
+private theorem transport (h : Info d g m t) (eq : ∀ z, View t z ↔ View u z) : Info d g m u := by
+  cases h with
+  | flex use => exact .flex use
+  | simple a v ty => exact .simple a ((eq _).mp v) ty
+  | marker v use => exact .marker ((eq _).mp v) use
+  | tail v cof => exact .tail ((eq _).mp v) cof
+  | lam shape ty simple cof =>
+    exact .lam shape ty (fun a v => simple a ((eq _).mpr v)) (fun v => cof ((eq _).mpr v))
+
+private theorem someType (h : Info d g m t) : Typed g m := by
+  cases h with
+  | flex use => exact ⟨B,pb,use B pb⟩
+  | simple a _ ty => exact ⟨_,elementProper a,ty⟩
+  | marker _ ty => exact ⟨_,selProper d,ty⟩
+  | tail _ cof => obtain ⟨j,_,ty⟩ := cof 0; exact ⟨_,towerProper d j,ty⟩
+  | lam _ ty _ _ => exact ty
+
+private theorem atSimple (h : Info d g m t) (a : SimpleTy) (view : View t (src a)) :
+    SystemF [] g m (element a) := by
+  cases h with
+  | flex use => exact use _ (elementProper a)
+  | simple b v ty => exact srcInj (unique v view) ▸ ty
+  | marker v _ | tail v _ => exact False.elim (notStreamArrow a d _ (unique view v))
+  | lam _ _ simple _ => exact simple a view
+
+private theorem atStream (h : Info d g m t) (view : View t (outR d)) : Cofinal d g m := by
+  cases h with
+  | flex use => exact fun n => ⟨n,Nat.le_refl _,use _ (towerProper d n)⟩
+  | simple a v _ => exact False.elim (notStreamArrow a d _ (unique v view))
+  | marker v _ => exact False.elim (notMu d d (Positive.Ty.arr.inj (unique view v)).1)
+  | tail _ cof | lam _ _ _ cof => first | exact cof | exact cof view
+
+private inductive Entry (d : SimpleTy) : Positive.Ty → Ty → Prop where
+  | flex : Entry d a B
+  | simple (a : SimpleTy) : Entry d (src a) (element a)
+  | marker : Entry d (endR d) (selector d)
+
+private def Env (d : SimpleTy) (s : List Positive.Ty) (g : List Ty) :=
+  ∀ (i : Nat) a, s[i]? = some a → ∃ t, g[i]? = some t ∧ Entry d a t
+
+private theorem more (env : Env d s g) (e : Entry d a t) : Env d (a :: s) (t :: g) := by
+  intro i b loc
+  cases i with
+  | zero => cases loc; exact ⟨_,rfl,e⟩
+  | succ i => exact env i b loc
+
+private theorem interpret (ht : Positive.HasType s m t) (hn : Q029NormalSpine.Normal m)
+    (d : SimpleTy) (env : Env d s g) : Info d g m t := by
+  induction ht generalizing g with
+  | var loc _ =>
+    obtain ⟨_,slot,e⟩ := env _ _ loc
+    cases e with
+    | flex =>
+      have v := SystemF.var slot (pb (k := []))
+      exact .flex (fun _ p => .inst v p)
+    | simple a => exact .simple a (simpleView a) (.var slot (elementProper a))
+    | marker => exact .marker .arr (.var slot (selProper d))
+  | @lam a s b c _ _ ih =>
+    obtain ⟨_,pt,body⟩ := someType (ih hn (more env (.flex (a := a))))
+    refine .lam ⟨_,rfl⟩ ⟨_,.arr pb pt,.lam pb body⟩ ?_ ?_
+    · intro simple v
+      cases simple with
+      | atom => cases v
+      | arr x y =>
+        cases v
+        exact .lam (elementProper x) (atSimple (ih hn (more env (.simple x))) y (simpleView y))
+    · intro v n
+      cases v
+      obtain ⟨j,lower,typed⟩ := atStream (ih hn (more env (.simple d))) (streamView d) n
+      exact ⟨j+1,by omega,.lam (elementProper d) typed⟩
+  | @app s f a c u _ _ ihf ihu =>
+    have hu := ihu hn.2.1 env
+    cases ihf hn.1 env with
+    | flex use =>
+      obtain ⟨_,pk,arg⟩ := someType hu
+      exact .flex (fun _ kt => .app (use _ (.arr pk kt)) arg)
+    | simple simple v typed =>
+      cases simple with
+      | atom => cases v
+      | arr x y =>
+        cases v
+        exact .simple y (simpleView y) (.app typed (atSimple hu x (simpleView x)))
+    | marker v k =>
+      cases v
+      refine .tail (streamView d) ?_
+      intro n
+      obtain ⟨j,lower,arg⟩ := atStream hu (streamView d) n
+      have op : SystemF [] g f (.arr (tower d j) (.arr (element d) (tower d j))) := by
+        simpa [selector,Omega.instantiate,Omega.Ty.subst,elementSub] using k.inst (towerProper d j)
+      exact ⟨j+1,by omega,.app op arg⟩
+    | tail v cof =>
+      cases v
+      refine .tail (streamView d) ?_
+      intro n
+      obtain ⟨j,lower,op⟩ := cof (n+1)
+      cases j with
+      | zero => omega
+      | succ j => exact ⟨j,by omega,.app op (atSimple hu d (simpleView d))⟩
+    | lam eq _ _ _ => obtain ⟨_,bad⟩ := eq; exact False.elim (hn.2.2 _ bad)
+  | fold _ _ ih => exact transport (ih hn env) (fun _ => ⟨View.mu,fun | .mu v => v⟩)
+  | unfold _ ih => exact transport (ih hn env) (fun _ => ⟨fun | .mu v => v,View.mu⟩)
+
+private theorem bodyAt (h : Positive.HasType g m t) (eq : m = .lam b) (v : View t (.arr a c)) :
+    Positive.HasType (a :: g) b c := by
+  induction h with
+  | var | app => cases eq
+  | lam _ hb _ => cases eq; cases v; exact hb
+  | fold _ _ ih => cases v with | mu view => exact ih eq view
+  | unfold _ ih => exact ih eq (.mu v)
+
+private theorem closedLam (m : Term) (sc : InScope 0 m) (hn : Q029NormalSpine.Normal m) :
+    ∃ b, m = .lam b := by
+  induction m with
+  | var => exact False.elim (Nat.not_lt_zero _ sc)
+  | lam b => exact ⟨b,rfl⟩
+  | app _ _ f _ =>
+    obtain ⟨b,eq⟩ := f sc.1 hn.1
+    exact False.elim (hn.2.2 b eq)
+
+private theorem emptyEnv (d : SimpleTy) : Env d [] [] := by intro i a loc; simp at loc
+
+/-- One actual input in System F suffices for all closed normal H at this
+    positive stream endomorphism. The number of uses of k is unrestricted. -/
+theorem normalClient (d : SimpleTy) (hn : Q029NormalSpine.Normal h)
+    (hp : Positive.HasType [] h (.arr (endR d) a)) :
+    ∃ t, Proper [] t ∧ SystemF [] [] h (.arr (selector d) t) ∧
+      SystemF [] [] (.app h Term.kestrel) t := by
+  obtain ⟨b,rfl⟩ := closedLam h (Q001Basis.scopeOfPositive hp) hn
+  have env := more (emptyEnv d) Entry.marker
+  obtain ⟨t,p,body⟩ := someType (interpret (bodyAt hp rfl .arr) hn d env)
+  have op := SystemF.lam (selProper d) body
+  exact ⟨t,p,op,.app op (kSelector d)⟩
+
+theorem normalEscapes (d : SimpleTy) (hn : Q029NormalSpine.Normal h)
+    (hp : Positive.HasType [] h (.arr (endR d) a)) : ¬Q050CycleConsumer.ForcesCycle h := by
+  obtain ⟨_,_,op,_⟩ := normalClient d hn hp
+  exact fun all => Q050CycleConsumer.rejectsK (all _ _ (Q043ConsumerSets.embed op)) (Q043ConsumerSets.embed (kSelector d))
+
+/-- The native one-stream language of Q014 is covered directly. -/
+theorem oneStreamClient (d : SimpleTy) (hn : Q029NormalSpine.Normal h)
+    (hp : Q014Translation.Source d [] h (.arr (.arr .stream .stream) a)) :
+    ∃ t, SystemF [] [] (.app h Term.kestrel) t := by
+  obtain ⟨t,_,_,hk⟩ := normalClient d hn (Q014Translation.sourcePositive hp)
+  exact ⟨t,hk⟩
+
+namespace Control
+
+/-- An element takes a function, D = (o → o) → o. -/
+def higher := SimpleTy.arr (.arr (.atom 0) (.atom 0)) (.atom 0)
+private abbrev cell : Term := .lam (.app (.var 2) (.lam (.app (.var 1) (.lam (.app (.var 1) (.var 0))))))
+private abbrev arg : Term := .lam (.app (.var 0) (.var 1))
+
+/-- λk r x. (k (λd. r (λf. d (λv. f v)))) (λf. f x). -/
+def client := Term.lam (.lam (.lam (.app (.app (.var 2) cell) arg)))
+
+theorem highSource : Q014Translation.Source higher [] client
+    (.arr (.arr .stream .stream) (.arr .stream (.arr (.atom 0) .stream))) := by
+  apply Q014Translation.Source.lam
+  apply Q014Translation.Source.lam
+  apply Q014Translation.Source.lam
+  apply Q014Translation.Source.app
+  · apply Q014Translation.Source.unfold
+    apply Q014Translation.Source.app (Q014Translation.Source.var rfl)
+    apply Q014Translation.Source.fold
+    apply Q014Translation.Source.lam
+    apply Q014Translation.Source.app (Q014Translation.Source.unfold (.var rfl))
+    exact .lam (.app (.var rfl) (.lam (.app (.var rfl) (.var rfl))))
+  · exact .lam (.app (.var rfl) (.var rfl))
+
+theorem highTarget : ∃ t, SystemF [] [] (.app client Term.kestrel) t :=
+  oneStreamClient higher (by simp [client,cell,arg,Q029NormalSpine.Normal]) highSource
+
+/-- The actual final stream argument here cannot receive bottom, even in full Fω. -/
+theorem finalArgNotBottom : ¬HasType d g arg B := by
+  intro h
+  have bound := Q020Spine.leadingLambdaBoundAt h (.all .var)
+  exact Nat.not_succ_le_zero _ bound
+
+end Control
+end Problem5.Work.Q057SimpleStream
