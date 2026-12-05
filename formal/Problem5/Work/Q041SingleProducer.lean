@@ -134,7 +134,7 @@ noncomputable def edge (v : Value) : Option (Value × Value) :=
       some (Classical.choose h, Classical.choose (Classical.choose_spec h))
     else none
 
-private theorem edgeSpec {v a b : Value} (h : v = arrow a b) :
+theorem edgeSpec {v a b : Value} (h : v = arrow a b) :
     edge v = some (a, b) := by
   classical
   simp only [edge]
@@ -147,7 +147,7 @@ private theorem edgeSpec {v a b : Value} (h : v = arrow a b) :
     exact congrArg some (Prod.ext ha hb)
   next hv => exact False.elim (hv ⟨a, b, h⟩)
 
-private theorem edgeSound {v a b : Value} (h : edge v = some (a, b)) :
+theorem edgeSound {v a b : Value} (h : edge v = some (a, b)) :
     v = arrow a b := by
   classical
   simp only [edge] at h

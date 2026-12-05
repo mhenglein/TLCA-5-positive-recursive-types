@@ -1,6 +1,6 @@
 import Problem5.Work.Q062LowLabels
 import Problem5.Work.Q062OneConflict
-import Problem5.Work.Q062SpineReplay
+import Problem5.Work.Q071ProducerEdges
 
 namespace Problem5.Work.Q062LayeredTyping
 
@@ -10,97 +10,6 @@ open Q062SpineReplay (apps liftGen spineReplay)
 open Q062LowLabels (Outputs)
 open Q045ConflictOrder (OnlyConflict)
 
-private theorem envTermRen (h : SystemF d e m t)
-    (keep : ∀ i a, e[i]? = some a → e'[r i]? = some a) :
-    SystemF d e' (renameTerm r m) t := by
-  induction h generalizing e' r with
-  | var loc p => exact .var (keep _ _ loc) p
-  | lam p _ ih =>
-    apply SystemF.lam p
-    apply ih
-    intro i a atI
-    cases i with
-    | zero => exact atI
-    | succ i => exact keep _ _ atI
-  | app _ _ ihf ihu => exact .app (ihf keep) (ihu keep)
-  | gen _ ih =>
-    apply SystemF.gen
-    apply ih
-    intro i a atI
-    simp only [List.getElem?_map, Option.map_eq_some_iff] at atI ⊢
-    obtain ⟨b,old,rfl⟩ := atI
-    exact ⟨b,keep _ _ old,rfl⟩
-  | inst _ p ih => exact .inst (ih keep) p
-
-/-- A finite list of arbitrary typed operands preserves the existence of a package. -/
-private theorem packageStep (h : SystemF d e f (packageTy n))
-    (hu : SystemF d e u t) (pt : Proper d t) :
-    ∃ j, SystemF d e (.app f u) (packageTy j) := by
-  cases n with
-  | zero =>
-    exact ⟨0, .app (openPackage h (.arr pt (properPackage 0))) hu⟩
-  | succ n =>
-    refine ⟨n, .gen ?_⟩
-    have h' := liftGen h
-    rw [packageRen] at h'
-    have opened := openPackage h' (t := Ty.var 0) (.var rfl)
-    have pu : Proper (.star :: d) (t.rename Nat.succ) := properRen (r := Nat.succ) pt (fun _ h => h)
-    have applied := (SystemF.inst opened pu).app (liftGen hu)
-    simpa [prefixTy,instantiate,Ty.subst,Q006Confluence.tySR,Q006Confluence.tyIdentity] using applied
-
-private def Ready {V : Type} (sel low : V → Prop) (d : List Kind) (e : List Ty)
-    (m : Term) (v : V) : Prop :=
-  (∃ t, Proper d t ∧ SystemF d e m t) ∧
-    (sel v → low v → ∃ n, SystemF d e m (packageTy n))
-
-private def Env {V : Type} (sel : V → Prop) (d : List Kind) (g : List V) (e : List Ty) :=
-  ∀ (i : Nat) v, g[i]? = some v → ∃ t, e[i]? = some t ∧ Proper d t ∧ (sel v → ∃ n, t = packageTy n)
-
-private theorem packed (h : SystemF d e m (packageTy n)) : Ready S L d e m v :=
-  ⟨⟨_,properPackage n,h⟩,fun _ _ => ⟨n,h⟩⟩
-
-private theorem envLift (ctx : Env S d g e) : Env S (.star :: d) g (e.map (Ty.rename Nat.succ)) := by
-  intro i v atI
-  obtain ⟨t,atT,proper,hs⟩ := ctx _ _ atI
-  refine ⟨_,by simp [atT],properRen (r := Nat.succ) proper (fun _ h => h),?_⟩
-  intro yes
-  obtain ⟨n,rfl⟩ := hs yes
-  exact ⟨n,packageRen n⟩
-
-private theorem envExtend (ctx : Env S d g e) (p : Proper d t) (allow : S a → ∃ n, t = packageTy n) :
-    Env S d (a :: g) (t :: e) := by
-  intro i v atI
-  cases i with
-  | zero => cases atI; exact ⟨_,rfl,p,allow⟩
-  | succ i => exact ctx _ _ atI
-
-private inductive Pending {V : Type} (edges : V → Option (V × V)) (sel low : V → Prop)
-    (d : List Kind) (e : List Ty) : V → List Term → V → Prop where
-  | nil : Pending edges sel low d e v [] v
-  | cons : sel v → edges v = some (a,b) → Ready sel low d e u a →
-      Pending edges sel low d e b us z → Pending edges sel low d e v (u :: us) z
-
-private theorem pendingWeaken (tail : Pending edges S L d e b us z) (t : Ty) :
-    Pending edges S L d (t :: e) b (us.map (renameTerm Nat.succ)) z := by
-  induction tail with
-  | nil => exact .nil
-  | cons yes edge ready _ ih =>
-    refine .cons yes edge ⟨?_,?_⟩ ih
-    · obtain ⟨u,proper,typed⟩ := ready.1
-      exact ⟨_,proper,envTermRen typed (fun _ _ atI => atI)⟩
-    · intro ha lo
-      obtain ⟨n,typed⟩ := ready.2 ha lo
-      exact ⟨n,envTermRen typed (fun _ _ atI => atI)⟩
-
-private theorem consumePackage (tail : Pending edges S L d e v us z)
-    (h : SystemF d e m (packageTy n)) : ∃ k, SystemF d e (apps m us) (packageTy k) := by
-  induction tail generalizing m n with
-  | nil => exact ⟨n,h⟩
-  | cons _ _ ready _ ih =>
-    obtain ⟨_,pt,hu⟩ := ready.1
-    obtain ⟨j,hj⟩ := packageStep h hu pt
-    exact ih hj
-
 /-- A two-level assignment to the arrow-equation graph. Only an input used
     as a function can impose the last condition. -/
 structure Split {V : Type} (edges : V → Option (V × V)) (prod use S L : V → Prop) : Prop where
@@ -108,63 +17,6 @@ structure Split {V : Type} (edges : V → Option (V × V)) (prod use S L : V →
   body : ∀ {v a b}, prod v → S v → edges v = some (a,b) → S b
   output : ∀ {v a b}, L v → edges v = some (a,b) → L b
   input : ∀ {v a b}, prod v → S v → edges v = some (a,b) → S a → ¬L v ∧ L a
-
-private theorem synth
-    (rules : Split edges prod use S L) (source : Incidence edges prod use g m v)
-    (ctx : Env S d g e) (tail : Pending edges S L d e v us z) :
-    Ready S L d e (apps m us) z := by
-  classical
-  induction source generalizing d e us z with
-  | @var g i v found =>
-    obtain ⟨t,whereAt,proper,decl⟩ := ctx _ _ found
-    cases tail with
-    | nil =>
-      refine ⟨⟨_,proper,.var whereAt proper⟩,?_⟩
-      intro sel _
-      obtain ⟨p,rfl⟩ := decl sel
-      exact ⟨p,.var whereAt proper⟩
-    | cons sel edge ready rest =>
-      obtain ⟨p,rfl⟩ := decl sel
-      obtain ⟨k,h⟩ := consumePackage (.cons sel edge ready rest)
-        (SystemF.var whereAt proper)
-      exact packed h
-  | @app v a b g f u called edge _ _ ihf ihu =>
-    exact ihf ctx (.cons (rules.called called) edge (ihu ctx .nil) tail)
-  | @lam v a b g m made edge _ ih =>
-    cases tail with
-    | nil =>
-      by_cases demand : S v ∧ L v
-      · have free : ¬S a := fun yes => (rules.input made demand.1 edge yes).1 demand.2
-        have bodyCtx := envExtend (envLift (envLift ctx)) (a := a) (t := Ty.var 0)
-          (Proper.var rfl) (fun yes => False.elim (free yes))
-        have body := ih bodyCtx (.nil (v := b))
-        obtain ⟨n,package⟩ := body.2 (rules.body made demand.1 edge) (rules.output demand.2 edge)
-        have opened := openPackage package (t := Ty.var 1) (Proper.var rfl)
-        apply packed (n := n+1)
-        apply SystemF.gen
-        apply SystemF.gen
-        apply SystemF.lam (Proper.var rfl)
-        simpa only [prefixRen,apps,Ty.rename] using opened
-      · have bodyCtx := envExtend ctx (a := a) (properPackage 0) (fun _ => ⟨0,rfl⟩)
-        obtain ⟨t,pt,hb⟩ := (ih bodyCtx (.nil (v := b))).1
-        exact ⟨⟨_, .arr (properPackage 0) pt, .lam (properPackage 0) hb⟩,
-          fun hs hl => False.elim (demand ⟨hs,hl⟩)⟩
-    | @cons _ nextA nextB u restArgs z selected called arg rest =>
-      rw [edge] at called
-      cases called
-      have supplier : ∃ t, Proper d t ∧ SystemF d e u t ∧ (S a → ∃ n, t = packageTy n) := by
-        by_cases yes : S a
-        · obtain ⟨n,hu⟩ := arg.2 yes (rules.input made selected edge yes).2
-          exact ⟨_,properPackage n,hu,fun _ => ⟨n,rfl⟩⟩
-        · obtain ⟨_,pt,hu⟩ := arg.1
-          exact ⟨_,pt,hu,fun hs => False.elim (yes hs)⟩
-      obtain ⟨t,pt,hu,decl⟩ := supplier
-      have body := ih (envExtend ctx pt decl) (pendingWeaken rest t)
-      obtain ⟨outTy,pout,hout⟩ := body.1
-      refine ⟨⟨outTy,pout,spineReplay hout hu pt⟩,?_⟩
-      intro hs hl
-      obtain ⟨n,hn⟩ := body.2 hs hl
-      exact ⟨n,spineReplay hn hu pt⟩
 
 /-- A selected lambda class with a selected binder. -/
 def Conflict (edges : V → Option (V × V)) (prod S : V → Prop) (v : V) :=
@@ -208,10 +60,17 @@ private theorem uniqueApart {V : Type} {edges : V → Option (V × V)} {prod S :
 /-- Direct System F typing for any two-level assignment and any literal incidence derivation. -/
 theorem graphSplit (source : Incidence edges prod use g m v) (rules : Split edges prod use S L) :
     ∃ t, Proper [] t ∧ SystemF [] (g.map (fun _ => packageTy 0)) m t := by
-  have env : Env S [] g (g.map (fun _ => packageTy 0)) := by
-    intro i v found
-    exact ⟨_,by simp [found],properPackage 0,fun _ => ⟨0,rfl⟩⟩
-  exact (synth rules source env .nil).1
+  let rel i a b := edges i = some (a,b)
+  have ann : Q071ProducerEdges.Annotations rel prod use g m v := by
+    induction source with
+    | var atVar => exact .var atVar
+    | lam p e _ ih => exact .lam p e ih
+    | app u e _ _ f a => exact .app u e f a
+  have determ : Q071ProducerEdges.FunctionalOn rel prod := by
+    intro i a b x y _ p q
+    exact Prod.mk.inj (Option.some.inj (p.symm.trans q))
+  exact Q071ProducerEdges.typing ann determ
+    ⟨rules.called,rules.body,fun _ _ lo edge => rules.output lo edge,rules.input⟩
 
 /-- The graph may have any number of conflicts as long as their inputs do not
     reach any conflicting class along output-only paths. All raw redexes stay in place. -/
