@@ -16,12 +16,10 @@ spectrum. The constructor predicates are:
 ```text
 accepts d N
 bodyAccepts d A B
-tailAccepts d A C D
 ```
 
 They strip outer universals, retain the first domain `A`, require the second
-lambda's result to expose an arrow `C → D`, weaken `A` and `C` through the
-remaining universals, and finish with
+lambda's result to expose an arrow `C → D`, weaken the retained declaration through universals and finish with
 `IdentitySpectrum.outputInstances d A D`. No raw term typing occurs in these
 predicates.
 
@@ -37,10 +35,7 @@ HasType d [] K N ↔ accepts d N
 HasType d [] K U ↔ admissible d U
 ```
 
-The proof uses `IdentitySpectrum.freshUniversal`, Q027's `lambdaBody`, a
-local copy of the Q047 singleton-context argument, and its converse
-`insertHeadVar`. `variableInstancesK` re-establishes the private
-IdentitySpectrum variable lemma using `Elim` and `outputInstances`.
+The proof uses `IdentitySpectrum.freshUniversal`, Q027's `lambdaBody`, the variable spectrum from IdentitySpectrum, and forward and backward term renaming from Q039. The ignored variable introduces no endpoint condition.
 
 The earlier `arrowView`/`arrowIntro` generation interface remains in the same
 module. `commonKIff` and `noCommonKIff` compose the spectrum with any closed
@@ -70,6 +65,4 @@ Both checks pass locally with Lean 4.33.1. The worker branch is
 
 The spectrum does not claim that failure of K at a domain implies a cycle.
 The coordinator's Q056 rank theorem supplies the separate cycle-free,
-target-inhabited counterdomain. The next integration step is to import
-`spectrum`/`commonKIff` into the Q052 application criterion and combine it with
-that rank result.
+target-inhabited counterdomain. The integrated `applicationIff` equates the actual unrestricted typability of a closed H K with the existence of an admitted input of H. Finite tests of constructor choices do not decide the existential.

@@ -30,7 +30,7 @@ private theorem apartGen (h : Apart s i old new) :
   obtain ⟨n,eq,found⟩ := h j ne
   exact ⟨n,eq,by simp [List.getElem?_map,found]⟩
 
-private theorem weakenRen (h : HasType d g m a) (r : Nat → Nat)
+theorem weakenRen (h : HasType d g m a) (r : Nat → Nat)
     (keep : ∀ i, w[r i]? = g[i]?) : HasType d w (renameTerm r m) a := by
   induction h generalizing w r with
   | var loc ka => exact .var ((keep _).trans loc) ka
@@ -50,7 +50,7 @@ private theorem weakenRen (h : HasType d g m a) (r : Nat → Nat)
   | inst _ ka ih => exact .inst (ih r keep) ka
   | conv _ eq ka ih => exact .conv (ih r keep) eq ka
 
-private theorem undoRen (h : HasType d w subject a) (m : Term) (r : Nat → Nat)
+theorem undoRen (h : HasType d w subject a) (m : Term) (r : Nat → Nat)
     (same : subject = renameTerm r m) (keep : ∀ i, w[r i]? = g[i]?) : HasType d g m a := by
   induction h generalizing m r g with
   | var loc ka =>
@@ -279,7 +279,7 @@ def nodes : Term → Nat
   | .lam b => nodes b + 1
   | .app f u => nodes f + nodes u + 1
 
-private theorem nodesRen (b : Term) (r : Nat → Nat) : nodes (renameTerm r b) = nodes b := by
+theorem nodesRen (b : Term) (r : Nat → Nat) : nodes (renameTerm r b) = nodes b := by
   induction b generalizing r <;> simp [renameTerm, nodes, *]
 
 private theorem nodesSub (b : Term) (s : Nat → Term) (i : Nat) (off : ∀ j, j ≠ i → nodes (s j) = 1) :
@@ -421,7 +421,7 @@ private theorem closeBottom (h : HasType d (List.replicate n bot) m t) :
     apply HasType.gen
     simpa only [List.map_replicate,show Ty.rename Nat.succ bot = bot from rfl] using h
 
-private theorem bottomAt (h : HasType d g m t) (large : g.length ≤ n) :
+theorem bottomAt (h : HasType d g m t) (large : g.length ≤ n) :
     ∃ a, HasType [] (List.replicate n bot) m a := by
   apply closeBottom (t := t) (d := d)
   apply replaceByBottom h

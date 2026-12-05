@@ -1,0 +1,9 @@
+# Reversing a beta step that supplies a variable
+
+The contractum of (λx.b)y is a renaming of b: x and the old y refer to the same outer declaration. This renaming need not be injective. Restore a new x entry with exactly y's declaration by Q039's backward renaming lemma. Fω generalization shifts both copies together. Abstract x and apply the result to y. The number of occurrences of x is unrestricted. Lookup of y matters for an erased occurrence at a prescribed context.
+
+The compatible relation counts available binders at each site. In a well-kinded context with sufficient length, a single such contraction preserves both directions of the exact Fω judgment under applications, lambdas and constructor rules. At an existential typing, an outer environment of enough bottom declarations also handles erased free variables. The substitution preserves all variable nodes in b, and the enclosing application, lambda and supplied variable account for exactly three nodes. Positive subject reduction then rules out **any** such site in a globally least separator, including an erased alias under a binder.
+
+For R=μX.D→X with any simple element type D, mix these steps with Q039's single-use contractions and its erasures with universally typable arguments. If a closed H:(R→R)→a reaches a β-normal operator by this path, the literal H admits the selector ∀A.A→E(D)→A from Q057, where E maps atoms to ⊥ and preserves arrows and H K has an Fω typing. The result transports an exact Fω judgment. General nonlinear expansion with a non-variable argument is outside this proof. The control λk.(λp x.p(p x)) k has two uses of p and contracts inside H. [Kernel proofs and literal control](../../../formal/Problem5/Work/Q061AliasExpansion.lean) · [One-use expansion](../Q039/attempt.md)
+
+Run `lake build Problem5.Work.Q061AliasExpansion` and `lake env leanchecker Problem5.Work.Q061AliasExpansion` from `formal/`.

@@ -11,7 +11,7 @@ open Problem5.Work.Q006Confluence
 def Good (d : List Kind) (g : List Ty) : Prop :=
   ∀ (i : Nat) (a : Ty), g[i]? = some a → HasKind d a .star
 
-private theorem goodConsFull (ka : HasKind d a .star) (good : Good d g) :
+theorem goodConsFull (ka : HasKind d a .star) (good : Good d g) :
     Good d (a :: g) := by
   intro i b entry
   cases i with
@@ -242,7 +242,7 @@ theorem lambdaView
     ∃ v, Conv t v ∧ LambdaView d g body v :=
   lambdaViewAux h rfl
 
-private theorem genGoodFull (good : Good d g) (k : Kind) :
+theorem genGoodFull (good : Good d g) (k : Kind) :
     Good (k :: d) (g.map (Ty.rename Nat.succ)) := by
   intro i a entry
   simp only [List.getElem?_map] at entry

@@ -58,7 +58,7 @@ private theorem onlyElimAtHead (hu : HasKind d u .star) (hn : BetaNormal n)
   · intro h
     exact (Q021Matching.literalArrow hu).mp ((literalArrowOrdered hu).mpr (.elim h))
 
-private theorem variableInstances (hu : HasKind d u .star) (hn : BetaNormal n) :
+theorem variableInstances (hu : HasKind d u .star) (hn : BetaNormal n) :
     HasType d [u] (.var 0) n ↔ outputInstances d u n := by
   induction hn generalizing d u with
   | var | arr | abs | app =>

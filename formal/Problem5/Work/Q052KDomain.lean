@@ -4,24 +4,18 @@ import Problem5.Work.Q024OrderedInstances
 import Problem5.Work.Q027NormalTest
 import Problem5.Work.IdentitySpectrum
 import Problem5.Work.Q049KCycle
+import Problem5.Work.Q039LinearExpansion
 
 namespace Problem5.Work.Q052KDomain
 
 open Problem5 Omega
 open Q006Confluence Q015Reduction Q020Spine Q024OrderedInstances
 
-/-! The exact normal-form test for K.  The first helper strips the
-    universals in the result of the second lambda.  The second strips those
-    in the result of the retained variable.  The first lambda's type is kept
-    as constructor data, and no term typing occurs in these predicates. -/
-
-def tailAccepts (d : List Kind) (a c : Ty) : Ty → Prop
-  | .all k b => tailAccepts (k :: d) (a.rename Nat.succ) (c.rename Nat.succ) b
-  | e => IdentitySpectrum.outputInstances d a e
-
+/-- Keep the first domain through the universals between the lambdas.
+    Once the second arrow is exposed, the retained variable supplies its result. -/
 def bodyAccepts (d : List Kind) (a : Ty) : Ty → Prop
   | .all k b => bodyAccepts (k :: d) (a.rename Nat.succ) b
-  | .arr c e => tailAccepts d a c e
+  | .arr _ e => IdentitySpectrum.outputInstances d a e
   | _ => False
 
 def accepts (d : List Kind) : Ty → Prop
@@ -29,157 +23,16 @@ def accepts (d : List Kind) : Ty → Prop
   | .arr a b => bodyAccepts d a b
   | _ => False
 
-/-! Context transport for the retained variable.  These are the two
-    directions needed when the second binder is removed. -/
-
-private theorem singletonVar {d : List Kind} {g : List Ty} {i : Nat}
-    {a t : Ty} (h : HasType d g m t) (subject : m = .var i)
-    (entry : g[i]? = some a) :
-    HasType d [a] (.var 0) t := by
-  induction h generalizing a with
-  | var found k =>
-      cases subject
-      rw [entry] at found
-      cases found
-      exact .var rfl k
-  | lam | app => cases subject
-  | gen _ ih => exact .gen (ih subject (by simp [entry]))
-  | inst _ k ih => exact .inst (ih subject entry) k
-  | conv _ eq k ih => exact .conv (ih subject entry) eq k
-
-private theorem insertHeadVar {d : List Kind} {g : List Ty} {i : Nat}
-    {c t : Ty} (h : HasType d g m t) (subject : m = .var i)
-    (hc : HasKind d c .star) :
-    HasType d (c :: g) (.var (i + 1)) t := by
-  induction h generalizing c i with
-  | var found k =>
-      cases subject
-      exact .var (by simpa using found) k
-  | lam | app => cases subject
-  | gen _ ih =>
-      exact .gen (ih subject (Q001Basis.kindRen hc (fun _ _ e => e)))
-  | inst _ k ih => exact .inst (ih subject hc) k
-  | conv _ eq k ih => exact .conv (ih subject hc) eq k
-
-private theorem orderedNormalToElim
-    (hn : BetaNormal n) (nonAll : ∀ k b, n ≠ .all k b)
-    (h : Ordered d u n) : Elim d u n := by
-  induction h with
-  | elim h => exact h
-  | gen _ eq _ =>
-      obtain ⟨c, en, _⟩ := normalAllView hn eq.sym
-      exact False.elim (nonAll _ _ en)
-
-/-! The identity spectrum is reused only as a constructor relation.  This
-    local version exposes the one lemma that is private in IdentitySpectrum. -/
-
-private theorem variableInstancesK (hu : HasKind d u .star)
-    (hn : BetaNormal n) :
-    HasType d [u] (.var 0) n ↔ IdentitySpectrum.outputInstances d u n := by
-  induction hn generalizing d u with
-  | var =>
-      constructor
-      · intro h
-        have idh := (Q021Matching.literalArrow hu).mpr h
-        have ordered := (literalArrowOrdered hu).mp idh
-        exact orderedNormalToElim BetaNormal.var
-          (by intro k b bad; cases bad) ordered
-      · intro h
-        exact (Q021Matching.literalArrow hu).mp
-          ((literalArrowOrdered hu).mpr (.elim h))
-  | arr ha hb =>
-      constructor
-      · intro h
-        have idh := (Q021Matching.literalArrow hu).mpr h
-        have ordered := (literalArrowOrdered hu).mp idh
-        exact orderedNormalToElim (BetaNormal.arr ha hb)
-          (by intro k b bad; cases bad) ordered
-      · intro h
-        exact (Q021Matching.literalArrow hu).mp
-          ((literalArrowOrdered hu).mpr (.elim h))
-  | abs hb =>
-      constructor
-      · intro h
-        have idh := (Q021Matching.literalArrow hu).mpr h
-        have ordered := (literalArrowOrdered hu).mp idh
-        exact orderedNormalToElim (BetaNormal.abs hb)
-          (by intro k b bad; cases bad) ordered
-      · intro h
-        exact (Q021Matching.literalArrow hu).mp
-          ((literalArrowOrdered hu).mpr (.elim h))
-  | app hf ha hn =>
-      constructor
-      · intro h
-        have idh := (Q021Matching.literalArrow hu).mpr h
-        have ordered := (literalArrowOrdered hu).mp idh
-        exact orderedNormalToElim (BetaNormal.app hf ha hn)
-          (by intro k b bad; cases bad) ordered
-      · intro h
-        exact (Q021Matching.literalArrow hu).mp
-          ((literalArrowOrdered hu).mpr (.elim h))
-  | @all b k hb ih =>
-      have ku : HasKind (k :: d) (u.rename Nat.succ) .star :=
-        Q001Basis.kindRen hu (fun _ _ e => e)
-      constructor
-      · intro h
-        exact (ih ku).mp (IdentitySpectrum.freshUniversal h)
-      · intro h
-        exact .gen ((ih ku).mpr h)
-
-private theorem tailNormal (ha : HasKind d a .star) (hc : HasKind d c .star)
-    (hn : BetaNormal n) :
-    HasType d [c, a] (.var 1) n ↔ tailAccepts d a c n := by
-  induction hn generalizing d a c with
-  | var =>
-      change HasType d [c, a] (.var 1) (.var _) ↔
-        IdentitySpectrum.outputInstances d a (.var _)
-      constructor
-      · intro h
-        exact (variableInstancesK ha BetaNormal.var).mp
-          (singletonVar h rfl (by simp))
-      · intro h
-        exact insertHeadVar
-          ((variableInstancesK ha BetaNormal.var).mpr h) rfl hc
-  | arr haN hbN =>
-      change HasType d [c, a] (.var 1) (.arr _ _) ↔
-        IdentitySpectrum.outputInstances d a (.arr _ _)
-      constructor
-      · intro h
-        exact (variableInstancesK ha (BetaNormal.arr haN hbN)).mp
-          (singletonVar h rfl (by simp))
-      · intro h
-        exact insertHeadVar
-          ((variableInstancesK ha (BetaNormal.arr haN hbN)).mpr h) rfl hc
-  | abs hbN =>
-      change HasType d [c, a] (.var 1) (.abs _ _) ↔
-        IdentitySpectrum.outputInstances d a (.abs _ _)
-      constructor
-      · intro h
-        exact (variableInstancesK ha (BetaNormal.abs hbN)).mp
-          (singletonVar h rfl (by simp))
-      · intro h
-        exact insertHeadVar
-          ((variableInstancesK ha (BetaNormal.abs hbN)).mpr h) rfl hc
-  | app hfN haN noAbs =>
-      change HasType d [c, a] (.var 1) (.app _ _) ↔
-        IdentitySpectrum.outputInstances d a (.app _ _)
-      constructor
-      · intro h
-        exact (variableInstancesK ha (BetaNormal.app hfN haN noAbs)).mp
-          (singletonVar h rfl (by simp))
-      · intro h
-        exact insertHeadVar
-          ((variableInstancesK ha (BetaNormal.app hfN haN noAbs)).mpr h) rfl hc
-  | @all b k hbN ih =>
-      have ha' : HasKind (k :: d) (a.rename Nat.succ) .star :=
-        Q001Basis.kindRen ha (fun _ _ e => e)
-      have hc' : HasKind (k :: d) (c.rename Nat.succ) .star :=
-        Q001Basis.kindRen hc (fun _ _ e => e)
-      constructor
-      · intro h
-        exact (ih ha' hc').mp (IdentitySpectrum.freshUniversal h)
-      · intro h
-        exact .gen ((ih ha' hc').mpr h)
+/-- The ignored term binder changes the retained variable's index alone. -/
+private theorem tailNormal (ha : HasKind d a .star) (c : Ty) (hn : BetaNormal n) :
+    HasType d [c, a] (.var 1) n ↔ IdentitySpectrum.outputInstances d a n := by
+  constructor
+  · intro h
+    exact (IdentitySpectrum.variableInstances ha hn).mp
+      (Q039LinearExpansion.undoRen h (.var 0) Nat.succ rfl (fun _ => rfl))
+  · intro ok
+    exact Q039LinearExpansion.weakenRen ((IdentitySpectrum.variableInstances ha hn).mpr ok)
+      Nat.succ (fun _ => rfl)
 
 private theorem bodyNormal (ha : HasKind d a .star) (hn : BetaNormal n)
     (hnk : HasKind d n .star) :
@@ -220,10 +73,10 @@ private theorem bodyNormal (ha : HasKind d a .star) (hn : BetaNormal n)
                     cases equal
                     exact ha
                 | succ i => simp at entry)
-            exact (tailNormal ha kc heN).mp body
+            exact (tailNormal ha c heN).mp body
           · intro h
             have body : HasType d [c, a] (.var 1) e :=
-              (tailNormal ha kc heN).mpr h
+              (tailNormal ha c heN).mpr h
             exact .lam kc body
   | @all b k hbN ih =>
       cases hnk with
@@ -312,6 +165,11 @@ theorem commonKIff (f : Term) : commonK f ↔
 theorem noCommonKIff (f : Term) : ¬commonK f ↔
     ¬∃ u v, HasType [] [] f (.arr u v) ∧ HasType [] [] Term.kestrel u := by
   rw [commonKIff]
+
+/-- This is the original existential Fω typability judgment on the unchanged application. -/
+theorem applicationIff (sc : Q001Basis.InScope 0 f) :
+    Omega.Typable (.app f Term.kestrel) ↔ commonK f :=
+  (Q001Basis.closedInterface sc (show Q001Basis.InScope 0 Term.kestrel by change 1 < 2; decide)).trans (commonKIff f).symm
 
 /-! Small controls used by the coordinator: ordinary K arrows pass, while
     endomorphism arrows are ruled out by the independent cycle theorem. -/
