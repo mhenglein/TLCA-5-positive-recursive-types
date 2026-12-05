@@ -254,11 +254,16 @@ private theorem fillErase (c : Client) (depth : Nat) (ix : Slot → Nat) :
     simp only [Client.fill, Nat.not_lt_zero, if_false, Client.erase]
     exact .next Beta.root (ih depth)
 
-theorem recoverSource (h : Typed [] c a) (lib : List Slot) (ix : Slot → Nat) :
+/-- Filling markers with identities uses only scope, for arbitrary untyped clients. -/
+theorem recoverScoped (scope : InScope 0 c.erase) (lib : List Slot) (ix : Slot → Nat) :
     Steps (feed lib.length (head c lib ix)) c.erase := by
-  have s := feedStages (scopeOfPositive (eraseTyped h)) ix lib.length 0
+  have s := feedStages scope ix lib.length 0
   simp only [Nat.zero_add] at s
   exact appendSteps s (fillErase c 0 ix)
+
+theorem recoverSource (h : Typed [] c a) (lib : List Slot) (ix : Slot → Nat) :
+    Steps (feed lib.length (head c lib ix)) c.erase :=
+  recoverScoped (scopeOfPositive (eraseTyped h)) lib ix
 
 theorem feedPositive (lib : List Slot) (h : HasType [] m (telescope lib a)) :
     HasType [] (feed lib.length m) a := by

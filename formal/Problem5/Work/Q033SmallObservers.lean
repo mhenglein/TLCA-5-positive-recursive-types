@@ -41,8 +41,7 @@ def firstPositiveCertificate : Q004.Certificate :=
                 (.var 2 (.arr .bot .bot)))))))))
 
 theorem firstPositiveCertificateAccept :
-    firstPositiveCertificate.accept [] = true := by
-  native_decide
+    firstPositiveCertificate.accept [] = true := rfl
 
 theorem firstPositiveFomega : Omega.Typable firstPositive := by
   exact Q004.closedCertificate firstPositiveCertificate rfl

@@ -9,9 +9,17 @@ from sk_frontier import expand
 
 
 def as_tree(t):
-    if isinstance(t, str):
+    if isinstance(t, (str, int)):
         return t
     return tuple(as_tree(x) for x in t)
+
+
+def raw_lean(t):
+    if isinstance(t, int):
+        return f"(.var {t})"
+    if t[0] == "lam":
+        return f"(.lam {raw_lean(t[1])})"
+    return f"(.app {raw_lean(t[1])} {raw_lean(t[2])})"
 
 
 def lean_checks(witnesses):
@@ -38,8 +46,13 @@ def lean_checks(witnesses):
     for n, witness in enumerate(witnesses):
         if witness["marked"] is None:
             raise ValueError("unresolved tree has no target certificate")
-        tree = as_tree(witness["tree"])
-        raw = expand(tree)
+        if "term" in witness:
+            raw = as_tree(witness["term"])
+            literal = raw_lean(raw)
+        else:
+            tree = as_tree(witness["tree"])
+            raw = expand(tree)
+            literal = sk(tree)
         cert = type_with_bottom(raw, [tuple(p) for p in witness["marked"]])
         if cert is None:
             raise ValueError("recorded binder marking failed")
@@ -53,7 +66,7 @@ def lean_checks(witnesses):
 
         lines.append(f"private def cert{n} : Certificate := {ann(raw, ())}")
         lines.append(
-            f"example : Omega.Typable {sk(tree)} := closedCertificate cert{n} rfl (by decide)"
+            f"example : Omega.Typable {literal} := closedCertificate cert{n} rfl (by decide)"
         )
     lines.append("end Problem5.Work.FrontierReplay")
     return "\n".join(lines) + "\n"

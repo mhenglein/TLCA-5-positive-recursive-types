@@ -3259,6 +3259,91 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q033SmallObservers.firstPositiveCertificateAccept",
+      "module": "Problem5.Work.Q033SmallObservers",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q033SmallObservers.firstPositiveFomega",
+      "module": "Problem5.Work.Q033SmallObservers",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q016Identity.recoverScoped",
+      "module": "Problem5.Work.Q016Identity",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.codeOrdinary",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q037UniversalObserver.conditions",
+      "module": "Problem5.Work.Q037UniversalObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q037UniversalObserver.reduces",
+      "module": "Problem5.Work.Q037UniversalObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q037UniversalObserver.sameType",
+      "module": "Problem5.Work.Q037UniversalObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q037UniversalObserver.typableIff",
+      "module": "Problem5.Work.Q037UniversalObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q037UniversalObserver.decisionTransfer",
+      "module": "Problem5.Work.Q037UniversalObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q037UniversalObserver.controls",
+      "module": "Problem5.Work.Q037UniversalObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

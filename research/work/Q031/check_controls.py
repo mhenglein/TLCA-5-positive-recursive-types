@@ -18,6 +18,9 @@ identity = lam(0)
 observer = lam(app(0, identity))
 half = lam(lam(app(app(3, 1), 1)))
 bad_head = lam(lam(app(app(0, half), half)))
+two = lam(lam(app(1, app(1, 0))))
+kestrel = lam(lam(1))
+numeral_operand = lam(app(app(app(0, two), two), kestrel))
 
 
 def observed(head, count):
@@ -30,6 +33,7 @@ def observed(head, count):
 if __name__ == "__main__":
     for name, raw, expected in [
         ("identity", observed(identity, 0), "simple"),
+        ("numeral 22K", app(observer, numeral_operand), "positive_recursive"),
         ("masked W W", observed(bad_head, 2), "negative_cycle"),
     ]:
         nodes, root, _, _ = term_graph(raw)

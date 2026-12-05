@@ -445,3 +445,13 @@ import Problem5
 #print axioms Problem5.Work.Q026Telescope.manyArrow
 #print axioms Problem5.Work.Q026Telescope.dependentTwoBinderArrow
 #print axioms Problem5.Work.Q026Telescope.sharedTwoBinderRejectsDistinct
+#print axioms Problem5.Work.Q033SmallObservers.firstPositiveCertificateAccept
+#print axioms Problem5.Work.Q033SmallObservers.firstPositiveFomega
+#print axioms Problem5.Work.Q016Identity.recoverScoped
+#print axioms Problem5.Work.Q027NormalTest.codeOrdinary
+#print axioms Problem5.Work.Q037UniversalObserver.conditions
+#print axioms Problem5.Work.Q037UniversalObserver.reduces
+#print axioms Problem5.Work.Q037UniversalObserver.sameType
+#print axioms Problem5.Work.Q037UniversalObserver.typableIff
+#print axioms Problem5.Work.Q037UniversalObserver.decisionTransfer
+#print axioms Problem5.Work.Q037UniversalObserver.controls

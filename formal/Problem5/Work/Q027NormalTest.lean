@@ -185,7 +185,7 @@ abbrev abstraction := Positive.Ty.arr (.arr atom atom) atom
 abbrev application := Positive.Ty.arr atom (.arr atom atom)
 abbrev simpleType := Positive.Ty.arr abstraction (.arr application atom)
 
-private theorem codeOrdinary (m : Term) (sc : InScope n m) :
+theorem codeOrdinary (m : Term) (sc : InScope n m) :
     Q016Identity.Ordinary (List.replicate n atom ++ [application,abstraction])
       (encode (n+1) n m) atom := by
   induction m generalizing n with
