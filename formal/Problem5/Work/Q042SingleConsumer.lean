@@ -172,4 +172,82 @@ theorem residualArguments (eq : F = arrow D F) (h : Uses F g m a) : ValueArgs m 
     have dom := (arrowInj (op.symm.trans eq)).1
     exact ⟨hf,valueAtDomain eq (dom ▸ arg),hu⟩
 
+/-- A projection may return a captured variable after any finite lambda prefix. -/
+def Projection : Term → Prop
+  | .var _ => True
+  | .lam b => Projection b
+  | .app _ _ => False
+
+def ProjectionArgs : Term → Prop
+  | .var _ => True
+  | .lam b => ProjectionArgs b
+  | .app f u => ProjectionArgs f ∧ Projection u ∧ ProjectionArgs u
+
+private noncomputable def values (v : Value) : Option (Value × Value) :=
+  some ((split v).choose, (split v).choose_spec.choose)
+
+private theorem fitValues : Fits values id := by
+  intro i l r e; cases e; exact (split i).choose_spec.choose_spec
+
+private theorem pairValues (eq : F = arrow D C) : values F = some (D,C) := by
+  dsimp [values]
+  obtain ⟨h,k⟩ := arrowInj ((split F).choose_spec.choose_spec.symm.trans eq)
+  exact congrArg some (Prod.ext h k)
+
+private theorem reachesFunction (eq : F = arrow D F) (h : Uses F g m a) (bad : ¬ Projection m) :
+    ∃ w, Walk values a w F ∧ oddInputs w = false := by
+  induction h with
+  | var => exact False.elim (bad trivial)
+  | lam _ ih =>
+    obtain ⟨w,short,even⟩ := ih bad
+    exact ⟨true :: w,.output (pairValues rfl) short,even⟩
+  | app op _ _ _ _ =>
+    obtain ⟨_,same⟩ := arrowInj (op.symm.trans eq)
+    exact ⟨[],same ▸ Walk.nil,rfl⟩
+
+theorem residualProjections (eq : F = arrow D F) (h : Uses F g m a) : ProjectionArgs m := by
+  induction h with
+  | var => trivial
+  | lam _ ih => exact ih
+  | app op _ arg hf hu =>
+    refine ⟨hf,?_,hu⟩
+    apply Classical.byContradiction
+    intro bad
+    obtain ⟨w,walk,even⟩ := reachesFunction eq arg bad
+    exact noOddCycle fitValues (.input (pairValues op) walk) (by simp [oddInputs,even])
+
+/-- λf d.(λu.(f (λx.d)) u) d. The assigned F and D both use recursive source rules. -/
+def exampleTerm : Term := .lam (.lam (.app (.lam (.app (.app (.var 2) (.lam (.var 2))) (.var 0))) (.var 0)))
+
+private abbrev srcF : Positive.Ty := .mu (.arr (.mu (.arr (.var 1) (.var 0))) (.var 0))
+private abbrev srcD : Positive.Ty := .mu (.arr srcF (.var 0))
+
+theorem exampleSource : Positive.HasType [] exampleTerm (.arr srcF (.arr srcD srcF)) := by
+  have head : Positive.HasType [srcD,srcD,srcF] (.var 2) srcF := .var rfl rfl
+  have proj : Positive.HasType [srcD,srcD,srcF] (.lam (.var 2)) srcD :=
+    .fold rfl (.lam rfl (.var rfl rfl))
+  have app1 : Positive.HasType [srcD,srcD,srcF] (.app (.var 2) (.lam (.var 2))) srcF :=
+    .app (.unfold head) proj
+  have funVal : Positive.HasType [srcD,srcF] (.lam (.app (.app (.var 2) (.lam (.var 2))) (.var 0))) srcF :=
+    .fold rfl (.lam rfl (.app (.unfold app1) (.var rfl rfl)))
+  exact .lam rfl (.lam rfl (.app (.unfold funVal) (.var rfl rfl)))
+
+theorem exampleConsumer (e : Env) :
+    ∃ F D, F = arrow D F ∧ D = arrow F D ∧ F ≠ D ∧ Uses F [] exampleTerm (arrow F (arrow D F)) := by
+  let F := denote srcF e
+  let D := denote srcD e
+  have loop : F = arrow D F := unfoldValue (b := .arr (.mu (.arr (.var 1) (.var 0))) (.var 0)) rfl e
+  have other : D = arrow F D := unfoldValue (b := .arr srcF (.var 0)) rfl e
+  refine ⟨F,D,loop,other,fun same => noInputLoop (same ▸ loop),.lam (.lam (.app loop ?_ (.var rfl)))⟩
+  conv => right; rw [loop]
+  apply Uses.lam
+  apply Uses.app loop _ (.var rfl)
+  apply Uses.app loop (.var rfl)
+  conv => right; rw [other]
+  exact .lam (.var rfl)
+
+theorem exampleTarget : Omega.Typable exampleTerm := by
+  obtain ⟨_,_,_,_,_,h⟩ := exampleConsumer (fun _ _ => False)
+  exact singleConsumerTypable h
+
 end Problem5.Work.Q042SingleConsumer
