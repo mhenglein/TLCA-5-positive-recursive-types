@@ -75,7 +75,7 @@ The literal graph has 15 classes. Its only cyclic vertex is 4=(13,4), marked as 
 
 For an arbitrary closed ordinary W at the Church-word type, normalize its supplied body with fresh rigid term variables a,x, keeping any eta-short operator cases distinct. If the result is λy₁…yᵥ.x a…a, does **some** k give the original S(W) the type D→E(u+k,v+k)? The rigid-tail argument rules out every other pair in this family. The erased-word control shows why k must depend on the original syntax. A positive answer would cover these clients. A negative answer would still leave other Fω result families available.
 
-One specific test with a shared higher-order binder is to let e=o→o, U=λg z.p(g z), V=λg z.l(g z), and B=λf g z.(f(f g))(g z), where f:e→e and g:e. Take W=λp l x.(λd.(d U (d V p)) x) B. Here B uses its seed both under f and in argument position; it is outside the composition grammar. The exact obligation is a single declaration for d supporting the nested calls, or a proof that every result of the specified family fails. Merely giving two typings to separate copies of B does not settle it. TLCA Problem 5 and the unrestricted two-operator question remain open.
+One specific test with a shared higher-order binder is to let e=o→o, U=λg z.p(g z), V=λg z.l(g z), and B=λf g z.(f(f g))(g z), where f:e→e and g:e. Take W=λp l x.(λd.(d U (d V p)) x) B. Here B uses its seed both under f and in argument position; it is outside the composition grammar. The [follow-up proof](shared-callback.md) gives d one declaration supporting both nested calls and proves the supplied target judgment at D→E(0,2). TLCA Problem 5 and the unrestricted two-operator question remain open.
 
 ## Verification
 

@@ -625,4 +625,165 @@ theorem expandedClient (steps : Relation.TransGen Q039LinearExpansion.Step h h')
   | single step => exact Q039LinearExpansion.compatibleExpansion typed (.lam (.left (.left step)))
   | tail _ step ih => exact ih (Q039LinearExpansion.compatibleExpansion typed (.lam (.left (.left step))))
 
+
+namespace Shared
+open Omega
+
+/-- B = λf g z.(f (f g)) (g z). -/
+def callback : Term := .lam (.lam (.lam
+  (.app (.app (.var 2) (.app (.var 2) (.var 1))) (.app (.var 1) (.var 0)))))
+
+private def post (i : Nat) : Term := .lam (.lam (.app (.var (i+2)) (.app (.var 1) (.var 0))))
+
+/-- W = λp l x.(λd.(d U (d V p)) x) B, U g z = p (g z), V g z = l (g z). -/
+def subject : Term :=
+  let inner := Term.app (.app (.var 0) (post 2)) (.var 3)
+  .lam (.lam (.lam (.app (.lam (.app (.app (.app (.var 0) (post 3)) inner) (.var 1))) callback)))
+
+private abbrev binary := Kind.arr .star (.arr .star .star)
+private abbrev h (a : Ty) := Ty.arr D a
+private abbrev Family := Nat → Ty → Ty → Ty
+private def constructor (i : Nat) : Family := fun depth x y => .app (.app (.var (i+depth)) x) y
+private def first : Family := fun _ x _ => x
+private def second : Family := fun _ _ y => y
+
+private def postTy (c : Family) : Ty := .all .star (.all .star (.all .star
+  (.arr (.arr (.var 2) (c 3 (h (.var 1)) (.var 0))) (.arr (.var 2) (c 3 (.var 1) (h (.var 0)))))))
+private def seedTy (c : Family) : Ty := .all .star (.all .star
+  (.arr (c 2 (.var 1) (.var 0)) (c 2 (h (.var 1)) (.var 0))))
+private def outTy (c : Family) : Ty := .all .star (.all .star
+  (.arr (c 2 (.var 1) (.var 0)) (c 2 (.var 1) (h (h (.var 0))))))
+private def method (c : Family) : Ty := .arr (postTy c) (.arr (seedTy c) (outTy c))
+
+/-- The one declaration assigned to d, generalizing a proper-type-valued binary constructor. -/
+def sharedType : Ty := .all binary (method (constructor 0))
+
+local macro "kind_check" : tactic =>
+  `(tactic| repeat' first | exact HasKind.var rfl | apply HasKind.all | apply HasKind.arr
+                          | apply HasKind.abs | apply HasKind.app)
+
+theorem callbackTyping : HasType d g callback sharedType := by
+  apply HasType.gen
+  apply HasType.lam (by kind_check)
+  apply HasType.lam (by kind_check)
+  apply HasType.gen
+  apply HasType.gen
+  apply HasType.lam (by kind_check)
+  let ks := Kind.star :: .star :: binary :: d
+  let c := constructor 2 0
+  let x := Ty.var 1
+  let y := Ty.var 0
+  let seed := c (h x) y
+  let ctx := c x y :: seedTy (constructor 2) :: postTy (constructor 2) ::
+    ((g.map (Ty.rename Nat.succ)).map (Ty.rename Nat.succ)).map (Ty.rename Nat.succ)
+  have kx : HasKind ks x .star := .var rfl
+  have ky : HasKind ks y .star := .var rfl
+  have khx : HasKind ks (h x) .star := by kind_check
+  have khy : HasKind ks (h y) .star := by kind_check
+  have atSeed : HasKind ks seed .star := by kind_check
+  have z : HasType ks ctx (.var 0) (c x y) := .var rfl (by kind_check)
+  have op : HasType ks ctx (.var 2) (postTy (constructor 2)) := .var rfl (by kind_check)
+  have sg : HasType ks ctx (.var 1) (seedTy (constructor 2)) := .var rfl (by kind_check)
+  have left := ((op.inst atSeed).inst khx).inst ky
+  have right := ((op.inst atSeed).inst kx).inst khy
+  exact .app (.app right (.app left ((sg.inst khx).inst ky))) (.app ((sg.inst kx).inst ky) z)
+
+private abbrev leftProj := Ty.abs .star (.abs .star (.var 1))
+private abbrev rightProj := Ty.abs .star (.abs .star (.var 0))
+
+local macro "project_type" : tactic =>
+  `(tactic| repeat' first | exact Conv.refl | apply Conv.all | apply Conv.arr
+                          | exact Conv.trans (.app .beta .refl) .beta)
+
+private theorem innerMethod (v : HasType d g m sharedType) : HasType d g m (method first) := by
+  have arg : HasKind d leftProj binary := by kind_check
+  exact .conv (v.inst arg) (by project_type) (by kind_check)
+
+private theorem outerMethod (v : HasType d g m sharedType) : HasType d g m (method second) := by
+  have arg : HasKind d rightProj binary := by kind_check
+  exact .conv (v.inst arg) (by project_type) (by kind_check)
+
+private abbrev up (g : List Ty) := g.map (Ty.rename Nat.succ)
+
+private theorem peelPost (atL : g[i]? = some (scheme peelE)) :
+    HasType d g (post i) (postTy first) := by
+  apply HasType.gen; apply HasType.gen; apply HasType.gen
+  apply HasType.lam (by kind_check); apply HasType.lam (by kind_check)
+  let ks := Kind.star :: .star :: .star :: d
+  let ctx := Ty.var 2 :: .arr (.var 2) (h (.var 1)) :: up (up (up g))
+  have op : HasType ks ctx (.var (i+2)) (scheme peelE) :=
+    .var (by simp [ctx,up,List.getElem?_map,atL,schemeRen]) (by kind_check)
+  have x : HasKind ks (.var 1) .star := .var rfl
+  exact .app (op.inst x) (.app (.var rfl (by kind_check)) (.var rfl (by kind_check)))
+
+private theorem pushPost (atP : g[i]? = some (scheme pushE)) :
+    HasType d g (post i) (postTy second) := by
+  apply HasType.gen; apply HasType.gen; apply HasType.gen
+  apply HasType.lam (by kind_check); apply HasType.lam (by kind_check)
+  let ks := Kind.star :: .star :: .star :: d
+  let ctx := Ty.var 2 :: .arr (.var 2) (.var 0) :: up (up (up g))
+  have op : HasType ks ctx (.var (i+2)) (scheme pushE) :=
+    .var (by simp [ctx,up,List.getElem?_map,atP,schemeRen]) (by kind_check)
+  have y : HasKind ks (.var 0) .star := .var rfl
+  exact .app (op.inst y) (.app (.var rfl (by kind_check)) (.var rfl (by kind_check)))
+
+private theorem firstSeed (atP : g[i]? = some (scheme pushE)) :
+    HasType d g (.var i) (seedTy first) := by
+  apply HasType.gen; apply HasType.gen
+  have op : HasType (.star :: .star :: d) (up (up g)) (.var i) (scheme pushE) :=
+    .var (by simp [up,List.getElem?_map,atP,schemeRen]) (by kind_check)
+  exact .inst op (show HasKind (.star :: .star :: d) (.var 1) .star from .var rfl)
+
+private def innerCall : Term := .app (.app (.var 0) (post 2)) (.var 3)
+
+private theorem innerResult (atD : g[0]? = some sharedType)
+    (atL : g[2]? = some (scheme peelE)) (atP : g[3]? = some (scheme pushE)) :
+    HasType d g innerCall (outTy first) := by
+  have v : HasType d g (.var 0) sharedType := .var atD (by kind_check)
+  exact .app (.app (innerMethod v) (peelPost atL)) (firstSeed atP)
+
+private theorem innerSeed (atD : g[0]? = some sharedType)
+    (atL : g[2]? = some (scheme peelE)) (atP : g[3]? = some (scheme pushE)) :
+    HasType d g innerCall (seedTy second) := by
+  apply HasType.gen; apply HasType.gen
+  have loc : (up (up g))[0]? = some sharedType := by simp [up,List.getElem?_map,atD]; rfl
+  have w := innerResult (d := .star :: .star :: d) loc
+    (by simp [up,List.getElem?_map,atL,schemeRen]) (by simp [up,List.getElem?_map,atP,schemeRen])
+  have y : HasKind (.star :: .star :: d) (.var 0) .star := .var rfl
+  exact (w.inst y).inst y
+
+/-- Both calls look up the same d. The outer one consumes the output of the inner one. -/
+theorem sharedTarget : HasType [] [] (supplied subject) (.arr D (scheme ⟨0,2⟩)) := by
+  have headTerm : HasType [] [D] subject (.arr (scheme pushE) (.arr (scheme peelE) (scheme ⟨0,2⟩))) := by
+    apply HasType.lam (by kind_check); apply HasType.lam (by kind_check)
+    apply HasType.gen; apply HasType.lam (by kind_check)
+    apply HasType.app _ callbackTyping
+    apply HasType.lam (by kind_check)
+    let ctx := [sharedType,Ty.var 0,scheme peelE,scheme pushE,D]
+    have v : HasType [.star] ctx (.var 0) sharedType := .var rfl (by kind_check)
+    have res := HasType.app (HasType.app (outerMethod v) (pushPost (i:=3) rfl)) (innerSeed rfl rfl rfl)
+    have x : HasKind [.star] (.var 0) .star := .var rfl
+    exact .app ((res.inst x).inst x) (.var rfl x)
+  have p : Q043ConsumerSets.SystemF [] [D] Term.kestrel (scheme pushE) :=
+    .gen (.lam (.var rfl) (.lam dProper (.var rfl (.var rfl))))
+  have l : Q043ConsumerSets.SystemF [] [D] peel (scheme peelE) :=
+    .gen (.lam (.arr dProper (.var rfl)) (.app (.var rfl (.arr dProper (.var rfl))) (.var rfl dProper)))
+  exact .lam (by kind_check) (.app (.app headTerm (Q043ConsumerSets.embed p)) (Q043ConsumerSets.embed l))
+
+theorem subjectSimple : SimplyTyped [] subject wordTy := by
+  let update := SimpleTy.arr endo endo
+  have cb {g : List SimpleTy} : SimplyTyped g callback (.arr update (.arr endo endo)) :=
+    .lam (.lam (.lam (.app (.app (.var rfl) (.app (.var rfl) (.var rfl))) (.app (.var rfl) (.var rfl)))))
+  have postAt {ctx : List SimpleTy} {i : Nat} (loc : ctx[i]? = some endo) :
+      SimplyTyped ctx (post i) update :=
+    .lam (.lam (.app (.var (by simpa using loc)) (.app (.var rfl) (.var rfl))))
+  apply SimplyTyped.lam; apply SimplyTyped.lam; apply SimplyTyped.lam
+  apply SimplyTyped.app _ cb
+  apply SimplyTyped.lam
+  exact .app (.app (.app (.var rfl) (postAt (i:=3) rfl))
+    (.app (.app (.var rfl) (postAt (i:=2) rfl)) (.var rfl))) (.var rfl)
+
+theorem sharedPositive : Positive.HasType [] (supplied subject) (.arr atom step) := positive subjectSimple
+
+end Shared
 end Problem5.Work.Q055PushPeel
