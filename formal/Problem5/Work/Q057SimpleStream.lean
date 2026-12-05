@@ -20,12 +20,12 @@ def element : SimpleTy → Ty
 def selector (d : SimpleTy) := Ty.all .star (.arr (.var 0) (.arr (element d) (.var 0)))
 
 private theorem pb : Proper k B := .all (.var rfl)
-private theorem elementProper (d : SimpleTy) : Proper k (element d) := by
+theorem elementProper (d : SimpleTy) : Proper k (element d) := by
   induction d with
   | atom => exact pb
   | arr a b ha hb => exact .arr ha hb
 
-private theorem elementSub (d : SimpleTy) (s : Nat → Ty) : (element d).subst s = element d := by
+theorem elementSub (d : SimpleTy) (s : Nat → Ty) : (element d).subst s = element d := by
   induction d with
   | atom => rfl
   | arr a b ha hb => simp [element,Ty.subst,ha,hb]
@@ -94,14 +94,25 @@ private theorem streamView (d : SimpleTy) : View (streamCode d) (outR d) := by
   rw [opened d]
   exact .arr
 
-private def tower (d : SimpleTy) : Nat → Ty
+def tower (d : SimpleTy) : Nat → Ty
   | 0 => B
   | n+1 => .arr (element d) (tower d n)
 
-private theorem towerProper (d : SimpleTy) (n : Nat) : Proper k (tower d n) := by
+theorem towerProper (d : SimpleTy) (n : Nat) : Proper k (tower d n) := by
   induction n with
   | zero => exact pb
   | succ _ ih => exact .arr (elementProper d) ih
+
+/-- A common declaration can send each tower to some tower at least as long,
+    in the same term context. The output length may depend on the input. -/
+def TowerAction (d : SimpleTy) (y : Ty) : Prop :=
+  ∀ {g m}, SystemF [] g m y → ∀ j, ∃ k, j ≤ k ∧
+    SystemF [] g m (.arr (tower d j) (tower d k))
+
+private theorem selectorAction (d : SimpleTy) : TowerAction d (selector d) := by
+  intro g m h j
+  refine ⟨j+1, Nat.le_succ j, ?_⟩
+  simpa [selector,tower,Omega.instantiate,Omega.Ty.subst,elementSub] using h.inst (towerProper d j)
 
 private abbrev Flexible (g : List Ty) (m : Term) := ∀ t, Proper [] t → SystemF [] g m t
 private abbrev Cofinal (d : SimpleTy) (g : List Ty) (m : Term) :=
@@ -113,7 +124,7 @@ private abbrev Typed (g : List Ty) (m : Term) := ∃ t, Proper [] t ∧ SystemF 
 private inductive Info (d : SimpleTy) (g : List Ty) (m : Term) (t : Positive.Ty) : Prop where
   | flex : Flexible g m → Info d g m t
   | simple (a : SimpleTy) : View t (src a) → SystemF [] g m (element a) → Info d g m t
-  | marker : View t (endR d) → SystemF [] g m (selector d) → Info d g m t
+  | marker : View t (endR d) → Proper [] y → SystemF [] g m y → TowerAction d y → Info d g m t
   | cast : View t (.arr x y) → View x (outR d) → View y (outR d) →
       SystemF [] g m Q027NormalTest.P → Info d g m t
   | tail : View t (outR d) → Cofinal d g m → Info d g m t
@@ -125,7 +136,7 @@ private theorem transport (h : Info d g m t) (eq : ∀ z, View t z ↔ View u z)
   cases h with
   | flex use => exact .flex use
   | simple a v ty => exact .simple a ((eq _).mp v) ty
-  | marker v use => exact .marker ((eq _).mp v) use
+  | marker v p use action => exact .marker ((eq _).mp v) p use action
   | cast v x y p => exact .cast ((eq _).mp v) x y p
   | tail v cof => exact .tail ((eq _).mp v) cof
   | lam shape ty simple cof =>
@@ -135,7 +146,7 @@ private theorem someType (h : Info d g m t) : Typed g m := by
   cases h with
   | flex use => exact ⟨B,pb,use B pb⟩
   | simple a _ ty => exact ⟨_,elementProper a,ty⟩
-  | marker _ ty => exact ⟨_,selProper d,ty⟩
+  | marker _ p ty _ => exact ⟨_,p,ty⟩
   | cast _ _ _ ty => exact ⟨_,.all (.arr (.var rfl) (.var rfl)),ty⟩
   | tail _ cof => obtain ⟨j,_,ty⟩ := cof 0; exact ⟨_,towerProper d j,ty⟩
   | lam _ ty _ _ => exact ty
@@ -145,7 +156,7 @@ private theorem atSimple (h : Info d g m t) (a : SimpleTy) (view : View t (src a
   cases h with
   | flex use => exact use _ (elementProper a)
   | simple b v ty => exact srcInj (unique v view) ▸ ty
-  | marker v _ | tail v _ => exact False.elim (notStreamArrow a d _ (unique view v))
+  | marker v _ _ _ | tail v _ => exact False.elim (notStreamArrow a d _ (unique view v))
   | cast v x _ _ => exact False.elim (noSimpleStreamInput a d (unique view v) x)
   | lam _ _ simple _ => exact simple a view
 
@@ -153,7 +164,7 @@ private theorem atStream (h : Info d g m t) (view : View t (outR d)) : Cofinal d
   cases h with
   | flex use => exact fun n => ⟨n,Nat.le_refl _,use _ (towerProper d n)⟩
   | simple a v _ => exact False.elim (notStreamArrow a d _ (unique v view))
-  | marker v _ => exact False.elim (notMu d d (Positive.Ty.arr.inj (unique view v)).1)
+  | marker v _ _ _ => exact False.elim (notMu d d (Positive.Ty.arr.inj (unique view v)).1)
   | cast v x _ _ =>
     have ex := (Positive.Ty.arr.inj (unique view v)).1
     exact False.elim (notStreamArrow d d _ (unique (simpleView d) (ex ▸ x)))
@@ -163,7 +174,7 @@ private theorem atStream (h : Info d g m t) (view : View t (outR d)) : Cofinal d
 private inductive Entry (d : SimpleTy) : Positive.Ty → Ty → Prop where
   | flex : Entry d a B
   | simple (a : SimpleTy) : Entry d (src a) (element a)
-  | marker : Entry d (endR d) (selector d)
+  | marker : Proper [] y → TowerAction d y → Entry d (endR d) y
   | cast : View x (outR d) → View y (outR d) → Entry d (.arr x y) Q027NormalTest.P
 
 private def Env (d : SimpleTy) (s : List Positive.Ty) (g : List Ty) :=
@@ -185,7 +196,7 @@ private theorem interpret (ht : Positive.HasType s m t) (hn : Q029NormalSpine.No
       have v := SystemF.var slot (pb (k := []))
       exact .flex (fun _ p => .inst v p)
     | simple a => exact .simple a (simpleView a) (.var slot (elementProper a))
-    | marker => exact .marker .arr (.var slot (selProper d))
+    | marker p action => exact .marker .arr p (.var slot p) action
     | cast vx vy => exact .cast .arr vx vy (.var slot (.all (.arr (.var rfl) (.var rfl))))
   | @lam a s b c _ _ ih =>
     obtain ⟨_,pt,body⟩ := someType (ih hn (more env (.flex (a := a))))
@@ -212,14 +223,13 @@ private theorem interpret (ht : Positive.HasType s m t) (hn : Q029NormalSpine.No
       | arr x y =>
         cases v
         exact .simple y (simpleView y) (.app typed (atSimple hu x (simpleView x)))
-    | marker v k =>
+    | marker v _ k action =>
       cases v
       refine .tail (streamView d) ?_
       intro n
       obtain ⟨j,lower,arg⟩ := atStream hu (streamView d) n
-      have op : SystemF [] g f (.arr (tower d j) (.arr (element d) (tower d j))) := by
-        simpa [selector,Omega.instantiate,Omega.Ty.subst,elementSub] using k.inst (towerProper d j)
-      exact ⟨j+1,by omega,.app op arg⟩
+      obtain ⟨l,le,op⟩ := action k j
+      exact ⟨l,Nat.le_trans lower le,.app op arg⟩
     | cast v vx vy idAt =>
       cases v
       refine .tail vy (fun n => ?_)
@@ -256,16 +266,23 @@ private theorem closedLam (m : Term) (sc : InScope 0 m) (hn : Q029NormalSpine.No
 
 private theorem emptyEnv (d : SimpleTy) : Env d [] [] := by intro i a loc; simp at loc
 
+/-- A closed normal positive stream client accepts any proper declaration
+    whose instances preserve cofinal tower lengths. -/
+theorem normalClientAt (d : SimpleTy) (hn : Q029NormalSpine.Normal h)
+    (hp : Positive.HasType [] h (.arr (endR d) a)) (p : Proper [] y) (action : TowerAction d y) :
+    ∃ t, Proper [] t ∧ SystemF [] [] h (.arr y t) := by
+  obtain ⟨b,rfl⟩ := closedLam h (Q001Basis.scopeOfPositive hp) hn
+  have env := more (emptyEnv d) (Entry.marker p action)
+  obtain ⟨t,pt,body⟩ := someType (interpret (bodyAt hp rfl .arr) hn d env)
+  exact ⟨t,pt,.lam p body⟩
+
 /-- One actual input in System F suffices for all closed normal H at this
     positive stream endomorphism. The number of uses of k is unrestricted. -/
 theorem normalClient (d : SimpleTy) (hn : Q029NormalSpine.Normal h)
     (hp : Positive.HasType [] h (.arr (endR d) a)) :
     ∃ t, Proper [] t ∧ SystemF [] [] h (.arr (selector d) t) ∧
       SystemF [] [] (.app h Term.kestrel) t := by
-  obtain ⟨b,rfl⟩ := closedLam h (Q001Basis.scopeOfPositive hp) hn
-  have env := more (emptyEnv d) Entry.marker
-  obtain ⟨t,p,body⟩ := someType (interpret (bodyAt hp rfl .arr) hn d env)
-  have op := SystemF.lam (selProper d) body
+  obtain ⟨t,p,op⟩ := normalClientAt d hn hp (selProper d) (selectorAction d)
   exact ⟨t,p,op,.app op (kSelector d)⟩
 
 theorem normalEscapes (d : SimpleTy) (hn : Q029NormalSpine.Normal h)
