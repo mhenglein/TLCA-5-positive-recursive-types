@@ -1,0 +1,3 @@
+# Q043 proof outline
+
+Use arbitrary labels, with a predicate S on labels. A term annotation checks variable sharing, application-function membership in S, and the two conditions at each lambda returning in S. At those lambdas quantify over an arbitrary proper input type and push a fresh layer on the closed polymorphic spine. At other lambdas use bottom. Applications open one spine layer at the independently synthesized argument type. An application result outside S can still receive the popped spine. Check every constructed type and rule in the proper-type-only subsystem, then embed its derivation into the repository target. A separate incidence theorem should connect the annotation directly to literal finite graph sites without any semantic or positivity assumption.

@@ -31,7 +31,7 @@ private theorem spineKind (n : Nat) : HasKind d (spine n) .star := by
   | zero => exact .all (.var rfl)
   | succ n ih => exact .all (.arr (.var rfl) ih)
 
-private theorem spineSub (n : Nat) (s : Nat → Ty) : (spine n).subst s = spine n := by
+theorem spineSub (n : Nat) (s : Nat → Ty) : (spine n).subst s = spine n := by
   induction n generalizing s with
   | zero => rfl
   | succ n ih => simp [spine,Ty.subst,liftSub,ih]
