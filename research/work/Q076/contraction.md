@@ -1,0 +1,11 @@
+# Contracting one conflicting redex
+
+Let M = C[(λx.b) u] be closed and positively typed, with at most two conflicting heads on its least producer-only graph. Assume the occurrence of u is selected. The surrounding one-hole context C may contain binders. The binder x may occur zero, one, or many times. Lean proves that the single capture-avoiding β-step to C[b[u/x]] gives a graph with **no links** and a strict System F typing of that whole reduct. [Lean module](../../../formal/Problem5/Work/Q076Contraction.lean)
+
+The original λx has a singleton class that no other site can use. Keep the old edges and calls, but remove that class from the producer predicate. Copy all site labels outside the redex and substitute the argument's annotated tree at every use of x. Each remaining conflict maps to an original conflict distinct from λx. At most one old class qualifies. Positivity rules out a link from this class to itself. The canonical map carries every link of the reduct into this annotation. It can merge several classes, so the proof concludes that the reduct has no links. [Isolation proof](../Q075/redex-sites.md) · [Principal graph map](../../../formal/Problem5/Work/Q072CanonicalCut.lean)
+
+The unchanged M also has an Fω typing if x is used exactly once, if x is erased with an operand typable in every local target context, or if u is an in-scope variable, even with many uses. For those cases Lean applies exact expansion to the strict System F derivation of the reduct. A general nonlinear non-variable operand still needs a single declaration usable for every copy.
+
+For L = λk.k I, every hypothetical positive but Fω-untypable L V must have at least three conflicting heads. The operator calls k once. Its supplied variable class is therefore selected and the linear expansion applies. The checked equivalence `separationIffObserverThree` retains the closed, simply typed, normal operand with its original one-use condition. This lower bound concerns the fixed-observer representation. [Fixed-observer reduction](../../../formal/Problem5/Work/Q031FixedObserver.lean)
+
+From `formal/`, run `lake build Problem5.Work.Q076Contraction` and `lake env leanchecker Problem5.Work.Q076Contraction`. [Issue #78](https://github.com/mhenglein/positive-recursive-types/issues/78)

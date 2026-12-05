@@ -460,7 +460,7 @@ def Context.fill : Context → Term → Term
   | .left c arg, m => .app (c.fill m) arg
   | .right fn c, m => .app fn (c.fill m)
 
-private theorem Context.liftStep (c : Context) (h : Step m n) : Step (c.fill m) (c.fill n) := by
+theorem Context.liftStep (c : Context) (h : Step m n) : Step (c.fill m) (c.fill n) := by
   induction c with
   | hole => exact h
   | lam _ ih => exact .lam ih

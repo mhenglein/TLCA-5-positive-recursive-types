@@ -22,7 +22,8 @@ private theorem renameAnn (ann : Annotations e prod use g m v)
     | succ i => exact keep _ _ loc
   | app called edge _ _ ihf ihu => exact .app called edge (ihf keep) (ihu keep)
 
-private theorem substitution (ann : Annotations e prod use g m v)
+/-- Substitute operands that carry the labels of their binders. -/
+theorem substitution (ann : Annotations e prod use g m v)
     (env : ∀ i a, g[i]? = some a → Annotations e prod use g' (s i) a) :
     Annotations e prod use g' (substTerm s m) v := by
   induction ann generalizing s g' with

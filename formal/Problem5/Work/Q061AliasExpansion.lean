@@ -113,7 +113,7 @@ theorem typableIff (s : AliasStep k m n) : Omega.Typable m ↔ Omega.Typable n :
   exact ⟨[], _, u, (by intro a mem; obtain ⟨_,rfl⟩ := List.mem_replicate.mp mem; exact Q025UniversalDomains.bottomKind),
     contextExpansion small s (by simpa only [List.length_replicate] using Nat.le_max_left k g.length) good⟩
 
-private theorem inContext (c : Context) (hi : i < k) :
+theorem inContext (c : Context) (hi : i < k) :
     AliasStep k (c.fill (redex b (.var i))) (c.fill (contract b (.var i))) := by
   induction c generalizing k with
   | hole => exact .root hi
