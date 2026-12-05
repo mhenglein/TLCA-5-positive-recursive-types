@@ -126,11 +126,13 @@
       "status": "open",
       "path": "research/questions/Q006.md",
       "owner": "",
-      "next_step": "Use the proved constructor head facts in Q015. Continue checking the correspondence of published constructor syntax and conversion.",
+      "next_step": "Compare the published constructor syntax and contexts in both directions using checked normalization, confluence and subject reduction.",
       "depends_on": [],
       "evidence": [
         "formal/Problem5/Work/Q006Confluence.lean",
-        "research/work/Q006/confluence/constructor-confluence.md"
+        "research/work/Q006/confluence/constructor-confluence.md",
+        "formal/Problem5/Work/Q023Normalization.lean",
+        "formal/Problem5/Work/Q025UniversalDomains.lean"
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md"
@@ -516,7 +518,7 @@
       "status": "open",
       "path": "research/questions/Q014.md",
       "owner": "",
-      "next_step": "Apply the two-marker fixed judgment to a higher-order callback above the selector fragment.",
+      "next_step": "Test a higher-order callback that uses the value supplied to its first branch. B_m I is target-typable at every nesting depth.",
       "depends_on": [
         "C010",
         "C011"
@@ -525,7 +527,8 @@
         "research/work/Q004/signed-graph.md",
         "research/work/Q012/round-three/role-graph.md",
         "research/work/Q014/translation/proof.md",
-        "formal/Problem5/Work/Q014Translation.lean"
+        "formal/Problem5/Work/Q014Translation.lean",
+        "formal/Problem5/Work/IdentitySpectrum.lean"
       ],
       "reviews": [
         "reviews/third-parallel-pass.md",
@@ -581,12 +584,13 @@
     {
       "id": "Q017",
       "title": "Characterize the closed F\u03c9 types of the literal identity",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q017.md",
       "owner": "",
-      "next_step": "Go beyond rigid inputs and the single-binder arrow pattern. Keep all admissible typings of the literal identity in scope.",
+      "next_step": "Use the exact normal-form criterion in Q022. Q026 seeks a finite simultaneous matching description of its specialization certificates.",
       "depends_on": [
-        "C015"
+        "C015",
+        "C028"
       ],
       "evidence": [
         "formal/Problem5/Work/Q017IdentityTypes.lean",
@@ -594,7 +598,9 @@
         "formal/Problem5/Work/SeparationCriteria.lean",
         "formal/Problem5/Work/Q021Matching.lean",
         "research/work/Q021/attempt.md",
-        "sources/originals/DUD25.pdf"
+        "sources/originals/DUD25.pdf",
+        "formal/Problem5/Work/IdentitySpectrum.lean",
+        "research/work/Q017/identity-spectrum/attempt.md"
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md"
@@ -616,7 +622,8 @@
         "formal/Problem5/Work/Q005Stream.lean",
         "formal/Problem5/Work/Q018Successor.lean",
         "research/work/Q018/proof.md",
-        "research/work/Q018/graph.py"
+        "research/work/Q018/graph.py",
+        "formal/Problem5/Work/Q023Normalization.lean"
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md"
@@ -878,11 +885,13 @@
       "next_step": "Constrain the two instantiations through one supplied higher-order value and exclude its alternative F\u03c9 typings.",
       "depends_on": [
         "C015",
-        "C024"
+        "C024",
+        "C028"
       ],
       "evidence": [
         "formal/Problem5/Work/Q022Constraint.lean",
-        "research/work/Q022/attempt.md"
+        "research/work/Q022/attempt.md",
+        "formal/Problem5/Work/IdentitySpectrum.lean"
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md"
@@ -894,13 +903,14 @@
       "status": "resolved",
       "path": "research/questions/Q020.md",
       "owner": "",
-      "next_step": "Use the checked bound in word-spectrum proofs and formalize existence of constructor normal forms separately if needed.",
+      "next_step": "Apply the supplied-normal bound or the unconditional version in C025 to the two word observations.",
       "depends_on": [
         "C023"
       ],
       "evidence": [
         "formal/Problem5/Work/Q020Spine.lean",
-        "research/work/Q020/normal-spine.md"
+        "research/work/Q020/normal-spine.md",
+        "formal/Problem5/Work/Q023Normalization.lean"
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md"
@@ -920,6 +930,181 @@
       "evidence": [
         "formal/Problem5/Work/Q020Spine.lean",
         "research/work/Q020/normal-spine.md"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C025",
+      "title": "Every well-kinded constructor normalizes and each proper type gives one uniform leading-lambda bound",
+      "status": "established",
+      "path": "research/claims/C025.md",
+      "owner": "",
+      "next_step": "Use the unconditional bound for the two directional word observations.",
+      "depends_on": [
+        "C019",
+        "C023"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q023Normalization.lean",
+        "research/questions/Q023.md"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q023",
+      "title": "Prove weak normalization at all finite constructor kinds",
+      "status": "resolved",
+      "path": "research/questions/Q023.md",
+      "owner": "",
+      "next_step": "Reuse the uniform bound in Q018 and the normal representative in the complete identity spectrum.",
+      "depends_on": [
+        "C025"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q023Normalization.lean",
+        "research/claims/C025.md"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C026",
+      "title": "Arbitrary identity-arrow typings admit specialization before final generalization",
+      "status": "established",
+      "path": "research/claims/C026.md",
+      "owner": "",
+      "next_step": "Use the ordered form after opening the output universals of a normal type.",
+      "depends_on": [
+        "C019",
+        "C020",
+        "C024"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q024OrderedInstances.lean",
+        "research/questions/Q024.md"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q024",
+      "title": "Order every identity-arrow typing by specialization then generalization",
+      "status": "resolved",
+      "path": "research/questions/Q024.md",
+      "owner": "",
+      "next_step": "Reduce existential specialization sequences to finite simultaneous matches in Q026.",
+      "depends_on": [
+        "C026"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q024OrderedInstances.lean",
+        "research/claims/C026.md"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C027",
+      "title": "Closed inner identity inputs permitting all outputs are exactly those ending in a bound variable",
+      "status": "established",
+      "path": "research/claims/C027.md",
+      "owner": "",
+      "next_step": "Use a concrete operand that reduces to a lambda to exclude the universal-output bypass.",
+      "depends_on": [
+        "C020",
+        "C023",
+        "C024"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q025UniversalDomains.lean",
+        "research/work/Q025/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q025",
+      "title": "Classify closed identity inputs that can produce every closed proper result",
+      "status": "resolved",
+      "path": "research/questions/Q025.md",
+      "owner": "",
+      "next_step": "Apply lambdaOperandExcludesBottom at a fixed shared inner type of a positive candidate.",
+      "depends_on": [
+        "C027"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q025UniversalDomains.lean",
+        "research/work/Q025/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C028",
+      "title": "The entire identity spectrum has a constructor-only test on a normal representative",
+      "status": "established",
+      "path": "research/claims/C028.md",
+      "owner": "",
+      "next_step": "At a positive F I, exclude every possible closed operator domain using constructor witnesses alone.",
+      "depends_on": [
+        "C015",
+        "C025",
+        "C026",
+        "C027"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/IdentitySpectrum.lean",
+        "research/work/Q017/identity-spectrum/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q026",
+      "title": "Turn each ordered identity-type test into one finite simultaneous constructor-matching problem",
+      "status": "open",
+      "path": "research/questions/Q026.md",
+      "owner": "",
+      "next_step": "Prove the exact number of instantiations for an arrow-ended telescope and check a rigid ambient higher-kinded head.",
+      "depends_on": [
+        "C024",
+        "C027",
+        "C028"
+      ],
+      "evidence": [
+        "research/work/Q021/attempt.md",
+        "research/work/Q017/identity-spectrum/attempt.md",
+        "formal/Problem5/Work/IdentitySpectrum.lean"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C029",
+      "title": "Every nested branching stream operator accepts the same literal identity input",
+      "status": "established",
+      "path": "research/claims/C029.md",
+      "owner": "",
+      "next_step": "Try a higher-order callback that actually reuses the supplied branch argument and prove which input all its typings force.",
+      "depends_on": [
+        "C016",
+        "C021",
+        "C028"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/IdentitySpectrum.lean",
+        "research/work/Q017/identity-spectrum/attempt.md"
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md"

@@ -42,6 +42,10 @@ A direct Lean 4.33.1 installation also works with its bin directory on PATH. The
 | [Q020Spine](Problem5/Work/Q020Spine.lean) | A supplied constructor-normal result type bounds the number of leading term lambdas |
 | [Q021Matching](Problem5/Work/Q021Matching.lean) | Exact simultaneous β-matching characterization of quantified identity inputs |
 | [Q022Constraint](Problem5/Work/Q022Constraint.lean) | An explicit source and Fω bypass for two separately supplied selectors |
+| [Q023Normalization](Problem5/Work/Q023Normalization.lean) | Weak normalization at every kind and a uniform leading-lambda bound for each proper result type |
+| [Q024OrderedInstances](Problem5/Work/Q024OrderedInstances.lean) | Ordering every identity-arrow typing by specialization before final generalization |
+| [Q025UniversalDomains](Problem5/Work/Q025UniversalDomains.lean) | Exactly which closed inner domains of the identity admit every closed result |
+| [IdentitySpectrum](Problem5/Work/IdentitySpectrum.lean) | Every identity type by constructor specialization, plus the exact separation criterion and mixed stream controls |
 | [SeparationCriteria](Problem5/Work/SeparationCriteria.lean) | Unconditional identity, fixed-type and rigid-domain criteria for contributors |
 
 Each issue reserves its own Lean module. A worker can check an unintegrated module with `(cd formal && lake env lean Problem5/Work/Q001.lean)` using the issue's ID. Create the Work directory if needed. At integration, import the reviewed module from [Problem5.lean](Problem5.lean), add public results to [AxiomAudit.lean](AxiomAudit.lean) and [audit.json](audit.json), then run both checks. Keep the ordinary statement and its source match in the issue record.
@@ -52,4 +56,6 @@ For a clean committed tree, run the following. The output directory must be new 
 python3 scripts/reproduce.py --formal --output ../problem5-reproduction
 ```
 
-Read the formal and experiment results separately. The registered E001 gate checks the source and target controls. To reproduce the independent full graph census and elaborate every explicit System F case, run `python3 experiments/sk_frontier.py --independent --lean`. [Coverage and commands](../experiments/records/E001.md)
+E002 replays stream graphs and bounded reductions for the separate stream results. [Stream controls](../experiments/records/E002.md)
+
+The registered E001 gate checks the source and target controls. To reproduce the independent full graph census and elaborate every explicit System F case, run `python3 experiments/sk_frontier.py --independent --lean`. [Coverage and commands](../experiments/records/E001.md)

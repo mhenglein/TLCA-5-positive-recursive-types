@@ -2046,6 +2046,374 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q025UniversalDomains.bottomKind",
+      "module": "Problem5.Work.Q025UniversalDomains",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q025UniversalDomains.normalKind",
+      "module": "Problem5.Work.Q025UniversalDomains",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q025UniversalDomains.bottomTest",
+      "module": "Problem5.Work.Q025UniversalDomains",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q025UniversalDomains.universalDomains",
+      "module": "Problem5.Work.Q025UniversalDomains",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q025UniversalDomains.lambdaOperandExcludesBottom",
+      "module": "Problem5.Work.Q025UniversalDomains",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q025UniversalDomains.appliedVariableControl",
+      "module": "Problem5.Work.Q025UniversalDomains",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q025UniversalDomains.quantifiedArrowControl",
+      "module": "Problem5.Work.Q025UniversalDomains",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q014Translation.prefixKind",
+      "module": "Problem5.Work.Q014Translation",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q014Translation.prefixAdd",
+      "module": "Problem5.Work.Q014Translation",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.normalRename",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.convRename",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.weakRename",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.weakVar",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.weakArr",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.weakAll",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.weakAbs",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.neutralRename",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.headNeutralNotAbs",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.neutralNormalize",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.neutralWeak",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.redWeak",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.redRename",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.neutralRed",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.realizesLift",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.substVarRename",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.instantiateAbsSub",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.renameId",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.redConv",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.fundamental",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.normalizeKind",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q023Normalization.uniformLeadingLambdaBound",
+      "module": "Problem5.Work.Q023Normalization",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q024OrderedInstances.elimSub",
+      "module": "Problem5.Work.Q024OrderedInstances",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q024OrderedInstances.orderedSub",
+      "module": "Problem5.Work.Q024OrderedInstances",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q024OrderedInstances.orderedConv",
+      "module": "Problem5.Work.Q024OrderedInstances",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q024OrderedInstances.orderedInst",
+      "module": "Problem5.Work.Q024OrderedInstances",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q024OrderedInstances.literalArrowOrdered",
+      "module": "Problem5.Work.Q024OrderedInstances",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q024OrderedInstances.literalArrowElim",
+      "module": "Problem5.Work.Q024OrderedInstances",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q024OrderedInstances.freshVacuousGeneralization",
+      "module": "Problem5.Work.Q024OrderedInstances",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q024OrderedInstances.higherKindSchemeKind",
+      "module": "Problem5.Work.Q024OrderedInstances",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q024OrderedInstances.higherKindedInstantiation",
+      "module": "Problem5.Work.Q024OrderedInstances",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.IdentitySpectrum.freshUniversal",
+      "module": "Problem5.Work.IdentitySpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.IdentitySpectrum.normalIdentity",
+      "module": "Problem5.Work.IdentitySpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.IdentitySpectrum.identitySpectrum",
+      "module": "Problem5.Work.IdentitySpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.IdentitySpectrum.commonIff",
+      "module": "Problem5.Work.IdentitySpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.IdentitySpectrum.separation",
+      "module": "Problem5.Work.IdentitySpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.IdentitySpectrum.mixedStreamAcceptsIdentity",
+      "module": "Problem5.Work.IdentitySpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.IdentitySpectrum.identityRejectsStreamSelector",
+      "module": "Problem5.Work.IdentitySpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.IdentitySpectrum.selectorClientBypass",
+      "module": "Problem5.Work.IdentitySpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.IdentitySpectrum.allBranchingOperators",
+      "module": "Problem5.Work.IdentitySpectrum",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.IdentitySpectrum.allBranchingAtIdentity",
+      "module": "Problem5.Work.IdentitySpectrum",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }

@@ -27,3 +27,7 @@ import Problem5.Work.Q018Successor
 import Problem5.Work.SeparationCriteria
 import Problem5.Work.Q022Constraint
 import Problem5.Work.Q020Spine
+import Problem5.Work.Q025UniversalDomains
+import Problem5.Work.Q023Normalization
+import Problem5.Work.Q024OrderedInstances
+import Problem5.Work.IdentitySpectrum

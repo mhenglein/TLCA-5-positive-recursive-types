@@ -106,6 +106,26 @@ No records yet.
   - Owner: unassigned
   - Next: Force an incompatible pair at every remaining domain of a concrete positive client.
 
+- [C025: Every well-kinded constructor normalizes and each proper type gives one uniform leading-lambda bound](../research/claims/C025.md) (established)
+  - Owner: unassigned
+  - Next: Use the unconditional bound for the two directional word observations.
+
+- [C026: Arbitrary identity-arrow typings admit specialization before final generalization](../research/claims/C026.md) (established)
+  - Owner: unassigned
+  - Next: Use the ordered form after opening the output universals of a normal type.
+
+- [C027: Closed inner identity inputs permitting all outputs are exactly those ending in a bound variable](../research/claims/C027.md) (established)
+  - Owner: unassigned
+  - Next: Use a concrete operand that reduces to a lambda to exclude the universal-output bypass.
+
+- [C028: The entire identity spectrum has a constructor-only test on a normal representative](../research/claims/C028.md) (established)
+  - Owner: unassigned
+  - Next: At a positive F I, exclude every possible closed operator domain using constructor witnesses alone.
+
+- [C029: Every nested branching stream operator accepts the same literal identity input](../research/claims/C029.md) (established)
+  - Owner: unassigned
+  - Next: Try a higher-order callback that actually reuses the supplied branch argument and prove which input all its typings force.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -140,7 +160,7 @@ No records yet.
 
 - [Q006: Check correspondence of the Lean Fω judgment with Urzyczyn’s calculus](../research/questions/Q006.md) (open)
   - Owner: unassigned
-  - Next: Use the proved constructor head facts in Q015. Continue checking the correspondence of published constructor syntax and conversion.
+  - Next: Compare the published constructor syntax and contexts in both directions using checked normalization, confluence and subject reduction.
 
 - [Q007: Check correspondence of the Lean positive judgment with the TLCA rules](../research/questions/Q007.md) (open)
   - Owner: unassigned
@@ -172,7 +192,7 @@ No records yet.
 
 - [Q014: Type a positive term with one shared recursive output cycle](../research/questions/Q014.md) (open)
   - Owner: unassigned
-  - Next: Apply the two-marker fixed judgment to a higher-order callback above the selector fragment.
+  - Next: Test a higher-order callback that uses the value supplied to its first branch. B_m I is target-typable at every nesting depth.
 
 - [Q015: Prove full Curry Fω beta subject reduction](../research/questions/Q015.md) (resolved)
   - Owner: unassigned
@@ -182,9 +202,9 @@ No records yet.
   - Owner: unassigned
   - Next: Use the fixed judgment on a saturated client, or test the full identity spectrum on an arbitrary closed operator.
 
-- [Q017: Characterize the closed Fω types of the literal identity](../research/questions/Q017.md) (open)
+- [Q017: Characterize the closed Fω types of the literal identity](../research/questions/Q017.md) (resolved)
   - Owner: unassigned
-  - Next: Go beyond rigid inputs and the single-binder arrow pattern. Keep all admissible typings of the literal identity in scope.
+  - Next: Use the exact normal-form criterion in Q022. Q026 seeks a finite simultaneous matching description of its specialization certificates.
 
 - [Q018: Force zero and successor at one common input of the stream consumer](../research/questions/Q018.md) (open)
   - Owner: unassigned
@@ -196,7 +216,7 @@ No records yet.
 
 - [Q020: Prove the leading-lambda bound at a supplied normal constructor type](../research/questions/Q020.md) (resolved)
   - Owner: unassigned
-  - Next: Use the checked bound in word-spectrum proofs and formalize existence of constructor normal forms separately if needed.
+  - Next: Apply the supplied-normal bound or the unconditional version in C025 to the two word observations.
 
 - [Q021: Characterize simultaneous constructor matching forced by identity typing](../research/questions/Q021.md) (resolved)
   - Owner: unassigned
@@ -205,3 +225,19 @@ No records yet.
 - [Q022: Force incompatible constructor choices at every identity-compatible input of a positive operator](../research/questions/Q022.md) (open)
   - Owner: unassigned
   - Next: Constrain the two instantiations through one supplied higher-order value and exclude its alternative Fω typings.
+
+- [Q023: Prove weak normalization at all finite constructor kinds](../research/questions/Q023.md) (resolved)
+  - Owner: unassigned
+  - Next: Reuse the uniform bound in Q018 and the normal representative in the complete identity spectrum.
+
+- [Q024: Order every identity-arrow typing by specialization then generalization](../research/questions/Q024.md) (resolved)
+  - Owner: unassigned
+  - Next: Reduce existential specialization sequences to finite simultaneous matches in Q026.
+
+- [Q025: Classify closed identity inputs that can produce every closed proper result](../research/questions/Q025.md) (resolved)
+  - Owner: unassigned
+  - Next: Apply lambdaOperandExcludesBottom at a fixed shared inner type of a positive candidate.
+
+- [Q026: Turn each ordered identity-type test into one finite simultaneous constructor-matching problem](../research/questions/Q026.md) (open)
+  - Owner: unassigned
+  - Next: Prove the exact number of instantiations for an arrow-ended telescope and check a rigid ambient higher-kinded head.

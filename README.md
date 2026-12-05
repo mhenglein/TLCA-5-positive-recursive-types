@@ -17,6 +17,8 @@ Every separator has a closed S/K witness. Two independent enumerations and check
 
 The full search now has one fixed Fω judgment. Put P=∀X.X→X. A failure at P→P for a marked positive client certifies a separator. Lean now proves both directions using its own Fω subject reduction. With one recursive body a simply typed test at P→P→P suffices. [Exact fixed test](research/claims/C018.md) · [Fourth review](reviews/fourth-parallel-pass.md)
 
+Lean also characterizes every closed type of the literal identity by constructor specialization. It rejects every index of one mixed stream selector interface and accepts the stream consumer’s separate identity input. [Complete identity criterion](research/claims/C028.md)
+
 One open route is to force conflicting choices for a single type constructor within a positive application. Lean already rules out a specific identity domain by this method. A separate route targets a single recursive output cycle shared between abstraction and application. [Matching result and next test](research/questions/Q022.md) · [Issue #16](https://github.com/mhenglein/positive-recursive-types/issues/16) · [Research plan](research/PLAN.md)
 
 The repository was generated from [frontier-research-template](https://github.com/mhenglein/frontier-research-template/tree/d1d207edf44fa5545d032655e00a71f520f3d2f6). Follow [AGENTS.md](AGENTS.md) for worktree ownership, evidence and independent review. The repository license applies to original project material. Linked and archived third-party sources retain their original rights.
