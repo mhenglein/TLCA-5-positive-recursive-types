@@ -41,7 +41,7 @@ theorem embed (h : SystemF d e m t) : HasType d e m t := by
   | gen _ ih => exact .gen ih
   | inst _ p ih => exact .inst ih (kindOf p)
 
-private theorem pureSpine (n : Nat) : Proper d (spine n) := by
+theorem pureSpine (n : Nat) : Proper d (spine n) := by
   induction n generalizing d with
   | zero => exact .all (.var rfl)
   | succ n ih => exact .all (.arr (.var rfl) ih)
@@ -59,7 +59,7 @@ private theorem properRen (h : Proper d t) (lift : ∀ i, d[i]? = some .star →
     | zero => exact loc
     | succ i => exact lift _ loc
 
-private theorem consume (hf : SystemF d e f (spine n)) (hu : SystemF d e u a) (arg : Proper d a) :
+theorem consume (hf : SystemF d e f (spine n)) (hu : SystemF d e u a) (arg : Proper d a) :
     SystemF d e (.app f u) (spine (n-1)) := by
   cases n with
   | zero => exact .app (.inst hf (.arr arg (pureSpine 0))) hu
@@ -69,14 +69,14 @@ private theorem consume (hf : SystemF d e f (spine n)) (hu : SystemF d e u a) (a
 def Inputs {V : Type} (S : V → Prop) (d : List Kind) (g : List V) (e : List Ty) :=
   ∀ (i : Nat) a, g[i]? = some a → ∃ t, e[i]? = some t ∧ Proper d t ∧ (S a → t = spine 0)
 
-private theorem extendInputs (h : Inputs S d g e) (p : Proper d t) (ok : S a → t = spine 0) :
+theorem extendInputs (h : Inputs S d g e) (p : Proper d t) (ok : S a → t = spine 0) :
     Inputs S d (a :: g) (t :: e) := by
   intro i b loc
   cases i with
   | zero => cases loc; exact ⟨_,rfl,p,ok⟩
   | succ i => exact h i b loc
 
-private theorem liftInputs (h : Inputs S d g e) : Inputs S (.star :: d) g (e.map (Ty.rename Nat.succ)) := by
+theorem liftInputs (h : Inputs S d g e) : Inputs S (.star :: d) g (e.map (Ty.rename Nat.succ)) := by
   intro i b loc
   obtain ⟨t,found,p,ok⟩ := h i b loc
   refine ⟨_,by simp [found],properRen (r := Nat.succ) p (fun _ e => e),?_⟩
