@@ -342,6 +342,10 @@ No records yet.
   - Owner: unassigned
   - Next: Look for a new two-conflict obstruction whose reducts avoid all forced triangles.
 
+- [C084: A nonlinear redex with exactly two linked producer conflicts types in strict System F](../research/claims/C084.md) (established)
+  - Owner: unassigned
+  - Next: Handle an arbitrary one-way link or exhibit opposite links with only two total conflict heads.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)

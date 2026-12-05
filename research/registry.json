@@ -2959,7 +2959,11 @@
         "research/work/Q068/chains.md",
         "research/work/Q068/mutual/check.py",
         "research/work/Q068/mutual/attempt.md",
-        "research/work/Q062/dependencies.md"
+        "research/work/Q062/dependencies.md",
+        "formal/Problem5/Work/Q068Residual.lean",
+        "research/work/Q068/residual/check.py",
+        "research/work/Q068/residual/attempt.md",
+        "research/work/Q068/refined-cycles.py"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -3243,6 +3247,27 @@
         "formal/Problem5/Work/Q073Triangle.lean",
         "research/work/Q073/reduction.md",
         "research/work/Q073/triangle.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C084",
+      "title": "A nonlinear redex with exactly two linked producer conflicts types in strict System F",
+      "status": "established",
+      "path": "research/claims/C084.md",
+      "owner": "",
+      "next_step": "Handle an arbitrary one-way link or exhibit opposite links with only two total conflict heads.",
+      "depends_on": [
+        "C080",
+        "C082"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q068Residual.lean",
+        "research/work/Q068/residual/check.py",
+        "research/work/Q068/residual/attempt.md",
+        "research/work/Q068/refined-cycles.py"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"

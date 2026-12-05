@@ -7,6 +7,7 @@ heads that have literal lambda producers.
 """
 
 from collections import defaultdict, deque
+import argparse
 from pathlib import Path
 import sys
 
@@ -194,6 +195,9 @@ def redex_count_and_max_use(term):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lean", action="store_true", help="match the graph input to both typing proofs in Lean")
+    args = parser.parse_args()
     root, size, producers, calls, triples = raw(TERM)
     rows = {}
     rows["full"] = measure(q004_labels(root), producers, calls, triples)
@@ -212,6 +216,13 @@ def main():
     assert rows["relational"]["conflicts"] == [5, 6]
     assert rows["relational"]["links"] == [[5, 6, 0]]
     assert rows["relational"]["producer_links"] == [[5, 6, 0]]
+    if args.lean:
+        from replay import check, raw_lean
+        check("import Problem5.Work.Q068Residual\nopen Problem5 Problem5.Work\n"
+              f"example : Q068Residual.candidate = {raw_lean(TERM)} := rfl\n"
+              f"example : ∃ t, Q043ConsumerSets.SystemF [] [] {raw_lean(TERM)} t := "
+              "⟨_, Q068Residual.targetSystemF⟩\n"
+              f"example : ∃ t, Positive.HasType [] {raw_lean(TERM)} t := ⟨_, Q068Residual.sourcePositive⟩\n")
     print({"source": source, "redexes": redexes, "max_bound_use": max_use,
            "full": rows["full"], "relational": rows["relational"]})
 

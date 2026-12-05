@@ -1013,3 +1013,10 @@ import Problem5
 #print axioms Problem5.Work.Q073Triangle.twoTwoTriangle
 #print axioms Problem5.Work.Q073Triangle.twoTwoKTriangle
 #print axioms Problem5.Work.Q073Triangle.twoTwoSimple
+#print axioms Problem5.Work.Q068Residual.sourcePositive
+#print axioms Problem5.Work.Q068Residual.targetSystemF
+#print axioms Problem5.Work.Q068Residual.targetTyping
+#print axioms Problem5.Work.Q068Residual.targetTypable
+#print axioms Problem5.Work.Q072CanonicalCut.factorSites
+#print axioms Problem5.Work.Q072CanonicalCut.mapConflict
+#print axioms Problem5.Work.Q072CanonicalCut.conflictAtSites

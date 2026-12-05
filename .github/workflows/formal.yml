@@ -51,3 +51,5 @@ jobs:
           python3 -E -B research/work/Q068/mutual/check.py
           python3 -E -B research/work/Q071/graph.py --lean
           python3 -E -B research/work/Q071/replay.py
+          python3 -E -B research/work/Q068/residual/check.py --lean
+          python3 -E -B research/work/Q068/refined-cycles.py

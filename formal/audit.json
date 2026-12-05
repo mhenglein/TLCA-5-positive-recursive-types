@@ -7763,6 +7763,56 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q068Residual.sourcePositive",
+      "module": "Problem5.Work.Q068Residual",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068Residual.targetSystemF",
+      "module": "Problem5.Work.Q068Residual",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068Residual.targetTyping",
+      "module": "Problem5.Work.Q068Residual",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068Residual.targetTypable",
+      "module": "Problem5.Work.Q068Residual",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q072CanonicalCut.factorSites",
+      "module": "Problem5.Work.Q072CanonicalCut",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q072CanonicalCut.mapConflict",
+      "module": "Problem5.Work.Q072CanonicalCut",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q072CanonicalCut.conflictAtSites",
+      "module": "Problem5.Work.Q072CanonicalCut",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }
