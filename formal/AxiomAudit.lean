@@ -1196,3 +1196,13 @@ import Problem5
 #print axioms Problem5.Work.Q078Kestrel.kestrelCaller
 #print axioms Problem5.Work.Q078Kestrel.kestrelFirstInput
 #print axioms Problem5.Work.Q078Kestrel.kestrelOriginal
+#print axioms Problem5.Work.Q072CanonicalCut.scopeAt
+#print axioms Problem5.Work.Q072CanonicalCut.mapNeed
+#print axioms Problem5.Work.Q076Contraction.atFollow
+#print axioms Problem5.Work.Q068Quiet.quietUniform
+#print axioms Problem5.Work.Q081InnerQuiet.pendingLe
+#print axioms Problem5.Work.Q081InnerQuiet.pendingBudget
+#print axioms Problem5.Work.Q081InnerQuiet.selectedAt
+#print axioms Problem5.Work.Q081InnerQuiet.innerQuiet
+#print axioms Problem5.Work.Q081InnerQuiet.closedInside
+#print axioms Problem5.Work.Q081InnerQuiet.originalOrClosedParts

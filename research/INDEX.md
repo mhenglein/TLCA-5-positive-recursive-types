@@ -394,6 +394,10 @@ No records yet.
   - Owner: unassigned
   - Next: Extend the construction to suppliers with internal redexes or captured variables.
 
+- [C097: Every closed subterm of a selected operand in a linked two-head term has a uniform strict System F type](../research/claims/C097.md) (established)
+  - Owner: unassigned
+  - Next: Combine these independent operand typings in a single declaration for the original client.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)

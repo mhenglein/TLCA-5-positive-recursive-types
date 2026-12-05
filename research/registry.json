@@ -3722,9 +3722,29 @@
       ],
       "evidence": [
         "formal/Problem5/Work/Q068Quiet.lean",
-        "formal/Problem5/Work/Q080NormalClients.lean"
+        "formal/Problem5/Work/Q080NormalClients.lean",
+        "formal/Problem5/Work/Q081InnerQuiet.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "C097",
+      "title": "Every closed subterm of a selected operand in a linked two-head term has a uniform strict System F type",
+      "status": "established",
+      "path": "research/claims/C097.md",
+      "owner": "",
+      "next_step": "Combine these independent operand typings in a single declaration for the original client.",
+      "depends_on": [
+        "C090",
+        "C081"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q081InnerQuiet.lean",
+        "formal/Problem5/Work/Q068Quiet.lean"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
     }
   ]
 }

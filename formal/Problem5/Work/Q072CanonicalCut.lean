@@ -49,7 +49,7 @@ private theorem arrowLabel (laws : Laws e prod use g M l) (arrow : ArrowAt s a b
   | fn _ ih => exact ih laws.2.2.1
   | arg _ ih => exact ih laws.2.2.2
 
-private theorem scopeAt (p : Occ M m) : ∃ ss, RawScope M p ss := by
+theorem scopeAt (p : Occ M m) : ∃ ss, RawScope M p ss := by
   induction p with
   | here => exact ⟨[],.root⟩
   | body _ ih => obtain ⟨ss,h⟩ := ih; exact ⟨_,.body h⟩
@@ -112,7 +112,7 @@ theorem factor (ann : Annotations e prod use g M v) (det : FunctionalOn e prod) 
   obtain ⟨f,_⟩ := factorSites laws det
   exact ⟨f⟩
 
-private theorem mapNeed (f : MapTo M e prod use) (needed : Selected M i) :
+theorem mapNeed (f : MapTo M e prod use) (needed : Selected M i) :
     Need e prod use (f.map i) := by
   induction needed with
   | call h => exact .call (f.call h)

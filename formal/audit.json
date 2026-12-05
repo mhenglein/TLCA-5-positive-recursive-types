@@ -9178,6 +9178,79 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q072CanonicalCut.scopeAt",
+      "module": "Problem5.Work.Q072CanonicalCut",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q072CanonicalCut.mapNeed",
+      "module": "Problem5.Work.Q072CanonicalCut",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q076Contraction.atFollow",
+      "module": "Problem5.Work.Q076Contraction",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q068Quiet.quietUniform",
+      "module": "Problem5.Work.Q068Quiet",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081InnerQuiet.pendingLe",
+      "module": "Problem5.Work.Q081InnerQuiet",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q081InnerQuiet.pendingBudget",
+      "module": "Problem5.Work.Q081InnerQuiet",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081InnerQuiet.selectedAt",
+      "module": "Problem5.Work.Q081InnerQuiet",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081InnerQuiet.innerQuiet",
+      "module": "Problem5.Work.Q081InnerQuiet",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081InnerQuiet.closedInside",
+      "module": "Problem5.Work.Q081InnerQuiet",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081InnerQuiet.originalOrClosedParts",
+      "module": "Problem5.Work.Q081InnerQuiet",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

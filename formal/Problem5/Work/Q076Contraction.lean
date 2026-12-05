@@ -20,13 +20,13 @@ def slot (c : Context) (s : Site m) : Site (c.fill m) :=
   | .left c _ => .fn (slot c s)
   | .right _ c => .arg (slot c s)
 
-private def follow (p : Occ M m) : {n : Term} → Occ m n → Occ M n
+def follow (p : Occ M m) : {n : Term} → Occ m n → Occ M n
   | _, .here => p
   | _, .body q => .body (follow p q)
   | _, .fn q => .fn (follow p q)
   | _, .arg q => .arg (follow p q)
 
-private theorem atFollow (p : Occ M m) (q : Occ m n) (s : Site n) :
+theorem atFollow (p : Occ M m) (q : Occ m n) (s : Site n) :
     embedSite (follow p q) s = embedSite p (embedSite q s) := by
   induction q with
   | here => rfl
