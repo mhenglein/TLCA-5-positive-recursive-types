@@ -3344,6 +3344,473 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q035LetReplay.Evidence.marked",
+      "module": "Problem5.Work.Q035LetReplay",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q035LetReplay.Evidence.operandAtP",
+      "module": "Problem5.Work.Q035LetReplay",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q035LetReplay.observerAtP",
+      "module": "Problem5.Work.Q035LetReplay",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q035LetReplay.residualCount",
+      "module": "Problem5.Work.Q035LetReplay",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q035LetReplay.allSize17AtP",
+      "module": "Problem5.Work.Q035LetReplay",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q035LetReplay.allSize17",
+      "module": "Problem5.Work.Q035LetReplay",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.eraseSubstitution",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.operandSteps",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.observerSteps",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.typeOperand",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.sameResult",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.markerArrow",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.closedResults",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.sameTypability",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.eraseCertificate",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.checkedRow",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.nestedDisjointMarked",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.nestedDisjointTarget",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.ambientControl",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.bareIsNotMarked",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.Source.betaPreserves",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.Source.erasesPositive",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q036MarkerRemoval.Source.nestedDisjointPositive",
+      "module": "Problem5.Work.Q036MarkerRemoval",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q037UniversalObserver.reflectsPositive",
+      "module": "Problem5.Work.Q037UniversalObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q035SchemeTyping.kestrelScheme",
+      "module": "Problem5.Work.Q035SchemeTyping",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q035SchemeTyping.subjectFomega",
+      "module": "Problem5.Work.Q035SchemeTyping",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q035SchemeTyping.residual02Fomega",
+      "module": "Problem5.Work.Q035SchemeTyping",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q035SchemeTyping.residual07Fomega",
+      "module": "Problem5.Work.Q035SchemeTyping",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q035SchemeTyping.residual08Fomega",
+      "module": "Problem5.Work.Q035SchemeTyping",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q035SchemeTyping.residual13Fomega",
+      "module": "Problem5.Work.Q035SchemeTyping",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q035SchemeTyping.residual17Fomega",
+      "module": "Problem5.Work.Q035SchemeTyping",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q035SchemeTyping.residual18Fomega",
+      "module": "Problem5.Work.Q035SchemeTyping",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q035SchemeTyping.residual19Fomega",
+      "module": "Problem5.Work.Q035SchemeTyping",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q035SchemeTyping.residual27Fomega",
+      "module": "Problem5.Work.Q035SchemeTyping",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q035SchemeTyping.residual28Fomega",
+      "module": "Problem5.Work.Q035SchemeTyping",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q035SchemeTyping.residual29Fomega",
+      "module": "Problem5.Work.Q035SchemeTyping",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q026Telescope.ambientSpecializationRigid",
+      "module": "Problem5.Work.Q026Telescope",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q026Telescope.boundHeadArrow",
+      "module": "Problem5.Work.Q026Telescope",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q026Telescope.ambientHeadRejectsDistinct",
+      "module": "Problem5.Work.Q026Telescope",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q026Telescope.boundHeadHigherKindOpen",
+      "module": "Problem5.Work.Q026Telescope",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.arrowInj",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.leastFixed",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.variance",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.denoteRename",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.denoteSubst",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.unfoldValue",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.sourceEquations",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.noInputLoop",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.encodedKExcluded",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.encodedKNotTypable",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.originalK",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.encodedI",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q037UniversalObserver.suppliesHelpers",
+      "module": "Problem5.Work.Q037UniversalObserver",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.walkValue",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.noOddCycle",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.rawAssignment",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.excludesByCycle",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.bareSelfExcluded",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.evenControl",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q038SourceSemantics.mixedOddControl",
+      "module": "Problem5.Work.Q038SourceSemantics",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

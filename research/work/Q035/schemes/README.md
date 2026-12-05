@@ -73,7 +73,5 @@ The same checked scheme class covers these pinned K-client IDs:
 
 Each corresponding `residualXXFomega` theorem proves the original literal
 application `L residualXX : result`, not a beta-reduced subject.  The
-remaining 24 S17 IDs are not claimed here.  Their raw syntax is pinned by
-the coordinator in `research/work/Q035/inputs.py` at commit `a4df351`.
-Extend this file with additional independently checked ordinary schemes or
-explicit derivations; failed synthesis must remain an open target case.
+independent [let-polymorphic proof](../let-replay/attempt.md) now covers these
+eleven and all other size-17 residuals, for 35 of 35 checked in total.

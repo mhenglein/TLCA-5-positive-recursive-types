@@ -45,3 +45,7 @@ import Problem5.Work.Q034NeutralObserver
 import Problem5.Work.Q026Telescope
 import Problem5.Work.Q033SmallObservers
 import Problem5.Work.Q037UniversalObserver
+import Problem5.Work.Q035LetReplay
+import Problem5.Work.Q036MarkerRemoval
+import Problem5.Work.Q035SchemeTyping
+import Problem5.Work.Q038SourceSemantics

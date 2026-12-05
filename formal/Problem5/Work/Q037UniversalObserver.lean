@@ -1,4 +1,4 @@
-import Problem5.Work.Q031FixedObserver
+import Problem5.Work.Q036MarkerRemoval
 
 namespace Problem5.Work.Q037UniversalObserver
 
@@ -52,13 +52,27 @@ private theorem fills (m : Term) (n : Nat) :
   induction m generalizing n <;> simp_all [decorated, Client.fill, slotIndex, label,
     Q027NormalTest.encode]
 
+/-- The first three outer steps expose the two supplied helpers. -/
+theorem suppliesHelpers (scope : InScope 0 m) : Steps (subject m) (feed 2 (codeHead m)) := by
+  obtain ⟨v,h⟩ := clientReductions (n := 2) (scopedHead scope)
+  exact .next (observerStep _) (.next v (.next h .refl))
+
 /-- There is a reduction to the original M, without evaluating any of M's own redexes. -/
 theorem reduces (scope : InScope 0 m) : Steps (subject m) m := by
-  obtain ⟨v,h⟩ := clientReductions (n := 2) (scopedHead scope)
-  refine .next (observerStep _) (.next v (.next h ?_))
+  apply appendSteps (suppliesHelpers scope)
   let lib := [label false, label true]
   have red := recoverScoped (c := decorated m) (by rwa [erases]) lib slotIndex
   simpa [lib, head, nest, fills, erases, codeHead] using red
+
+/-- The original input keeps every positive typing of its encoded observer. -/
+theorem reflectsPositive (scope : InScope 0 m) (yes : Positive.HasType g (subject m) a) :
+    Positive.HasType g m a := by
+  have keep {x y : Term} (red : Steps x y) (h : Positive.HasType g x a) :
+      Positive.HasType g y a := by
+    induction red with
+    | refl => exact h
+    | next s _ ih => exact ih (Q036MarkerRemoval.Source.betaPreserves h s)
+  exact keep (reduces scope) yes
 
 private theorem keep (r : Steps m n) (h : HasType d [] m t) : HasType d [] n t := by
   induction r with

@@ -17,8 +17,11 @@ def main():
     if found.stdout != canonical:
         raise ValueError("The regenerated counts or literal witness lists differ.")
     subprocess.run([sys.executable, "-B", str(WORK / "check_census.py")], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "-B", str(ROOT / "research/work/Q035/let-replay/replay.py"),
+                    "--input", str(WORK / "results/sites-through-17.jsonl"), "--check"],
+                   cwd=ROOT, check=True)
     print(json.dumps({"status": "PASS", "summary":
-          "The size 2–17 counts and witnesses reproduce. A second grammar and simple-type checker agree."}))
+          "The size 2–17 counts and witnesses reproduce. Both grammars and the 35 System F proof rows agree."}))
 
 
 if __name__ == "__main__":

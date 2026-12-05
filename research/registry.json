@@ -7,7 +7,7 @@
       "status": "open",
       "path": "research/questions/Q001.md",
       "owner": "",
-      "next_step": "Search the complete fixed observer class by raw size with the source test and constructor-domain obstruction (issue #35).",
+      "next_step": "Find a source-positive application with no target typing, beyond the size-17 bound.",
       "depends_on": [],
       "evidence": [
         "research/work/Q001/closed-applications/proof.md",
@@ -19,7 +19,13 @@
         "formal/Problem5/Work/Q019FixedType.lean",
         "formal/Problem5/Work/Q031FixedObserver.lean",
         "research/work/Q031/attempt.md",
-        "research/work/Q031/check_controls.py"
+        "research/work/Q031/check_controls.py",
+        "experiments/fixed_observers.py",
+        "research/work/Q034/site_search.py",
+        "research/work/Q034/check_census.py",
+        "research/work/Q034/results/sites-through-17.jsonl",
+        "research/work/Q035/inputs.py",
+        "research/work/Q035/replay.py"
       ],
       "reviews": [
         "reviews/third-parallel-pass.md",
@@ -160,10 +166,18 @@
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "Relate named and de Bruijn binders, positivity, capture-avoiding substitution and each source typing rule.",
+      "next_step": "Relate the finite positive syntax and published context conventions. Use beta preservation and the signed-path model.",
       "depends_on": [],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "formal/Problem5/Work/Q036MarkerRemoval.lean",
+        "research/work/Q036/attempt.md",
+        "research/work/Q036/check_rows.py",
+        "formal/Problem5/Work/Q038SourceSemantics.lean",
+        "research/work/Q038/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
     },
     {
       "id": "Q008",
@@ -904,7 +918,7 @@
       "status": "open",
       "path": "research/questions/Q022.md",
       "owner": "",
-      "next_step": "Resolve the joined circuit sharing the same captured callback at two downstream roles (issue #34).",
+      "next_step": "Force the constructor choice to persist across both uses. The joined callback already has a target type.",
       "depends_on": [
         "C015",
         "C024",
@@ -915,7 +929,10 @@
         "research/work/Q022/attempt.md",
         "formal/Problem5/Work/IdentitySpectrum.lean",
         "formal/Problem5/Work/Q022Callbacks.lean",
-        "research/work/Q022/callbacks/attempt.md"
+        "research/work/Q022/callbacks/attempt.md",
+        "formal/Problem5/Work/Q032JoinedCallback.lean",
+        "research/work/Q032/attempt.md",
+        "research/work/Q032/check_literal.py"
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md",
@@ -1100,7 +1117,7 @@
       "status": "open",
       "path": "research/questions/Q026.md",
       "owner": "",
-      "next_step": "Prove the exact number of instantiations for an arrow-ended telescope and check a rigid ambient higher-kinded head.",
+      "next_step": "Characterize arbitrary ambient-headed substitutions existentially. The bound-head and arrow-ended cases are proved.",
       "depends_on": [
         "C024",
         "C027",
@@ -1109,10 +1126,13 @@
       "evidence": [
         "research/work/Q021/attempt.md",
         "research/work/Q017/identity-spectrum/attempt.md",
-        "formal/Problem5/Work/IdentitySpectrum.lean"
+        "formal/Problem5/Work/IdentitySpectrum.lean",
+        "formal/Problem5/Work/Q026Telescope.lean",
+        "research/work/Q026/attempt.md"
       ],
       "reviews": [
-        "reviews/fourth-parallel-pass.md"
+        "reviews/fourth-parallel-pass.md",
+        "reviews/fifth-parallel-pass.md"
       ]
     },
     {
@@ -1222,7 +1242,7 @@
       "status": "established",
       "path": "research/claims/C034.md",
       "owner": "",
-      "next_step": "Resolve the literal joined callback in issue #34.",
+      "next_step": "Test a callback that forces a common constructor instantiation. The previous joined case is typed in C039.",
       "depends_on": [
         "C021",
         "C028",
@@ -1230,7 +1250,10 @@
       ],
       "evidence": [
         "formal/Problem5/Work/Q022Callbacks.lean",
-        "research/work/Q022/callbacks/attempt.md"
+        "research/work/Q022/callbacks/attempt.md",
+        "formal/Problem5/Work/Q032JoinedCallback.lean",
+        "research/work/Q032/attempt.md",
+        "research/work/Q032/check_literal.py"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"
@@ -1279,7 +1302,7 @@
       "status": "established",
       "path": "research/claims/C037.md",
       "owner": "",
-      "next_step": "Find one positive input outside F\u03c9 in issue #35 or prove target typings for all eligible inputs.",
+      "next_step": "Find a source-positive application with no target typing, beyond the size-17 bound.",
       "depends_on": [
         "C028",
         "C032",
@@ -1288,7 +1311,8 @@
       "evidence": [
         "formal/Problem5/Work/Q031FixedObserver.lean",
         "research/work/Q031/attempt.md",
-        "research/work/Q031/check_controls.py"
+        "research/work/Q031/check_controls.py",
+        "formal/Problem5/Work/Q031NumeralControl.lean"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"
@@ -1372,14 +1396,345 @@
       "status": "resolved",
       "path": "research/questions/Q031.md",
       "owner": "",
-      "next_step": "Test small positive operands with a single outer use; see issue #35.",
+      "next_step": "Find a source-positive application with no target typing, beyond the size-17 bound.",
       "depends_on": [
         "C037"
       ],
       "evidence": [
         "formal/Problem5/Work/Q031FixedObserver.lean",
         "research/work/Q031/attempt.md",
-        "research/work/Q031/check_controls.py"
+        "research/work/Q031/check_controls.py",
+        "formal/Problem5/Work/Q031NumeralControl.lean"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C038",
+      "title": "An arrow-ended universal telescope uses the same witness tuple for both endpoints",
+      "status": "established",
+      "path": "research/claims/C038.md",
+      "owner": "",
+      "next_step": "Characterize arbitrary ambient-headed substitutions existentially. The bound-head and arrow-ended cases are proved.",
+      "depends_on": [
+        "C024",
+        "C028"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q026Telescope.lean",
+        "research/work/Q026/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C039",
+      "title": "A shared higher-kinded declaration types both uses of the joined callback",
+      "status": "established",
+      "path": "research/claims/C039.md",
+      "owner": "",
+      "next_step": "Find a use that cannot choose its constructor independently at the two roles.",
+      "depends_on": [
+        "C034"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q032JoinedCallback.lean",
+        "research/work/Q032/attempt.md",
+        "research/work/Q032/check_literal.py"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C040",
+      "title": "A separating one-use normal operand must apply its marker to a lambda and another argument",
+      "status": "established",
+      "path": "research/claims/C040.md",
+      "owner": "",
+      "next_step": "Analyze the resulting single redex in its actual term environment.",
+      "depends_on": [
+        "C037"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q034NeutralObserver.lean",
+        "research/work/Q034/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C041",
+      "title": "There is no fixed-observer separator with at most seventeen operand nodes",
+      "status": "established",
+      "path": "research/claims/C041.md",
+      "owner": "",
+      "next_step": "Find a source-positive application with no target typing, beyond the size-17 bound.",
+      "depends_on": [
+        "C040",
+        "C044",
+        "E003"
+      ],
+      "evidence": [
+        "experiments/fixed_observers.py",
+        "research/work/Q034/site_search.py",
+        "research/work/Q034/check_census.py",
+        "research/work/Q034/results/sites-through-17.jsonl",
+        "research/work/Q035/inputs.py",
+        "research/work/Q035/replay.py",
+        "research/work/Q033/enumerate.py",
+        "research/work/Q033/results-13.json",
+        "formal/Problem5/Work/Q033SmallObservers.lean"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C042",
+      "title": "Uniform normal operands of one simple type preserve every target judgment of a closed term",
+      "status": "established",
+      "path": "research/claims/C042.md",
+      "owner": "",
+      "next_step": "Find a source-positive encoding beyond the two uniform marker declarations.",
+      "depends_on": [
+        "C031",
+        "C037",
+        "C043"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q037UniversalObserver.lean",
+        "research/work/Q037/attempt.md",
+        "research/work/Q037/check_controls.py",
+        "formal/Problem5/Work/Q038SourceSemantics.lean",
+        "research/work/Q038/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C043",
+      "title": "Removing a fresh shared identity marker preserves each F\u03c9 result and each positive typing erases",
+      "status": "established",
+      "path": "research/claims/C043.md",
+      "owner": "",
+      "next_step": "Apply the exact reduction to a source-positive marked redex beyond the enumerated terms.",
+      "depends_on": [
+        "C020",
+        "C037"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q036MarkerRemoval.lean",
+        "research/work/Q036/attempt.md",
+        "research/work/Q036/check_rows.py"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C044",
+      "title": "All thirty-five size-17 residuals admit literal System F derivations",
+      "status": "established",
+      "path": "research/claims/C044.md",
+      "owner": "",
+      "next_step": "Find a positive residual for which the single let-polymorphic argument cannot suffice.",
+      "depends_on": [
+        "C037"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q035LetReplay.lean",
+        "research/work/Q035/let-replay/attempt.md",
+        "research/work/Q035/let-replay/replay.py",
+        "formal/Problem5/Work/Q035SchemeTyping.lean",
+        "research/work/Q035/schemes/README.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "E003",
+      "title": "Complete fixed-observer necessary-site census through seventeen raw operand nodes",
+      "status": "completed",
+      "path": "experiments/records/E003.md",
+      "owner": "",
+      "next_step": "Replay the finite frontier independently when extending the grammar or changing a proof.",
+      "depends_on": [
+        "C010",
+        "C011",
+        "C040"
+      ],
+      "evidence": [
+        "experiments/fixed_observers.py",
+        "research/work/Q034/site_search.py",
+        "research/work/Q034/check_census.py",
+        "research/work/Q034/results/sites-through-17.jsonl",
+        "research/work/Q035/inputs.py",
+        "research/work/Q035/replay.py",
+        "formal/Problem5/Work/Q035LetReplay.lean",
+        "research/work/Q035/let-replay/attempt.md",
+        "research/work/Q035/let-replay/replay.py"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q032",
+      "title": "Type both uses of the same captured callback together",
+      "status": "resolved",
+      "path": "research/questions/Q032.md",
+      "owner": "",
+      "next_step": "Use a stronger forcing constraint on a future shared argument.",
+      "depends_on": [
+        "C039"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q032JoinedCallback.lean",
+        "research/work/Q032/attempt.md",
+        "research/work/Q032/check_literal.py"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q033",
+      "title": "Find or exclude small separating inputs for the fixed observer",
+      "status": "open",
+      "path": "research/questions/Q033.md",
+      "owner": "",
+      "next_step": "Find a source-positive application with no target typing, beyond the size-17 bound.",
+      "depends_on": [
+        "C041"
+      ],
+      "evidence": [
+        "research/work/Q033/enumerate.py",
+        "research/work/Q033/results-13.json",
+        "formal/Problem5/Work/Q033SmallObservers.lean",
+        "experiments/fixed_observers.py",
+        "research/work/Q034/site_search.py",
+        "research/work/Q034/check_census.py",
+        "research/work/Q034/results/sites-through-17.jsonl",
+        "research/work/Q035/inputs.py",
+        "research/work/Q035/replay.py"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q034",
+      "title": "Classify the unique marker site required by a separating fixed-observer input",
+      "status": "resolved",
+      "path": "research/questions/Q034.md",
+      "owner": "",
+      "next_step": "Use the erasure criterion for the remaining syntactic site.",
+      "depends_on": [
+        "C040"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q034NeutralObserver.lean",
+        "research/work/Q034/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q035",
+      "title": "Resolve the thirty-five remaining size-17 target judgments",
+      "status": "resolved",
+      "path": "research/questions/Q035.md",
+      "owner": "",
+      "next_step": "Apply the reusable inference to structurally different candidates.",
+      "depends_on": [
+        "C044"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q035LetReplay.lean",
+        "research/work/Q035/let-replay/attempt.md",
+        "research/work/Q035/let-replay/replay.py",
+        "research/work/Q035/replay.py"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q036",
+      "title": "Remove fresh shared identity markers at the same result type",
+      "status": "resolved",
+      "path": "research/questions/Q036.md",
+      "owner": "",
+      "next_step": "Test positive insertion only under constraints shared by all marked occurrences.",
+      "depends_on": [
+        "C043"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q036MarkerRemoval.lean",
+        "research/work/Q036/attempt.md",
+        "research/work/Q036/check_rows.py"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q037",
+      "title": "Recover the full F\u03c9 spectrum at one ordinary simple operand type",
+      "status": "resolved",
+      "path": "research/questions/Q037.md",
+      "owner": "",
+      "next_step": "Check positive obstructions independently via the path semantics in issue #40.",
+      "depends_on": [
+        "C042"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q037UniversalObserver.lean",
+        "research/work/Q037/attempt.md",
+        "research/work/Q037/check_controls.py"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q038",
+      "title": "Give a kernel-checked source obstruction from an odd signed cycle",
+      "status": "resolved",
+      "path": "research/questions/Q038.md",
+      "owner": "",
+      "next_step": "Apply the source equations to the two-helper encoding and its one-producer generalization.",
+      "depends_on": [
+        "C045"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q038SourceSemantics.lean",
+        "research/work/Q038/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C045",
+      "title": "A supported odd signed cycle excludes every positive typing of the actual term",
+      "status": "established",
+      "path": "research/claims/C045.md",
+      "owner": "",
+      "next_step": "Extract supported cycles from the congruence closure automatically.",
+      "depends_on": [
+        "C010"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q038SourceSemantics.lean",
+        "research/work/Q038/attempt.md"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"

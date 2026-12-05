@@ -18,6 +18,15 @@
       ],
       "timeout_seconds": 60,
       "mode": "acceptance"
+    },
+    {
+      "id": "E003",
+      "command": [
+        "{python}",
+        "experiments/fixed_observers.py"
+      ],
+      "timeout_seconds": 600,
+      "mode": "acceptance"
     }
   ]
 }

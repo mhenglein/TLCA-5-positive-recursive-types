@@ -144,7 +144,7 @@ No records yet.
 
 - [C034: The identity cannot contract an answer type, but observing callback circuits admit a common P input](../research/claims/C034.md) (established)
   - Owner: unassigned
-  - Next: Resolve the literal joined callback in issue #34.
+  - Next: Test a callback that forces a common constructor instantiation. The previous joined case is typed in C039.
 
 - [C035: The rule-labelled de Bruijn core has the same judgments as the repository Fω calculus](../research/claims/C035.md) (established)
   - Owner: unassigned
@@ -156,7 +156,39 @@ No records yet.
 
 - [C037: One fixed observer applied to a closed simply typed normal term suffices for separation](../research/claims/C037.md) (established)
   - Owner: unassigned
-  - Next: Find one positive input outside Fω in issue #35 or prove target typings for all eligible inputs.
+  - Next: Find a source-positive application with no target typing, beyond the size-17 bound.
+
+- [C038: An arrow-ended universal telescope uses the same witness tuple for both endpoints](../research/claims/C038.md) (established)
+  - Owner: unassigned
+  - Next: Characterize arbitrary ambient-headed substitutions existentially. The bound-head and arrow-ended cases are proved.
+
+- [C039: A shared higher-kinded declaration types both uses of the joined callback](../research/claims/C039.md) (established)
+  - Owner: unassigned
+  - Next: Find a use that cannot choose its constructor independently at the two roles.
+
+- [C040: A separating one-use normal operand must apply its marker to a lambda and another argument](../research/claims/C040.md) (established)
+  - Owner: unassigned
+  - Next: Analyze the resulting single redex in its actual term environment.
+
+- [C041: There is no fixed-observer separator with at most seventeen operand nodes](../research/claims/C041.md) (established)
+  - Owner: unassigned
+  - Next: Find a source-positive application with no target typing, beyond the size-17 bound.
+
+- [C042: Uniform normal operands of one simple type preserve every target judgment of a closed term](../research/claims/C042.md) (established)
+  - Owner: unassigned
+  - Next: Find a source-positive encoding beyond the two uniform marker declarations.
+
+- [C043: Removing a fresh shared identity marker preserves each Fω result and each positive typing erases](../research/claims/C043.md) (established)
+  - Owner: unassigned
+  - Next: Apply the exact reduction to a source-positive marked redex beyond the enumerated terms.
+
+- [C044: All thirty-five size-17 residuals admit literal System F derivations](../research/claims/C044.md) (established)
+  - Owner: unassigned
+  - Next: Find a positive residual for which the single let-polymorphic argument cannot suffice.
+
+- [C045: A supported odd signed cycle excludes every positive typing of the actual term](../research/claims/C045.md) (established)
+  - Owner: unassigned
+  - Next: Extract supported cycles from the congruence closure automatically.
 
 ## Experiments
 
@@ -168,11 +200,15 @@ No records yet.
   - Owner: unassigned
   - Next: Keep exact graph and word controls aligned with any extension of the stream proofs.
 
+- [E003: Complete fixed-observer necessary-site census through seventeen raw operand nodes](../experiments/records/E003.md) (completed)
+  - Owner: unassigned
+  - Next: Replay the finite frontier independently when extending the grammar or changing a proof.
+
 ## Questions
 
 - [Q001: Find a separating term by replacing triple self-application](../research/questions/Q001.md) (open)
   - Owner: unassigned
-  - Next: Search the complete fixed observer class by raw size with the source test and constructor-domain obstruction (issue #35).
+  - Next: Find a source-positive application with no target typing, beyond the size-17 bound.
 
 - [Q002: Construct a same-term translation from positive derivations into Fω](../research/questions/Q002.md) (open)
   - Owner: unassigned
@@ -196,7 +232,7 @@ No records yet.
 
 - [Q007: Check correspondence of the Lean positive judgment with the TLCA rules](../research/questions/Q007.md) (open)
   - Owner: unassigned
-  - Next: Relate named and de Bruijn binders, positivity, capture-avoiding substitution and each source typing rule.
+  - Next: Relate the finite positive syntax and published context conventions. Use beta preservation and the signed-path model.
 
 - [Q008: Reduce open-term separation to closed-term separation](../research/questions/Q008.md) (resolved)
   - Owner: unassigned
@@ -256,7 +292,7 @@ No records yet.
 
 - [Q022: Force incompatible constructor choices at every identity-compatible input of a positive operator](../research/questions/Q022.md) (open)
   - Owner: unassigned
-  - Next: Resolve the joined circuit sharing the same captured callback at two downstream roles (issue #34).
+  - Next: Force the constructor choice to persist across both uses. The joined callback already has a target type.
 
 - [Q023: Prove weak normalization at all finite constructor kinds](../research/questions/Q023.md) (resolved)
   - Owner: unassigned
@@ -272,7 +308,7 @@ No records yet.
 
 - [Q026: Turn each ordered identity-type test into one finite simultaneous constructor-matching problem](../research/questions/Q026.md) (open)
   - Owner: unassigned
-  - Next: Prove the exact number of instantiations for an arrow-ended telescope and check a rigid ambient higher-kinded head.
+  - Next: Characterize arbitrary ambient-headed substitutions existentially. The bound-head and arrow-ended cases are proved.
 
 - [Q027: Express unrestricted closed Fω typability by one prescribed judgment on a normal test](../research/questions/Q027.md) (resolved)
   - Owner: unassigned
@@ -292,4 +328,32 @@ No records yet.
 
 - [Q031: Require one root redex and the fixed observer λk.k I](../research/questions/Q031.md) (resolved)
   - Owner: unassigned
-  - Next: Test small positive operands with a single outer use; see issue #35.
+  - Next: Find a source-positive application with no target typing, beyond the size-17 bound.
+
+- [Q032: Type both uses of the same captured callback together](../research/questions/Q032.md) (resolved)
+  - Owner: unassigned
+  - Next: Use a stronger forcing constraint on a future shared argument.
+
+- [Q033: Find or exclude small separating inputs for the fixed observer](../research/questions/Q033.md) (open)
+  - Owner: unassigned
+  - Next: Find a source-positive application with no target typing, beyond the size-17 bound.
+
+- [Q034: Classify the unique marker site required by a separating fixed-observer input](../research/questions/Q034.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the erasure criterion for the remaining syntactic site.
+
+- [Q035: Resolve the thirty-five remaining size-17 target judgments](../research/questions/Q035.md) (resolved)
+  - Owner: unassigned
+  - Next: Apply the reusable inference to structurally different candidates.
+
+- [Q036: Remove fresh shared identity markers at the same result type](../research/questions/Q036.md) (resolved)
+  - Owner: unassigned
+  - Next: Test positive insertion only under constraints shared by all marked occurrences.
+
+- [Q037: Recover the full Fω spectrum at one ordinary simple operand type](../research/questions/Q037.md) (resolved)
+  - Owner: unassigned
+  - Next: Check positive obstructions independently via the path semantics in issue #40.
+
+- [Q038: Give a kernel-checked source obstruction from an odd signed cycle](../research/questions/Q038.md) (resolved)
+  - Owner: unassigned
+  - Next: Apply the source equations to the two-helper encoding and its one-producer generalization.

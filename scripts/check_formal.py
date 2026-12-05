@@ -8,7 +8,6 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
-import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -121,7 +120,6 @@ def main() -> int:
     # .olean emitted by `lake build`; it does not re-elaborate source files.
     for module in sorted(modules):
         run(["lake", "env", "leanchecker", module], cwd=FORMAL)
-    print(run([sys.executable, "-B", "research/work/Q035/replay.py"], cwd=ROOT), end="")
     print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); kernel replay)")
     return 0
 
