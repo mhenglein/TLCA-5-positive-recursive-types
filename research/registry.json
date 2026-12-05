@@ -2949,7 +2949,7 @@
       "status": "open",
       "path": "research/questions/Q068.md",
       "owner": "",
-      "next_step": "Every linked pair in a closed positive two-head term has only one direction. Recover a shared target typing across the exceptional binder.",
+      "next_step": "Handle an exceptional supply with internal redexes, captured variables, or an argument pending across surrounding syntax.",
       "depends_on": [
         "C070"
       ],
@@ -2977,7 +2977,8 @@
         "research/work/Q078/identity/proof.md",
         "formal/Problem5/Work/Q078UnarySuppliers.lean",
         "formal/Problem5/Work/Q078UnaryPackage.lean",
-        "research/work/Q078/unary-package/attempt.md"
+        "research/work/Q078/unary-package/attempt.md",
+        "formal/Problem5/Work/Q080NormalClients.lean"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -3631,10 +3632,10 @@
     {
       "id": "Q080",
       "title": "Can every closed normal supplier be shared in an arbitrary positive two-head client?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q080.md",
       "owner": "",
-      "next_step": "Determine how many leading parameters can be selected and type a partially applied supplier.",
+      "next_step": "Use closedNormalOriginal for any selected closed normal operand. Issue #69 still includes open and nonnormal suppliers.",
       "depends_on": [
         "C092",
         "C094"
@@ -3645,9 +3646,18 @@
         "research/work/Q078/unary-package/attempt.md",
         "formal/Problem5/Work/Q080NormalTelescope.lean",
         "formal/Problem5/Work/Q080NormalTelescopeSyntax.lean",
-        "research/work/Q080/normal-telescope/attempt.md"
+        "research/work/Q080/normal-telescope/attempt.md",
+        "formal/Problem5/Work/Q080NormalClients.lean",
+        "formal/Problem5/Work/Q080NormalValue.lean",
+        "formal/Problem5/Work/Q080PrefixContexts.lean",
+        "formal/Problem5/Work/Q080DelayedTyping.lean",
+        "formal/Problem5/Work/Q080DelayedOriginal.lean",
+        "formal/Problem5/Work/Q080DelayedHeads.lean",
+        "formal/Problem5/Work/Q080DelayedControl.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
     },
     {
       "id": "C095",
@@ -3655,7 +3665,7 @@
       "status": "established",
       "path": "research/claims/C095.md",
       "owner": "",
-      "next_step": "Use arbitrary types for the other leading parameters and track partial applications in the client.",
+      "next_step": "C096 uses this binder classification to assign a shared strict System F type.",
       "depends_on": [
         "C087",
         "C088",
@@ -3665,6 +3675,32 @@
         "formal/Problem5/Work/Q080NormalTelescope.lean",
         "formal/Problem5/Work/Q080NormalTelescopeSyntax.lean",
         "research/work/Q080/normal-telescope/attempt.md"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C096",
+      "title": "Every selected closed normal supplier works in its original positive two-head term in strict System F",
+      "status": "established",
+      "path": "research/claims/C096.md",
+      "owner": "",
+      "next_step": "Extend the construction to suppliers with internal redexes or captured variables.",
+      "depends_on": [
+        "C090",
+        "C094",
+        "C095"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q080NormalClients.lean",
+        "formal/Problem5/Work/Q080NormalValue.lean",
+        "formal/Problem5/Work/Q080PrefixContexts.lean",
+        "formal/Problem5/Work/Q080DelayedTyping.lean",
+        "formal/Problem5/Work/Q080DelayedOriginal.lean",
+        "formal/Problem5/Work/Q080DelayedHeads.lean",
+        "formal/Problem5/Work/Q080DelayedControl.lean",
+        "research/work/Q080/delayed/proof.md"
       ],
       "reviews": [
         "reviews/eighth-parallel-pass.md"

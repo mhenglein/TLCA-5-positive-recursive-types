@@ -38,3 +38,7 @@ lake env leanchecker Problem5.Work.Q080DelayedOriginal
 lake env leanchecker Problem5.Work.Q080DelayedHeads
 lake env leanchecker Problem5.Work.Q080DelayedControl
 ```
+
+## Integrated result
+
+The [whole-term proof](../../../../formal/Problem5/Work/Q080NormalClients.lean) now supplies the missing declaration for every closed normal W. [C096](../../../claims/C096.md) gives the statement, rank calculation and scope.

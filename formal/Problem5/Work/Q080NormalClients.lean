@@ -1,5 +1,6 @@
 import Problem5.Work.Q080DelayedHeads
-import Problem5.Work.Q080HeadUse
+import Problem5.Work.Q080NormalValue
+import Problem5.Work.Q080PrefixContexts
 import Problem5.Work.Q080NormalTelescopeSyntax
 
 namespace Problem5.Work.Q080NormalClients
@@ -41,5 +42,57 @@ private theorem nestAround (pre post : Nat) (b : Term) :
   induction pre with
   | zero => simp [nest,Nat.succ_add]
   | succ pre ih => simpa only [Nat.succ_add,nest] using congrArg Term.lam ih
+
+
+private theorem asDelayedHead (h : HeadAt j b) : Q080DelayedHeads.Head j b := by
+  induction h with
+  | var => exact .var
+  | app _ ih => exact .app ih
+
+private theorem leadingNest (k : Nat) (b : Term) : Q080DelayedHeads.leading k b = nest k b := by
+  induction k with
+  | zero => rfl
+  | succ n ih => exact congrArg Term.lam ih
+
+private theorem headIndex (h : HeadAt j b) : Q080HeadUse.headVar b = some j := by
+  induction h with
+  | var => rfl
+  | app _ ih => exact ih
+
+/-- A selected closed normal supplier works in its original redex, under any
+    surrounding syntax and with any number of uses of the client parameter. -/
+theorem closedNormalOriginal (C : Context) (normal : Q029NormalSpine.Normal W)
+    (closed : Q001Basis.InScope 0 W)
+    (pos : Positive.HasType [] (C.fill (redex client W)) ty)
+    (two : Q073Reduction.AtMostTwo (C.fill (redex client W)))
+    (yes : Selected (C.fill (redex client W)) (operand C client W)) :
+    ∃ out, Q043ConsumerSets.Proper [] out ∧ Q043ConsumerSets.SystemF [] [] (C.fill (redex client W)) out := by
+  obtain ⟨k,b,rfl,hn,hs,neutral⟩ := Q080NormalTelescope.maximalPrefix W normal closed
+  have sc : Q001Basis.InScope k b := by simpa using hs
+  obtain ⟨j,lt,head⟩ := Q080NormalTelescope.findHead hn sc neutral
+  have allowed := allowedBody C head sc lt pos two yes
+  let pre := k - 1 - j
+  have len : pre+1+j = k := by dsimp [pre]; omega
+  have split : nest k b = Q080DelayedHeads.leading pre (.lam (Q080DelayedHeads.leading j b)) := by
+    rw [leadingNest,leadingNest,← nestAround,len]
+  rw [split] at pos two yes ⊢
+  apply Q080DelayedHeads.headOriginal C pre j (asDelayedHead head) pos two yes
+    (Q078UnaryPackage.generalCaller (Q066NormalProjection.maxSpine b)
+      (j + (Q066NormalProjection.maxSpine b - Q066NormalProjection.headArity b)))
+  intro d g
+  rw [leadingNest,leadingNest]
+  apply Q080PrefixContexts.around
+  intro dy gamma tail proper env
+  have sc' : Q001Basis.InScope (pre+1+j) b := by rwa [len]
+  have bodyEnv : Q080NormalValue.BodyEnv dy gamma (pre+1+j) j (Q066NormalProjection.maxSpine b) tail
+      (fun i => i = j) := by
+    intro i hi
+    obtain ⟨a,loc,pr,matchHead⟩ := env i hi
+    refine ⟨a,loc,?_⟩
+    by_cases same : i = j
+    · exact Or.inl ⟨same,matchHead same⟩
+    · exact Or.inr (Or.inr ⟨same,same,pr⟩)
+  obtain ⟨_,_,typed,shape⟩ := Q080NormalValue.normalBody hn allowed sc' (Nat.le_refl _) proper bodyEnv
+  rwa [shape (headIndex head) rfl] at typed
 
 end Problem5.Work.Q080NormalClients

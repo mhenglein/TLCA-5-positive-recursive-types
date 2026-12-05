@@ -10,6 +10,8 @@ A closed positive term with at most two conflicting classes can never produce th
 
 Contracting any redex with a selected operand in a closed positive two-conflict term yields a strict System F typing of the whole reduct. If the binder is used once, safe to erase, or a variable alias, the original term also has an Fω typing. Every separator of the fixed form (λk.k I) V therefore needs at least three conflicts. [Contraction and fixed-observer proof](research/claims/C088.md)
 
+If the selected operand is closed and β-normal, the original term has a strict System F typing in every enclosing context. The client can pass it bare, partially apply it, or call it repeatedly. This covers every arity. The cases with captured variables, internal redexes or a supply reached across intervening syntax remain open. [Whole-term theorem](research/claims/C096.md) · [One-way question](research/questions/Q068.md)
+
 For every n ≥ 1, the literal iterator λa.(λx.xⁿ a) K has exactly one directed link and types in strict System F. Guarded uses of K admit exact reconstruction at every Fω result type. Four heads suffice for opposite links. [Iterator](research/claims/C085.md) · [Guarded K](research/claims/C089.md) · [Reciprocal control](research/claims/C086.md)
 
 Every closed β-normal positive client of R→R also accepts (num m num n) K in Fω at all natural m,n, including the literal 22K. For an atomic stream, one nonlinear let with normal producer and body can share one input stream across every use, provided the producer has a real stream seed. [Numeral suppliers](research/claims/C071.md) · [Nonlinear stream let](research/claims/C074.md)

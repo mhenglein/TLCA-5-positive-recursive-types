@@ -1,13 +1,13 @@
 import Problem5.Work.Q078UnaryPackage
+import Problem5.Work.Q080HeadUse
 
 namespace Problem5.Work.Q080NormalValue
 
 open Omega Q043ConsumerSets Q048OpenTails
 open Q001Basis (InScope)
 open Q029NormalSpine (Normal)
-open Q062SpineReplay (apps)
 open Q066NormalProjection (headArity maxSpine)
-open Q006Confluence (tyRR tySR tyRS tyIdentity)
+open Q006Confluence (tySR tyIdentity)
 
 /-! A normal supplier with several leading formal parameters.
 
@@ -18,28 +18,7 @@ the new binder as an allowed head.  Thus the leading parameters can be used as
 ordinary values while local binders remain fully general.
 -/
 
-def headVar : Term → Option Nat
-  | .var i => some i
-  | .lam _ => none
-  | .app f _ => headVar f
-
-def underAllow (allow : Nat → Prop) : Nat → Prop
-  | 0 => True
-  | i+1 => allow i
-
-def CallsAllowed (allow : Nat → Prop) : Term → Prop
-  | .var _ => True
-  | .lam b => CallsAllowed (underAllow allow) b
-  | .app f u =>
-      CallsAllowed allow f ∧ CallsAllowed allow u ∧
-        match headVar f with
-        | some i => allow i
-        | none => True
-
-def scheme (pre post D m : Nat) : Ty :=
-  prefixTy pre
-    (.all .star (.arr (prefixTy D (.var 0))
-      (prefixTy (post + (D-m)) (.var 0))))
+export Q080HeadUse (headVar underAllow CallsAllowed)
 
 private theorem headVarSome {m : Term} :
     Q066NormalProjection.Neutral m → ∃ i, headVar m = some i := by

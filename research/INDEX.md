@@ -388,7 +388,11 @@ No records yet.
 
 - [C095: Only the returned head parameter can be selected in a closed normal supplier in a positive two-head term](../research/claims/C095.md) (established)
   - Owner: unassigned
-  - Next: Use arbitrary types for the other leading parameters and track partial applications in the client.
+  - Next: C096 uses this binder classification to assign a shared strict System F type.
+
+- [C096: Every selected closed normal supplier works in its original positive two-head term in strict System F](../research/claims/C096.md) (established)
+  - Owner: unassigned
+  - Next: Extend the construction to suppliers with internal redexes or captured variables.
 
 ## Experiments
 
@@ -680,7 +684,7 @@ No records yet.
 
 - [Q068: Can every positive term with exactly two linked conflicting classes be typed in Fω?](../research/questions/Q068.md) (open)
   - Owner: unassigned
-  - Next: Every linked pair in a closed positive two-head term has only one direction. Recover a shared target typing across the exceptional binder.
+  - Next: Handle an exceptional supply with internal redexes, captured variables, or an argument pending across surrounding syntax.
 
 - [Q069: Do conflicts ending only at immediately applied lambdas extend the graph criterion?](../research/questions/Q069.md) (resolved)
   - Owner: unassigned
@@ -726,6 +730,6 @@ No records yet.
   - Owner: unassigned
   - Next: Construct a three-head literal term or prove another external head is necessary.
 
-- [Q080: Can every closed normal supplier be shared in an arbitrary positive two-head client?](../research/questions/Q080.md) (open)
+- [Q080: Can every closed normal supplier be shared in an arbitrary positive two-head client?](../research/questions/Q080.md) (resolved)
   - Owner: unassigned
-  - Next: Determine how many leading parameters can be selected and type a partially applied supplier.
+  - Next: Use closedNormalOriginal for any selected closed normal operand. Issue #69 still includes open and nonnormal suppliers.

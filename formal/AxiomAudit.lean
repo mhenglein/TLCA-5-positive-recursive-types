@@ -1189,3 +1189,5 @@ import Problem5
 #print axioms Problem5.Work.Q080PrefixContexts.liftClosed
 #print axioms Problem5.Work.Q080PrefixContexts.around
 #print axioms Problem5.Work.Q080NormalClients.allowedBody
+#print axioms Problem5.Work.Q080NormalValue.normalBody
+#print axioms Problem5.Work.Q080NormalClients.closedNormalOriginal

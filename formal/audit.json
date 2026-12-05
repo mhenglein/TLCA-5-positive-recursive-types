@@ -9124,6 +9124,23 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q080NormalValue.normalBody",
+      "module": "Problem5.Work.Q080NormalValue",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q080NormalClients.closedNormalOriginal",
+      "module": "Problem5.Work.Q080NormalClients",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
