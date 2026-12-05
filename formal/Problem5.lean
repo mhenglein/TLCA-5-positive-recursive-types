@@ -31,3 +31,6 @@ import Problem5.Work.Q025UniversalDomains
 import Problem5.Work.Q023Normalization
 import Problem5.Work.Q024OrderedInstances
 import Problem5.Work.IdentitySpectrum
+import Problem5.Work.Q028PrefixObstruction
+import Problem5.Work.Q027NormalTest
+import Problem5.Work.Q006Published

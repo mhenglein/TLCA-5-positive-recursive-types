@@ -2414,6 +2414,209 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q028PrefixObstruction.reductBound",
+      "module": "Problem5.Work.Q028PrefixObstruction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q028PrefixObstruction.untypableOfUnbounded",
+      "module": "Problem5.Work.Q028PrefixObstruction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q028PrefixObstruction.pairPrefix",
+      "module": "Problem5.Work.Q028PrefixObstruction",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q028PrefixObstruction.pairUntypable",
+      "module": "Problem5.Work.Q028PrefixObstruction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q028PrefixObstruction.tripleToPair",
+      "module": "Problem5.Work.Q028PrefixObstruction",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q028PrefixObstruction.tripleWitnessUntypable",
+      "module": "Problem5.Work.Q028PrefixObstruction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q028PrefixObstruction.rejectsWitnessDomain",
+      "module": "Problem5.Work.Q028PrefixObstruction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q028PrefixObstruction.sharedDomainControls",
+      "module": "Problem5.Work.Q028PrefixObstruction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.stripEncode",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.encodeTyped",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.stripTyped",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.encodingIff",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.lambdaBody",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.oneIff",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.twoIff",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.encodeNormal",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.testsNormal",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.twoOrdinary",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.testsClosed",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.normalTestSeparation",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q027NormalTest.oppositeControls",
+      "module": "Problem5.Work.Q027NormalTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Published.kindPublishedToOmega",
+      "module": "Problem5.Work.Q006Published",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Published.kindOmegaToPublished",
+      "module": "Problem5.Work.Q006Published",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Published.typePublishedToOmega",
+      "module": "Problem5.Work.Q006Published",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Published.typeOmegaToPublished",
+      "module": "Problem5.Work.Q006Published",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Published.publishedTypeIff",
+      "module": "Problem5.Work.Q006Published",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006Published.publishedKindIff",
+      "module": "Problem5.Work.Q006Published",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }
