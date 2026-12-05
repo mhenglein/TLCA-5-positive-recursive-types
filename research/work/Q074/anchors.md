@@ -20,8 +20,7 @@ canonical principal-graph conflict head by two concrete syntax sites:
 1. `loopSite n`, the result site of the applied `λx`;
 2. `kestrelSite n`, the result site of the outer `λu` in the supplied K.
 
-This covers `n = 0`; the unused `x` binder is still a producer, but no
-additional conflict head can appear.
+This covers `n = 0`; the applied lambda still occurs even though its variable is unused.
 
 ## Checked construction
 
@@ -44,10 +43,7 @@ images through the canonical quotient. The `locateConflict` proof then uses
 only be at the `loop` or `kestrel` site. `IsLamAt` and `embedIsLam` exclude
 spurious dependent-site paths through the neutral iterator spine.
 
-The proof does not merely map all conflicts to two abstract labels. It proves
-the two allowed labels have exactly the two stated producer-site anchors, so
-the result bounds canonical conflict classes rather than only annotation
-colors.
+The two allowed labels have exactly the two stated lambda occurrences as anchors. This bounds the actual conflict classes of the least quotient.
 
 ## Evidence
 
@@ -57,10 +53,7 @@ Formal file:
 formal/Problem5/Work/Q074Anchors.lean
 ```
 
-The file depends on the checked Q074 iterator definition and typings in
-`formal/Problem5/Work/Q074Iterator.lean`, and on the occurrence-preserving
-`Q072CanonicalCut.conflictAtSites` API. No registry, index, state, CI, or
-Q074Iterator files were edited in this worker.
+The proof uses the iterator definition and the occurrence-preserving theorem `Q072CanonicalCut.conflictAtSites`.
 
 Checks:
 
@@ -73,9 +66,6 @@ lake env leanchecker Problem5.Work.Q074Anchors
 
 All three checks pass with no errors and no `sorry` declarations.
 
-## Limitations
+## Combined result
 
-`iteratorAtMostTwo` proves an upper bound, not that both anchors are conflicts
-for every `n`. The separate Q074 iterator record supplies the positive source
-typing, strict System F typing, and the lower producer-link result. Combining
-those facts is the next integration step.
+The lower bound from `linkedIterator` and the orientation proof in `Q074Direction` give exactly two distinct heads and one ordered link for n ≥ 1. [Complete claim](../../claims/C085.md)

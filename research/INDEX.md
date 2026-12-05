@@ -346,6 +346,10 @@ No records yet.
   - Owner: unassigned
   - Next: Handle an arbitrary one-way link or exhibit opposite links with only two total conflict heads.
 
+- [C085: Every nonzero iterator has exactly two conflicts and one ordered link, with strict System F typings at every depth](../research/claims/C085.md) (established)
+  - Owner: unassigned
+  - Next: Type an arbitrary positive term with two heads and one directed link, or find a separator in that class.
+
 - [C086: A positive four-conflict control has reciprocal producer links in every admissible annotation](../research/claims/C086.md) (established)
   - Owner: unassigned
   - Next: Prove a further head is needed to supply the pair, or give a positive example with exactly two heads.
@@ -661,6 +665,10 @@ No records yet.
 - [Q073: Can a positive two-conflict term reduce to a term containing the Church pair 2 2?](../research/questions/Q073.md) (resolved)
   - Owner: unassigned
   - Next: Look for a new two-conflict obstruction whose reducts avoid all forced triangles.
+
+- [Q074: Do iterated calls to a supplied K retain a linked pair and a strict System F typing?](../research/questions/Q074.md) (resolved)
+  - Owner: unassigned
+  - Next: Type an arbitrary positive term with two heads and one directed link, or find a separator in that class.
 
 - [Q075: Can two opposite producer links occur with exactly two total conflict classes?](../research/questions/Q075.md) (open)
   - Owner: unassigned

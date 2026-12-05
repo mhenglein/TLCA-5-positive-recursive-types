@@ -7843,6 +7843,179 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q074Iterator.positiveIterator",
+      "module": "Problem5.Work.Q074Iterator",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Iterator.systemFIterator",
+      "module": "Problem5.Work.Q074Iterator",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Iterator.forcedLink",
+      "module": "Problem5.Work.Q074Iterator",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Iterator.linkedIterator",
+      "module": "Problem5.Work.Q074Iterator",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.loopSiteLabel",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.kestrelSiteLabel",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.valueSiteLabel",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.iterLabelResult",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.functional",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.iterAnnotation",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.kestrelAnnotation",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.annotation",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.iterLaws",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.kestrelLaws",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.laws",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.embedIsLam",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.lamAtOfSite",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.iterNoLamAt",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.lambdaSiteCases",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.needClass",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.locateConflict",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.headAtAnchor",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Anchors.iteratorAtMostTwo",
+      "module": "Problem5.Work.Q074Anchors",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Direction.onlyDirection",
+      "module": "Problem5.Work.Q074Direction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q074Direction.uniqueLink",
+      "module": "Problem5.Work.Q074Direction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

@@ -104,3 +104,6 @@ import Problem5.Work.Q073Reduction
 import Problem5.Work.Q073Triangle
 import Problem5.Work.Q068Residual
 import Problem5.Work.Q075Reciprocal
+import Problem5.Work.Q074Iterator
+import Problem5.Work.Q074Anchors
+import Problem5.Work.Q074Direction

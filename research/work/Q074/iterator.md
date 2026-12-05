@@ -38,11 +38,6 @@ lake build Problem5.Work.Q074Iterator
 This completes successfully. No `sorry`, `admit`, or placeholder remains in
 the file.
 
-## Scope still open
+## Exact graph
 
-This file does not prove the exact global upper bound of two principal
-conflicts for every `M n`. The independent Q074 upper-bound work should use
-the explicit four-lambda annotation and separately prove that its selected
-producer image contains no additional canonical producer classes. The present
-file establishes the all-`n` positive and strict typings and the genuine
-two-producer lower link needed by that analysis.
+The occurrence proof bounds every conflict by the applied λx and the supplied K. The orientation proof shows that λx to K is the sole ordered pair of linked heads for n ≥ 1. [Upper bound](anchors.md) · [Orientation proof](../../../formal/Problem5/Work/Q074Direction.lean) · [Claim C085](../../claims/C085.md)

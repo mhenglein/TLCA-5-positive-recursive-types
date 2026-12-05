@@ -3274,6 +3274,29 @@
       ]
     },
     {
+      "id": "Q074",
+      "title": "Do iterated calls to a supplied K retain a linked pair and a strict System F typing?",
+      "status": "resolved",
+      "path": "research/questions/Q074.md",
+      "owner": "",
+      "next_step": "Type an arbitrary positive term with two heads and one directed link, or find a separator in that class.",
+      "depends_on": [
+        "C081",
+        "C082",
+        "C084"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q074Iterator.lean",
+        "formal/Problem5/Work/Q074Anchors.lean",
+        "formal/Problem5/Work/Q074Direction.lean",
+        "research/work/Q074/iterator.md",
+        "research/work/Q074/anchors.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
       "id": "Q075",
       "title": "Can two opposite producer links occur with exactly two total conflict classes?",
       "status": "open",
@@ -3288,6 +3311,29 @@
         "formal/Problem5/Work/Q075Reciprocal.lean",
         "research/work/Q075/attempt.md",
         "research/work/Q075/controls.py"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C085",
+      "title": "Every nonzero iterator has exactly two conflicts and one ordered link, with strict System F typings at every depth",
+      "status": "established",
+      "path": "research/claims/C085.md",
+      "owner": "",
+      "next_step": "Type an arbitrary positive term with two heads and one directed link, or find a separator in that class.",
+      "depends_on": [
+        "C081",
+        "C082",
+        "C084"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q074Iterator.lean",
+        "formal/Problem5/Work/Q074Anchors.lean",
+        "formal/Problem5/Work/Q074Direction.lean",
+        "research/work/Q074/iterator.md",
+        "research/work/Q074/anchors.md"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
