@@ -7137,6 +7137,152 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q041SingleProducer.edgeSpec",
+      "module": "Problem5.Work.Q041SingleProducer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q041SingleProducer.edgeSound",
+      "module": "Problem5.Work.Q041SingleProducer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q062SpineReplay.apps_nil",
+      "module": "Problem5.Work.Q062SpineReplay",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q062SpineReplay.apps_cons",
+      "module": "Problem5.Work.Q062SpineReplay",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q069QuotientIsolation.closure_preserves",
+      "module": "Problem5.Work.Q069QuotientIsolation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q069QuotientIsolation.closure_endpoint",
+      "module": "Problem5.Work.Q069QuotientIsolation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q069QuotientIsolation.no_incoming_arrow_child",
+      "module": "Problem5.Work.Q069QuotientIsolation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q069QuotientIsolation.no_incoming_arrow_codomain",
+      "module": "Problem5.Work.Q069QuotientIsolation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q069QuotientIsolation.firstIsolated",
+      "module": "Problem5.Work.Q069QuotientIsolation",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q069QuotientIsolation.secondIsolated",
+      "module": "Problem5.Work.Q069QuotientIsolation",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q069QuotientIsolation.firstConflictIsIsolated",
+      "module": "Problem5.Work.Q069QuotientIsolation",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q069QuotientIsolation.secondConflictIsIsolated",
+      "module": "Problem5.Work.Q069QuotientIsolation",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q069QuotientIsolation.twoConflictPositive",
+      "module": "Problem5.Work.Q069QuotientIsolation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q069QuotientIsolation.twoConflictSystemFTypable",
+      "module": "Problem5.Work.Q069QuotientIsolation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q071ProducerEdges.typing",
+      "module": "Problem5.Work.Q071ProducerEdges",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q071ProducerEdges.noLinkTyping",
+      "module": "Problem5.Work.Q071ProducerEdges",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q071ProducerEdges.noSelfLink",
+      "module": "Problem5.Work.Q071ProducerEdges",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q071ProducerEdges.oneConflictTyping",
+      "module": "Problem5.Work.Q071ProducerEdges",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q071ProducerEdges.separatorNeedsProducerLink",
+      "module": "Problem5.Work.Q071ProducerEdges",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q071CheckedEdges.certificate",
+      "module": "Problem5.Work.Q071CheckedEdges",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

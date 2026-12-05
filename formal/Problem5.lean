@@ -94,3 +94,6 @@ import Problem5.Work.Q068MutualControl
 import Problem5.Work.Q069DirectConflicts
 import Problem5.Work.Q070ArrowInstantiation
 import Problem5.Work.Q070ExactFailure
+import Problem5.Work.Q069QuotientIsolation
+import Problem5.Work.Q071ProducerEdges
+import Problem5.Work.Q071CheckedEdges

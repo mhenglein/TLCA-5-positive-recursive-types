@@ -49,3 +49,5 @@ jobs:
           python3 -E -B research/work/Q062/dependencies.py
           python3 -E -B research/work/Q067/graphs.py
           python3 -E -B research/work/Q068/mutual/check.py
+          python3 -E -B research/work/Q071/graph.py --lean
+          python3 -E -B research/work/Q071/replay.py

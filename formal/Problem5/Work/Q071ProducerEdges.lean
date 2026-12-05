@@ -256,4 +256,23 @@ theorem oneConflictTyping {V : Type} {edge : V → V → V → Prop} {prod use :
   exact noSelfLink (edge := edge) (prod := prod) (sel := Need edge prod use) (vals := vals)
     (i := i) real ⟨a,b,c,k,bad,other,path⟩
 
+/-- Every realized annotation of a separator retains a link between two distinct producers. -/
+theorem separatorNeedsProducerLink {V : Type} {edge : V → V → V → Prop} {prod use : V → Prop}
+    {g : List V} {m : Term} {v : V} {vals : V → Value}
+    (ann : Annotations edge prod use g m v) (det : FunctionalOn edge prod)
+    (real : Realized edge vals) (noTarget : ¬ Omega.Typable m) :
+    ∃ i j, i ≠ j ∧ Link edge prod (Need edge prod use) i j := by
+  classical
+  apply Classical.byContradiction
+  intro absent
+  have apart : ∀ i j, ¬Link edge prod (Need edge prod use) i j := by
+    intro i j link
+    by_cases same : i = j
+    · subst j
+      exact noSelfLink (edge := edge) (prod := prod) (sel := Need edge prod use)
+        (vals := vals) (i := i) real link
+    · exact absent ⟨i,j,same,link⟩
+  obtain ⟨t,_,typed⟩ := noLinkTyping ann det apart
+  exact noTarget ⟨[],_,t,by simp +contextual [kindOf (properPackage (d := []) 0)],embed typed⟩
+
 end Problem5.Work.Q071ProducerEdges

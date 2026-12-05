@@ -29,7 +29,9 @@ child can be quotient-equal to `q`.
 This is the exact reusable form of the isolation argument. It does not depend
 on union-find root orientation: it characterizes the equivalence closure.
 
-## Concrete two-conflict control
+## Two immediate lambda/parent-arrow pairs
+
+Here the two pairs are raw equations. A conflict in Q062 or Q071 additionally requires a selected input at a selected producer. Counting these two redexes alone does not establish that graph property.
 
 Use the closed subject
 

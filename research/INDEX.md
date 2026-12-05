@@ -326,6 +326,10 @@ No records yet.
   - Owner: unassigned
   - Next: Investigate arbitrary positive two-conflict graphs beyond these controls.
 
+- [C080: Separators retain a link through selected lambda producers after variable calls split](../research/claims/C080.md) (established)
+  - Owner: unassigned
+  - Next: Construct a positive term with exactly two distinct producer conflicts that retain a link, and test its target typings.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -625,3 +629,7 @@ No records yet.
 - [Q070: Can a strict System F derivation with only variable or arrow instances force the generic identity?](../research/questions/Q070.md) (resolved)
   - Owner: unassigned
   - Next: Investigate the higher-kinded and universal-headed cases via Q067 and Q022.
+
+- [Q071: Can separate calls to a variable keep different arrow pairs in the System F proof?](../research/questions/Q071.md) (resolved)
+  - Owner: unassigned
+  - Next: Construct a positive term with exactly two distinct producer conflicts that retain a link, and test its target typings.

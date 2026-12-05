@@ -3010,7 +3010,9 @@
       ],
       "evidence": [
         "formal/Problem5/Work/Q069DirectConflicts.lean",
-        "research/work/Q069/refinement.md"
+        "research/work/Q069/refinement.md",
+        "formal/Problem5/Work/Q069QuotientIsolation.lean",
+        "research/work/Q069/quotient-isolation.md"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -3028,7 +3030,9 @@
       ],
       "evidence": [
         "formal/Problem5/Work/Q069DirectConflicts.lean",
-        "research/work/Q069/refinement.md"
+        "research/work/Q069/refinement.md",
+        "formal/Problem5/Work/Q069QuotientIsolation.lean",
+        "research/work/Q069/quotient-isolation.md"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -3089,6 +3093,50 @@
         "research/work/Q068/mutual/check.py",
         "research/work/Q068/mutual/attempt.md",
         "research/work/Q062/dependencies.md"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q071",
+      "title": "Can separate calls to a variable keep different arrow pairs in the System F proof?",
+      "status": "resolved",
+      "path": "research/questions/Q071.md",
+      "owner": "",
+      "next_step": "Construct a positive term with exactly two distinct producer conflicts that retain a link, and test its target typings.",
+      "depends_on": [
+        "C070"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q071ProducerEdges.lean",
+        "formal/Problem5/Work/Q071CheckedEdges.lean",
+        "research/work/Q071/typing.md",
+        "research/work/Q071/graph.py",
+        "research/work/Q071/graphs.md",
+        "research/work/Q071/replay.py"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C080",
+      "title": "Separators retain a link through selected lambda producers after variable calls split",
+      "status": "established",
+      "path": "research/claims/C080.md",
+      "owner": "",
+      "next_step": "Construct a positive term with exactly two distinct producer conflicts that retain a link, and test its target typings.",
+      "depends_on": [
+        "C070"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q071ProducerEdges.lean",
+        "formal/Problem5/Work/Q071CheckedEdges.lean",
+        "research/work/Q071/typing.md",
+        "research/work/Q071/graph.py",
+        "research/work/Q071/graphs.md",
+        "research/work/Q071/replay.py"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
