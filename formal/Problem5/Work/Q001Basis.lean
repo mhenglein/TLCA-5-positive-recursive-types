@@ -566,7 +566,7 @@ private theorem appInputs (h : Omega.HasType d g m t) (ok : Good d g) (eq : m = 
   | inst _ _ ih | conv _ _ _ ih => exact ih ok eq
   | var | lam => cases eq
 
-private theorem restrictTerm (h : Omega.HasType d g m a) (sc : InScope n m)
+theorem restrictTerm (h : Omega.HasType d g m a) (sc : InScope n m)
     (keep : ∀ i, i < n → g'[i]? = g[i]?) : Omega.HasType d g' m a := by
   induction h generalizing n g' with
   | var atI k => exact .var ((keep _ sc).trans atI) k
