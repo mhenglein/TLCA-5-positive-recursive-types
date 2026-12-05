@@ -82,11 +82,39 @@ No records yet.
   - Owner: unassigned
   - Next: Refute the fixed test on one legal client. For a single recursive body, use the simply typed P→P→P test.
 
+- [C019: Constructor β-conversion has a common reduct and preserves rigid heads](../research/claims/C019.md) (established)
+  - Owner: unassigned
+  - Next: Use typed lambda inversion for the term reduction and check the published constructor rules in both directions.
+
+- [C020: Full Curry Fω beta subject reduction preserves the exact context and type](../research/claims/C020.md) (established)
+  - Owner: unassigned
+  - Next: Use the unconditional S/K and fixed-test criteria on a literal client.
+
+- [C021: A P-typed marker has equal arrow endpoints and saturated calls preserve its argument types](../research/claims/C021.md) (established)
+  - Owner: unassigned
+  - Next: Characterize further polymorphic input domains of literal identity.
+
+- [C022: A stable package supports every count while its observed exporter admits only finite joint count sets](../research/claims/C022.md) (established)
+  - Owner: unassigned
+  - Next: Force an unbounded count input and a common exposed word type in the same typing.
+
+- [C023: A supplied constructor-normal type bounds leading term lambdas at arbitrary kinds](../research/claims/C023.md) (established)
+  - Owner: unassigned
+  - Next: Apply the bound to the two observed term reductions at their respective fixed types.
+
+- [C024: The two endpoints of a quantified identity input require a single simultaneous constructor match](../research/claims/C024.md) (established)
+  - Owner: unassigned
+  - Next: Force an incompatible pair at every remaining domain of a concrete positive client.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
   - Owner: unassigned
   - Next: Use the replay files to check new filters and attack positive mixed cycles beyond ten leaves.
+
+- [E002: Replay closed stream graphs and bounded word reductions](../experiments/records/E002.md) (completed)
+  - Owner: unassigned
+  - Next: Keep exact graph and word controls aligned with any extension of the stream proofs.
 
 ## Questions
 
@@ -100,7 +128,7 @@ No records yet.
 
 - [Q003: Find an Fω untypability certificate using a model or invariant](../research/questions/Q003.md) (open)
   - Owner: unassigned
-  - Next: Write a necessary condition for Fω typability.
+  - Next: Keep the discarded operand in the typing argument. Every fixed test of one arity has the same immediate reduct.
 
 - [Q004: Characterize which signed constraint cycles give positive-recursive typings](../research/questions/Q004.md) (resolved)
   - Owner: unassigned
@@ -108,11 +136,11 @@ No records yet.
 
 - [Q005: Extract the necessary constraints from the published Fω counterexample](../research/questions/Q005.md) (open)
   - Owner: unassigned
-  - Next: Force a successor-closed usable input in Q018, or exclude every type of I as in Q017.
+  - Next: Use Q022 to force two inconsistent endpoint demands at one shared constructor, or Q018 to force successor closure.
 
 - [Q006: Check correspondence of the Lean Fω judgment with Urzyczyn’s calculus](../research/questions/Q006.md) (open)
   - Owner: unassigned
-  - Next: Map both environments, constructor constants, kinding, conversion, instantiation and implicit generalization in each direction.
+  - Next: Use the proved constructor head facts in Q015. Continue checking the correspondence of published constructor syntax and conversion.
 
 - [Q007: Check correspondence of the Lean positive judgment with the TLCA rules](../research/questions/Q007.md) (open)
   - Owner: unassigned
@@ -146,18 +174,34 @@ No records yet.
   - Owner: unassigned
   - Next: Apply the two-marker fixed judgment to a higher-order callback above the selector fragment.
 
+- [Q015: Prove full Curry Fω beta subject reduction](../research/questions/Q015.md) (resolved)
+  - Owner: unassigned
+  - Next: Use same-type preservation and lambda generation directly in new obstruction proofs.
+
 - [Q016: Reduce separation to a final application to the literal identity](../research/questions/Q016.md) (resolved)
   - Owner: unassigned
   - Next: Use the fixed judgment on a saturated client, or test the full identity spectrum on an arbitrary closed operator.
 
 - [Q017: Characterize the closed Fω types of the literal identity](../research/questions/Q017.md) (open)
-  - Owner: Same-term chat, issue #19
-  - Next: Prove the normal-form criterion for x:B ⊢ x:C at arbitrary finite kinds.
+  - Owner: unassigned
+  - Next: Go beyond rigid inputs and the single-binder arrow pattern. Keep all admissible typings of the literal identity in scope.
 
 - [Q018: Force zero and successor at one common input of the stream consumer](../research/questions/Q018.md) (open)
-  - Owner: Obstruction chat, issue #20
-  - Next: Identify a finite term that forces one usable input type to contain all Church numerals.
+  - Owner: unassigned
+  - Next: Force an unbounded count set and one exported observer-compatible word type in a single typing.
 
 - [Q019: Reduce separation to one fixed closed Fω judgment](../research/questions/Q019.md) (resolved)
   - Owner: unassigned
   - Next: Exhibit a legal marked client failing this prescribed judgment, or construct the typing for every client.
+
+- [Q020: Prove the leading-lambda bound at a supplied normal constructor type](../research/questions/Q020.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the checked bound in word-spectrum proofs and formalize existence of constructor normal forms separately if needed.
+
+- [Q021: Characterize simultaneous constructor matching forced by identity typing](../research/questions/Q021.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the two-endpoint obstruction in Q022. Further generalize the matching problem to arbitrary quantified domains.
+
+- [Q022: Force incompatible constructor choices at every identity-compatible input of a positive operator](../research/questions/Q022.md) (open)
+  - Owner: unassigned
+  - Next: Constrain the two instantiations through one supplied higher-order value and exclude its alternative Fω typings.

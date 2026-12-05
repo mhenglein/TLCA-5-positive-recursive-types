@@ -9,6 +9,15 @@
       ],
       "timeout_seconds": 180,
       "mode": "acceptance"
+    },
+    {
+      "id": "E002",
+      "command": [
+        "{python}",
+        "experiments/stream_controls.py"
+      ],
+      "timeout_seconds": 60,
+      "mode": "acceptance"
     }
   ]
 }

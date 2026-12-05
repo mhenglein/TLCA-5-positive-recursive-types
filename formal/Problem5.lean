@@ -25,3 +25,5 @@ import Problem5.Work.Q015Reduction
 import Problem5.Work.Q021Matching
 import Problem5.Work.Q018Successor
 import Problem5.Work.SeparationCriteria
+import Problem5.Work.Q022Constraint
+import Problem5.Work.Q020Spine

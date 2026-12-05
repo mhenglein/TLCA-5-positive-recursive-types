@@ -1957,6 +1957,95 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q015Reduction.q001BasisSeparation",
+      "module": "Problem5.Work.Q015Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q015Reduction.q001ClosedDomainCriterion",
+      "module": "Problem5.Work.Q015Reduction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q022Constraint.targetAtIdentity",
+      "module": "Problem5.Work.Q022Constraint",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q022Constraint.literalApplication",
+      "module": "Problem5.Work.Q022Constraint",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q022Constraint.positiveApplication",
+      "module": "Problem5.Work.Q022Constraint",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q020Spine.normalParEq",
+      "module": "Problem5.Work.Q020Spine",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q020Spine.normalStarEq",
+      "module": "Problem5.Work.Q020Spine",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q020Spine.normalArrView",
+      "module": "Problem5.Work.Q020Spine",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q020Spine.normalAllView",
+      "module": "Problem5.Work.Q020Spine",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q020Spine.viewBound",
+      "module": "Problem5.Work.Q020Spine",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q020Spine.leadingLambdaBound",
+      "module": "Problem5.Work.Q020Spine",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q020Spine.leadingLambdaBoundAt",
+      "module": "Problem5.Work.Q020Spine",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

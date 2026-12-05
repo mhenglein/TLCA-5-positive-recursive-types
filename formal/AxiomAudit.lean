@@ -271,3 +271,15 @@ import Problem5
 #print axioms Problem5.Work.SeparationCriteria.fixedTest
 #print axioms Problem5.Work.SeparationCriteria.fixedOneBody
 #print axioms Problem5.Work.SeparationCriteria.identityAtRigidDomain
+#print axioms Problem5.Work.Q015Reduction.q001BasisSeparation
+#print axioms Problem5.Work.Q015Reduction.q001ClosedDomainCriterion
+#print axioms Problem5.Work.Q022Constraint.targetAtIdentity
+#print axioms Problem5.Work.Q022Constraint.literalApplication
+#print axioms Problem5.Work.Q022Constraint.positiveApplication
+#print axioms Problem5.Work.Q020Spine.normalParEq
+#print axioms Problem5.Work.Q020Spine.normalStarEq
+#print axioms Problem5.Work.Q020Spine.normalArrView
+#print axioms Problem5.Work.Q020Spine.normalAllView
+#print axioms Problem5.Work.Q020Spine.viewBound
+#print axioms Problem5.Work.Q020Spine.leadingLambdaBound
+#print axioms Problem5.Work.Q020Spine.leadingLambdaBoundAt

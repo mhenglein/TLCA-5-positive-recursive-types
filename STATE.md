@@ -2,6 +2,10 @@
 
 **TLCA Problem 5 remains open.** Let I=λx.x and P=∀X:*.X→X. Separation is equivalent to failure of one fixed judgment, ⊢ T:P→P, on a marked, positively typed source client. A proof of failure gives the original literal term as a separator. For one recursive body, the tester itself is simply typed and the exact target is P→P→P. An equivalent search uses a closed F I where F already has a target typing. [Fixed test](research/claims/C018.md) · [Identity argument](research/claims/C015.md)
 
+Lean proves these equivalences from the repository rules, including Fω β subject reduction. [Unconditional fixed tests](formal/Problem5/Work/SeparationCriteria.lean) · [Exact-context subject reduction](research/claims/C020.md)
+
+For a concrete obstruction, consider a proposed domain (∀X.F X→G X)→(A→B) for I. Lean proves it is possible exactly when **one** constructor X solves F X≡βA and G X≡βB. The separate equations can each succeed while the pair fails. A positive operator still has to force this conflict across all its admissible domains. The first two-selector attempt admits an explicit typing at I. [Simultaneous matching](research/claims/C024.md) · [First attempt and open issue](research/questions/Q022.md)
+
 ## What a candidate must do
 
 1. **Pass the exact source test.** Build its arrow equations. Any cycle with an odd number of input edges rules out a positive typing. Otherwise finite positive μ types and permitted head conversions reconstruct one. [Source theorem and executable](research/claims/C010.md)
@@ -14,8 +18,9 @@ On the separate closed S/K basis, a smallest witness must start with S applied t
 
 | Issue | First obligation |
 |---|---|
+| [#24 · Force one incompatible constructor](https://github.com/mhenglein/positive-recursive-types/issues/24) | Force both endpoint demands through one supplied value and account for every alternative typing of the same F I. [Checked first attempt](research/work/Q022/attempt.md) |
 | [#19 · Closed identity types](https://github.com/mhenglein/positive-recursive-types/issues/19) | Characterize the possible arrow domains of the literal I and of a variable fixed at P. [Scope](research/questions/Q017.md) |
-| [#20 · A successor-closed input](https://github.com/mhenglein/positive-recursive-types/issues/20) | Force a single input of the two-call consumer to admit zero and be closed under successor. Every finite collection is consistent. [Precise obstruction](research/claims/C017.md) |
+| [#20 · A successor-closed input](https://github.com/mhenglein/positive-recursive-types/issues/20) | Force a single input of the two-call consumer to admit zero and be closed under successor. Packaging all successor states is consistent, and the first-field exporter accepts each finite collection. Force both demands together. [Precise obstruction](research/claims/C017.md) |
 | [#16 · One shared recursive output cycle](https://github.com/mhenglein/positive-recursive-types/issues/16) | Type arbitrary mixed uses of one R = μX.D → X, with D simple, or give a specific all-kinds obstruction. Move beyond the checked shared-selector family to an arbitrary higher-order callback. [Scope](research/questions/Q014.md) |
 | [#2 · A closed separating application](https://github.com/mhenglein/positive-recursive-types/issues/2) | Use the source checker and the common-domain reduction on an S-headed tree above the ten-leaf bound. Prove what forces its children to have incompatible target types. |
 | [#14 · Same-term translation](https://github.com/mhenglein/positive-recursive-types/issues/14) | Handle a closed cast client beyond the shared iterator fragment. All such tests use the single assumption z : ∀X.X → X. [Client equivalence](research/claims/C012.md) |

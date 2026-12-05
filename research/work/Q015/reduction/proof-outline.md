@@ -3,7 +3,7 @@
 Date / author / session: 2026-12-05 / Codex subject-reduction worker / Q015
 Approach and related IDs: A015-SR; Q006 constructor conversion
 Base commit: `63a165756cb2e222d7251ff9629bfb9038d3614f`
-Status: ordinary proof
+Status: proved and checked in Lean
 
 ## Exact input and conclusion
 
@@ -21,7 +21,7 @@ the original `d`, `g`, and `a` witnesses.
 
 ## Construction contracts
 
-`typeSubFull` maps constructor variables with a kind-preserving substitution
+`Q001Basis.typeSub` maps constructor variables with a kind-preserving substitution
 and maps every term-context type and result type through `Ty.subst`.
 `termSubFull` maps a term context through a typed term substitution while
 leaving the result type fixed. `LambdaView d g m t` has exactly two
@@ -39,10 +39,10 @@ normal-form assumption is made in Q015.
 
 ## Route
 
-1. `tyRRFull`, `tySRFull`, `tyRSFull`, `tySSFull`, and `instSubFull` prove
-   the de Bruijn type equations. **Proved here.**
-2. `kindRenFull`, `kindSubFull`, `convSubFull`, and `typeSubFull` lift them to
-   kinding, conversion, and typing. **Proved here.**
+1. Q006 supplies the checked de Bruijn equations `tyRR`, `tySR`, `tyRS`,
+   `tySS` and `instSub`.
+2. Q001Basis supplies `kindRen`, `kindSub`, `convSub` and `typeSub` for
+   kinding, conversion and typing.
 3. `typeRenameFull` and `termSubLift` handle term-context weakening and
    capture avoidance. **Proved here.**
 4. `termSubFull` and `fullBetaRoot` prove the beta root when the function
@@ -84,6 +84,5 @@ using raw-head preservation would be unsound.
 The constructor facts are independently checked in
 `formal/Problem5/Work/Q006Confluence.lean`. The Q015 module builds with
 `lake build Problem5.Work.Q015Reduction`, and `git diff --check` passes. The
-remaining integration obligation is a coordinator-owned choice: use these
-exported corollaries directly, or remove the old `SubjectReduction` premise
-from Q001Basis in the shared file.
+[public separation criteria](../../../../formal/Problem5/Work/SeparationCriteria.lean)
+apply the checked preservation theorem to the identity and fixed-type tests.

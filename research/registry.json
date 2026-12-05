@@ -57,10 +57,14 @@
       "status": "open",
       "path": "research/questions/Q003.md",
       "owner": "",
-      "next_step": "Write a necessary condition for F\u03c9 typability.",
+      "next_step": "Keep the discarded operand in the typing argument. Every fixed test of one arity has the same immediate reduct.",
       "depends_on": [],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "formal/Problem5/Work/Q019FixedType.lean"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
     },
     {
       "id": "Q004",
@@ -85,7 +89,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Force a successor-closed usable input in Q018, or exclude every type of I as in Q017.",
+      "next_step": "Use Q022 to force two inconsistent endpoint demands at one shared constructor, or Q018 to force successor closure.",
       "depends_on": [],
       "evidence": [
         "research/work/Q005/third-argument.md",
@@ -102,7 +106,12 @@
         "research/work/Q005/round-three/ten-leaf.md",
         "research/work/Q005/round-four/word-spectrum.md",
         "research/work/Q005/round-four/attempt.md",
-        "formal/Problem5/Work/Q005Stream.lean"
+        "formal/Problem5/Work/Q005Stream.lean",
+        "formal/Problem5/Work/Q022Constraint.lean",
+        "research/work/Q022/attempt.md",
+        "formal/Problem5/Work/Q021Matching.lean",
+        "research/work/Q021/attempt.md",
+        "sources/originals/DUD25.pdf"
       ],
       "reviews": [
         "reviews/first-parallel-pass.md",
@@ -117,10 +126,15 @@
       "status": "open",
       "path": "research/questions/Q006.md",
       "owner": "",
-      "next_step": "Map both environments, constructor constants, kinding, conversion, instantiation and implicit generalization in each direction.",
+      "next_step": "Use the proved constructor head facts in Q015. Continue checking the correspondence of published constructor syntax and conversion.",
       "depends_on": [],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "formal/Problem5/Work/Q006Confluence.lean",
+        "research/work/Q006/confluence/constructor-confluence.md"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
     },
     {
       "id": "Q007",
@@ -391,10 +405,14 @@
       ],
       "evidence": [
         "research/work/Q001/closed-applications/proof.md",
-        "formal/Problem5/Work/Q001Basis.lean"
+        "formal/Problem5/Work/Q001Basis.lean",
+        "formal/Problem5/Work/Q015Reduction.lean",
+        "research/work/Q015/reduction/attempt.md",
+        "formal/Problem5/Work/SeparationCriteria.lean"
       ],
       "reviews": [
-        "reviews/third-parallel-pass.md"
+        "reviews/third-parallel-pass.md",
+        "reviews/fourth-parallel-pass.md"
       ]
     },
     {
@@ -553,7 +571,8 @@
       ],
       "evidence": [
         "research/work/Q016/proof.md",
-        "formal/Problem5/Work/Q016Identity.lean"
+        "formal/Problem5/Work/Q016Identity.lean",
+        "formal/Problem5/Work/SeparationCriteria.lean"
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md"
@@ -564,28 +583,40 @@
       "title": "Characterize the closed F\u03c9 types of the literal identity",
       "status": "open",
       "path": "research/questions/Q017.md",
-      "owner": "Same-term chat, issue #19",
-      "next_step": "Prove the normal-form criterion for x:B \u22a2 x:C at arbitrary finite kinds.",
+      "owner": "",
+      "next_step": "Go beyond rigid inputs and the single-binder arrow pattern. Keep all admissible typings of the literal identity in scope.",
       "depends_on": [
         "C015"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "formal/Problem5/Work/Q017IdentityTypes.lean",
+        "research/work/Q017/identity-variable.md",
+        "formal/Problem5/Work/SeparationCriteria.lean",
+        "formal/Problem5/Work/Q021Matching.lean",
+        "research/work/Q021/attempt.md",
+        "sources/originals/DUD25.pdf"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
     },
     {
       "id": "Q018",
       "title": "Force zero and successor at one common input of the stream consumer",
       "status": "open",
       "path": "research/questions/Q018.md",
-      "owner": "Obstruction chat, issue #20",
-      "next_step": "Identify a finite term that forces one usable input type to contain all Church numerals.",
+      "owner": "",
+      "next_step": "Force an unbounded count set and one exported observer-compatible word type in a single typing.",
       "depends_on": [
         "C017"
       ],
       "evidence": [
         "research/work/Q005/round-four/word-spectrum.md",
         "research/work/Q005/round-four/attempt.md",
-        "formal/Problem5/Work/Q005Stream.lean"
+        "formal/Problem5/Work/Q005Stream.lean",
+        "formal/Problem5/Work/Q018Successor.lean",
+        "research/work/Q018/proof.md",
+        "research/work/Q018/graph.py"
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md"
@@ -603,7 +634,8 @@
       ],
       "evidence": [
         "research/work/Q019/attempt.md",
-        "formal/Problem5/Work/Q019FixedType.lean"
+        "formal/Problem5/Work/Q019FixedType.lean",
+        "formal/Problem5/Work/SeparationCriteria.lean"
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md"
@@ -621,7 +653,8 @@
       ],
       "evidence": [
         "research/work/Q016/proof.md",
-        "formal/Problem5/Work/Q016Identity.lean"
+        "formal/Problem5/Work/Q016Identity.lean",
+        "formal/Problem5/Work/SeparationCriteria.lean"
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md"
@@ -677,7 +710,216 @@
       ],
       "evidence": [
         "research/work/Q019/attempt.md",
-        "formal/Problem5/Work/Q019FixedType.lean"
+        "formal/Problem5/Work/Q019FixedType.lean",
+        "formal/Problem5/Work/SeparationCriteria.lean"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "E002",
+      "title": "Replay closed stream graphs and bounded word reductions",
+      "status": "completed",
+      "path": "experiments/records/E002.md",
+      "owner": "",
+      "next_step": "Keep exact graph and word controls aligned with any extension of the stream proofs.",
+      "depends_on": [
+        "C010"
+      ],
+      "evidence": [
+        "experiments/stream_controls.py",
+        "research/work/Q005/round-four/replay.py",
+        "research/work/Q014/translation/check_controls.py",
+        "research/work/Q018/graph.py"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C019",
+      "title": "Constructor \u03b2-conversion has a common reduct and preserves rigid heads",
+      "status": "established",
+      "path": "research/claims/C019.md",
+      "owner": "",
+      "next_step": "Use typed lambda inversion for the term reduction and check the published constructor rules in both directions.",
+      "depends_on": [],
+      "evidence": [
+        "formal/Problem5/Work/Q006Confluence.lean",
+        "research/work/Q006/confluence/constructor-confluence.md"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q015",
+      "title": "Prove full Curry F\u03c9 beta subject reduction",
+      "status": "resolved",
+      "path": "research/questions/Q015.md",
+      "owner": "",
+      "next_step": "Use same-type preservation and lambda generation directly in new obstruction proofs.",
+      "depends_on": [
+        "C020"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q015Reduction.lean",
+        "research/work/Q015/reduction/attempt.md",
+        "formal/Problem5/Work/SeparationCriteria.lean"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C020",
+      "title": "Full Curry F\u03c9 beta subject reduction preserves the exact context and type",
+      "status": "established",
+      "path": "research/claims/C020.md",
+      "owner": "",
+      "next_step": "Use the unconditional S/K and fixed-test criteria on a literal client.",
+      "depends_on": [
+        "C019"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q015Reduction.lean",
+        "research/work/Q015/reduction/attempt.md",
+        "formal/Problem5/Work/SeparationCriteria.lean"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C021",
+      "title": "A P-typed marker has equal arrow endpoints and saturated calls preserve its argument types",
+      "status": "established",
+      "path": "research/claims/C021.md",
+      "owner": "",
+      "next_step": "Characterize further polymorphic input domains of literal identity.",
+      "depends_on": [
+        "C019",
+        "C020"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q017IdentityTypes.lean",
+        "research/work/Q017/identity-variable.md",
+        "formal/Problem5/Work/SeparationCriteria.lean"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C022",
+      "title": "A stable package supports every count while its observed exporter admits only finite joint count sets",
+      "status": "established",
+      "path": "research/claims/C022.md",
+      "owner": "",
+      "next_step": "Force an unbounded count input and a common exposed word type in the same typing.",
+      "depends_on": [
+        "C017"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q018Successor.lean",
+        "research/work/Q018/proof.md",
+        "research/work/Q018/graph.py"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C024",
+      "title": "The two endpoints of a quantified identity input require a single simultaneous constructor match",
+      "status": "established",
+      "path": "research/claims/C024.md",
+      "owner": "",
+      "next_step": "Force an incompatible pair at every remaining domain of a concrete positive client.",
+      "depends_on": [
+        "C019",
+        "C020"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q021Matching.lean",
+        "research/work/Q021/attempt.md",
+        "sources/originals/DUD25.pdf"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q021",
+      "title": "Characterize simultaneous constructor matching forced by identity typing",
+      "status": "resolved",
+      "path": "research/questions/Q021.md",
+      "owner": "",
+      "next_step": "Use the two-endpoint obstruction in Q022. Further generalize the matching problem to arbitrary quantified domains.",
+      "depends_on": [
+        "C024"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q021Matching.lean",
+        "research/work/Q021/attempt.md",
+        "sources/originals/DUD25.pdf"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q022",
+      "title": "Force incompatible constructor choices at every identity-compatible input of a positive operator",
+      "status": "open",
+      "path": "research/questions/Q022.md",
+      "owner": "",
+      "next_step": "Constrain the two instantiations through one supplied higher-order value and exclude its alternative F\u03c9 typings.",
+      "depends_on": [
+        "C015",
+        "C024"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q022Constraint.lean",
+        "research/work/Q022/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q020",
+      "title": "Prove the leading-lambda bound at a supplied normal constructor type",
+      "status": "resolved",
+      "path": "research/questions/Q020.md",
+      "owner": "",
+      "next_step": "Use the checked bound in word-spectrum proofs and formalize existence of constructor normal forms separately if needed.",
+      "depends_on": [
+        "C023"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q020Spine.lean",
+        "research/work/Q020/normal-spine.md"
+      ],
+      "reviews": [
+        "reviews/fourth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C023",
+      "title": "A supplied constructor-normal type bounds leading term lambdas at arbitrary kinds",
+      "status": "established",
+      "path": "research/claims/C023.md",
+      "owner": "",
+      "next_step": "Apply the bound to the two observed term reductions at their respective fixed types.",
+      "depends_on": [
+        "C019",
+        "C020"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q020Spine.lean",
+        "research/work/Q020/normal-spine.md"
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md"
