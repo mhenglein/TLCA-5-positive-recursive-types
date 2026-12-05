@@ -1,0 +1,9 @@
+# Lifting an ordinary derivation to Fω
+
+At issue [#53](https://github.com/mhenglein/positive-recursive-types/issues/53), test an arbitrary closed simply typed H:(o→o)→τ with o atomic. The expression H may contain redexes, higher-order arguments, and any number of uses of a bound variable. In the source the atom may denote the positive stream R=μX.(d→X), so H K has a positive typing.
+
+In the target, assign each simple atom kind * and each arrow the corresponding function kind. At an atom, the realizer type for an index X is X itself. At an arrow σ→τ, the realizer type for an index F is ∀X. Rσ(X)→Rτ(F X). Every variable in an open ordinary derivation receives one index and its matching term declaration. A lambda introduces the index and the term variable together. An application instantiates the function at the index constructed for its argument. Constructor β-conversion connects the index of a lambda to its body. These steps give an Fω typing of the original unannotated subject.
+
+For any proper discarded argument type D, K realizes X ↦ D→X at the endomorphism shape. Every such H therefore admits the same input ∀X.X→D→X and H K has a target type. The theorem also covers an operator with a fold/unfold-free positive proof at the prescribed stream input, even if other types in that proof are recursive and opaque. This excludes such operators from #52 at every size. A term can have an unrelated ordinary typing and still fall outside this theorem. The displayed input must be an endomorphism of an atom in an ordinary proof.
+
+The kernel proofs are `fundamental`, `kestrelDomain`, `positive` and `opaqueStreamClient`. Reproduce with `lake build Problem5.Work.Q053IndexedClients` and `lake env leanchecker Problem5.Work.Q053IndexedClients` from `formal/`. [Lean source](../../../formal/Problem5/Work/Q053IndexedClients.lean)
