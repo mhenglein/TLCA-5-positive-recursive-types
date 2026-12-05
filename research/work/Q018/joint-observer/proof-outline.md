@@ -44,3 +44,18 @@ Fix a fresh A:*. For the inner n at Θₘ choose E(i,j)=j→A and use H² for bo
 ## Discriminating tests and limit
 
 The term with a single use f r in D only has a two-vertex cycle that fails the mixed-cycle test. Sharing f across both steps enforces one marked output loop in the tested subject. The [replay](replay.py) checks the exact graphs, the 9 diagonal normal forms and every mixed pair in {0,…,8}². The proof covers unrestricted counts. No target typing of this client at T₀ can force unboundedly many counts at one domain. Whether another positive client forces a usable unbounded successor orbit is open.
+
+## Forcing two actual selections
+
+The following closed program calls the *same bound callback* on both Church booleans. Define T=λu v.u, F=λu v.v, and use the literal J above.
+
+    Choose = λb.J (b 0̄ 1̄)
+    Both   = λh.(λf.h (f T) (f F)) Choose.
+
+Suppose Choose:B→T₀ and both T and F inhabit B. Open the function at a fresh b:B and contract J's count binder. Now each count reads b 0̄ 1̄. Pull that typing back along the renaming merging two variables at B. Substitute F at the outer occurrence and T at the inner one. The resulting typed term has output T₀ but reduces to λa x y₁ y₂.x. This contradicts the two-arrow spine of T₀. The reduction uses the actual selectors and preserves the higher-order context; existence of a typing for the reduct alone would not suffice.
+
+Conversely put S(t)=Θ₀→Θ₁→Θ(t). Here Θ(t) has the earlier exact-count type with t F i in place of Fᵐ i and t H j in place of Hᵐ j. The index t has kind (*→*)→*→*. The known typing of J generalizes over arbitrary t. Thus Choose:∀t.S(t)→T₀. True inhabits S(0) and false inhabits S(1), where a numerical index denotes the corresponding constructor iterator. Inside Both, specialize the *same* f at these two indices. Both has type (T₀→T₀→P)→P. Its positive source derivation gives f *one* selector domain at both calls.
+
+The checked positive types use R=μr.q→r, e=R→R, update=e→e, count=update→update, sel=count→count→count and out=q→R→R. In D, f,k:e and r:R. K:e by one fold, L:e by one unfold. Thus J:count→out, Choose:sel→out and Both:(out→out→q)→q. [Full source and Fω derivations](../../../../formal/Problem5/Work/Q018JointObserver.lean)
+
+The [Lean module](../../../../formal/Problem5/Work/Q018JointObserver.lean) now proves the unrestricted mixed reduction, the all-kinds diameter theorem, both directions of the set criterion, and the two-selector obstruction and bypass. The main count proofs use induction on unrestricted natural numbers. The selector counterderivation uses a proof-producing finite β replay for one fixed term. The finite Python examples independently test the literal syntax and graph calculation.

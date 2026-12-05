@@ -9,12 +9,14 @@ def twiceCallback : Term := .lam (.lam (.lam
   (.app (.var 1) (.app (.var 2) (.app (.var 2) (.var 0))))))
 
 /-- The count indices are in the context inside λd,λx,λa (nearest first). -/
-private def countsBody (outer inner : Nat) : Term :=
+private def countsUsing (outer inner : Term) : Term :=
   let peel := Term.lam (.app (.var 0) (.var 3))
   let step := fun f => Term.app (.var 0) f
-  let inside := Term.app (.app (.var inner) (step peel)) Term.identity
-  .lam (.lam (.app (.lam (.app (.app (.app (.var outer) (step Term.kestrel)) inside) (.var 1)))
+  let inside := Term.app (.app inner (step peel)) Term.identity
+  .lam (.lam (.app (.lam (.app (.app (.app outer (step Term.kestrel)) inside) (.var 1)))
     twiceCallback))
+
+private abbrev countsBody (outer inner : Nat) := countsUsing (.var outer) (.var inner)
 
 def joint : Term := .lam (countsBody 3 3)
 def split : Term := .lam (.lam (countsBody 4 3))
@@ -56,7 +58,7 @@ private def mergeCounts : Nat → Nat
 theorem splitAtSameArrow (ku : HasKind d u .star)
     (h : HasType d [] joint (.arr u t)) : HasType d [] split (.arr u (.arr u t)) := by
   have hj : HasType d [u] joint (.arr u t) :=
-    restrictTerm (n := 0) h (by simp [joint,countsBody,twiceCallback,Term.kestrel,Term.identity,InScope]) (by omega)
+    restrictTerm (n := 0) h (by simp [joint,countsBody,countsUsing,twiceCallback,Term.kestrel,Term.identity,InScope]) (by omega)
   have applied := HasType.app hj (HasType.var (i := 0) rfl ku)
   have good : Q015Reduction.Good d [u] := by
     intro i b e
@@ -82,14 +84,14 @@ private abbrev count := Positive.Ty.arr update update
 
 /-- Source typing on the literal graph's single marked output cycle. -/
 theorem jointSource :
-    Positive.HasType [] joint (.arr count (.arr q (.arr stream stream))) := by
+    Positive.HasType g joint (.arr count (.arr q (.arr stream stream))) := by
   apply Positive.HasType.lam rfl
   apply Positive.HasType.lam rfl
   apply Positive.HasType.lam rfl
-  have hd : Positive.HasType [stream,q,count] twiceCallback callback :=
+  have hd : Positive.HasType (stream :: q :: count :: g) twiceCallback callback :=
     .lam rfl (.lam rfl (.lam rfl (.app (.var rfl rfl)
       (.app (.var rfl rfl) (.app (.var rfl rfl) (.var rfl rfl))))))
-  let ctx := [callback,stream,q,count]
+  let ctx := callback :: stream :: q :: count :: g
   have k : Positive.HasType ctx Term.kestrel e :=
     .lam rfl (.fold (b := recBody) rfl (.lam rfl (.var rfl rfl)))
   have l : Positive.HasType ctx (.lam (.app (.var 0) (.var 3))) e :=
@@ -98,6 +100,191 @@ theorem jointSource :
   have d : Positive.HasType ctx (.var 0) callback := .var rfl rfl
   have i : Positive.HasType ctx Term.identity e := .lam rfl (.var rfl rfl)
   exact .app (.lam rfl (.app (.app (.app n (.app d k)) (.app (.app n (.app d l)) i)) (.var rfl rfl))) hd
+
+section Reduction
+open Q010 Q020Spine
+
+private theorem undoShift (m : Term) (r : Nat → Nat) (s : Nat → Term)
+    (ok : ∀ i, s (r i) = .var i) : substTerm s (renameTerm r m) = m := by
+  induction m generalizing r s with
+  | var i => exact ok i
+  | app _ _ hf hx => simp only [renameTerm, substTerm, hf _ _ ok, hx _ _ ok]
+  | lam _ ih =>
+    apply congrArg Term.lam (ih _ _ ?_)
+    intro i
+    cases i with
+    | zero => rfl
+    | succ i => change renameTerm Nat.succ (s (r i)) = _; rw [ok]; rfl
+
+private theorem undoOne (m z : Term) :
+    substTerm (fun | 0 => z | i+1 => .var i) (renameTerm Nat.succ m) = m :=
+  undoShift _ _ _ (fun _ => rfl)
+
+@[simp] private theorem iterTermSub (s : Nat → Term) (f z : Term) (n : Nat) :
+    substTerm s (iterTerm f z n) = iterTerm (substTerm s f) (substTerm s z) n := by
+  induction n with
+  | zero => rfl
+  | succ _ ih => simp only [iterTerm, substTerm, ih]
+
+@[simp] private theorem iterTermRen (r : Nat → Nat) (f z : Term) (n : Nat) :
+    renameTerm r (iterTerm f z n) = iterTerm (renameTerm r f) (renameTerm r z) n := by
+  induction n with
+  | zero => rfl
+  | succ _ ih => simp only [iterTerm, renameTerm, ih]
+
+private theorem numeralRuns (n : Nat) (s z : Term) :
+    Steps (.app (.app (numeral n) s) z) (iterTerm s z n) := by
+  apply Steps.next (.left Beta.root)
+  apply Steps.next Beta.root
+  simp only [substTerm, iterTermSub]
+  exact congrArg (fun t => Steps (iterTerm t z n) (iterTerm s z n)) (undoOne s z) |>.mpr Steps.refl
+
+private def op : Bool → Term
+  | true => Term.kestrel
+  | false => .lam (.app (.var 0) (.var 2)) -- free a under x
+
+private theorem callbackRuns (b : Bool) (k r : Term) :
+    Steps (.app (.app (.app twiceCallback (op b)) k) r)
+      (.app k (.app (op b) (.app (op b) r))) := by
+  cases b <;> apply Steps.next (.left (.left Beta.root)) <;> apply Steps.next (.left Beta.root) <;>
+    apply Steps.next Beta.root
+  all_goals
+    change Steps (.app (substTerm _ (renameTerm Nat.succ k)) _) _
+    exact (congrArg (fun t => Steps (.app t _) _) (undoOne k r)).mpr Steps.refl
+
+private theorem iterMove (f z : Term) (n : Nat) :
+    iterTerm f (.app f z) n = iterTerm f z (n+1) := by
+  induction n with
+  | zero => rfl
+  | succ _ ih => exact congrArg (Term.app f) ih
+
+private theorem composeRuns (b : Bool) (n : Nat) (k r : Term) :
+    Steps (.app (iterTerm (.app twiceCallback (op b)) k n) r)
+      (.app k (iterTerm (op b) r (2*n))) := by
+  induction n generalizing r with
+  | zero => exact .refl
+  | succ n ih =>
+    apply appendSteps (callbackRuns b _ r)
+    have s := ih (.app (op b) (.app (op b) r))
+    simpa only [iterMove, Nat.mul_add, Nat.mul_one] using s
+
+private theorem coreRuns (p l : Nat) :
+  Steps (.app (.app (.app (numeral p) (.app twiceCallback (op true)))
+    (.app (.app (numeral l) (.app twiceCallback (op false))) Term.identity)) (.var 0))
+      (iterTerm (op false) (iterTerm (op true) (.var 0) (2*p)) (2*l)) := by
+  apply appendSteps (leftSteps (numeralRuns p _ _))
+  apply appendSteps (composeRuns true p _ _)
+  apply appendSteps (leftSteps (numeralRuns l _ _))
+  apply appendSteps (composeRuns false l _ _)
+  exact .next Beta.root .refl
+
+private theorem stacked (p l : Nat) :
+    Steps (.app (.app split (numeral p)) (numeral l))
+      (.lam (.lam (iterTerm (op false) (iterTerm (op true) (.var 0) (2*p)) (2*l)))) := by
+  apply Steps.next (.left Beta.root)
+  apply Steps.next Beta.root
+  apply Steps.next (.lam (.lam Beta.root))
+  apply lamSteps
+  apply lamSteps
+  simp [twiceCallback, Term.identity, Term.kestrel, substTerm, renameTerm, upRen, numeral]
+  exact coreRuns p l
+
+private theorem jointStacked (n : Nat) :
+    Steps (.app joint (numeral n))
+      (.lam (.lam (iterTerm (op false) (iterTerm (op true) (.var 0) (2*n)) (2*n)))) := by
+  apply Steps.next Beta.root
+  apply Steps.next (.lam (.lam Beta.root))
+  apply lamSteps
+  apply lamSteps
+  simp [twiceCallback, Term.identity, Term.kestrel, substTerm, renameTerm, upRen, numeral]
+  exact coreRuns n n
+
+private theorem iterArg (f : Term) (h : Steps a b) (n : Nat) :
+    Steps (iterTerm f a n) (iterTerm f b n) := by
+  induction n with
+  | zero => exact h
+  | succ n ih => exact appSteps .refl ih
+
+private theorem cancel (r : Term) : Steps (.app (op false) (.app (op true) r)) r := by
+  apply Steps.next Beta.root
+  apply Steps.next (.left Beta.root)
+  apply Steps.next Beta.root
+  exact (congrArg (fun t => Steps t r) (undoOne r (.var 1))).mpr Steps.refl
+
+private theorem cancelMany (n : Nat) (r : Term) :
+    Steps (iterTerm (op false) (iterTerm (op true) r n) n) r := by
+  induction n with
+  | zero => exact .refl
+  | succ n ih =>
+    rw [← iterMove (op false)]
+    exact appendSteps (iterArg _ (cancel _) n) ih
+
+private theorem iterSum (f r : Term) (n m : Nat) :
+    iterTerm f r (n+m) = iterTerm f (iterTerm f r n) m := by
+  induction m with
+  | zero => rfl
+  | succ m ih => exact congrArg (Term.app f) ih
+
+private def tower (m : Term) : Nat → Term
+  | 0 => m
+  | n+1 => .lam (renameTerm Nat.succ (tower m n))
+
+private theorem exposeTower (m : Term) (n : Nat) :
+    Steps (iterTerm (op true) m n) (tower m n) := by
+  induction n with
+  | zero => exact .refl
+  | succ n ih => exact appendSteps (appSteps .refl ih) (.next Beta.root .refl)
+
+private theorem leadingRen (m : Term) (r : Nat → Nat) :
+    leadingLambdas (renameTerm r m) = leadingLambdas m := by
+  induction m generalizing r with
+  | var | app => rfl
+  | lam b ih => exact congrArg Nat.succ (ih _)
+
+private theorem towerLambdas (n : Nat) :
+    leadingLambdas (tower (.var 0) n) = n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [tower,leadingLambdas,leadingRen,ih]
+
+/-- The diagonal has a constant normal form. With independent counts the
+    same computation exposes twice the excess of the outer count. -/
+theorem mixedReduction (l k : Nat) :
+    Steps (.app (.app split (numeral (l+k))) (numeral l))
+      (.lam (.lam (tower (.var 0) (2*k)))) := by
+  apply appendSteps (stacked _ _)
+  apply lamSteps
+  apply lamSteps
+  rw [show 2*(l+k) = 2*k+2*l by omega, iterSum]
+  exact appendSteps (cancelMany _ _) (exposeTower _ _)
+
+theorem jointDiagonal (n : Nat) :
+    Steps (.app joint (numeral n)) (.lam (.lam (.var 0))) :=
+  appendSteps (jointStacked n) (lamSteps (lamSteps (cancelMany _ _)))
+
+private theorem keepResult (s : Steps m n) (h : HasType d [] m t) : HasType d [] n t := by
+  induction s with
+  | refl => exact h
+  | next step _ ih => exact ih (Q015Reduction.subjectReduction h (by simp [Q015Reduction.Good]) step)
+
+theorem mixedSpine (ku : HasKind d u .star) (h : HasType d [] joint (.arr u t))
+    (hn : BetaNormal normal) (eq : Conv t normal) (l k : Nat)
+    (pTyped : HasType d [] (numeral (l+k)) u) (lTyped : HasType d [] (numeral l) u) :
+    2+2*k ≤ arrowSpine normal := by
+  have h' := HasType.app (.app (splitAtSameArrow ku h) pTyped) lTyped
+  have bound := leadingLambdaBound (keepResult (mixedReduction l k) h') hn eq
+  simp only [leadingLambdas,towerLambdas] at bound
+  omega
+
+/-- A fixed arrow bounds the spread of all Church counts at its input. -/
+theorem countDiameter (ku : HasKind d u .star) (kt : HasKind d t .star)
+    (h : HasType d [] joint (.arr u t)) :
+    ∃ b, ∀ l k, HasType d [] (numeral (l+k)) u → HasType d [] (numeral l) u →
+      2+2*k ≤ b := by
+  obtain ⟨n,hn,eq⟩ := Q023Normalization.normalizeKind kt
+  exact ⟨_, mixedSpine ku h hn eq⟩
+
+end Reduction
 
 section Target
 /- Q018Successor's certificate replay and named-binder builders are module-private.
@@ -338,6 +525,176 @@ theorem everyCountHasItsDomain (n : Nat) :
   · apply Conv.app .refl
     change Conv (.app (.app ((((((countIndex n).rename Nat.succ).rename Nat.succ).rename Nat.succ).rename Nat.succ).rename Nat.succ) (.var 2)) (.var 0)) _
     simpa only [indexRen] using indexPower n 2 0
+
+/-- The same specified output is used for every input comparison. -/
+def rigidOutput := fixedOut 0
+
+theorem atMostOneCount (ku : HasKind d u .star) (h : HasType d [] joint (.arr u rigidOutput))
+    (hp : HasType d [] (Q010.numeral p) u) (hl : HasType d [] (Q010.numeral l) u) : p = l := by
+  have one (b k : Nat) (h₁ : HasType d [] (Q010.numeral (b+k)) u)
+      (h₂ : HasType d [] (Q010.numeral b) u) : k = 0 := by
+    have normal : Q020Spine.BetaNormal rigidOutput :=
+      .all (.arr (.all (.arr .var .var)) (.arr .var .var))
+    have bound := mixedSpine ku h normal .refl b k h₁ h₂
+    change 2+2*k ≤ 2 at bound
+    omega
+  rcases Nat.le_total p l with pl | lp
+  · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le pl
+    have := one _ k hl hp
+    omega
+  · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le lp
+    have := one _ k hp hl
+    omega
+
+/-- Exact joint-coverage criterion, including the empty set. -/
+theorem rigidCriterion (s : Nat → Prop) :
+    (∃ u, HasKind [] u .star ∧ HasType [] [] joint (.arr u rigidOutput) ∧
+      ∀ n, s n → HasType [] [] (Q010.numeral n) u) ↔
+    (∀ p l, s p → s l → p = l) := by
+  constructor
+  · rintro ⟨u,ku,h,counts⟩ p l hp hl
+    exact atMostOneCount ku h (counts p hp) (counts l hl)
+  · intro unique
+    by_cases yes : ∃ n, s n
+    · obtain ⟨m,hm⟩ := yes
+      refine ⟨exactCount m,exactK m,(everyCountHasItsDomain m).1,?_⟩
+      intro n hn
+      rw [unique n m hn hm]
+      exact (everyCountHasItsDomain m).2
+    · exact ⟨exactCount 0,exactK 0,(everyCountHasItsDomain 0).1,fun n hn => (yes ⟨n,hn⟩).elim⟩
+
+/-- I and the literal Church one can share the index-one input. -/
+theorem jointIdentity : HasType [] [] (.app joint Term.identity) rigidOutput := by
+  apply HasType.app (everyCountHasItsDomain 1).1
+  apply HasType.gen
+  apply HasType.gen
+  apply HasType.gen
+  have k := exactK 1
+  cases k with | all k =>
+    cases k with | all k =>
+      cases k with | all k =>
+        cases k with | arr k _ => exact .lam k (.var rfl k)
+
+/-- A higher-order selector supplies the count. Both actual count arguments
+    are present once, ahead of the single literal call to J. -/
+private def pick (b : Term) := Term.app (.app b (Q010.numeral 0)) (Q010.numeral 1)
+def chooseCount : Term := .lam (.app joint (pick (.var 0)))
+private def selectorTy (n : Nat) := Ty.arr (exactCount 0) (.arr (exactCount 1) (exactCount n))
+
+theorem chooseAt (n : Nat) : HasType [] [] chooseCount (.arr (selectorTy n) rigidOutput) := by
+  have kb := HasKind.arr (exactK 0) (.arr (exactK 1) (exactK n))
+  have lift {m : Term} {t : Ty} (ht : HasType [] [] m t) (scope : InScope 0 m) : HasType [] [selectorTy n] m t :=
+    restrictTerm ht scope (by omega)
+  have hj := lift (everyCountHasItsDomain n).1 (by
+    simp [joint,countsBody,countsUsing,twiceCallback,Term.kestrel,Term.identity,InScope])
+  have hz := lift (everyCountHasItsDomain 0).2 (by simp [Q010.numeral, Q010.iterTerm, InScope])
+  have ho := lift (everyCountHasItsDomain 1).2 (by simp [Q010.numeral, Q010.iterTerm, InScope])
+  exact .lam kb (.app hj (.app (.app (.var rfl kb) hz) ho))
+
+theorem twoSeparateSelectors :
+    HasType [] [] Term.kestrel (selectorTy 0) ∧
+    HasType [] [] (Q010.numeral 0) (selectorTy 1) :=
+  ⟨.lam (exactK 0) (.lam (exactK 1) (.var rfl (exactK 0))),
+   .lam (exactK 0) (.lam (exactK 1) (.var rfl (exactK 1)))⟩
+
+private def coloredChoice := countsUsing (pick (.var 4)) (pick (.var 3))
+
+-- A proof-producing replay at the two fixed selectors.
+private def betaStep : (m : Term) → Option {n // Beta m n}
+  | .var _ => none
+  | .lam b => do
+    let ⟨_,h⟩ ← betaStep b
+    return ⟨_, .lam h⟩
+  | .app (.lam b) x => some ⟨_, .root (b := b) (a := x)⟩
+  | .app f x =>
+    match betaStep f with
+    | some ⟨_,h⟩ => some ⟨_,.left h⟩
+    | none => do
+      let ⟨_,h⟩ ← betaStep x
+      return ⟨_, .right h⟩
+
+private def runSteps (fuel : Nat) (m : Term) : {n // Steps m n} :=
+  match fuel with
+  | 0 => ⟨_,.refl⟩
+  | k+1 => match betaStep m with
+    | none => ⟨_,.refl⟩
+    | some ⟨_,h⟩ => let ⟨_,t⟩ := runSteps k _; ⟨_, .next h t⟩
+
+/-- Even two choices cannot share the selector input at the rigid output.
+    On separate calls both selectors return the same observable λa x.x. -/
+theorem noJointSelectors (kb : HasKind [] b star)
+    (h : HasType [] [] chooseCount (.arr b rigidOutput))
+    (hf : HasType [] [] (Q010.numeral 0) b) (ht : HasType [] [] Term.kestrel b) : False := by
+  have closedChoice : InScope 0 chooseCount := by
+    simp [chooseCount, joint, countsBody, countsUsing, twiceCallback, Term.kestrel,
+      Term.identity, Q010.numeral, Q010.iterTerm, pick, InScope]
+  have opened := HasType.app (restrictTerm (g' := [b]) h closedChoice (by omega))
+    (HasType.var (i := 0) rfl kb)
+  have good : Q015Reduction.Good [] [b] := by
+    intro i a e
+    cases i with
+    | zero => simpa using (Option.some.inj e ▸ kb)
+    | succ i => simp at e
+  have beta₁ := Q015Reduction.subjectReduction opened good (Beta.root (b := .app joint (pick (.var 0))) (a := .var 0))
+  have beta₂ := Q015Reduction.subjectReduction beta₁ good (Beta.root (b := countsBody 3 3) (a := pick (.var 0)))
+  have fresh : HasType [] [b,b] coloredChoice rigidOutput := by
+    apply unshare beta₂ (r := mergeCounts) rfl
+    intro i
+    cases i with
+    | zero => rfl
+    | succ i => cases i <;> rfl
+  have f : HasType [] [] (.lam (.lam coloredChoice)) (.arr b (.arr b rigidOutput)) := .lam kb (.lam kb fresh)
+  let mixed := Term.app (.app (.lam (.lam coloredChoice)) (Q010.numeral 0)) Term.kestrel
+  have red : Steps mixed (.lam (.lam (.lam (.lam (.var 2))))) := (runSteps 100 mixed).2
+  have four := Q020Spine.leadingLambdaBoundAt (keepResult red (.app (.app f hf) ht))
+    (.all (.arr (.all (.arr .var .var)) (.arr .var .var)))
+  change 4 ≤ 2 at four
+  omega
+
+/-- One higher-order binder receives the actual count selector client, then
+    calls it on both booleans in the same pure term. -/
+def bothChoices : Term := .lam (.app (.lam (.app
+  (.app (.var 1) (.app (.var 0) Term.kestrel))
+  (.app (.var 0) (Q010.numeral 0)))) chooseCount)
+
+private def zIndex := absK unary fun _ => absK star id
+private def oIndex := absK unary fun f => absK star fun x => f ⋆ x
+private def zeroCount := gen binary fun e => gen unary fun f => gen unary fun j =>
+  fn (rad e f j) fun _ => gen star fun i => gen star fun k => fn (e ⋆ i ⋆ k) id
+private def oneCount := gen binary fun e => gen unary fun f => gen unary fun j =>
+  fn (rad e f j) fun s => gen star fun i => gen star fun k =>
+    fn (e ⋆ (f ⋆ i) ⋆ k) fun x => s ◁ i ◁ k ⬝ x
+private def selectorAt (t : T) := jointInput zIndex ⇒ jointInput oIndex ⇒ jointInput t
+private def indexedChoose := gen index fun t => fn (selectorAt t) fun b =>
+  genericJoint ◁ t ⬝ (b ⬝ zeroCount ⬝ oneCount)
+private def joinOut := fixedOut ⇒ fixedOut ⇒ poly
+private def bothScript := fn joinOut fun h =>
+  (fn (allK index fun t => selectorAt t ⇒ fixedOut) fun f =>
+    let takeLeft := fn (jointInput zIndex) fun z => fn (jointInput oIndex) fun _ => z
+    let takeRight := fn (jointInput zIndex) fun _ => fn (jointInput oIndex) id
+    h ⬝ (f ◁ zIndex ⬝ takeLeft) ⬝ (f ◁ oIndex ⬝ takeRight)) ⬝ indexedChoose
+
+theorem bothChoicesTarget : HasType [] [] bothChoices ((joinOut ⇒ poly) 0) :=
+  readback bothScript (joinOut ⇒ poly) rfl
+
+private abbrev srcSelect := Positive.Ty.arr count (.arr count count)
+private abbrev srcOut := Positive.Ty.arr q e
+private abbrev srcFun := Positive.Ty.arr srcSelect srcOut
+private abbrev srcJoin := Positive.Ty.arr srcOut (.arr srcOut q)
+
+theorem chooseSource : Positive.HasType g chooseCount srcFun := by
+  have z : Positive.HasType (srcSelect :: g) (Q010.numeral 0) count :=
+    .lam rfl (.lam rfl (.var rfl rfl))
+  have o : Positive.HasType (srcSelect :: g) (Q010.numeral 1) count :=
+    .lam rfl (.lam rfl (.app (.var rfl rfl) (.var rfl rfl)))
+  exact .lam rfl (.app jointSource (.app (.app (.var rfl rfl) z) o))
+
+theorem bothChoicesSource : Positive.HasType [] bothChoices (.arr srcJoin q) := by
+  let g := [srcFun,srcJoin]
+  have f : Positive.HasType g (.var 0) srcFun := .var rfl rfl
+  have t : Positive.HasType g Term.kestrel srcSelect := .lam rfl (.lam rfl (.var rfl rfl))
+  have u : Positive.HasType g (Q010.numeral 0) srcSelect := .lam rfl (.lam rfl (.var rfl rfl))
+  exact .lam rfl (.app (.lam rfl (.app (.app (.var rfl rfl) (.app f t)) (.app f u))) chooseSource)
 
 end Target
 end Problem5.Work.Q018JointObserver
