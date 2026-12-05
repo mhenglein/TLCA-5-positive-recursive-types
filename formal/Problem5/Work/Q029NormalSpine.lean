@@ -196,6 +196,60 @@ theorem normalNoBeta (h : Normal m) : ∀ {n}, ¬Beta m n := by
     | left step => exact ihf h.1 step
     | right step => exact ihu h.2.1 step
 
+def redexCount : Term → Nat
+  | .var _ => 0
+  | .lam b => redexCount b
+  | .app f u => redexCount f + redexCount u +
+      match f with
+      | .lam _ => 1
+      | _ => 0
+
+private theorem redexCountAppNoRoot {f u : Term}
+    (no : ∀ b, f ≠ .lam b) :
+    redexCount (.app f u) = redexCount f + redexCount u := by
+  cases f with
+  | var => rfl
+  | lam b => exact False.elim (no _ rfl)
+  | app f u => rfl
+
+theorem normalRedexCount (h : Normal m) : redexCount m = 0 := by
+  induction m with
+  | var => rfl
+  | lam b ih => exact ih h
+  | app f u ihf ihu =>
+    have hf := ihf h.1
+    have hu := ihu h.2.1
+    cases f with
+    | var => simp [redexCount, hu]
+    | lam b => exact False.elim (h.2.2 _ rfl)
+    | app f u =>
+      rw [redexCountAppNoRoot h.2.2]
+      simp [hf, hu]
+
+theorem feedSpineRedexCount (h : Normal m) (headLam : ∃ b, m = .lam b) :
+    ∀ n, 0 < n → redexCount (feed n m) = 1 := by
+  intro n
+  induction n with
+  | zero => intro hn; omega
+  | succ n ih =>
+    cases n with
+    | zero =>
+      intro _
+      obtain ⟨b,rfl⟩ := headLam
+      have hb : Normal b := h
+      simp [feed, Term.identity, redexCount, normalRedexCount hb]
+    | succ n =>
+      intro hn
+      have prev := ih (by omega)
+      have no : ∀ b, feed (n+1) m ≠ .lam b := by
+        intro b eq
+        change Term.app (feed n m) Term.identity = .lam b at eq
+        cases eq
+      rw [show feed (n+1+1) m =
+          .app (feed (n+1) m) Term.identity by rfl,
+        redexCountAppNoRoot no]
+      simp [Term.identity, redexCount, prev]
+
 private theorem normalNest (n : Nat) (m : Term) (h : Normal m) :
     Normal (nest n m) := by
   induction n with
