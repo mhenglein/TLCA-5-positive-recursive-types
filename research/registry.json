@@ -1957,7 +1957,7 @@
       "status": "open",
       "path": "research/questions/Q045.md",
       "owner": "",
-      "next_step": "Type every use of the one conflicting binder at a common declaration.",
+      "next_step": "Handle one conflicting binder. Common types exist for admissibly colored incoming expressions; the binder uses and captures remain.",
       "depends_on": [
         "C050",
         "C052"
@@ -1965,7 +1965,9 @@
       "evidence": [
         "formal/Problem5/Work/Q045ConflictOrder.lean",
         "research/work/Q045/attempt.md",
-        "research/work/Q045/check_controls.py"
+        "research/work/Q045/check_controls.py",
+        "formal/Problem5/Work/Q046CofinalSpines.lean",
+        "research/work/Q046/attempt.md"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"
@@ -2025,6 +2027,83 @@
       "evidence": [
         "formal/Problem5/Work/Q044OneConflict.lean",
         "research/work/Q044/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C048",
+      "title": "One common lambda-result value in a closed term gives the fixed System F type B to B",
+      "status": "established",
+      "path": "research/claims/C048.md",
+      "owner": "",
+      "next_step": "Use two distinct sites in each role, allowing the two pairs to overlap.",
+      "depends_on": [
+        "C011",
+        "C045",
+        "C049",
+        "C051"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q041SingleProducer.lean",
+        "research/work/Q041/attempt.md",
+        "formal/Problem5/Work/Q041TwoValues.lean"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q041",
+      "title": "Is one shared lambda-result value sufficient for same-term F\u03c9 with arbitrary function uses?",
+      "status": "resolved",
+      "path": "research/questions/Q041.md",
+      "owner": "",
+      "next_step": "Study two interacting producer values across a conflicting input.",
+      "depends_on": [
+        "C048"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q041SingleProducer.lean",
+        "research/work/Q041/attempt.md",
+        "formal/Problem5/Work/Q041TwoValues.lean"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C053",
+      "title": "Finitely many selected outputs share a cofinal set of proper System F spine types",
+      "status": "established",
+      "path": "research/claims/C053.md",
+      "owner": "",
+      "next_step": "Find a binder declaration that supports all demanded uses at the sole graph conflict.",
+      "depends_on": [
+        "C050"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q046CofinalSpines.lean",
+        "research/work/Q046/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q046",
+      "title": "Do admissible System F colorings give a common finite-spine type to several arguments?",
+      "status": "resolved",
+      "path": "research/questions/Q046.md",
+      "owner": "",
+      "next_step": "Use the common-type construction at the arguments of a single conflicting input.",
+      "depends_on": [
+        "C053"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q046CofinalSpines.lean",
+        "research/work/Q046/attempt.md"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"

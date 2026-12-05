@@ -198,6 +198,10 @@ No records yet.
   - Owner: unassigned
   - Next: Investigate source-positive encodings with multiple producer or consumer values.
 
+- [C048: One common lambda-result value in a closed term gives the fixed System F type B to B](../research/claims/C048.md) (established)
+  - Owner: unassigned
+  - Next: Use two distinct sites in each role, allowing the two pairs to overlap.
+
 - [C049: One semantic value in every function position suffices for same-term Fω](../research/claims/C049.md) (established)
   - Owner: unassigned
   - Next: Handle sets of consumer values whose producers accept a selected input.
@@ -213,6 +217,10 @@ No records yet.
 - [C052: A sole conflicting producer input cannot return through selected producer edges](../research/claims/C052.md) (established)
   - Owner: unassigned
   - Next: Find one declaration for a conflicting binder shared by multiple calls.
+
+- [C053: Finitely many selected outputs share a cofinal set of proper System F spine types](../research/claims/C053.md) (established)
+  - Owner: unassigned
+  - Next: Find a binder declaration that supports all demanded uses at the sole graph conflict.
 
 ## Experiments
 
@@ -394,6 +402,10 @@ No records yet.
   - Owner: unassigned
   - Next: Allow multiple producer and consumer values in the source equations.
 
+- [Q041: Is one shared lambda-result value sufficient for same-term Fω with arbitrary function uses?](../research/questions/Q041.md) (resolved)
+  - Owner: unassigned
+  - Next: Study two interacting producer values across a conflicting input.
+
 - [Q042: Can a single shared function-position value rule out separation?](../research/questions/Q042.md) (resolved)
   - Owner: unassigned
   - Next: Investigate the common-domain obligation for several function values.
@@ -408,4 +420,8 @@ No records yet.
 
 - [Q045: Can every positive graph with one conflicting input class be typed in Fω?](../research/questions/Q045.md) (open)
   - Owner: unassigned
-  - Next: Type every use of the one conflicting binder at a common declaration.
+  - Next: Handle one conflicting binder. Common types exist for admissibly colored incoming expressions; the binder uses and captures remain.
+
+- [Q046: Do admissible System F colorings give a common finite-spine type to several arguments?](../research/questions/Q046.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the common-type construction at the arguments of a single conflicting input.

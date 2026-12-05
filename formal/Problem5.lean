@@ -57,3 +57,6 @@ import Problem5.Work.Q043LeastSet
 import Problem5.Work.Q043ConsumerSets
 import Problem5.Work.Q045ConflictOrder
 import Problem5.Work.Q044OneConflict
+import Problem5.Work.Q041SingleProducer
+import Problem5.Work.Q041TwoValues
+import Problem5.Work.Q046CofinalSpines

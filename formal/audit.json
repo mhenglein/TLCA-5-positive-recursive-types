@@ -4442,6 +4442,207 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q041SingleProducer.inputArrow",
+      "module": "Problem5.Work.Q041SingleProducer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q041SingleProducer.inputNe",
+      "module": "Problem5.Work.Q041SingleProducer",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q041SingleProducer.toEquations",
+      "module": "Problem5.Work.Q041SingleProducer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q041SingleProducer.oneProducerOfRaw",
+      "module": "Problem5.Work.Q041SingleProducer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q041SingleProducer.allInputCons",
+      "module": "Problem5.Work.Q041SingleProducer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q041SingleProducer.headNeutralOrLambda",
+      "module": "Problem5.Work.Q041SingleProducer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q041SingleProducer.oneProducerGood",
+      "module": "Problem5.Work.Q041SingleProducer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q041SingleProducer.oneProducerAnnotated",
+      "module": "Problem5.Work.Q041SingleProducer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q041SingleProducer.oneProducerFomega",
+      "module": "Problem5.Work.Q041SingleProducer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q041SingleProducer.identityProducer",
+      "module": "Problem5.Work.Q041SingleProducer",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q041SingleProducer.identityProducerFomega",
+      "module": "Problem5.Work.Q041SingleProducer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q041SingleProducer.nestedLambdaExcluded",
+      "module": "Problem5.Work.Q041SingleProducer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q041TwoValues.goodSystemF",
+      "module": "Problem5.Work.Q041TwoValues",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q041TwoValues.singleProducerFixedType",
+      "module": "Problem5.Work.Q041TwoValues",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q041TwoValues.closedApplicationProducers",
+      "module": "Problem5.Work.Q041TwoValues",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q041TwoValues.twoAtEachRole",
+      "module": "Problem5.Work.Q041TwoValues",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q041TwoValues.separationIff",
+      "module": "Problem5.Work.Q041TwoValues",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q046CofinalSpines.synthesizeCofinal",
+      "module": "Problem5.Work.Q046CofinalSpines",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q046CofinalSpines.selectedCofinal",
+      "module": "Problem5.Work.Q046CofinalSpines",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q046CofinalSpines.finiteCofinal",
+      "module": "Problem5.Work.Q046CofinalSpines",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q046CofinalSpines.finiteCommonRung",
+      "module": "Problem5.Work.Q046CofinalSpines",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q046CofinalSpines.commonSelectedRung",
+      "module": "Problem5.Work.Q046CofinalSpines",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q046CofinalSpines.commonWitnessRung",
+      "module": "Problem5.Work.Q046CofinalSpines",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q046CofinalSpines.selectedDeclarationCanBeReused",
+      "module": "Problem5.Work.Q046CofinalSpines",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }

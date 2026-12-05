@@ -1,6 +1,6 @@
 # One shared producer label gives an Fω typing
 
-Q041 · 2026-12-05 · Q041 single-producer formalization · active. Base
+Q041 · 2026-12-05 · Q041 single-producer formalization · completed. Base
 `69998c06c23a56f751f1c2849dac6b9684b4c3eb`.
 
 ## Exact result
@@ -59,3 +59,7 @@ This branch does not yet prove that Q040's six semantic labels always satisfy
 `UniformSites`; it exposes the exact recursive bridge needed for that handoff.
 The theorem is intentionally closed-term only, matching Q037's literal
 capture-safe scope.
+
+## Stronger target and cross-issue consequence
+
+The integrated proof assigns each binder B=∀X.X, each literal lambda B→B, and every other result B. At a direct redex the argument cannot be a lambda. Otherwise a function at B instantiates to the required arrow. In an application with two closed children, both cannot continue indefinitely as applications. Induction finds a direct lambda applied to a lambda; this contradicts the shape restriction. Thus a closed one-producer term must itself be a lambda at B→B. The raw-site corollary produces two different values at explicit sites of each role in every assignment of a closed separator. See [the fixed-type and joint theorems](../../../formal/Problem5/Work/Q041TwoValues.lean).
