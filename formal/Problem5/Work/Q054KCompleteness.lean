@@ -1,5 +1,4 @@
 import Problem5.Work.Q050CycleConsumer
-import Problem5.Work.Q038SourceSemantics
 import Problem5.Work.Q031FixedObserver
 import Problem5.Work.Q043ConsumerSets
 
@@ -112,20 +111,26 @@ private theorem feedScope (sc : InScope 0 h) (n : Nat) : InScope 0 (feed n h) :=
   | zero => exact sc
   | succ n ih => exact ⟨ih, by change 0 < 1; decide⟩
 
+private theorem stepsAt (red : Steps m v) (ok : Q015Reduction.Good d g) (ht : HasType d g m t) :
+    HasType d g v t := by
+  induction red with
+  | refl => exact ht
+  | next st _ ih => exact ih (Q015Reduction.subjectReduction ht ok st)
+
 /-- Exact result at every fixed kind context and well-kinded term environment. -/
 theorem fixedInput (sc : InScope 0 h) (ok : Q015Reduction.Good d g) :
     HasType d g (operator n h) (.arr selector t) ↔ HasType d g (feed n h) t := by
   constructor
   · intro op
-    have keep {m v : Term} (path : Steps m v) (ht : HasType d g m t) : HasType d g v t := by
-      induction path with
-      | refl => exact ht
-      | next st _ ih => exact ih (Q015Reduction.subjectReduction ht ok st)
-    exact keep (recovers sc) (.app op kSelector)
+    exact stepsAt (recovers sc) ok (.app op kSelector)
   · intro body
     apply HasType.lam sk
     rw [feedExtra]
     exact replay (restrictTerm (g' := selector :: g) body (feedScope sc n) (by omega)) rfl rfl
+
+theorem sameResult (sc : InScope 0 h) (ok : Q015Reduction.Good d g) :
+    HasType d g (.app (operator n h) Term.kestrel) t ↔ HasType d g (feed n h) t :=
+  ⟨stepsAt (recovers sc) ok,fun ht => .app ((fixedInput sc ok).mpr ht) kSelector⟩
 
 theorem targetIff (sc : InScope 0 h) :
     Omega.Typable (.app (operator n h) Term.kestrel) ↔
@@ -177,6 +182,43 @@ private theorem normalNest (n : Nat) (hn : Q029NormalSpine.Normal b) : Normal (n
   | zero => exact fun _ st => Q029NormalSpine.normalNoBeta hn st
   | succ _ ih => exact Q027NormalTest.normalLam ih
 
+/-- All markers in this filling are bound variables. A guarded application
+    has a variable-headed function, including when its old head was a lambda. -/
+private theorem filledNormal (hg : Q029NormalSpine.Guarded c)
+    (covers : ∀ o ∈ c.slots, ix o < n) : Q029NormalSpine.Normal (c.fill depth n ix) := by
+  induction hg generalizing depth with
+  | var => trivial
+  | lam _ ih => exact ih covers
+  | @app f u slot _ _ hf hu =>
+    have atSlot := covers slot (by simp [Client.slots])
+    simp only [Client.fill,if_pos atSlot,Q029NormalSpine.Normal]
+    exact ⟨⟨trivial,hf (fun o mem => covers o (by simp [Client.slots,mem])),by intro _ eq; cases eq⟩,
+      hu (fun o mem => covers o (by simp [Client.slots,mem])),by intro _ eq; cases eq⟩
+  | @call o u _ ih =>
+    have atSlot := covers o (by simp [Client.slots])
+    simp only [Client.fill,if_pos atSlot,Q029NormalSpine.Normal]
+    exact ⟨trivial,ih (fun a mem => covers a (by simp [Client.slots,mem])),by intro _ eq; cases eq⟩
+
+/-- For each individual source derivation recover its very subject, after
+    abstracting its original term context. The result does not assume separation. -/
+theorem represent (hp : Positive.HasType g m a) (valid : ∀ t ∈ g, Positive.valid t = true) :
+    ∃ (lib : List Slot) (s : Positive.Ty) (h : Term),
+      InScope 0 h ∧ Ordinary [] h (telescope lib s) ∧ Normal h ∧
+      Steps (.app (operator lib.length h) Term.kestrel) (closeTerm g.length m) := by
+  obtain ⟨s,closed⟩ := closePositive hp valid
+  obtain ⟨c,hc,original⟩ := extract closed
+  obtain ⟨v,hv,erase,guard⟩ := Q029NormalSpine.protect hc
+  let lib := v.slots.eraseDups
+  let ix := lib.idxOf
+  have cover (o : Slot) (ho : o ∈ v.slots) : lib[ix o]? = some o := by
+    have lt := List.idxOf_lt_length_iff.mpr (show o ∈ lib from List.mem_eraseDups.mpr ho)
+    rw [List.getElem?_eq_getElem lt,List.getElem_idxOf lt]
+  have ord := headOrdinary hv cover
+  have sc := scopeOfPositive (Q002.toPositive (ordinaryUnfold ord))
+  have hn := filledNormal (depth := 0) guard (fun o mem => (List.getElem?_eq_some_iff.mp (cover o mem)).choose)
+  exact ⟨lib,s,head v lib ix,sc,ord,normalNest _ hn,
+    appendSteps (recovers sc) (by simpa only [erase,original] using recoverSource hv lib ix)⟩
+
 /-- The same literal H is normal, ordinarily simply typed, uses k once, and
     with K as argument has a positive typing and no unrestricted target typing. -/
 theorem complete : Target.Separation ↔
@@ -190,14 +232,13 @@ theorem complete : Target.Separation ↔
       ¬ Omega.Typable (.app (operator n h) Term.kestrel) := by
   constructor
   · intro sep
-    obtain ⟨lib,a,b,hn,hh,_,bad⟩ := (Q029NormalSpine.normalLibraryBoundary
-      (@Q015Reduction.typableSubjectReduction)).mp sep
-    have sc := scopeOfPositive (Q002.toPositive (ordinaryUnfold hh))
+    obtain ⟨m,⟨g,t,valid,source⟩,outside⟩ := sep
+    obtain ⟨lib,a,h,sc,hh,hn,red⟩ := represent source valid
     have pos := sourceApplication hh
-    exact ⟨lib,a,nest lib.length b,_,sc,hh,Q031FixedObserver.clientNormal (normalNest _ hn),
+    exact ⟨lib,a,h,_,sc,hh,Q031FixedObserver.clientNormal hn,
       Q031FixedObserver.simplyTypedOfOrdinary (Q031FixedObserver.clientOrdinary hh _),
       Q031FixedObserver.usedOnce sc,pos.1,pos.2.2,
-      fun hK => bad (stepsKeep Q015Reduction.typableSubjectReduction (recovers sc) hK)⟩
+      fun hK => outside (openOfClosed (stepsKeep Q015Reduction.typableSubjectReduction red hK))⟩
   · rintro ⟨lib,a,h,_,_,_,_,_,_,_,pos,bad⟩
     exact ⟨_,⟨[],a,by simp,pos⟩,bad⟩
 
@@ -404,5 +445,80 @@ theorem normalEscapes (hn : Q029NormalSpine.Normal h) (hp : Positive.HasType [] 
     .gen (.lam (.var rfl) (.lam (Q043ConsumerSets.kindOf pb) (.var rfl (.var rfl))))
   exact fun all => Q050CycleConsumer.rejectsK (all _ _ (Q043ConsumerSets.embed op)) k
 
+/-- Recover application premises through head fold/unfold. The result keeps
+    exactly the finite head views of the application's original codomain. -/
+private theorem appAt (h : Positive.HasType g m t) (eq : m = .app f u) :
+    ∃ a b, Positive.HasType g f (.arr a b) ∧ Positive.HasType g u a ∧
+      ∀ z, View b z ↔ View t z := by
+  induction h with
+  | var | lam => cases eq
+  | app hf hu _ _ => cases eq; exact ⟨_,_,hf,hu,fun _ => Iff.rfl⟩
+  | fold _ _ ih =>
+    obtain ⟨a,b,f,u,views⟩ := ih eq
+    exact ⟨a,b,f,u,fun z => (views z).trans ⟨View.mu,fun | .mu v => v⟩⟩
+  | unfold _ ih =>
+    obtain ⟨a,b,f,u,views⟩ := ih eq
+    exact ⟨a,b,f,u,fun z => (views z).trans ⟨fun | .mu v => v,View.mu⟩⟩
+
+private theorem varAt (h : Positive.HasType g m t) (eq : m = .var i)
+    (slot : g[i]? = some a) (view : View a z) : View t z := by
+  induction h with
+  | var loc _ => cases eq; cases loc.symm.trans slot; exact view
+  | app | lam => cases eq
+  | fold _ _ ih => exact .mu (ih eq slot)
+  | unfold _ ih => cases ih eq slot with | mu v => exact v
+
+private theorem noAtomLam (h : Positive.HasType g m t) (eq : m = .lam b) (v : View t o) : False := by
+  induction h with
+  | var | app => cases eq
+  | lam => cases v
+  | fold _ _ ih => cases v with | mu u => exact ih eq u
+  | unfold _ ih => exact ih eq (.mu v)
+
+/-- Even a passing instance of the literal template cannot receive this fixed
+    source input: the first literal I after k h would have to inhabit atom o. -/
+theorem templateRejected : ¬Positive.HasType g (operator n h) (.arr endR a) := by
+  intro op
+  have body := bodyAt op rfl .arr
+  change Positive.HasType (endR :: g) (feed (n+1) (.app (.var 0) h)) a at body
+  rw [feedExtra n] at body
+  have peel {f t} (k : Nat) (ht : Positive.HasType (endR :: g) (feed k f) t) :
+      ∃ v, Positive.HasType (endR :: g) f v := by
+    induction k generalizing t with
+    | zero => exact ⟨_,ht⟩
+    | succ j ih =>
+      obtain ⟨_,_,left,_,_⟩ := appAt ht rfl
+      exact ih left
+  obtain ⟨_,both⟩ := peel n body
+  obtain ⟨_,_,fn,ident,_⟩ := appAt both rfl
+  obtain ⟨_,_,k,_,views⟩ := appAt fn rfl
+  have vk := varAt k rfl (show (endR :: g)[0]? = some endR from rfl) View.arr
+  cases vk
+  cases (views _).mp streamView
+  exact noAtomLam ident rfl .atom
+
+/-- The numeral two uses k twice. Its positive stream derivation gives a
+    System F derivation for the literal 2 K without any one-use premise. -/
+theorem twiceControl : ∃ t, SystemF [] [] (.app Term.two Term.kestrel) t := by
+  have hn : Q029NormalSpine.Normal Term.two := by
+    simp [Term.two,Q029NormalSpine.Normal]
+  have pos : Positive.HasType [] Term.two (.arr endR endR) :=
+    .lam rfl (.lam rfl (.app (.var rfl rfl) (.app (.var rfl rfl) (.var rfl rfl))))
+  obtain ⟨t,_,_,typed⟩ := normalClient hn pos
+  exact ⟨t,typed⟩
+
 end FixedStream
+/-- Controls for the target transfer. The bad head is Q031's normal closed
+    head whose two-identity feed reduces to W W. No positive typing is assumed for it. -/
+theorem controls :
+    HasType [] [] (.app (operator 0 Term.identity) Term.kestrel) P ∧
+    ¬Omega.Typable (.app (operator 2 Q031FixedObserver.badHead) Term.kestrel) := by
+  have good : Q015Reduction.Good [] [] := by intro i t e; simp at e
+  have scId : InScope 0 Term.identity := by change 0 < 1; decide
+  refine ⟨(sameResult scId good).mpr Omega.polymorphicIdentity,?_⟩
+  have sc := scopeOfPositive (Q002.toPositive (ordinaryUnfold Q031FixedObserver.badHeadOrdinary))
+  intro typed
+  exact Q028PrefixObstruction.pairUntypable (stepsKeep Q015Reduction.typableSubjectReduction
+    (appendSteps (recovers sc) Q031FixedObserver.badFeed) typed)
+
 end Problem5.Work.Q054KCompleteness
