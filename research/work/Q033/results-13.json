@@ -1,0 +1,1154 @@
+{
+  "aggregate_LV_decisions": {
+    "Fomega-typable:Q004-fold_only": 29,
+    "Fomega-typable:Q004-unfold_only": 268,
+    "Fomega-typable:simple": 34052,
+    "source-rejected:negative-cycle": 5277
+  },
+  "aggregate_LV_omega_filters": {
+    "fold_only": 29,
+    "negative_cycle": 5277,
+    "simple": 34052,
+    "unfold_only": 268
+  },
+  "aggregate_LV_target_statuses": {
+    "Fomega-typable": 34349,
+    "UNKNOWN": 5277
+  },
+  "bounds": {
+    "max_V_size": 13,
+    "reference_max_V_size": 7
+  },
+  "candidate_count": 0,
+  "counts": {
+    "10": {
+      "LV_decisions": {
+        "Fomega-typable:Q004-unfold_only": 1,
+        "Fomega-typable:simple": 575,
+        "source-rejected:negative-cycle": 78
+      },
+      "LV_statuses": {
+        "negative_cycle": 78,
+        "simple": 575,
+        "unfold_only": 1
+      },
+      "LV_target_statuses": {
+        "Fomega-typable": 576,
+        "UNKNOWN": 78
+      },
+      "all_scoped_normal_V": 2549,
+      "one_occurrence_simply_typable_V": 654,
+      "one_outer_occurrence_V": 928
+    },
+    "11": {
+      "LV_decisions": {
+        "Fomega-typable:Q004-unfold_only": 3,
+        "Fomega-typable:simple": 1984,
+        "source-rejected:negative-cycle": 275
+      },
+      "LV_statuses": {
+        "negative_cycle": 275,
+        "simple": 1984,
+        "unfold_only": 3
+      },
+      "LV_target_statuses": {
+        "Fomega-typable": 1987,
+        "UNKNOWN": 275
+      },
+      "all_scoped_normal_V": 9254,
+      "one_occurrence_simply_typable_V": 2262,
+      "one_outer_occurrence_V": 3356
+    },
+    "12": {
+      "LV_decisions": {
+        "Fomega-typable:Q004-fold_only": 1,
+        "Fomega-typable:Q004-unfold_only": 36,
+        "Fomega-typable:simple": 6814,
+        "source-rejected:negative-cycle": 987
+      },
+      "LV_statuses": {
+        "fold_only": 1,
+        "negative_cycle": 987,
+        "simple": 6814,
+        "unfold_only": 36
+      },
+      "LV_target_statuses": {
+        "Fomega-typable": 6851,
+        "UNKNOWN": 987
+      },
+      "all_scoped_normal_V": 35168,
+      "one_occurrence_simply_typable_V": 7838,
+      "one_outer_occurrence_V": 12500
+    },
+    "13": {
+      "LV_decisions": {
+        "Fomega-typable:Q004-fold_only": 28,
+        "Fomega-typable:Q004-unfold_only": 228,
+        "Fomega-typable:simple": 24389,
+        "source-rejected:negative-cycle": 3909
+      },
+      "LV_statuses": {
+        "fold_only": 28,
+        "negative_cycle": 3909,
+        "simple": 24389,
+        "unfold_only": 228
+      },
+      "LV_target_statuses": {
+        "Fomega-typable": 24645,
+        "UNKNOWN": 3909
+      },
+      "all_scoped_normal_V": 138606,
+      "one_occurrence_simply_typable_V": 28554,
+      "one_outer_occurrence_V": 48987
+    },
+    "2": {
+      "LV_decisions": {
+        "Fomega-typable:simple": 1
+      },
+      "LV_statuses": {
+        "simple": 1
+      },
+      "LV_target_statuses": {
+        "Fomega-typable": 1
+      },
+      "all_scoped_normal_V": 1,
+      "one_occurrence_simply_typable_V": 1,
+      "one_outer_occurrence_V": 1
+    },
+    "3": {
+      "LV_decisions": {
+        "Fomega-typable:simple": 1
+      },
+      "LV_statuses": {
+        "simple": 1
+      },
+      "LV_target_statuses": {
+        "Fomega-typable": 1
+      },
+      "all_scoped_normal_V": 2,
+      "one_occurrence_simply_typable_V": 1,
+      "one_outer_occurrence_V": 1
+    },
+    "4": {
+      "LV_decisions": {
+        "Fomega-typable:simple": 1
+      },
+      "LV_statuses": {
+        "simple": 1
+      },
+      "LV_target_statuses": {
+        "Fomega-typable": 1
+      },
+      "all_scoped_normal_V": 4,
+      "one_occurrence_simply_typable_V": 1,
+      "one_outer_occurrence_V": 1
+    },
+    "5": {
+      "LV_decisions": {
+        "Fomega-typable:simple": 4
+      },
+      "LV_statuses": {
+        "simple": 4
+      },
+      "LV_target_statuses": {
+        "Fomega-typable": 4
+      },
+      "all_scoped_normal_V": 10,
+      "one_occurrence_simply_typable_V": 4,
+      "one_outer_occurrence_V": 4
+    },
+    "6": {
+      "LV_decisions": {
+        "Fomega-typable:simple": 10
+      },
+      "LV_statuses": {
+        "simple": 10
+      },
+      "LV_target_statuses": {
+        "Fomega-typable": 10
+      },
+      "all_scoped_normal_V": 25,
+      "one_occurrence_simply_typable_V": 10,
+      "one_outer_occurrence_V": 10
+    },
+    "7": {
+      "LV_decisions": {
+        "Fomega-typable:simple": 20,
+        "source-rejected:negative-cycle": 2
+      },
+      "LV_statuses": {
+        "negative_cycle": 2,
+        "simple": 20
+      },
+      "LV_target_statuses": {
+        "Fomega-typable": 20,
+        "UNKNOWN": 2
+      },
+      "all_scoped_normal_V": 72,
+      "one_occurrence_simply_typable_V": 22,
+      "one_outer_occurrence_V": 26
+    },
+    "8": {
+      "LV_decisions": {
+        "Fomega-typable:simple": 62,
+        "source-rejected:negative-cycle": 7
+      },
+      "LV_statuses": {
+        "negative_cycle": 7,
+        "simple": 62
+      },
+      "LV_target_statuses": {
+        "Fomega-typable": 62,
+        "UNKNOWN": 7
+      },
+      "all_scoped_normal_V": 223,
+      "one_occurrence_simply_typable_V": 69,
+      "one_outer_occurrence_V": 85
+    },
+    "9": {
+      "LV_decisions": {
+        "Fomega-typable:simple": 191,
+        "source-rejected:negative-cycle": 19
+      },
+      "LV_statuses": {
+        "negative_cycle": 19,
+        "simple": 191
+      },
+      "LV_target_statuses": {
+        "Fomega-typable": 191,
+        "UNKNOWN": 19
+      },
+      "all_scoped_normal_V": 728,
+      "one_occurrence_simply_typable_V": 210,
+      "one_outer_occurrence_V": 268
+    }
+  },
+  "definition": {
+    "V_size_includes_outer_lambda": true,
+    "candidate_scope": "V=lambda z.body; body generated at de Bruijn depth 1",
+    "normal_grammar": "neutral variable/application; normal neutral/lambda",
+    "observer": [
+      "lam",
+      [
+        "app",
+        0,
+        [
+          "lam",
+          0
+        ]
+      ]
+    ],
+    "occurrence_condition": "outer binder index 0, shifted through nested lambdas, exactly once",
+    "raw_node_size": "one per variable, lambda, and application",
+    "reference_check": "all scoped raw syntax followed by direct no-beta-redex predicate",
+    "simple_typing_filter": "Q004 signed graph status simple"
+  },
+  "reference_checks": [
+    {
+      "V_size": 2,
+      "all_equal": true,
+      "main_all": 1,
+      "main_one_occurrence": 1,
+      "main_simple": 1,
+      "one_occurrence_equal": true,
+      "reference_all": 1,
+      "reference_normal_via_no_redex": 1,
+      "reference_one_occurrence": 1,
+      "reference_raw_scoped": 1,
+      "reference_simple": 1,
+      "simple_equal": true
+    },
+    {
+      "V_size": 3,
+      "all_equal": true,
+      "main_all": 2,
+      "main_one_occurrence": 1,
+      "main_simple": 1,
+      "one_occurrence_equal": true,
+      "reference_all": 2,
+      "reference_normal_via_no_redex": 2,
+      "reference_one_occurrence": 1,
+      "reference_raw_scoped": 2,
+      "reference_simple": 1,
+      "simple_equal": true
+    },
+    {
+      "V_size": 4,
+      "all_equal": true,
+      "main_all": 4,
+      "main_one_occurrence": 1,
+      "main_simple": 1,
+      "one_occurrence_equal": true,
+      "reference_all": 4,
+      "reference_normal_via_no_redex": 4,
+      "reference_one_occurrence": 1,
+      "reference_raw_scoped": 4,
+      "reference_simple": 1,
+      "simple_equal": true
+    },
+    {
+      "V_size": 5,
+      "all_equal": true,
+      "main_all": 10,
+      "main_one_occurrence": 4,
+      "main_simple": 4,
+      "one_occurrence_equal": true,
+      "reference_all": 10,
+      "reference_normal_via_no_redex": 10,
+      "reference_one_occurrence": 4,
+      "reference_raw_scoped": 12,
+      "reference_simple": 4,
+      "simple_equal": true
+    },
+    {
+      "V_size": 6,
+      "all_equal": true,
+      "main_all": 25,
+      "main_one_occurrence": 10,
+      "main_simple": 10,
+      "one_occurrence_equal": true,
+      "reference_all": 25,
+      "reference_normal_via_no_redex": 25,
+      "reference_one_occurrence": 10,
+      "reference_raw_scoped": 38,
+      "reference_simple": 10,
+      "simple_equal": true
+    },
+    {
+      "V_size": 7,
+      "all_equal": true,
+      "main_all": 72,
+      "main_one_occurrence": 26,
+      "main_simple": 22,
+      "one_occurrence_equal": true,
+      "reference_all": 72,
+      "reference_normal_via_no_redex": 72,
+      "reference_one_occurrence": 26,
+      "reference_raw_scoped": 127,
+      "reference_simple": 22,
+      "simple_equal": true
+    }
+  ],
+  "representatives": {
+    "fold_only": [
+      {
+        "LV": [
+          "app",
+          [
+            "lam",
+            [
+              "app",
+              0,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ],
+          [
+            "lam",
+            [
+              "lam",
+              [
+                "app",
+                0,
+                [
+                  "lam",
+                  [
+                    "lam",
+                    [
+                      "lam",
+                      [
+                        "app",
+                        2,
+                        [
+                          "app",
+                          3,
+                          4
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "LV_graph": {
+          "call_roles": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "decision": "Fomega-typable:Q004-fold_only",
+          "lambda_roles": [
+            0,
+            1,
+            3,
+            5,
+            6,
+            8
+          ],
+          "nodes": [
+            [
+              6,
+              8
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ],
+            null,
+            [
+              4,
+              5
+            ],
+            [
+              3,
+              3
+            ],
+            null,
+            [
+              2,
+              7
+            ]
+          ],
+          "odd_walk": [],
+          "omega_filter": "fold_only",
+          "root": 8,
+          "source_status": "positive_recursive",
+          "target_status": "Fomega-typable"
+        },
+        "V": [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              0,
+              [
+                "lam",
+                [
+                  "lam",
+                  [
+                    "lam",
+                    [
+                      "app",
+                      2,
+                      [
+                        "app",
+                        3,
+                        4
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "V_size": 12
+      },
+      {
+        "LV": [
+          "app",
+          [
+            "lam",
+            [
+              "app",
+              0,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ],
+          [
+            "lam",
+            [
+              "lam",
+              [
+                "app",
+                0,
+                [
+                  "lam",
+                  [
+                    "lam",
+                    [
+                      "lam",
+                      [
+                        "app",
+                        2,
+                        [
+                          "lam",
+                          [
+                            "app",
+                            4,
+                            5
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "LV_graph": {
+          "call_roles": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "decision": "Fomega-typable:Q004-fold_only",
+          "lambda_roles": [
+            0,
+            1,
+            3,
+            6,
+            7,
+            8,
+            10
+          ],
+          "nodes": [
+            [
+              8,
+              10
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              6,
+              7
+            ],
+            null,
+            null,
+            [
+              5,
+              9
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              3,
+              3
+            ],
+            null,
+            [
+              2,
+              9
+            ]
+          ],
+          "odd_walk": [],
+          "omega_filter": "fold_only",
+          "root": 10,
+          "source_status": "positive_recursive",
+          "target_status": "Fomega-typable"
+        },
+        "V": [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              0,
+              [
+                "lam",
+                [
+                  "lam",
+                  [
+                    "lam",
+                    [
+                      "app",
+                      2,
+                      [
+                        "lam",
+                        [
+                          "app",
+                          4,
+                          5
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "V_size": 13
+      }
+    ],
+    "negative_cycle": [
+      {
+        "LV": [
+          "app",
+          [
+            "lam",
+            [
+              "app",
+              0,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ],
+          [
+            "lam",
+            [
+              "lam",
+              [
+                "app",
+                [
+                  "app",
+                  1,
+                  0
+                ],
+                0
+              ]
+            ]
+          ]
+        ],
+        "LV_graph": {
+          "call_roles": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "decision": "source-rejected:negative-cycle",
+          "lambda_roles": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "nodes": [
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            null,
+            [
+              3,
+              4
+            ]
+          ],
+          "odd_walk": [
+            [
+              3,
+              "input",
+              3
+            ]
+          ],
+          "omega_filter": "negative_cycle",
+          "root": 5,
+          "source_status": "negative_cycle",
+          "target_status": "UNKNOWN"
+        },
+        "V": [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              [
+                "app",
+                1,
+                0
+              ],
+              0
+            ]
+          ]
+        ],
+        "V_size": 7
+      },
+      {
+        "LV": [
+          "app",
+          [
+            "lam",
+            [
+              "app",
+              0,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ],
+          [
+            "lam",
+            [
+              "lam",
+              [
+                "app",
+                0,
+                [
+                  "app",
+                  1,
+                  0
+                ]
+              ]
+            ]
+          ]
+        ],
+        "LV_graph": {
+          "call_roles": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "decision": "source-rejected:negative-cycle",
+          "lambda_roles": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "nodes": [
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            null,
+            [
+              3,
+              4
+            ]
+          ],
+          "odd_walk": [
+            [
+              3,
+              "input",
+              3
+            ]
+          ],
+          "omega_filter": "negative_cycle",
+          "root": 5,
+          "source_status": "negative_cycle",
+          "target_status": "UNKNOWN"
+        },
+        "V": [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              0,
+              [
+                "app",
+                1,
+                0
+              ]
+            ]
+          ]
+        ],
+        "V_size": 7
+      }
+    ],
+    "simple": [
+      {
+        "LV": [
+          "app",
+          [
+            "lam",
+            [
+              "app",
+              0,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ],
+          [
+            "lam",
+            0
+          ]
+        ],
+        "LV_graph": {
+          "call_roles": [
+            0,
+            2
+          ],
+          "decision": "Fomega-typable:simple",
+          "lambda_roles": [
+            0,
+            2,
+            3
+          ],
+          "nodes": [
+            [
+              3,
+              3
+            ],
+            null,
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "odd_walk": [],
+          "omega_filter": "simple",
+          "root": 3,
+          "source_status": "simple",
+          "target_status": "Fomega-typable"
+        },
+        "V": [
+          "lam",
+          0
+        ],
+        "V_size": 2
+      },
+      {
+        "LV": [
+          "app",
+          [
+            "lam",
+            [
+              "app",
+              0,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ],
+          [
+            "lam",
+            [
+              "lam",
+              1
+            ]
+          ]
+        ],
+        "LV_graph": {
+          "call_roles": [
+            0,
+            2
+          ],
+          "decision": "Fomega-typable:simple",
+          "lambda_roles": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "nodes": [
+            [
+              3,
+              5
+            ],
+            null,
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              1
+            ],
+            null,
+            [
+              4,
+              3
+            ]
+          ],
+          "odd_walk": [],
+          "omega_filter": "simple",
+          "root": 5,
+          "source_status": "simple",
+          "target_status": "Fomega-typable"
+        },
+        "V": [
+          "lam",
+          [
+            "lam",
+            1
+          ]
+        ],
+        "V_size": 3
+      }
+    ],
+    "unfold_only": [
+      {
+        "LV": [
+          "app",
+          [
+            "lam",
+            [
+              "app",
+              0,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ],
+          [
+            "lam",
+            [
+              "lam",
+              [
+                "app",
+                0,
+                [
+                  "lam",
+                  [
+                    "app",
+                    0,
+                    [
+                      "app",
+                      1,
+                      2
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "LV_graph": {
+          "call_roles": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "decision": "Fomega-typable:Q004-unfold_only",
+          "lambda_roles": [
+            0,
+            1,
+            4,
+            6
+          ],
+          "nodes": [
+            [
+              4,
+              6
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            null,
+            [
+              2,
+              5
+            ]
+          ],
+          "odd_walk": [],
+          "omega_filter": "unfold_only",
+          "root": 6,
+          "source_status": "positive_recursive",
+          "target_status": "Fomega-typable"
+        },
+        "V": [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              0,
+              [
+                "lam",
+                [
+                  "app",
+                  0,
+                  [
+                    "app",
+                    1,
+                    2
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "V_size": 10
+      },
+      {
+        "LV": [
+          "app",
+          [
+            "lam",
+            [
+              "app",
+              0,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ],
+          [
+            "lam",
+            [
+              "lam",
+              [
+                "app",
+                0,
+                [
+                  "lam",
+                  [
+                    "app",
+                    0,
+                    [
+                      "lam",
+                      [
+                        "app",
+                        2,
+                        3
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "LV_graph": {
+          "call_roles": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "decision": "Fomega-typable:Q004-unfold_only",
+          "lambda_roles": [
+            0,
+            1,
+            5,
+            6,
+            8
+          ],
+          "nodes": [
+            [
+              6,
+              8
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              5,
+              3
+            ],
+            null,
+            [
+              4,
+              7
+            ],
+            [
+              3,
+              3
+            ],
+            null,
+            [
+              2,
+              7
+            ]
+          ],
+          "odd_walk": [],
+          "omega_filter": "unfold_only",
+          "root": 8,
+          "source_status": "positive_recursive",
+          "target_status": "Fomega-typable"
+        },
+        "V": [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              0,
+              [
+                "lam",
+                [
+                  "app",
+                  0,
+                  [
+                    "lam",
+                    [
+                      "app",
+                      2,
+                      3
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "V_size": 11
+      }
+    ]
+  }
+}

@@ -33,17 +33,20 @@ typing is not substituted for this filter.
 ## Certificate boundaries
 
 For each retained candidate, `Q004.signed_graph.term_graph(L V)` and
-`omega_filter` are recorded.  `simple` and `negative_cycle` are resolved
-directly by the signed-graph theorem.  Positive graphs with an acyclic
+`omega_filter` are recorded.  `simple` is a direct Fω certificate through
+ordinary simple typing.  `negative_cycle` is recorded only as
+`source-rejected`: it does not decide the target Fω judgment.  Positive
+graphs with an acyclic
 lambda role, call role, or lambda/call intersection are retired by the
 corresponding Q004 unfold-only, fold-only, or indexed-mixed Fω theorem.
 `unresolved` means only that these sound filters do not decide Fω; it is not
 a target-typing result.  The search does not infer a negative result from a
 failed bounded certificate.
 
-An independent reference counter will enumerate the same normal grammar
-without the memoized size tables for a smaller cutoff, and the result will
-be compared with the main generator.  Counts are always separated by
+An independent reference counter will enumerate all scoped raw terms with
+unrestricted applications at a smaller cutoff, then reject syntax containing
+a direct beta-redex.  Its result will be compared with the main generator.
+Counts are always separated by
 candidate size and by the status of `L V`; unrestricted scoped normal terms
 are counted separately from the one-occurrence simply-typable class.
 
@@ -51,5 +54,7 @@ are counted separately from the one-occurrence simply-typable class.
 
 If a small unresolved or positive mixed candidate survives, record its exact
 de Bruijn tree and graph in `Q033.md` and add a Lean witness module only for
-the checked judgment or certificate that is actually available.  No
-unresolved graph is presented as an Fω proof or refutation.
+the checked judgment or certificate that is actually available.  The first
+unfold-only positive survivor has a checked finite System-F certificate in
+`formal/Problem5/Work/Q033SmallObservers.lean`.  No unresolved graph is
+presented as an Fω proof or refutation.
