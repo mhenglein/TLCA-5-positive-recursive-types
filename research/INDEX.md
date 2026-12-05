@@ -346,6 +346,10 @@ No records yet.
   - Owner: unassigned
   - Next: Handle an arbitrary one-way link or exhibit opposite links with only two total conflict heads.
 
+- [C086: A positive four-conflict control has reciprocal producer links in every admissible annotation](../research/claims/C086.md) (established)
+  - Owner: unassigned
+  - Next: Prove a further head is needed to supply the pair, or give a positive example with exactly two heads.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -657,3 +661,7 @@ No records yet.
 - [Q073: Can a positive two-conflict term reduce to a term containing the Church pair 2 2?](../research/questions/Q073.md) (resolved)
   - Owner: unassigned
   - Next: Look for a new two-conflict obstruction whose reducts avoid all forced triangles.
+
+- [Q075: Can two opposite producer links occur with exactly two total conflict classes?](../research/questions/Q075.md) (open)
+  - Owner: unassigned
+  - Next: Prove a further head is needed to supply the pair, or give a positive example with exactly two heads.

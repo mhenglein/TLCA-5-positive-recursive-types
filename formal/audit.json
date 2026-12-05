@@ -7813,6 +7813,36 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q075Reciprocal.positive",
+      "module": "Problem5.Work.Q075Reciprocal",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075Reciprocal.strict",
+      "module": "Problem5.Work.Q075Reciprocal",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075Reciprocal.reciprocal",
+      "module": "Problem5.Work.Q075Reciprocal",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q075Reciprocal.principalCycle",
+      "module": "Problem5.Work.Q075Reciprocal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

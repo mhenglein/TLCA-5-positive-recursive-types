@@ -103,3 +103,4 @@ import Problem5.Work.Q072CanonicalCut
 import Problem5.Work.Q073Reduction
 import Problem5.Work.Q073Triangle
 import Problem5.Work.Q068Residual
+import Problem5.Work.Q075Reciprocal

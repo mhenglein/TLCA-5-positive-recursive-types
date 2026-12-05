@@ -3272,6 +3272,46 @@
       "reviews": [
         "reviews/seventh-parallel-pass.md"
       ]
+    },
+    {
+      "id": "Q075",
+      "title": "Can two opposite producer links occur with exactly two total conflict classes?",
+      "status": "open",
+      "path": "research/questions/Q075.md",
+      "owner": "",
+      "next_step": "Prove a further head is needed to supply the pair, or give a positive example with exactly two heads.",
+      "depends_on": [
+        "C081",
+        "C084"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q075Reciprocal.lean",
+        "research/work/Q075/attempt.md",
+        "research/work/Q075/controls.py"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C086",
+      "title": "A positive four-conflict control has reciprocal producer links in every admissible annotation",
+      "status": "established",
+      "path": "research/claims/C086.md",
+      "owner": "",
+      "next_step": "Prove a further head is needed to supply the pair, or give a positive example with exactly two heads.",
+      "depends_on": [
+        "C081",
+        "C084"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q075Reciprocal.lean",
+        "research/work/Q075/attempt.md",
+        "research/work/Q075/controls.py"
+      ],
+      "reviews": [
+        "reviews/seventh-parallel-pass.md"
+      ]
     }
   ]
 }

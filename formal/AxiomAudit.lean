@@ -1020,3 +1020,7 @@ import Problem5
 #print axioms Problem5.Work.Q072CanonicalCut.factorSites
 #print axioms Problem5.Work.Q072CanonicalCut.mapConflict
 #print axioms Problem5.Work.Q072CanonicalCut.conflictAtSites
+#print axioms Problem5.Work.Q075Reciprocal.positive
+#print axioms Problem5.Work.Q075Reciprocal.strict
+#print axioms Problem5.Work.Q075Reciprocal.reciprocal
+#print axioms Problem5.Work.Q075Reciprocal.principalCycle
