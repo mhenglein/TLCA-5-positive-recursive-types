@@ -56,3 +56,4 @@ import Problem5.Work.Q042SingleConsumer
 import Problem5.Work.Q043LeastSet
 import Problem5.Work.Q043ConsumerSets
 import Problem5.Work.Q045ConflictOrder
+import Problem5.Work.Q044OneConflict

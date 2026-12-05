@@ -4306,6 +4306,142 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.pureSpine",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.consume",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.extendInputs",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.liftInputs",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q044OneConflict.ofColored",
+      "module": "Problem5.Work.Q044OneConflict",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q044OneConflict.zeroIff",
+      "module": "Problem5.Work.Q044OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q044OneConflict.observerForcesConflict",
+      "module": "Problem5.Work.Q044OneConflict",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q044OneConflict.observerNotColored",
+      "module": "Problem5.Work.Q044OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q044OneConflict.observerOneAtHead",
+      "module": "Problem5.Work.Q044OneConflict",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q044OneConflict.zeroSystemF",
+      "module": "Problem5.Work.Q044OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q044OneConflict.identityZero",
+      "module": "Problem5.Work.Q044OneConflict",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q044OneConflict.fixedCost",
+      "module": "Problem5.Work.Q044OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q044OneConflict.fixedOneConflict",
+      "module": "Problem5.Work.Q044OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q044OneConflict.separationIff",
+      "module": "Problem5.Work.Q044OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q044OneConflict.smallControl",
+      "module": "Problem5.Work.Q044OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q044OneConflict.encodedBoundary",
+      "module": "Problem5.Work.Q044OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q044OneConflict.controls",
+      "module": "Problem5.Work.Q044OneConflict",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

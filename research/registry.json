@@ -1640,7 +1640,7 @@
       "status": "open",
       "path": "research/questions/Q033.md",
       "owner": "",
-      "next_step": "Find a source-positive application with no target typing, beyond the size-17 bound.",
+      "next_step": "Search above 17 operand nodes. The raw cost-one condition covers every eligible fixed observer.",
       "depends_on": [
         "C041"
       ],
@@ -1653,7 +1653,9 @@
         "research/work/Q034/check_census.py",
         "research/work/Q034/results/sites-through-17.jsonl",
         "research/work/Q035/inputs.py",
-        "research/work/Q035/replay.py"
+        "research/work/Q035/replay.py",
+        "formal/Problem5/Work/Q044OneConflict.lean",
+        "research/work/Q044/attempt.md"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"
@@ -1985,6 +1987,44 @@
         "research/work/Q043/proof/attempt.md",
         "research/work/Q043/graph_test.py",
         "research/work/Q043/replay_rings.py"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C051",
+      "title": "Exactly one raw lambda-color conflict already contains the full separation question",
+      "status": "established",
+      "path": "research/claims/C051.md",
+      "owner": "",
+      "next_step": "Use positive arrow equations to resolve the single raw exception.",
+      "depends_on": [
+        "C037",
+        "C042",
+        "C050"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q044OneConflict.lean",
+        "research/work/Q044/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q044",
+      "title": "Does one raw lambda exception already cover the unrestricted separation problem?",
+      "status": "resolved",
+      "path": "research/questions/Q044.md",
+      "owner": "",
+      "next_step": "Address the positive-source equation imposing the one shared declaration.",
+      "depends_on": [
+        "C051"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q044OneConflict.lean",
+        "research/work/Q044/attempt.md"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"

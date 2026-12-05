@@ -206,6 +206,10 @@ No records yet.
   - Owner: unassigned
   - Next: Type the first conflicting input across two output components.
 
+- [C051: Exactly one raw lambda-color conflict already contains the full separation question](../research/claims/C051.md) (established)
+  - Owner: unassigned
+  - Next: Use positive arrow equations to resolve the single raw exception.
+
 - [C052: A sole conflicting producer input cannot return through selected producer edges](../research/claims/C052.md) (established)
   - Owner: unassigned
   - Next: Find one declaration for a conflicting binder shared by multiple calls.
@@ -360,7 +364,7 @@ No records yet.
 
 - [Q033: Find or exclude small separating inputs for the fixed observer](../research/questions/Q033.md) (open)
   - Owner: unassigned
-  - Next: Find a source-positive application with no target typing, beyond the size-17 bound.
+  - Next: Search above 17 operand nodes. The raw cost-one condition covers every eligible fixed observer.
 
 - [Q034: Classify the unique marker site required by a separating fixed-observer input](../research/questions/Q034.md) (resolved)
   - Owner: unassigned
@@ -397,6 +401,10 @@ No records yet.
 - [Q043: Can mutually recursive consumer outputs be typed together in System F?](../research/questions/Q043.md) (resolved)
   - Owner: unassigned
   - Next: Use the least set to locate a selected producer accepting a selected input.
+
+- [Q044: Does one raw lambda exception already cover the unrestricted separation problem?](../research/questions/Q044.md) (resolved)
+  - Owner: unassigned
+  - Next: Address the positive-source equation imposing the one shared declaration.
 
 - [Q045: Can every positive graph with one conflicting input class be typed in Fω?](../research/questions/Q045.md) (open)
   - Owner: unassigned
