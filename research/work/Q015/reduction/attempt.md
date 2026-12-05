@@ -68,13 +68,11 @@ module has no `sorry`, `native_decide`, or custom axiom.
 
 ## Limits
 
-This commit does not edit `Q001Basis.lean` or its shared audit ledgers. The
-coordinator can use the two exported Q001 corollaries directly, or replace the
-existing `SubjectReduction` premise in the shared basis file during
-integration. The theorem is for the implemented Omega judgment; the
+The integrated [separation criteria](../../../../formal/Problem5/Work/SeparationCriteria.lean)
+specialize preservation to the fixed identity and fixed type. The exact theorem
+applies to the repository's Omega judgment. The
 published-rule correspondence remains a separate Q006 scope item.
 
 ## Next question
 
-Integrate `typableSubjectReduction` into Q001Basis and rerun the repository's
-full formal audit without changing the theorem's exact-context statement.
+Use the fixed judgment to prove a target typing or an all-kinds failure for a new positive client.
