@@ -12,9 +12,9 @@ open Problem5.Work.Q017IdentityTypes
 open Problem5.Work.Q024OrderedInstances
 
 /-!
-This module isolates the rigid-head case of the finite matching question.
-The full telescope problem must still account for a type whose substitutions
-can expose another universal binder.  A rigid neutral head has no such escape.
+This module isolates the rigid-head branch and the finite telescope-arrow
+branch of the matching question.  The remaining full criterion must still
+classify terminal flexible and bound heads after the telescope is stripped.
 -/
 
 /-- A constructor-only elimination path cannot instantiate a rigid input. -/
