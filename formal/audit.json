@@ -3888,6 +3888,424 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.linearExpansion",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.erasingExpansion",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.erasingIff",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.closedArgument",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.Step.beta",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.compatibleExpansion",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.compatibleIff",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.typableIff",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.Step.smaller",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.Source.reduction",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.shrinkSeparator",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.minimalHasNoStep",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.normalTermsTypable",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.separatorHasRedex",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.erasingTypableIff",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.existsMinimal",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.minimalRedex",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.Control.kwControl",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.Control.nonlinearFailure",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.Control.openEraseControl",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q042SingleConsumer.split",
+      "module": "Problem5.Work.Q042SingleConsumer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q042SingleConsumer.residualTypable",
+      "module": "Problem5.Work.Q042SingleConsumer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q042SingleConsumer.singleConsumerTypable",
+      "module": "Problem5.Work.Q042SingleConsumer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q042SingleConsumer.ofSites",
+      "module": "Problem5.Work.Q042SingleConsumer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q042SingleConsumer.singleConsumerSites",
+      "module": "Problem5.Work.Q042SingleConsumer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q042SingleConsumer.residualArguments",
+      "module": "Problem5.Work.Q042SingleConsumer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q042SingleConsumer.residualProjections",
+      "module": "Problem5.Work.Q042SingleConsumer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q042SingleConsumer.exampleSource",
+      "module": "Problem5.Work.Q042SingleConsumer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q042SingleConsumer.exampleConsumer",
+      "module": "Problem5.Work.Q042SingleConsumer",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q042SingleConsumer.exampleTarget",
+      "module": "Problem5.Work.Q042SingleConsumer",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043LeastSet.least",
+      "module": "Problem5.Work.Q043LeastSet",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q043LeastSet.feasibleIff",
+      "module": "Problem5.Work.Q043LeastSet",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q042SingleConsumer.spineSub",
+      "module": "Problem5.Work.Q042SingleConsumer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.kindOf",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.embed",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.synthesize",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.systemFTyping",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.omegaTypable",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.fromGraph",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.graphSystemF",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.requiredLeast",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.admissibleIff",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.fromSites",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.Control.incidence",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.Control.admissible",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.Control.typed",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.sharedArgumentConflict",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.noSingleControl",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043ConsumerSets.positiveControl",
+      "module": "Problem5.Work.Q043ConsumerSets",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q043LeastSet.neededIffRequired",
+      "module": "Problem5.Work.Q043LeastSet",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q043LeastSet.graphSystemFOfNoConflict",
+      "module": "Problem5.Work.Q043LeastSet",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q045ConflictOrder.outputPrefix",
+      "module": "Problem5.Work.Q045ConflictOrder",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q045ConflictOrder.noReturn",
+      "module": "Problem5.Work.Q045ConflictOrder",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q045ConflictOrder.sourceNoReturn",
+      "module": "Problem5.Work.Q045ConflictOrder",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

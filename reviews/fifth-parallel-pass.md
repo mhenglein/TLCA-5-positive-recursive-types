@@ -28,6 +28,16 @@ The later bound-head proof at `e3e875f` covers arbitrary ambient contexts. Its o
 
 The path interpretation at `69998c0` now rules out the encoded K in Lean. The coordinator checked variance under nested μ, capture-avoiding substitution, recovery of both arrow children, the periodic word, and the raw-site support hypothesis for the arbitrary graph theorem. The positive controls type K itself and the encoded I. [C045](../research/claims/C045.md)
 
+## All-size restrictions and graph controls
+
+| Result | Review |
+| --- | --- |
+| One-use expansion | A separate reviewer replayed the exact-context derivation, the lifting through compatible contexts, and the counterexample to unrestricted open erasure. Source reduction now calls the common Q036 theorem. [C046](../research/claims/C046.md) · [Reviewer](https://github.com/mhenglein/positive-recursive-types/issues/41#issuecomment-7439649012) |
+| Uniform two-helper source exclusion | The syntactic proof and the extraction from the two supplied identities were developed separately. The independent review checked closure of the original term, arbitrary source context, equality of the application and lambda labels, and the target-spectrum transfer. [C047](../research/claims/C047.md) · [Issue and reviewed revisions](https://github.com/mhenglein/positive-recursive-types/issues/42) |
+| Single consumer | Review checked the projection argument and the positive example with two mutually recursive declarations. The conclusion uses the semantic value at every actual function position. [C049](../research/claims/C049.md) · [Reviewer](https://github.com/mhenglein/positive-recursive-types/issues/44#issuecomment-7439651805) |
+| Consumer sets | A reviewer checked literal-term preservation, proper-type quantification, the source-equation premise and failure of the converse on 22K. The coordinator checked the literal two-consumer obstruction and connected the relational least-set criterion to the graph judgment. Independent replays construct twelve literal System F proofs and two positive derivations. [C050](../research/claims/C050.md) · [E004](../experiments/records/E004.md) · [Reviewer](https://github.com/mhenglein/positive-recursive-types/issues/45#issuecomment-7439736478) |
+| One conflicting input | Induction truncates paths at the first possible input source. The path-model theorem then rules out the return. The independent literal source checker, target certificate checker and raw-site computation agree on the two positive controls, one with its conflict on an output cycle. [C052](../research/claims/C052.md) · [Evidence](../research/work/Q045/attempt.md) |
+
 ## Reproduction
 
 Run `python3.11 scripts/check.py --experiments`, `python3.11 scripts/check_formal.py`, and the three independent controls under Q018/joint-observer, Q022/callbacks and Q031. A clean committed checkout runs `python3.11 scripts/reproduce.py --formal --output /tmp/tlca5-fresh` with a fresh output directory. The [coordination issue](https://github.com/mhenglein/positive-recursive-types/issues/13) records exact integration revisions, receipts and hosted checks.

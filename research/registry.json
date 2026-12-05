@@ -39,7 +39,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Construct the fixed target typing for one-body clients with higher-order callbacks.",
+      "next_step": "Extend the multi-consumer proof to the sole conflicting input in Q045.",
       "depends_on": [],
       "evidence": [
         "research/work/Q002/unfold-only.md",
@@ -52,13 +52,22 @@
         "research/work/Q014/translation/proof.md",
         "formal/Problem5/Work/Q014Translation.lean",
         "research/work/Q019/attempt.md",
-        "formal/Problem5/Work/Q019FixedType.lean"
+        "formal/Problem5/Work/Q019FixedType.lean",
+        "formal/Problem5/Work/Q040UniformObserver.lean",
+        "research/work/Q040/attempt.md",
+        "formal/Problem5/Work/Q040UniformShape.lean",
+        "formal/Problem5/Work/Q042SingleConsumer.lean",
+        "research/work/Q042/attempt.md",
+        "formal/Problem5/Work/Q043ConsumerSets.lean",
+        "formal/Problem5/Work/Q043LeastSet.lean",
+        "research/work/Q043/proof/attempt.md"
       ],
       "reviews": [
         "reviews/first-parallel-pass.md",
         "reviews/second-parallel-pass.md",
         "reviews/third-parallel-pass.md",
-        "reviews/fourth-parallel-pass.md"
+        "reviews/fourth-parallel-pass.md",
+        "reviews/fifth-parallel-pass.md"
       ]
     },
     {
@@ -103,7 +112,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Force every target input to pass a contradictory observer test in the same typing.",
+      "next_step": "Force incoming expressions and uses of one binder to have incompatible F\u03c9 types.",
       "depends_on": [],
       "evidence": [
         "research/work/Q005/third-argument.md",
@@ -129,7 +138,10 @@
         "formal/Problem5/Work/Q028PrefixObstruction.lean",
         "research/work/Q028/attempt.md",
         "formal/Problem5/Work/Q018JointObserver.lean",
-        "research/work/Q018/joint-observer/attempt.md"
+        "research/work/Q018/joint-observer/attempt.md",
+        "formal/Problem5/Work/Q045ConflictOrder.lean",
+        "research/work/Q045/attempt.md",
+        "research/work/Q045/check_controls.py"
       ],
       "reviews": [
         "reviews/first-parallel-pass.md",
@@ -274,7 +286,7 @@
       "status": "open",
       "path": "research/questions/Q012.md",
       "owner": "",
-      "next_step": "Solve the closed cast-client test or type a new mixed subfamily beyond the acyclic role graph.",
+      "next_step": "Prove or refute the common declaration for one conflicting input class.",
       "depends_on": [
         "C001"
       ],
@@ -289,11 +301,15 @@
         "research/work/Q012/round-three/iteration.md",
         "formal/Problem5/Work/Q012Clients.lean",
         "research/work/Q012/round-three/nine-leaf.md",
-        "formal/Problem5/Work/Q012Nine.lean"
+        "formal/Problem5/Work/Q012Nine.lean",
+        "formal/Problem5/Work/Q043ConsumerSets.lean",
+        "formal/Problem5/Work/Q043LeastSet.lean",
+        "research/work/Q043/proof/attempt.md"
       ],
       "reviews": [
         "reviews/second-parallel-pass.md",
-        "reviews/third-parallel-pass.md"
+        "reviews/third-parallel-pass.md",
+        "reviews/fifth-parallel-pass.md"
       ]
     },
     {
@@ -473,15 +489,21 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "",
-      "next_step": "Handle a single positive cyclic vertex in both roles, starting with Q014.",
+      "next_step": "Use C049 and C050 on mixed graphs before seeking a negative target result.",
       "depends_on": [],
       "evidence": [
         "research/work/Q012/round-three/role-graph.md",
         "formal/Problem5/Work/Q012RoleGraph.lean",
-        "research/work/Q004/sk_frontier.py"
+        "research/work/Q004/sk_frontier.py",
+        "formal/Problem5/Work/Q042SingleConsumer.lean",
+        "research/work/Q042/attempt.md",
+        "formal/Problem5/Work/Q043ConsumerSets.lean",
+        "formal/Problem5/Work/Q043LeastSet.lean",
+        "research/work/Q043/proof/attempt.md"
       ],
       "reviews": [
-        "reviews/third-parallel-pass.md"
+        "reviews/third-parallel-pass.md",
+        "reviews/fifth-parallel-pass.md"
       ]
     },
     {
@@ -551,7 +573,7 @@
       "status": "open",
       "path": "research/questions/Q014.md",
       "owner": "",
-      "next_step": "Test a higher-order callback that uses the value supplied to its first branch. B_m I is target-typable at every nesting depth.",
+      "next_step": "Handle selected producer domains that are themselves required function classes.",
       "depends_on": [
         "C010",
         "C011"
@@ -561,11 +583,17 @@
         "research/work/Q012/round-three/role-graph.md",
         "research/work/Q014/translation/proof.md",
         "formal/Problem5/Work/Q014Translation.lean",
-        "formal/Problem5/Work/IdentitySpectrum.lean"
+        "formal/Problem5/Work/IdentitySpectrum.lean",
+        "formal/Problem5/Work/Q042SingleConsumer.lean",
+        "research/work/Q042/attempt.md",
+        "formal/Problem5/Work/Q043ConsumerSets.lean",
+        "formal/Problem5/Work/Q043LeastSet.lean",
+        "research/work/Q043/proof/attempt.md"
       ],
       "reviews": [
         "reviews/third-parallel-pass.md",
-        "reviews/fourth-parallel-pass.md"
+        "reviews/fourth-parallel-pass.md",
+        "reviews/fifth-parallel-pass.md"
       ]
     },
     {
@@ -1499,7 +1527,7 @@
       "status": "established",
       "path": "research/claims/C042.md",
       "owner": "",
-      "next_step": "Find a source-positive encoding beyond the two uniform marker declarations.",
+      "next_step": "Read C047 for the complete exclusion on positive inputs of this exact encoding.",
       "depends_on": [
         "C031",
         "C037",
@@ -1510,7 +1538,10 @@
         "research/work/Q037/attempt.md",
         "research/work/Q037/check_controls.py",
         "formal/Problem5/Work/Q038SourceSemantics.lean",
-        "research/work/Q038/attempt.md"
+        "research/work/Q038/attempt.md",
+        "formal/Problem5/Work/Q040UniformObserver.lean",
+        "research/work/Q040/attempt.md",
+        "formal/Problem5/Work/Q040UniformShape.lean"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"
@@ -1691,14 +1722,17 @@
       "status": "resolved",
       "path": "research/questions/Q037.md",
       "owner": "",
-      "next_step": "Check positive obstructions independently via the path semantics in issue #40.",
+      "next_step": "The positive part of the two-helper encoding is now fully excluded. Vary the helper types.",
       "depends_on": [
         "C042"
       ],
       "evidence": [
         "formal/Problem5/Work/Q037UniversalObserver.lean",
         "research/work/Q037/attempt.md",
-        "research/work/Q037/check_controls.py"
+        "research/work/Q037/check_controls.py",
+        "formal/Problem5/Work/Q040UniformObserver.lean",
+        "research/work/Q040/attempt.md",
+        "formal/Problem5/Work/Q040UniformShape.lean"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"
@@ -1735,6 +1769,222 @@
       "evidence": [
         "formal/Problem5/Work/Q038SourceSemantics.lean",
         "research/work/Q038/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C046",
+      "title": "One-use beta expansion preserves every Curry F\u03c9 judgment under binders",
+      "status": "established",
+      "path": "research/claims/C046.md",
+      "owner": "",
+      "next_step": "Use the remaining duplicate-binder or open-erasure cases.",
+      "depends_on": [
+        "C043"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q039LinearExpansion.lean",
+        "research/work/Q039/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C047",
+      "title": "Every positive two-helper observer encoding admits an F\u03c9 typing",
+      "status": "established",
+      "path": "research/claims/C047.md",
+      "owner": "",
+      "next_step": "Investigate source-positive encodings with multiple producer or consumer values.",
+      "depends_on": [
+        "C042",
+        "C043",
+        "C045"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q040UniformObserver.lean",
+        "research/work/Q040/attempt.md",
+        "formal/Problem5/Work/Q040UniformShape.lean"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C049",
+      "title": "One semantic value in every function position suffices for same-term F\u03c9",
+      "status": "established",
+      "path": "research/claims/C049.md",
+      "owner": "",
+      "next_step": "Handle sets of consumer values whose producers accept a selected input.",
+      "depends_on": [
+        "C011",
+        "C045"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q042SingleConsumer.lean",
+        "research/work/Q042/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C050",
+      "title": "An admissible set of function labels gives a System F typing of the same term",
+      "status": "established",
+      "path": "research/claims/C050.md",
+      "owner": "",
+      "next_step": "Type the first conflicting input across two output components.",
+      "depends_on": [
+        "C049"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q043ConsumerSets.lean",
+        "formal/Problem5/Work/Q043LeastSet.lean",
+        "research/work/Q043/proof/attempt.md",
+        "research/work/Q043/graph_test.py",
+        "research/work/Q043/replay_rings.py"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C052",
+      "title": "A sole conflicting producer input cannot return through selected producer edges",
+      "status": "established",
+      "path": "research/claims/C052.md",
+      "owner": "",
+      "next_step": "Find one declaration for a conflicting binder shared by multiple calls.",
+      "depends_on": [
+        "C045",
+        "C050"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q045ConflictOrder.lean",
+        "research/work/Q045/attempt.md",
+        "research/work/Q045/check_controls.py"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q039",
+      "title": "Does contracting a single-use binder reflect every unrestricted F\u03c9 judgment?",
+      "status": "resolved",
+      "path": "research/questions/Q039.md",
+      "owner": "",
+      "next_step": "Treat duplicating redexes and the open-erasure exception separately.",
+      "depends_on": [
+        "C046"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q039LinearExpansion.lean",
+        "research/work/Q039/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q040",
+      "title": "Can a positive two-helper uniform observer application ever separate?",
+      "status": "resolved",
+      "path": "research/questions/Q040.md",
+      "owner": "",
+      "next_step": "Allow multiple producer and consumer values in the source equations.",
+      "depends_on": [
+        "C047"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q040UniformObserver.lean",
+        "research/work/Q040/attempt.md",
+        "formal/Problem5/Work/Q040UniformShape.lean"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q042",
+      "title": "Can a single shared function-position value rule out separation?",
+      "status": "resolved",
+      "path": "research/questions/Q042.md",
+      "owner": "",
+      "next_step": "Investigate the common-domain obligation for several function values.",
+      "depends_on": [
+        "C049"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q042SingleConsumer.lean",
+        "research/work/Q042/attempt.md"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q043",
+      "title": "Can mutually recursive consumer outputs be typed together in System F?",
+      "status": "resolved",
+      "path": "research/questions/Q043.md",
+      "owner": "",
+      "next_step": "Use the least set to locate a selected producer accepting a selected input.",
+      "depends_on": [
+        "C050"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q043ConsumerSets.lean",
+        "formal/Problem5/Work/Q043LeastSet.lean",
+        "research/work/Q043/proof/attempt.md",
+        "research/work/Q043/graph_test.py",
+        "research/work/Q043/replay_rings.py"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q045",
+      "title": "Can every positive graph with one conflicting input class be typed in F\u03c9?",
+      "status": "open",
+      "path": "research/questions/Q045.md",
+      "owner": "",
+      "next_step": "Type every use of the one conflicting binder at a common declaration.",
+      "depends_on": [
+        "C050",
+        "C052"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q045ConflictOrder.lean",
+        "research/work/Q045/attempt.md",
+        "research/work/Q045/check_controls.py"
+      ],
+      "reviews": [
+        "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "E004",
+      "title": "Test actual consumer output rings and excluded coloring controls",
+      "status": "completed",
+      "path": "experiments/records/E004.md",
+      "owner": "",
+      "next_step": "Use the one-input controls on either side of the output-component boundary.",
+      "depends_on": [
+        "C050"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q043ConsumerSets.lean",
+        "formal/Problem5/Work/Q043LeastSet.lean",
+        "research/work/Q043/proof/attempt.md",
+        "research/work/Q043/graph_test.py",
+        "research/work/Q043/replay_rings.py"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"

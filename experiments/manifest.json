@@ -27,6 +27,17 @@
       ],
       "timeout_seconds": 600,
       "mode": "acceptance"
+    },
+    {
+      "id": "E004",
+      "command": [
+        "{python}",
+        "-E",
+        "-B",
+        "research/work/Q043/graph_test.py"
+      ],
+      "timeout_seconds": 60,
+      "mode": "acceptance"
     }
   ]
 }

@@ -38,3 +38,7 @@ jobs:
         run: python3 experiments/sk_frontier.py --independent --lean
       - name: Replay the fixed-observer source and target certificates
         run: python3 -B research/work/Q035/replay.py
+      - name: Replay the twelve output rings and one-conflict controls
+        run: |
+          python3 -E -B research/work/Q043/replay_rings.py
+          python3 -E -B research/work/Q045/check_controls.py --lean

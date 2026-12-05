@@ -1,4 +1,4 @@
-import Problem5.Work.Q031FixedObserver
+import Problem5.Work.Q036MarkerRemoval
 import Problem5.Work.IdentitySpectrum
 
 namespace Problem5.Work.Q039LinearExpansion
@@ -318,67 +318,9 @@ theorem Step.smaller (step : Step m n) : nodes n < nodes m := by
 
 namespace Source
 
-/-- Finite head unfolding to an actual arrow. No contractivity premise. -/
-private inductive Head : Positive.Ty → Positive.Ty → Positive.Ty → Prop
-  | arr : Head (.arr a b) a b
-  | mu : Head (Positive.unfoldBody c) a b → Head (.mu c) a b
-
-private theorem lambdaBody (h : Positive.HasType g m t) (eq : m = .lam body) (head : Head t a b) :
-    Positive.HasType (a :: g) body b := by
-  induction h with
-  | var | app => cases eq
-  | lam _ hb _ => cases eq; cases head; exact hb
-  | fold _ _ ih => cases head with | mu inner => exact ih eq inner
-  | unfold _ ih => exact ih eq (.mu head)
-
-private theorem rename (h : Positive.HasType g m t) (r : Nat → Nat)
-    (keep : ∀ i, w[r i]? = g[i]?) : Positive.HasType w (renameTerm r m) t := by
-  induction h generalizing r w with
-  | var loc valid => exact .var ((keep _).trans loc) valid
-  | lam valid _ ih =>
-    apply Positive.HasType.lam valid
-    apply ih
-    intro i
-    cases i with
-    | zero => rfl
-    | succ i => exact keep i
-  | app _ _ f u => exact .app (f r keep) (u r keep)
-  | fold valid _ ih => exact .fold valid (ih r keep)
-  | unfold _ ih => exact .unfold (ih r keep)
-
-private theorem substitute (h : Positive.HasType g m t)
-    (sub : ∀ i a, g[i]? = some a → Positive.valid a = true → Positive.HasType w (s i) a) :
-    Positive.HasType w (substTerm s m) t := by
-  induction h generalizing s w with
-  | var loc valid => exact sub _ _ loc valid
-  | lam valid _ ih =>
-    apply Positive.HasType.lam valid
-    apply ih
-    intro i a entry ok
-    cases i with
-    | zero => exact .var entry ok
-    | succ i => exact rename (sub i a entry ok) Nat.succ (fun _ => rfl)
-  | app _ _ f u => exact .app (f sub) (u sub)
-  | fold valid _ ih => exact .fold valid (ih sub)
-  | unfold _ ih => exact .unfold (ih sub)
-
 /-- Exact full compatible beta subject reduction for the project's positive rules. -/
-theorem reduction (h : Positive.HasType g m t) (step : Beta m n) : Positive.HasType g n t := by
-  induction h generalizing n with
-  | var => cases step
-  | lam valid _ ih => cases step with | lam st => exact .lam valid (ih st)
-  | app hf hu f u =>
-    cases step with
-    | left st => exact .app (f st) hu
-    | right st => exact .app hf (u st)
-    | root =>
-      apply substitute (lambdaBody hf rfl .arr)
-      intro i a entry ok
-      cases i with
-      | zero => cases entry; exact hu
-      | succ i => exact .var entry ok
-  | fold valid _ ih => exact .fold valid (ih step)
-  | unfold _ ih => exact .unfold (ih step)
+theorem reduction (h : Positive.HasType g m t) (step : Beta m n) : Positive.HasType g n t :=
+  Q036MarkerRemoval.Source.betaPreserves h step
 
 end Source
 
@@ -417,12 +359,10 @@ private theorem normalTyping (b : Term) (hn : Q029NormalSpine.Normal b) (sc : Q0
     have body : Flexible g (.app f u) := fun _ kt => .app (flex hn.2.2 _ (.arr (Q012.resultKind hu) kt)) hu
     exact ⟨⟨_,body _ Q025UniversalDomains.bottomKind⟩,fun _ => body⟩
 
-theorem separatorHasRedex (sep : Separates m) : ∃ n, Beta m n := by
-  classical
-  apply Classical.byContradiction
-  intro noStep
-  have none : ∀ n, ¬Beta m n := fun n st => noStep ⟨n,st⟩
-  have normal (z : Term) (no : ∀ n, ¬Beta z n) : Q029NormalSpine.Normal z := by
+/-- A proper-type bottom declaration at every free variable types every normal form. -/
+theorem normalTermsTypable (scope : Q001Basis.InScope n m) (none : Q027NormalTest.Normal m) :
+    Omega.Typable m := by
+  have structural (z : Term) (no : Q027NormalTest.Normal z) : Q029NormalSpine.Normal z := by
     induction z with
     | var => trivial
     | lam b ih => exact ih (fun _ step => no _ (.lam step))
@@ -430,12 +370,17 @@ theorem separatorHasRedex (sep : Separates m) : ∃ n, Beta m n := by
       refine ⟨ihf (fun _ st => no _ (.left st)),ihu (fun _ st => no _ (.right st)),?_⟩
       rintro b rfl
       exact no _ Beta.root
-  obtain ⟨⟨g,a,_,hs⟩,notTarget⟩ := sep
-  let ctx := List.replicate g.length bot
-  obtain ⟨⟨t,ht⟩,_⟩ := normalTyping m (normal m none) (Q001Basis.scopeOfPositive hs) (g := ctx)
+  let ctx := List.replicate n bot
+  obtain ⟨⟨t,ht⟩,_⟩ := normalTyping m (structural m none) scope (g := ctx)
     (by intro i lt; simp [ctx,lt])
-  apply notTarget
   exact ⟨[],ctx,t,by intro v mem; obtain ⟨_,rfl⟩ := List.mem_replicate.mp mem; exact Q025UniversalDomains.bottomKind,ht⟩
+
+theorem separatorHasRedex (sep : Separates m) : ∃ n, Beta m n := by
+  classical
+  apply Classical.byContradiction
+  intro noStep
+  obtain ⟨⟨_,_,_,hs⟩,notTarget⟩ := sep
+  exact notTarget (normalTermsTypable (Q001Basis.scopeOfPositive hs) (fun n st => noStep ⟨n,st⟩))
 
 /-- Each old declaration may be retained or replaced by bottom. Bound variables
     keep their local declaration. Free variables then share the same environment. -/

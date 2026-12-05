@@ -51,3 +51,8 @@ import Problem5.Work.Q035SchemeTyping
 import Problem5.Work.Q038SourceSemantics
 import Problem5.Work.Q040UniformShape
 import Problem5.Work.Q040UniformObserver
+import Problem5.Work.Q039LinearExpansion
+import Problem5.Work.Q042SingleConsumer
+import Problem5.Work.Q043LeastSet
+import Problem5.Work.Q043ConsumerSets
+import Problem5.Work.Q045ConflictOrder

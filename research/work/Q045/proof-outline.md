@@ -1,0 +1,3 @@
+# Proof outline for the single selected input
+
+Fix a graph admitting Q038 path values, a selection, and its producer vertices. Assume all input steps between selected labels at selected producers start at r. For a return path to r, truncate at the first occurrence of r. The prefix contains only outputs. A single input followed by that prefix is a closed walk with exactly one input. Apply `Q038SourceSemantics.noOddCycle`. Transfer through `Supported` and a literal source typing. This argument needs neither a finite graph nor a bound on the path. To probe the target obligation, construct closed cyclic controls with one graph conflict, compare with raw site conflicts, and send both literal judgments to Lean.

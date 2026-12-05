@@ -19,6 +19,12 @@ def positive_check(key, operand):
     """Construct a derivation against the literal term and graph types."""
     operand = as_tree(operand)
     term = ("app", OBSERVER, operand)
+    subject = f"(.app Q031FixedObserver.observer {raw_lean(operand)})"
+    return positive_term_check(key, term, subject)
+
+
+def positive_term_check(key, term, subject):
+    """Check a positive derivation of the supplied literal Lean subject."""
     nodes, root, _, _ = term_graph(term)
     types = certificate(nodes)
     lines = [f"namespace Case{key.replace('-', '_')}"]
@@ -71,7 +77,6 @@ def positive_check(key, operand):
     if derivation is None:
         raise ValueError(f"{key}: no source derivation for literal term")
     result = type_name(types[root])
-    subject = f"(.app Q031FixedObserver.observer {raw_lean(operand)})"
     lines += [f"example : Positive.HasType [] {subject} {result} := {derivation}",
               f"end Case{key.replace('-', '_')}"]
     return "\n".join(lines)

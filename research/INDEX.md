@@ -52,7 +52,7 @@ No records yet.
 
 - [C011: Every separator needs a cycle of types both produced by lambdas and used as functions](../research/claims/C011.md) (established)
   - Owner: unassigned
-  - Next: Handle a single positive cyclic vertex in both roles, starting with Q014.
+  - Next: Use C049 and C050 on mixed graphs before seeking a negative target result.
 
 - [C012: The single-fold question reduces to closed cast clients in one fixed environment](../research/claims/C012.md) (established)
   - Owner: unassigned
@@ -176,7 +176,7 @@ No records yet.
 
 - [C042: Uniform normal operands of one simple type preserve every target judgment of a closed term](../research/claims/C042.md) (established)
   - Owner: unassigned
-  - Next: Find a source-positive encoding beyond the two uniform marker declarations.
+  - Next: Read C047 for the complete exclusion on positive inputs of this exact encoding.
 
 - [C043: Removing a fresh shared identity marker preserves each Fω result and each positive typing erases](../research/claims/C043.md) (established)
   - Owner: unassigned
@@ -189,6 +189,26 @@ No records yet.
 - [C045: A supported odd signed cycle excludes every positive typing of the actual term](../research/claims/C045.md) (established)
   - Owner: unassigned
   - Next: Extract supported cycles from the congruence closure automatically.
+
+- [C046: One-use beta expansion preserves every Curry Fω judgment under binders](../research/claims/C046.md) (established)
+  - Owner: unassigned
+  - Next: Use the remaining duplicate-binder or open-erasure cases.
+
+- [C047: Every positive two-helper observer encoding admits an Fω typing](../research/claims/C047.md) (established)
+  - Owner: unassigned
+  - Next: Investigate source-positive encodings with multiple producer or consumer values.
+
+- [C049: One semantic value in every function position suffices for same-term Fω](../research/claims/C049.md) (established)
+  - Owner: unassigned
+  - Next: Handle sets of consumer values whose producers accept a selected input.
+
+- [C050: An admissible set of function labels gives a System F typing of the same term](../research/claims/C050.md) (established)
+  - Owner: unassigned
+  - Next: Type the first conflicting input across two output components.
+
+- [C052: A sole conflicting producer input cannot return through selected producer edges](../research/claims/C052.md) (established)
+  - Owner: unassigned
+  - Next: Find one declaration for a conflicting binder shared by multiple calls.
 
 ## Experiments
 
@@ -204,6 +224,10 @@ No records yet.
   - Owner: unassigned
   - Next: Replay the finite frontier independently when extending the grammar or changing a proof.
 
+- [E004: Test actual consumer output rings and excluded coloring controls](../experiments/records/E004.md) (completed)
+  - Owner: unassigned
+  - Next: Use the one-input controls on either side of the output-component boundary.
+
 ## Questions
 
 - [Q001: Find a separating term by replacing triple self-application](../research/questions/Q001.md) (open)
@@ -212,7 +236,7 @@ No records yet.
 
 - [Q002: Construct a same-term translation from positive derivations into Fω](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Construct the fixed target typing for one-body clients with higher-order callbacks.
+  - Next: Extend the multi-consumer proof to the sole conflicting input in Q045.
 
 - [Q003: Find an Fω untypability certificate using a model or invariant](../research/questions/Q003.md) (open)
   - Owner: unassigned
@@ -224,7 +248,7 @@ No records yet.
 
 - [Q005: Extract the necessary constraints from the published Fω counterexample](../research/questions/Q005.md) (open)
   - Owner: unassigned
-  - Next: Force every target input to pass a contradictory observer test in the same typing.
+  - Next: Force incoming expressions and uses of one binder to have incompatible Fω types.
 
 - [Q006: Check correspondence of the Lean Fω judgment with Urzyczyn’s calculus](../research/questions/Q006.md) (open)
   - Owner: unassigned
@@ -252,7 +276,7 @@ No records yet.
 
 - [Q012: Type a derivation with one positive fold at an application argument](../research/questions/Q012.md) (open)
   - Owner: unassigned
-  - Next: Solve the closed cast-client test or type a new mixed subfamily beyond the acyclic role graph.
+  - Next: Prove or refute the common declaration for one conflicting input class.
 
 - [Q013: Find or exclude a looping probe at the second shared operand type](../research/questions/Q013.md) (resolved)
   - Owner: unassigned
@@ -260,7 +284,7 @@ No records yet.
 
 - [Q014: Type a positive term with one shared recursive output cycle](../research/questions/Q014.md) (open)
   - Owner: unassigned
-  - Next: Test a higher-order callback that uses the value supplied to its first branch. B_m I is target-typable at every nesting depth.
+  - Next: Handle selected producer domains that are themselves required function classes.
 
 - [Q015: Prove full Curry Fω beta subject reduction](../research/questions/Q015.md) (resolved)
   - Owner: unassigned
@@ -352,8 +376,28 @@ No records yet.
 
 - [Q037: Recover the full Fω spectrum at one ordinary simple operand type](../research/questions/Q037.md) (resolved)
   - Owner: unassigned
-  - Next: Check positive obstructions independently via the path semantics in issue #40.
+  - Next: The positive part of the two-helper encoding is now fully excluded. Vary the helper types.
 
 - [Q038: Give a kernel-checked source obstruction from an odd signed cycle](../research/questions/Q038.md) (resolved)
   - Owner: unassigned
   - Next: Apply the source equations to the two-helper encoding and its one-producer generalization.
+
+- [Q039: Does contracting a single-use binder reflect every unrestricted Fω judgment?](../research/questions/Q039.md) (resolved)
+  - Owner: unassigned
+  - Next: Treat duplicating redexes and the open-erasure exception separately.
+
+- [Q040: Can a positive two-helper uniform observer application ever separate?](../research/questions/Q040.md) (resolved)
+  - Owner: unassigned
+  - Next: Allow multiple producer and consumer values in the source equations.
+
+- [Q042: Can a single shared function-position value rule out separation?](../research/questions/Q042.md) (resolved)
+  - Owner: unassigned
+  - Next: Investigate the common-domain obligation for several function values.
+
+- [Q043: Can mutually recursive consumer outputs be typed together in System F?](../research/questions/Q043.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the least set to locate a selected producer accepting a selected input.
+
+- [Q045: Can every positive graph with one conflicting input class be typed in Fω?](../research/questions/Q045.md) (open)
+  - Owner: unassigned
+  - Next: Type every use of the one conflicting binder at a common declaration.

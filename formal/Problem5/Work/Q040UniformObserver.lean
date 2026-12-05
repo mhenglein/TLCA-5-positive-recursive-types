@@ -1,4 +1,5 @@
 import Problem5.Work.Q038SourceSemantics
+import Problem5.Work.Q039LinearExpansion
 import Problem5.Work.Q040UniformShape
 
 namespace Problem5.Work.Q040UniformObserver
@@ -91,31 +92,6 @@ theorem sourceMarkers (sc : InScope 0 m) (typed : Positive.HasType g (subject m)
 private abbrev bot : Omega.Ty := .all .star (.var 0)
 private theorem botKind : Omega.HasKind d bot .star := .all (.var rfl)
 
--- Every neutral in a normal term has a variable head, whose bottom declaration can
--- be instantiated independently. A lambda only needs one synthesized body type.
-private theorem normalTyping (m : Term) (sc : InScope n m) (hn : Q027NormalTest.Normal m) :
-    (∃ a, Omega.HasType [] (List.replicate n bot) m a) ∧
-    ((∀ b, m ≠ .lam b) → ∀ t, Omega.HasKind [] t .star →
-      Omega.HasType [] (List.replicate n bot) m t) := by
-  induction m generalizing n with
-  | var i =>
-    have index : i < n := sc
-    have entry : (List.replicate n bot)[i]? = some bot := by simp [index]
-    have hv := Omega.HasType.var (d := []) entry botKind
-    exact ⟨⟨bot,hv⟩,fun _ _ k => Omega.HasType.inst hv k⟩
-  | lam b ih =>
-    obtain ⟨⟨a,body⟩,_⟩ := ih sc (fun _ s => hn _ (.lam s))
-    exact ⟨⟨_,.lam botKind (by simpa [List.replicate_succ] using body)⟩,
-      fun impossible => False.elim (impossible _ rfl)⟩
-  | app f u hf hu =>
-    have neutral : ∀ b, f ≠ .lam b := by rintro b rfl; exact hn _ .root
-    obtain ⟨_,flex⟩ := hf sc.1 (fun _ s => hn _ (.left s))
-    obtain ⟨⟨a,arg⟩,_⟩ := hu sc.2 (fun _ s => hn _ (.right s))
-    have any (t : Omega.Ty) (kt : Omega.HasKind [] t .star) :
-        Omega.HasType [] (List.replicate n bot) (.app f u) t :=
-      .app (flex neutral (.arr a t) (.arr (Q012.resultKind arg) kt)) arg
-    exact ⟨⟨bot,any bot botKind⟩,fun _ => any⟩
-
 private def targetType : Q014Translation.SimpleTy → Omega.Ty
   | .atom _ => bot
   | .arr a b => .arr (targetType a) (targetType b)
@@ -135,8 +111,7 @@ private theorem simpleTyping (h : SimplyTyped g m t) :
 theorem typingOfDichotomy (sc : InScope 0 m)
     (either : Q027NormalTest.Normal m ∨ ∃ j, SimplyTyped [] m j) : Omega.Typable m := by
   rcases either with normal | ⟨t,ht⟩
-  · obtain ⟨a, hm⟩ := (normalTyping m sc normal).1
-    exact ⟨[], [], a, by simp, hm⟩
+  · exact Q039LinearExpansion.normalTermsTypable sc normal
   · exact ⟨[], [], _, by simp, simpleTyping ht⟩
 
 /-- A positive typing of this closed encoded application forces a restriction on M itself. -/
