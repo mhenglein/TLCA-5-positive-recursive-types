@@ -9,15 +9,15 @@ open Q071ProducerEdges (Annotations FunctionalOn Through ConflictAt Link)
 open Q075Origin (pending)
 
 /-- A neutral head accepts any argument without becoming a producer. -/
-private inductive Tree where
+inductive Tree where
   | neutral
   | arr (input output : Tree)
 
-private inductive Arrow : Tree → Tree → Tree → Prop where
+inductive Arrow : Tree → Tree → Tree → Prop where
   | neutral (a) : Arrow .neutral a .neutral
   | arr (a b) : Arrow (.arr a b) a b
 
-private def made : Tree → Prop
+def made : Tree → Prop
   | .neutral => False
   | .arr .. => True
 
@@ -96,6 +96,15 @@ private theorem buildTrees (bounded : RawBounded 0 M)
         (by simp [pending, ←count]) (by change Calls M (vertex (Literal M) (embedSite p (.body .result))) tail; rw [sameB]; exact rest)
       exact ⟨Tree.arr x t,.lam trivial (.arr _ _) body,.more (.arr _ _) remaining⟩
 
+/-- The literal term has a finite arrow-tree annotation when every supplied binder is unselected. -/
+theorem quietAnnotation (bounded : RawBounded 0 M)
+    (quiet : ∀ {b} (p : Occ M (.lam b)), 0 < pending p →
+      ¬ Selected M (vertex (Literal M) (embedSite p .binder))) :
+    ∃ t, Annotations Arrow made (fun _ => True) [] M t := by
+  obtain ⟨t,ann,_⟩ := buildTrees bounded quiet (.here : Occ M M) .root
+    (ctx := []) (by intro i s h; simp at h) [] rfl .done
+  exact ⟨t,ann⟩
+
 private theorem down (p : Through Arrow made sel i j) : sizeOf j ≤ sizeOf i := by
   induction p with
   | refl => exact Nat.le_refl _
@@ -113,8 +122,7 @@ theorem rankedIfQuiet (bounded : RawBounded 0 M)
     (quiet : ∀ {b} (p : Occ M (.lam b)), 0 < pending p →
       ¬ Selected M (vertex (Literal M) (embedSite p .binder))) :
     ∃ rank : Vertex (Literal M) → Nat, ∀ {i j}, Linked M i j → rank j < rank i := by
-  obtain ⟨_,ann,_⟩ := buildTrees bounded quiet (.here : Occ M M) .root
-    (ctx := []) (by intro i s h; simp at h) [] rfl .done
+  obtain ⟨_,ann⟩ := quietAnnotation bounded quiet
   obtain ⟨f⟩ := Q072CanonicalCut.factor ann determ
   exact ⟨fun i => sizeOf (f.map i), fun h => decreases (Q072CanonicalCut.mapLink f h)⟩
 

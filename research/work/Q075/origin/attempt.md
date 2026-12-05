@@ -33,3 +33,5 @@ The abstract three-vertex control has edges F=(G→o) and G=(F→o), both produc
 From `formal/`, build the three modules and run `lake env leanchecker` separately on `Problem5.Work.Q075Origin`, `Problem5.Work.Q075OriginTrees` and `Problem5.Work.Q075OriginControls`. Read back the statements and dependencies with `#check` and `#print axioms`. The repository issue records the pinned run.
 
 **Open.** Does every closed positive term whose two principal conflict heads have just one directed link admit a typing of the same raw subject in Fω? The finite-tree labels above are graph labels; calls to a neutral leaf need no common simple arrow. They establish the graph obstruction under the stated binder condition and provide no target typing theorem for this remaining case. [Two-conflict question](../../../questions/Q068.md)
+
+The later [quiet typing theorem](../../../claims/C090.md) interprets these same trees in strict System F and locates the unique outstanding binder in a two-head counterexample.

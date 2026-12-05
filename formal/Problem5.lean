@@ -116,3 +116,10 @@ import Problem5.Work.Q068Shape
 import Problem5.Work.Q068OneWayK
 import Problem5.Work.Q076Contraction
 import Problem5.Work.Q068OneWaySuffix
+import Problem5.Work.Q068Quiet
+import Problem5.Work.Q077PendingSites
+import Problem5.Work.Q068OneWayBoundary
+import Problem5.Work.Q068OneWayGraph
+import Problem5.Work.Q068NormalSupplier
+import Problem5.Work.Q068NormalSupplierUse
+import Problem5.Work.Q068NormalSupplierCalls

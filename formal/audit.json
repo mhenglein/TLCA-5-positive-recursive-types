@@ -8437,6 +8437,204 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q075OriginTrees.quietAnnotation",
+      "module": "Problem5.Work.Q075OriginTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068Quiet.quietSystemF",
+      "module": "Problem5.Work.Q068Quiet",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q077PendingSites.sameLambdaSite",
+      "module": "Problem5.Work.Q077PendingSites",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q077PendingSites.oneSuppliedSite",
+      "module": "Problem5.Work.Q077PendingSites",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q077PendingSites.uniqueSiteOfNoSystemF",
+      "module": "Problem5.Work.Q077PendingSites",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayBoundary.selectedStep",
+      "module": "Problem5.Work.Q068OneWayBoundary",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayBoundary.afterStrict",
+      "module": "Problem5.Work.Q068OneWayBoundary",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayBoundary.beforeStrict",
+      "module": "Problem5.Work.Q068OneWayBoundary",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayBoundary.beforePositive",
+      "module": "Problem5.Work.Q068OneWayBoundary",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayBoundary.beforeRejects",
+      "module": "Problem5.Work.Q068OneWayBoundary",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayGraph.atMostTwo",
+      "module": "Problem5.Work.Q068OneWayGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayGraph.uniqueLink",
+      "module": "Problem5.Work.Q068OneWayGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068OneWayGraph.operandSelected",
+      "module": "Problem5.Work.Q068OneWayGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068NormalSupplier.packKind",
+      "module": "Problem5.Work.Q068NormalSupplier",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068NormalSupplier.normalBody",
+      "module": "Problem5.Work.Q068NormalSupplier",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068NormalSupplier.supplierScheme",
+      "module": "Problem5.Work.Q068NormalSupplier",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068NormalSupplier.everyClosedNormal",
+      "module": "Problem5.Work.Q068NormalSupplier",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068NormalSupplierUse.specialize",
+      "module": "Problem5.Work.Q068NormalSupplierUse",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068NormalSupplierUse.offsetPackage",
+      "module": "Problem5.Work.Q068NormalSupplierUse",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068NormalSupplierUse.promote",
+      "module": "Problem5.Work.Q068NormalSupplierUse",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068NormalSupplierUse.applyPackages",
+      "module": "Problem5.Work.Q068NormalSupplierUse",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068NormalSupplierCalls.repeated",
+      "module": "Problem5.Work.Q068NormalSupplierCalls",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068NormalSupplierCalls.sampleTyped",
+      "module": "Problem5.Work.Q068NormalSupplierCalls",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068NormalSupplierCalls.closedClient",
+      "module": "Problem5.Work.Q068NormalSupplierCalls",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q068NormalSupplierCalls.rigidCapture",
+      "module": "Problem5.Work.Q068NormalSupplierCalls",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

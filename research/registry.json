@@ -2963,7 +2963,15 @@
         "formal/Problem5/Work/Q068Residual.lean",
         "research/work/Q068/residual/check.py",
         "research/work/Q068/residual/attempt.md",
-        "research/work/Q068/refined-cycles.py"
+        "research/work/Q068/refined-cycles.py",
+        "formal/Problem5/Work/Q077PendingSites.lean",
+        "formal/Problem5/Work/Q068Quiet.lean",
+        "research/work/Q077/pending-sites.md",
+        "formal/Problem5/Work/Q068OneWayBoundary.lean",
+        "formal/Problem5/Work/Q068OneWayGraph.lean",
+        "research/work/Q068/one-way/controls.py",
+        "formal/Problem5/Work/Q068NormalSupplier.lean",
+        "formal/Problem5/Work/Q068NormalSupplierUse.lean"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -3388,7 +3396,8 @@
         "formal/Problem5/Work/Q068Height.lean",
         "formal/Problem5/Work/Q068Shape.lean",
         "research/work/Q075/origin/attempt.md",
-        "research/work/Q075/redex-sites.md"
+        "research/work/Q075/redex-sites.md",
+        "research/work/Q075/witness/census.py"
       ],
       "reviews": [
         "reviews/eighth-parallel-pass.md"
@@ -3453,6 +3462,119 @@
       "reviews": [
         "reviews/eighth-parallel-pass.md"
       ]
+    },
+    {
+      "id": "C090",
+      "title": "Exactly one supplied lambda binds a selected class in any positive two-head failure of strict System F",
+      "status": "established",
+      "path": "research/claims/C090.md",
+      "owner": "",
+      "next_step": "Give the single exceptional supplier a type compatible with all uses in its client.",
+      "depends_on": [
+        "C087"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q077PendingSites.lean",
+        "formal/Problem5/Work/Q068Quiet.lean",
+        "research/work/Q077/pending-sites.md"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C091",
+      "title": "A positive two-head identity collector refutes exact F\u03c9 reconstruction of every reduct typing",
+      "status": "established",
+      "path": "research/claims/C091.md",
+      "owner": "",
+      "next_step": "Allow the shared declaration and the collector type to vary together.",
+      "depends_on": [
+        "C088"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q068OneWayBoundary.lean",
+        "formal/Problem5/Work/Q068OneWayGraph.lean",
+        "research/work/Q068/one-way/controls.py"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C092",
+      "title": "Every closed normal supplier admits independent constructor parameters for fully applied package arguments",
+      "status": "established",
+      "path": "research/claims/C092.md",
+      "owner": "",
+      "next_step": "Type arbitrary clients with partial calls or arguments outside the package family.",
+      "depends_on": [
+        "C089"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q068NormalSupplier.lean",
+        "formal/Problem5/Work/Q068NormalSupplierUse.lean",
+        "formal/Problem5/Work/Q068NormalSupplierCalls.lean",
+        "research/work/Q068/normal-supplier/attempt.md"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q077",
+      "title": "Can distinct supplied lambdas with selected binders share the one-way source class?",
+      "status": "resolved",
+      "path": "research/questions/Q077.md",
+      "owner": "",
+      "next_step": "Use the unique exceptional binder in Q068.",
+      "depends_on": [
+        "C087"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q077PendingSites.lean",
+        "formal/Problem5/Work/Q068Quiet.lean",
+        "research/work/Q077/pending-sites.md"
+      ],
+      "reviews": [
+        "reviews/eighth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q078",
+      "title": "Does an arbitrary selected identity supplier admit original-term typing in the two-head fragment?",
+      "status": "open",
+      "path": "research/questions/Q078.md",
+      "owner": "",
+      "next_step": "Reconstruct an existential typing using the identity at each demanded package.",
+      "depends_on": [
+        "C088",
+        "C090",
+        "C091"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q068OneWayBoundary.lean",
+        "formal/Problem5/Work/Q068OneWayGraph.lean",
+        "research/work/Q068/one-way/controls.py"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q079",
+      "title": "Do three conflict heads suffice to realize a reciprocal pair in a closed positive term?",
+      "status": "open",
+      "path": "research/questions/Q079.md",
+      "owner": "",
+      "next_step": "Construct a three-head literal term or prove another external head is necessary.",
+      "depends_on": [
+        "C086",
+        "C087"
+      ],
+      "evidence": [
+        "research/work/Q075/witness/census.py",
+        "research/work/Q075/witness/attempt.md"
+      ],
+      "reviews": []
     }
   ]
 }

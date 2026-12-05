@@ -366,6 +366,18 @@ No records yet.
   - Owner: unassigned
   - Next: Reconstruct more suppliers or permit bare occurrences under an explicit common interface.
 
+- [C090: Exactly one supplied lambda binds a selected class in any positive two-head failure of strict System F](../research/claims/C090.md) (established)
+  - Owner: unassigned
+  - Next: Give the single exceptional supplier a type compatible with all uses in its client.
+
+- [C091: A positive two-head identity collector refutes exact Fω reconstruction of every reduct typing](../research/claims/C091.md) (established)
+  - Owner: unassigned
+  - Next: Allow the shared declaration and the collector type to vary together.
+
+- [C092: Every closed normal supplier admits independent constructor parameters for fully applied package arguments](../research/claims/C092.md) (established)
+  - Owner: unassigned
+  - Next: Type arbitrary clients with partial calls or arguments outside the package family.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -689,3 +701,15 @@ No records yet.
 - [Q076: Does contracting a selected redex make the entire two-conflict term typable in strict System F?](../research/questions/Q076.md) (resolved)
   - Owner: unassigned
   - Next: Type the original term across a nonlinear non-variable binder using one declaration for all copies.
+
+- [Q077: Can distinct supplied lambdas with selected binders share the one-way source class?](../research/questions/Q077.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the unique exceptional binder in Q068.
+
+- [Q078: Does an arbitrary selected identity supplier admit original-term typing in the two-head fragment?](../research/questions/Q078.md) (open)
+  - Owner: unassigned
+  - Next: Reconstruct an existential typing using the identity at each demanded package.
+
+- [Q079: Do three conflict heads suffice to realize a reciprocal pair in a closed positive term?](../research/questions/Q079.md) (open)
+  - Owner: unassigned
+  - Next: Construct a three-head literal term or prove another external head is necessary.
