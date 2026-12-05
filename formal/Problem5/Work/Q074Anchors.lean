@@ -259,10 +259,14 @@ theorem locateConflict (n : Nat) {s : Site (iterator n)} (made : LambdaSite s)
       simp_all [iteratorLabel, applicationLabel, kLabel, innerKLabel,
         valueSite]
 
-theorem iteratorAtMostTwo (n : Nat) : Q073Reduction.AtMostTwo (iterator n) := by
-  refine ⟨vertex (Literal (iterator n)) (loopSite n),
-    vertex (Literal (iterator n)) (kestrelSite n), ?_⟩
-  intro i a b bad
+abbrev loopHead (n : Nat) := vertex (Literal (iterator n)) (loopSite n)
+abbrev kestrelHead (n : Nat) := vertex (Literal (iterator n)) (kestrelSite n)
+
+/-- Every conflicting head is the class of one of the two named lambdas. -/
+theorem headAtAnchor {n : Nat} {i a b : Q071Principal.Vertex (Literal (iterator n))}
+    (bad : ConflictAt (Edge (Literal (iterator n))) (Producer (Literal (iterator n)))
+      (Selected (iterator n)) i a b) :
+    i = loopHead n ∨ i = kestrelHead n := by
   obtain ⟨s, allowed, image⟩ :=
     Q072CanonicalCut.conflictAtSites (laws n) functional
       (fun s => s = loopSite n ∨ s = kestrelSite n)
@@ -273,5 +277,8 @@ theorem iteratorAtMostTwo (n : Nat) : Q073Reduction.AtMostTwo (iterator n) := by
   rcases allowed with rfl | rfl
   · exact Or.inl image.symm
   · exact Or.inr image.symm
+
+theorem iteratorAtMostTwo (n : Nat) : Q073Reduction.AtMostTwo (iterator n) :=
+  ⟨loopHead n, kestrelHead n, fun bad => headAtAnchor bad⟩
 
 end Problem5.Work.Q074Anchors
