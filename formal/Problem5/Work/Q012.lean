@@ -190,7 +190,7 @@ private theorem substKind (h : Omega.HasKind d t k) (s : Nat → Omega.Ty)
   | abs _ ih => exact .abs (ih _ (upSub hs))
   | app _ _ hf ha => exact .app (hf s hs) (ha s hs)
 
-private theorem resultKind (h : Omega.HasType d g m a) : Omega.HasKind d a .star := by
+theorem resultKind (h : Omega.HasType d g m a) : Omega.HasKind d a .star := by
   induction h with
   | var _ k | conv _ _ k _ => exact k
   | lam k _ ih => exact .arr k ih
@@ -245,7 +245,7 @@ private theorem shellType (s : Shell c m t) (base : Omega.HasType d g m a)
   | nil => exact base
   | push _ ih => exact .app fn ih
 
-private theorem marksType (h : Omega.HasType d g m a) (mark : Marked r c m t)
+theorem marksType (h : Omega.HasType d g m a) (mark : Marked r c m t)
     (keep : ∀ i b, g[i]? = some b → g'[r i]? = some b) (atC : g'[c]? = some polyId) :
     Omega.HasType d g' t a := by
   induction h generalizing r c t g' with

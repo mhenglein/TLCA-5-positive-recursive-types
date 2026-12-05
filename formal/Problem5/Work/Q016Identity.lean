@@ -127,7 +127,7 @@ private theorem fillOrdinary (h : Typed g c a) (lib : List Slot) (ix : Slot → 
       simp [List.getElem?_append, atI]
     · exact ih fun s hs => cover s (List.mem_cons_of_mem o hs)
 
-private def nest : Nat → Term → Term
+def nest : Nat → Term → Term
   | 0, m => m
   | n+1,m => .lam (nest n m)
 
