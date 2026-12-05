@@ -66,3 +66,16 @@ import Problem5.Work.Q050CycleConsumer
 import Problem5.Work.Q050SharedObserver
 import Problem5.Work.Q047SpineVariable
 import Problem5.Work.Q050ClosedObserver
+import Problem5.Work.Q051ConflictPackages
+import Problem5.Work.Q051UniformInput
+import Problem5.Work.Q052KDomain
+import Problem5.Work.Q053IndexedClients
+import Problem5.Work.Q054KCompleteness
+import Problem5.Work.Q055PushPeel
+import Problem5.Work.Q056KRank
+import Problem5.Work.Q057SimpleStream
+import Problem5.Work.Q059PrefixClients
+import Problem5.Work.Q061AliasExpansion
+import Problem5.Work.Q017CommonArrows
+import Problem5.Work.Q058StreamOrigin
+import Problem5.Work.Q060NonlinearEscape

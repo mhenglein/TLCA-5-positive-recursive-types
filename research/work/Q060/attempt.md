@@ -81,3 +81,5 @@ lake env leanchecker Problem5.Work.Q060NonlinearEscape
 
 Both pass with Lean 4.33.1. No issue or shared registry entry was created:
 the candidate is a ruled-out control, not a viable separator family.
+
+In the integrated proof `systemFEscape` checks the stricter System F judgment and `targetEscape` embeds it in Fω. The inner β step supplies the variable p; Q061 therefore already covers exact expansion at that site. The outer argument is a non-variable and the explicit callback derivation covers the whole unreduced operator.

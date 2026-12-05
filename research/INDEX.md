@@ -242,6 +242,54 @@ No records yet.
   - Owner: unassigned
   - Next: Find a positive operator that forces a cyclic input across every target typing, including polymorphic inputs and heterogeneous result fields.
 
+- [C059: A shared package types a direct exceptional lambda, but one fixed input fails on a positive graph](../research/claims/C059.md) (established)
+  - Owner: unassigned
+  - Next: Use different input instances at different calls of the conflicting function class. The all-graph inclusion is open.
+
+- [C060: The projection K has an exact constructor-only type spectrum at every finite kind](../research/claims/C060.md) (established)
+  - Owner: unassigned
+  - Next: Use the test on all possible input declarations of one positive operator.
+
+- [C061: Every fold-only atomic-stream endomorphism client has one explicit K-compatible input](../research/claims/C061.md) (established)
+  - Owner: unassigned
+  - Next: For finite exposed prefixes see C067. For mixed folds and unfolds study genuine nonlinear sharing.
+
+- [C062: Separation has a one-use normal K representation and a fixed selector test at every result type](../research/claims/C062.md) (established)
+  - Owner: unassigned
+  - Next: Use the selector test on a positive represented feed, or seek a nonnormal operator on the fixed-stream route.
+
+- [C063: Unreduced push and peel programs, numeral-pair iterators and a shared higher-order callback have target typings](../research/claims/C063.md) (established)
+  - Owner: unassigned
+  - Next: Treat an arbitrary ordinary higher-order client or rule out every target input of one example.
+
+- [C064: Every K arrow strictly increases the exact maximum number of leading lambdas](../research/claims/C064.md) (established)
+  - Owner: unassigned
+  - Next: Force a non-increasing instance for every target input of one source-positive operator, or use the exact spectrum.
+
+- [C065: All normal K operators at a simple-domain positive stream, and all normal two-cast fillings, have a fixed target input](../research/claims/C065.md) (established)
+  - Owner: unassigned
+  - Next: Pursue nonnormal fillings and higher-kinded suppliers on #16 and #63.
+
+- [C066: A stream endomorphism alone cannot produce a stream in the full positive calculus](../research/claims/C066.md) (established)
+  - Owner: unassigned
+  - Next: Use a seeded stream context for nonlinear let tests.
+
+- [C067: K realizes endomorphisms over homogeneous source arrow prefixes at every finite depth](../research/claims/C067.md) (established)
+  - Owner: unassigned
+  - Next: Study mixed calls for which no fixed homogeneous fold-only interface is available.
+
+- [C068: A nested duplicating stream producer admits the literal K through two instantiations of one callback](../research/claims/C068.md) (established)
+  - Owner: unassigned
+  - Next: Force a common declaration to rule out those independent instantiations across every target input.
+
+- [C069: A least separator has no redex applied to a variable, even when the binder is duplicated or erased](../research/claims/C069.md) (established)
+  - Owner: unassigned
+  - Next: For a least separator seek nonlinear redexes with non-variable arguments or proper open erasures with non-variable arguments.
+
+- [C072: One identity declaration supplies the generic endomorphism and a set of arrows exactly when all their endpoints are convertible](../research/claims/C072.md) (established)
+  - Owner: unassigned
+  - Next: Test the actual consumer against every possible input declaration, including padded endpoints.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -316,7 +364,7 @@ No records yet.
 
 - [Q014: Type a positive term with one shared recursive output cycle](../research/questions/Q014.md) (open)
   - Owner: unassigned
-  - Next: Handle selected producer domains that are themselves required function classes.
+  - Next: Treat a nonnormal two-cast filling for a single stream, beyond known shared higher-order and numeral controls.
 
 - [Q015: Prove full Curry Fω beta subject reduction](../research/questions/Q015.md) (resolved)
   - Owner: unassigned
@@ -440,7 +488,7 @@ No records yet.
 
 - [Q045: Can every positive graph with one conflicting input class be typed in Fω?](../research/questions/Q045.md) (open)
   - Owner: unassigned
-  - Next: Try the open-tail package of C055 in place of a fixed positive rung. Check all uses, including low or cyclic demands.
+  - Next: Allow different input instances at the sole conflicting class; the same-declaration choice fails on the positive ten-class graph.
 
 - [Q046: Do admissible System F colorings give a common finite-spine type to several arguments?](../research/questions/Q046.md) (resolved)
   - Owner: unassigned
@@ -460,4 +508,64 @@ No records yet.
 
 - [Q050: Can a closed positive consumer force a type cycle at every target input?](../research/questions/Q050.md) (open)
   - Owner: unassigned
-  - Next: Find a positive operator that forces a cyclic input across every target typing, including polymorphic inputs and heterogeneous result fields.
+  - Next: Find a positive nonnormal operator at the stream input with every target domain rejected by the constructor spectrum. Exclude the normal, safe-expansion and fold-only cases.
+
+- [Q051: Can one exceptional selected lambda be typed by a shared package?](../research/questions/Q051.md) (open)
+  - Owner: unassigned
+  - Next: Use different input instances at different calls of the conflicting function class. The all-graph inclusion is open.
+
+- [Q052: What is the exact constructor interface for a K arrow?](../research/questions/Q052.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the test on all possible input declarations of one positive operator.
+
+- [Q053: Does every ordinary client of an atomic endomorphism accept K?](../research/questions/Q053.md) (resolved)
+  - Owner: unassigned
+  - Next: For finite exposed prefixes see C067. For mixed folds and unfolds study genuine nonlinear sharing.
+
+- [Q054: Is one use of K in a normal simply typed operator complete for separation?](../research/questions/Q054.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the selector test on a positive represented feed, or seek a nonnormal operator on the fixed-stream route.
+
+- [Q055: Can one closed ordinary client separate push and peel?](../research/questions/Q055.md) (open)
+  - Owner: unassigned
+  - Next: Treat an arbitrary ordinary higher-order client or rule out every target input of one example.
+
+- [Q056: Does every arrow typing of K strictly increase the maximum count of leading lambdas?](../research/questions/Q056.md) (resolved)
+  - Owner: unassigned
+  - Next: Force a non-increasing instance for every target input of one source-positive operator, or use the exact spectrum.
+
+- [Q057: Does a normal fixed-stream K client admit a System F typing for every simple element type?](../research/questions/Q057.md) (resolved)
+  - Owner: unassigned
+  - Next: Pursue nonnormal fillings and higher-kinded suppliers on #16 and #63.
+
+- [Q058: Can a nonlinear stream argument be shared under a real stream input?](../research/questions/Q058.md) (open)
+  - Owner: unassigned
+  - Next: Type a duplicated normal producer beneath a real positive stream input.
+
+- [Q059: Can an endomorphism over a finite homogeneous arrow prefix accept K?](../research/questions/Q059.md) (resolved)
+  - Owner: unassigned
+  - Next: Study mixed calls for which no fixed homogeneous fold-only interface is available.
+
+- [Q060: Does a nested nonlinear stream producer force an incompatible K input?](../research/questions/Q060.md) (resolved)
+  - Owner: unassigned
+  - Next: Force a common declaration to rule out those independent instantiations across every target input.
+
+- [Q061: Can a smallest separator contain a beta redex applied to a variable?](../research/questions/Q061.md) (resolved)
+  - Owner: unassigned
+  - Next: For a least separator seek nonlinear redexes with non-variable arguments or proper open erasures with non-variable arguments.
+
+- [Q062: Can a pending call choose the input package for a sole conflicting class?](../research/questions/Q062.md) (open)
+  - Owner: unassigned
+  - Next: Type the upper-level operator at a pending call, or exhibit an incompatible family.
+
+- [Q063: Can every normal stream client accept every Church numeral pair applied to K?](../research/questions/Q063.md) (open)
+  - Owner: unassigned
+  - Next: Construct and match the iterated fixed input for a closed normal operator.
+
+- [Q064: Can one identity declaration supply a generic endomorphism and a non-diagonal arrow?](../research/questions/Q064.md) (resolved)
+  - Owner: unassigned
+  - Next: Test the actual consumer against every possible input declaration, including padded endpoints.
+
+- [Q065: Can existential Fω typability always protect both arrow endpoints with a universal?](../research/questions/Q065.md) (open)
+  - Owner: unassigned
+  - Next: Translate the whole Curry derivation and test all arrow instances of its common identity input.

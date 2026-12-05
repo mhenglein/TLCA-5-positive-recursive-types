@@ -578,7 +578,7 @@
       "status": "open",
       "path": "research/questions/Q014.md",
       "owner": "",
-      "next_step": "Handle selected producer domains that are themselves required function classes.",
+      "next_step": "Treat a nonnormal two-cast filling for a single stream, beyond known shared higher-order and numeral controls.",
       "depends_on": [
         "C010",
         "C011"
@@ -1964,7 +1964,7 @@
       "status": "open",
       "path": "research/questions/Q045.md",
       "owner": "",
-      "next_step": "Try the open-tail package of C055 in place of a fixed positive rung. Check all uses, including low or cyclic demands.",
+      "next_step": "Allow different input instances at the sole conflicting class; the same-declaration choice fails on the positive ten-class graph.",
       "depends_on": [
         "C050",
         "C052"
@@ -2220,7 +2220,7 @@
       "status": "open",
       "path": "research/questions/Q050.md",
       "owner": "",
-      "next_step": "Find a positive operator that forces a cyclic input across every target typing, including polymorphic inputs and heterogeneous result fields.",
+      "next_step": "Find a positive nonnormal operator at the stream input with every target domain rejected by the constructor spectrum. Exclude the normal, safe-expansion and fold-only cases.",
       "depends_on": [
         "C057"
       ],
@@ -2295,6 +2295,514 @@
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C059",
+      "title": "A shared package types a direct exceptional lambda, but one fixed input fails on a positive graph",
+      "status": "established",
+      "path": "research/claims/C059.md",
+      "owner": "",
+      "next_step": "Use different input instances at different calls of the conflicting function class. The all-graph inclusion is open.",
+      "depends_on": [
+        "C052",
+        "C055",
+        "C056"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q051ConflictPackages.lean",
+        "formal/Problem5/Work/Q051UniformInput.lean",
+        "research/work/Q051/attempt.md",
+        "research/work/Q051/uniform-input.md",
+        "research/work/Q051/uniform-input.py"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q051",
+      "title": "Can one exceptional selected lambda be typed by a shared package?",
+      "status": "open",
+      "path": "research/questions/Q051.md",
+      "owner": "",
+      "next_step": "Use different input instances at different calls of the conflicting function class. The all-graph inclusion is open.",
+      "depends_on": [
+        "C059"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q051ConflictPackages.lean",
+        "formal/Problem5/Work/Q051UniformInput.lean",
+        "research/work/Q051/attempt.md",
+        "research/work/Q051/uniform-input.md",
+        "research/work/Q051/uniform-input.py"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C060",
+      "title": "The projection K has an exact constructor-only type spectrum at every finite kind",
+      "status": "established",
+      "path": "research/claims/C060.md",
+      "owner": "",
+      "next_step": "Use the test on all possible input declarations of one positive operator.",
+      "depends_on": [
+        "C025",
+        "C028",
+        "C056"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q052KDomain.lean",
+        "research/work/Q052/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q052",
+      "title": "What is the exact constructor interface for a K arrow?",
+      "status": "resolved",
+      "path": "research/questions/Q052.md",
+      "owner": "",
+      "next_step": "Use the test on all possible input declarations of one positive operator.",
+      "depends_on": [
+        "C060"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q052KDomain.lean",
+        "research/work/Q052/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C061",
+      "title": "Every fold-only atomic-stream endomorphism client has one explicit K-compatible input",
+      "status": "established",
+      "path": "research/claims/C061.md",
+      "owner": "",
+      "next_step": "For finite exposed prefixes see C067. For mixed folds and unfolds study genuine nonlinear sharing.",
+      "depends_on": [
+        "C003",
+        "C056"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q053IndexedClients.lean",
+        "research/work/Q053/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q053",
+      "title": "Does every ordinary client of an atomic endomorphism accept K?",
+      "status": "resolved",
+      "path": "research/questions/Q053.md",
+      "owner": "",
+      "next_step": "For finite exposed prefixes see C067. For mixed folds and unfolds study genuine nonlinear sharing.",
+      "depends_on": [
+        "C061"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q053IndexedClients.lean",
+        "research/work/Q053/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C062",
+      "title": "Separation has a one-use normal K representation and a fixed selector test at every result type",
+      "status": "established",
+      "path": "research/claims/C062.md",
+      "owner": "",
+      "next_step": "Use the selector test on a positive represented feed, or seek a nonnormal operator on the fixed-stream route.",
+      "depends_on": [
+        "C036",
+        "C037",
+        "C057"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q054KCompleteness.lean",
+        "research/work/Q054/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q054",
+      "title": "Is one use of K in a normal simply typed operator complete for separation?",
+      "status": "resolved",
+      "path": "research/questions/Q054.md",
+      "owner": "",
+      "next_step": "Use the selector test on a positive represented feed, or seek a nonnormal operator on the fixed-stream route.",
+      "depends_on": [
+        "C062"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q054KCompleteness.lean",
+        "research/work/Q054/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C063",
+      "title": "Unreduced push and peel programs, numeral-pair iterators and a shared higher-order callback have target typings",
+      "status": "established",
+      "path": "research/claims/C063.md",
+      "owner": "",
+      "next_step": "Treat an arbitrary ordinary higher-order client or rule out every target input of one example.",
+      "depends_on": [
+        "C005",
+        "C016",
+        "C046"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q055PushPeel.lean",
+        "research/work/Q055/attempt.md",
+        "research/work/Q055/graph.py",
+        "research/work/Q055/shared-callback.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q055",
+      "title": "Can one closed ordinary client separate push and peel?",
+      "status": "open",
+      "path": "research/questions/Q055.md",
+      "owner": "",
+      "next_step": "Treat an arbitrary ordinary higher-order client or rule out every target input of one example.",
+      "depends_on": [
+        "C063"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q055PushPeel.lean",
+        "research/work/Q055/attempt.md",
+        "research/work/Q055/graph.py",
+        "research/work/Q055/shared-callback.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C064",
+      "title": "Every K arrow strictly increases the exact maximum number of leading lambdas",
+      "status": "established",
+      "path": "research/claims/C064.md",
+      "owner": "",
+      "next_step": "Force a non-increasing instance for every target input of one source-positive operator, or use the exact spectrum.",
+      "depends_on": [
+        "C025",
+        "C056",
+        "C057"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q056KRank.lean",
+        "research/work/Q056/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q056",
+      "title": "Does every arrow typing of K strictly increase the maximum count of leading lambdas?",
+      "status": "resolved",
+      "path": "research/questions/Q056.md",
+      "owner": "",
+      "next_step": "Force a non-increasing instance for every target input of one source-positive operator, or use the exact spectrum.",
+      "depends_on": [
+        "C064"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q056KRank.lean",
+        "research/work/Q056/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C065",
+      "title": "All normal K operators at a simple-domain positive stream, and all normal two-cast fillings, have a fixed target input",
+      "status": "established",
+      "path": "research/claims/C065.md",
+      "owner": "",
+      "next_step": "Pursue nonnormal fillings and higher-kinded suppliers on #16 and #63.",
+      "depends_on": [
+        "C012",
+        "C016",
+        "C057"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q057SimpleStream.lean",
+        "research/work/Q057/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q057",
+      "title": "Does a normal fixed-stream K client admit a System F typing for every simple element type?",
+      "status": "resolved",
+      "path": "research/questions/Q057.md",
+      "owner": "",
+      "next_step": "Pursue nonnormal fillings and higher-kinded suppliers on #16 and #63.",
+      "depends_on": [
+        "C065"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q057SimpleStream.lean",
+        "research/work/Q057/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C067",
+      "title": "K realizes endomorphisms over homogeneous source arrow prefixes at every finite depth",
+      "status": "established",
+      "path": "research/claims/C067.md",
+      "owner": "",
+      "next_step": "Study mixed calls for which no fixed homogeneous fold-only interface is available.",
+      "depends_on": [
+        "C061"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q059PrefixClients.lean",
+        "research/work/Q059/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q059",
+      "title": "Can an endomorphism over a finite homogeneous arrow prefix accept K?",
+      "status": "resolved",
+      "path": "research/questions/Q059.md",
+      "owner": "",
+      "next_step": "Study mixed calls for which no fixed homogeneous fold-only interface is available.",
+      "depends_on": [
+        "C067"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q059PrefixClients.lean",
+        "research/work/Q059/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C068",
+      "title": "A nested duplicating stream producer admits the literal K through two instantiations of one callback",
+      "status": "established",
+      "path": "research/claims/C068.md",
+      "owner": "",
+      "next_step": "Force a common declaration to rule out those independent instantiations across every target input.",
+      "depends_on": [
+        "C058",
+        "C060"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q060NonlinearEscape.lean",
+        "research/work/Q060/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q060",
+      "title": "Does a nested nonlinear stream producer force an incompatible K input?",
+      "status": "resolved",
+      "path": "research/questions/Q060.md",
+      "owner": "",
+      "next_step": "Force a common declaration to rule out those independent instantiations across every target input.",
+      "depends_on": [
+        "C068"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q060NonlinearEscape.lean",
+        "research/work/Q060/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C069",
+      "title": "A least separator has no redex applied to a variable, even when the binder is duplicated or erased",
+      "status": "established",
+      "path": "research/claims/C069.md",
+      "owner": "",
+      "next_step": "For a least separator seek nonlinear redexes with non-variable arguments or proper open erasures with non-variable arguments.",
+      "depends_on": [
+        "C046",
+        "C065"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q061AliasExpansion.lean",
+        "research/work/Q061/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q061",
+      "title": "Can a smallest separator contain a beta redex applied to a variable?",
+      "status": "resolved",
+      "path": "research/questions/Q061.md",
+      "owner": "",
+      "next_step": "For a least separator seek nonlinear redexes with non-variable arguments or proper open erasures with non-variable arguments.",
+      "depends_on": [
+        "C069"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q061AliasExpansion.lean",
+        "research/work/Q061/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q063",
+      "title": "Can every normal stream client accept every Church numeral pair applied to K?",
+      "status": "open",
+      "path": "research/questions/Q063.md",
+      "owner": "",
+      "next_step": "Construct and match the iterated fixed input for a closed normal operator.",
+      "depends_on": [
+        "C065"
+      ],
+      "evidence": [
+        "research/questions/Q063.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q064",
+      "title": "Can one identity declaration supply a generic endomorphism and a non-diagonal arrow?",
+      "status": "resolved",
+      "path": "research/questions/Q064.md",
+      "owner": "",
+      "next_step": "Test the actual consumer against every possible input declaration, including padded endpoints.",
+      "depends_on": [
+        "C072"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q017CommonArrows.lean",
+        "research/work/Q017/common-arrows/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C072",
+      "title": "One identity declaration supplies the generic endomorphism and a set of arrows exactly when all their endpoints are convertible",
+      "status": "established",
+      "path": "research/claims/C072.md",
+      "owner": "",
+      "next_step": "Test the actual consumer against every possible input declaration, including padded endpoints.",
+      "depends_on": [
+        "C028",
+        "C038"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q017CommonArrows.lean",
+        "research/work/Q017/common-arrows/attempt.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C066",
+      "title": "A stream endomorphism alone cannot produce a stream in the full positive calculus",
+      "status": "established",
+      "path": "research/claims/C066.md",
+      "owner": "",
+      "next_step": "Use a seeded stream context for nonlinear let tests.",
+      "depends_on": [],
+      "evidence": [
+        "formal/Problem5/Work/Q058StreamOrigin.lean",
+        "research/work/Q058/source-origin.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q058",
+      "title": "Can a nonlinear stream argument be shared under a real stream input?",
+      "status": "open",
+      "path": "research/questions/Q058.md",
+      "owner": "",
+      "next_step": "Type a duplicated normal producer beneath a real positive stream input.",
+      "depends_on": [
+        "C066",
+        "C065"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q058StreamOrigin.lean",
+        "research/work/Q058/source-origin.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q062",
+      "title": "Can a pending call choose the input package for a sole conflicting class?",
+      "status": "open",
+      "path": "research/questions/Q062.md",
+      "owner": "",
+      "next_step": "Type the upper-level operator at a pending call, or exhibit an incompatible family.",
+      "depends_on": [
+        "C059"
+      ],
+      "evidence": [
+        "research/work/Q051/uniform-input.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q065",
+      "title": "Can existential F\u03c9 typability always protect both arrow endpoints with a universal?",
+      "status": "open",
+      "path": "research/questions/Q065.md",
+      "owner": "",
+      "next_step": "Translate the whole Curry derivation and test all arrow instances of its common identity input.",
+      "depends_on": [
+        "C072"
+      ],
+      "evidence": [
+        "research/questions/Q065.md"
+      ],
+      "reviews": [
+        "reviews/sixth-parallel-pass.md"
       ]
     }
   ]

@@ -5075,6 +5075,1165 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q012.familyKind",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.familyRen",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.openArrow",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.indexedArrowAt",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.closeArrow",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q015Reduction.goodConsFull",
+      "module": "Problem5.Work.Q015Reduction",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q015Reduction.genGoodFull",
+      "module": "Problem5.Work.Q015Reduction",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.IdentitySpectrum.variableInstances",
+      "module": "Problem5.Work.IdentitySpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.weakenRen",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.undoRen",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.nodesRen",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q039LinearExpansion.bottomAt",
+      "module": "Problem5.Work.Q039LinearExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q051ConflictPackages.packageSynthesize",
+      "module": "Problem5.Work.Q051ConflictPackages",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q051ConflictPackages.packageAtTail",
+      "module": "Problem5.Work.Q051ConflictPackages",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q051ConflictPackages.exceptionalLambda",
+      "module": "Problem5.Work.Q051ConflictPackages",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q051ConflictPackages.exceptionalLambdaAtTail",
+      "module": "Problem5.Work.Q051ConflictPackages",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q051ConflictPackages.Control.exceptionalTyping",
+      "module": "Problem5.Work.Q051ConflictPackages",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q051ConflictPackages.Control.closedExceptional",
+      "module": "Problem5.Work.Q051ConflictPackages",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q051UniformInput.positive",
+      "module": "Problem5.Work.Q051UniformInput",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q051UniformInput.noUniformInput",
+      "module": "Problem5.Work.Q051UniformInput",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q051UniformInput.target",
+      "module": "Problem5.Work.Q051UniformInput",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q052KDomain.normalK",
+      "module": "Problem5.Work.Q052KDomain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q052KDomain.spectrum",
+      "module": "Problem5.Work.Q052KDomain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q052KDomain.commonKIff",
+      "module": "Problem5.Work.Q052KDomain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q052KDomain.noCommonKIff",
+      "module": "Problem5.Work.Q052KDomain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q052KDomain.applicationIff",
+      "module": "Problem5.Work.Q052KDomain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q052KDomain.positiveArrow",
+      "module": "Problem5.Work.Q052KDomain",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q052KDomain.negativeEndomorphism",
+      "module": "Problem5.Work.Q052KDomain",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q052KDomain.positiveControl",
+      "module": "Problem5.Work.Q052KDomain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q052KDomain.negativeControl",
+      "module": "Problem5.Work.Q052KDomain",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q052KDomain.arrowView",
+      "module": "Problem5.Work.Q052KDomain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q052KDomain.arrowIntro",
+      "module": "Problem5.Work.Q052KDomain",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q052KDomain.polymorphic",
+      "module": "Problem5.Work.Q052KDomain",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q052KDomain.positiveCommonControl",
+      "module": "Problem5.Work.Q052KDomain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q053IndexedClients.sourceClient",
+      "module": "Problem5.Work.Q053IndexedClients",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q053IndexedClients.fundamental",
+      "module": "Problem5.Work.Q053IndexedClients",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q053IndexedClients.kestrelSupplier",
+      "module": "Problem5.Work.Q053IndexedClients",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q053IndexedClients.freshBeta",
+      "module": "Problem5.Work.Q053IndexedClients",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q053IndexedClients.foldOnlyDomain",
+      "module": "Problem5.Work.Q053IndexedClients",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q053IndexedClients.kestrelDomain",
+      "module": "Problem5.Work.Q053IndexedClients",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q053IndexedClients.noForcedCycle",
+      "module": "Problem5.Work.Q053IndexedClients",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q053IndexedClients.target",
+      "module": "Problem5.Work.Q053IndexedClients",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q053IndexedClients.positive",
+      "module": "Problem5.Work.Q053IndexedClients",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q053IndexedClients.opaqueStreamClient",
+      "module": "Problem5.Work.Q053IndexedClients",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q054KCompleteness.recovers",
+      "module": "Problem5.Work.Q054KCompleteness",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q054KCompleteness.kSelector",
+      "module": "Problem5.Work.Q054KCompleteness",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q054KCompleteness.fixedInput",
+      "module": "Problem5.Work.Q054KCompleteness",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q054KCompleteness.sameResult",
+      "module": "Problem5.Work.Q054KCompleteness",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q054KCompleteness.targetIff",
+      "module": "Problem5.Work.Q054KCompleteness",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q054KCompleteness.sourceApplication",
+      "module": "Problem5.Work.Q054KCompleteness",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q054KCompleteness.represent",
+      "module": "Problem5.Work.Q054KCompleteness",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q054KCompleteness.complete",
+      "module": "Problem5.Work.Q054KCompleteness",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q054KCompleteness.FixedStream.normalApplication",
+      "module": "Problem5.Work.Q054KCompleteness",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q054KCompleteness.FixedStream.normalClient",
+      "module": "Problem5.Work.Q054KCompleteness",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q054KCompleteness.FixedStream.normalEscapes",
+      "module": "Problem5.Work.Q054KCompleteness",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q054KCompleteness.FixedStream.templateRejected",
+      "module": "Problem5.Work.Q054KCompleteness",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q054KCompleteness.FixedStream.twiceControl",
+      "module": "Problem5.Work.Q054KCompleteness",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q054KCompleteness.controls",
+      "module": "Problem5.Work.Q054KCompleteness",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.effectTotal",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.schemeProper",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.targetProgram",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.suppliedProgram",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.literalWordAt",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.discardTarget",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.discardUniform",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.deepEffect",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.deepTarget",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.discardSimple",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.clientSimple",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.positive",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.bufferEffect",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.bufferTarget",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.numeralEffects",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.pairedSimple",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.pairedTarget",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.expose22K",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.boundary",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.expandedClient",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.rankNormal",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.rankBound",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.rankAttained",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.chainBudget",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.arrowRaises",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.rankRejectsK",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.cycleHasFailure",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.separatorOfRank",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.rankConvert",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.rankArrow",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.Control.peelInhabitant",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.Control.peelDecreases",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.Control.peelHasFailure",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.Control.peelNoCycle",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.Control.growingInhabitant",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.Control.growingRejectsK",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q056KRank.Control.growingNoFailure",
+      "module": "Problem5.Work.Q056KRank",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q057SimpleStream.kSelector",
+      "module": "Problem5.Work.Q057SimpleStream",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q057SimpleStream.normalClient",
+      "module": "Problem5.Work.Q057SimpleStream",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q057SimpleStream.normalEscapes",
+      "module": "Problem5.Work.Q057SimpleStream",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q057SimpleStream.oneStreamClient",
+      "module": "Problem5.Work.Q057SimpleStream",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q057SimpleStream.normalCastClient",
+      "module": "Problem5.Work.Q057SimpleStream",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q057SimpleStream.normalFilling",
+      "module": "Problem5.Work.Q057SimpleStream",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q057SimpleStream.Control.highSource",
+      "module": "Problem5.Work.Q057SimpleStream",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q057SimpleStream.Control.highTarget",
+      "module": "Problem5.Work.Q057SimpleStream",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q057SimpleStream.Control.finalArgNotBottom",
+      "module": "Problem5.Work.Q057SimpleStream",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q057SimpleStream.Control.nonnormalErasure",
+      "module": "Problem5.Work.Q057SimpleStream",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q059PrefixClients.shortenKind",
+      "module": "Problem5.Work.Q059PrefixClients",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q059PrefixClients.shortenConversion",
+      "module": "Problem5.Work.Q059PrefixClients",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q059PrefixClients.actionKind",
+      "module": "Problem5.Work.Q059PrefixClients",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q059PrefixClients.realizesK",
+      "module": "Problem5.Work.Q059PrefixClients",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q059PrefixClients.commonDomain",
+      "module": "Problem5.Work.Q059PrefixClients",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q059PrefixClients.everyDepth",
+      "module": "Problem5.Work.Q059PrefixClients",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q059PrefixClients.Control.atOne",
+      "module": "Problem5.Work.Q059PrefixClients",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q059PrefixClients.Control.atStream",
+      "module": "Problem5.Work.Q059PrefixClients",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q059PrefixClients.Control.bothSystems",
+      "module": "Problem5.Work.Q059PrefixClients",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q059PrefixClients.Control.noAtomicInput",
+      "module": "Problem5.Work.Q059PrefixClients",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q061AliasExpansion.contractAlias",
+      "module": "Problem5.Work.Q061AliasExpansion",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q061AliasExpansion.aliasExpansion",
+      "module": "Problem5.Work.Q061AliasExpansion",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q061AliasExpansion.AliasStep.beta",
+      "module": "Problem5.Work.Q061AliasExpansion",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q061AliasExpansion.AliasStep.size",
+      "module": "Problem5.Work.Q061AliasExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q061AliasExpansion.contextExpansion",
+      "module": "Problem5.Work.Q061AliasExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q061AliasExpansion.contextIff",
+      "module": "Problem5.Work.Q061AliasExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q061AliasExpansion.typableIff",
+      "module": "Problem5.Work.Q061AliasExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q061AliasExpansion.minimalNoAlias",
+      "module": "Problem5.Work.Q061AliasExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q061AliasExpansion.fixedStreamPath",
+      "module": "Problem5.Work.Q061AliasExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q061AliasExpansion.Control.nonlinear",
+      "module": "Problem5.Work.Q061AliasExpansion",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q061AliasExpansion.Control.accepts",
+      "module": "Problem5.Work.Q061AliasExpansion",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.Shared.callbackTyping",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.Shared.sharedTarget",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.Shared.subjectSimple",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.Shared.sharedPositive",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q017CommonArrows.trichotomy",
+      "module": "Problem5.Work.Q017CommonArrows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q017CommonArrows.diagonalOfGeneric",
+      "module": "Problem5.Work.Q017CommonArrows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q017CommonArrows.separateTypings",
+      "module": "Problem5.Work.Q017CommonArrows",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q017CommonArrows.noShared",
+      "module": "Problem5.Work.Q017CommonArrows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q017CommonArrows.commonArrowsIff",
+      "module": "Problem5.Work.Q017CommonArrows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q017CommonArrows.Collector.step",
+      "module": "Problem5.Work.Q017CommonArrows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q017CommonArrows.Collector.afterTyping",
+      "module": "Problem5.Work.Q017CommonArrows",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q017CommonArrows.Collector.beforeFailure",
+      "module": "Problem5.Work.Q017CommonArrows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q017CommonArrows.Collector.beforeControl",
+      "module": "Problem5.Work.Q017CommonArrows",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q058StreamOrigin.unfoldTruth",
+      "module": "Problem5.Work.Q058StreamOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q058StreamOrigin.sound",
+      "module": "Problem5.Work.Q058StreamOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q058StreamOrigin.streamFalse",
+      "module": "Problem5.Work.Q058StreamOrigin",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q058StreamOrigin.noUnseededProducer",
+      "module": "Problem5.Work.Q058StreamOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q060NonlinearEscape.sourcePositive",
+      "module": "Problem5.Work.Q060NonlinearEscape",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q060NonlinearEscape.systemFEscape",
+      "module": "Problem5.Work.Q060NonlinearEscape",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q060NonlinearEscape.targetEscape",
+      "module": "Problem5.Work.Q060NonlinearEscape",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }

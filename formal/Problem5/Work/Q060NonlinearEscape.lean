@@ -1,4 +1,4 @@
-import Problem5.Work.Q052KDomain
+import Problem5.Work.Q043ConsumerSets
 
 namespace Problem5.Work.Q060NonlinearEscape
 
@@ -78,62 +78,65 @@ abbrev kTy : Omega.Ty := .all .star (.all .star
   (.arr (.var 1) (.arr (.var 0) (.var 1))))
 abbrev hTy : Omega.Ty := .all .star (.arr (.var 0) (.arr (.var 0) (.var 0)))
 
-private theorem kp : Omega.HasKind [] pTy .star := .all (.arr (.var rfl) (.var rfl))
-private theorem kk : Omega.HasKind [] kTy .star :=
+private theorem kp : Q043ConsumerSets.Proper [] pTy := .all (.arr (.var rfl) (.var rfl))
+private theorem kk : Q043ConsumerSets.Proper [] kTy :=
   .all (.all (.arr (.var rfl) (.arr (.var rfl) (.var rfl))))
-private theorem kh : Omega.HasKind [] hTy .star :=
+private theorem kh : Q043ConsumerSets.Proper [] hTy :=
   .all (.arr (.var rfl) (.arr (.var rfl) (.var rfl)))
 
-theorem targetEscape : Omega.HasType [] [] (.app candidate Term.kestrel)
+theorem systemFEscape : Q043ConsumerSets.SystemF [] [] (.app candidate Term.kestrel)
     (.arr pTy (.arr pTy (.arr hTy pTy))) := by
-  have k : Omega.HasType [] [] Term.kestrel kTy :=
+  have k : Q043ConsumerSets.SystemF [] [] Term.kestrel kTy :=
     .gen (.gen (.lam (.var rfl) (.lam (.var rfl) (.var rfl (.var rfl)))))
-  have body : Omega.HasType [] [hTy,pTy,pTy,kTy]
+  have body : Q043ConsumerSets.SystemF [] [hTy,pTy,pTy,kTy]
       (.app
         (.lam (.app (.app (.var 1) (.app (.var 0) (.var 2)))
           (.app (.var 0) (.var 2))))
         (.app (.lam (.app (.app (.var 1) (.app (.var 4) (.var 0)))
           (.app (.var 4) (.var 0)))) (.var 2))) pTy := by
-    have kInner : Omega.HasType [] [pTy,hTy,pTy,pTy,kTy] (.var 4)
+    have kInner : Q043ConsumerSets.SystemF [] [pTy,hTy,pTy,pTy,kTy] (.var 4)
         (.arr pTy (.arr pTy pTy)) := by
       exact .inst (.inst (.var (i := 4) rfl kk) kp) kp
-    have hInnerAt : Omega.HasType [] [pTy,hTy,pTy,pTy,kTy] (.var 1)
+    have hInnerAt : Q043ConsumerSets.SystemF [] [pTy,hTy,pTy,pTy,kTy] (.var 1)
         (.arr (.arr pTy pTy) (.arr (.arr pTy pTy) (.arr pTy pTy))) := by
       exact .inst (.var (i := 1) rfl kh) (.arr kp kp)
-    have innerBody : Omega.HasType [] [pTy,hTy,pTy,pTy,kTy]
+    have innerBody : Q043ConsumerSets.SystemF [] [pTy,hTy,pTy,pTy,kTy]
         (.app (.app (.var 1) (.app (.var 4) (.var 0)))
           (.app (.var 4) (.var 0))) (.arr pTy pTy) := by
       exact .app (.app hInnerAt
           (.app kInner (.var rfl kp)))
         (.app kInner (.var rfl kp))
-    have inner : Omega.HasType [] [hTy,pTy,pTy,kTy]
+    have inner : Q043ConsumerSets.SystemF [] [hTy,pTy,pTy,kTy]
         (.lam (.app (.app (.var 1) (.app (.var 4) (.var 0)))
           (.app (.var 4) (.var 0)))) (.arr pTy (.arr pTy pTy)) := by
       exact .lam kp innerBody
-    have u : Omega.HasType [] [hTy,pTy,pTy,kTy]
+    have u : Q043ConsumerSets.SystemF [] [hTy,pTy,pTy,kTy]
         (.app (.lam (.app (.app (.var 1) (.app (.var 4) (.var 0)))
           (.app (.var 4) (.var 0)))) (.var 2)) (.arr pTy pTy) := by
       exact .app inner (.var rfl kp)
-    have xBody : Omega.HasType [] [.arr pTy pTy,hTy,pTy,pTy,kTy]
+    have xBody : Q043ConsumerSets.SystemF [] [.arr pTy pTy,hTy,pTy,pTy,kTy]
         (.app (.app (.var 1) (.app (.var 0) (.var 2)))
           (.app (.var 0) (.var 2))) pTy := by
-      have xVar : Omega.HasType [] [.arr pTy pTy,hTy,pTy,pTy,kTy]
+      have xVar : Q043ConsumerSets.SystemF [] [.arr pTy pTy,hTy,pTy,pTy,kTy]
           (.var 0) (.arr pTy pTy) := .var rfl (.arr kp kp)
-      have xAt : Omega.HasType [] [.arr pTy pTy,hTy,pTy,pTy,kTy]
+      have xAt : Q043ConsumerSets.SystemF [] [.arr pTy pTy,hTy,pTy,pTy,kTy]
           (.app (.var 0) (.var 2)) pTy :=
         .app xVar (.var (i := 2) rfl kp)
-      have hAt : Omega.HasType [] [.arr pTy pTy,hTy,pTy,pTy,kTy] (.var 1)
+      have hAt : Q043ConsumerSets.SystemF [] [.arr pTy pTy,hTy,pTy,pTy,kTy] (.var 1)
           (.arr pTy (.arr pTy pTy)) :=
         .inst (.var (i := 1) rfl kh) kp
       exact .app (.app hAt xAt) xAt
-    have outer : Omega.HasType [] [hTy,pTy,pTy,kTy]
+    have outer : Q043ConsumerSets.SystemF [] [hTy,pTy,pTy,kTy]
         (.lam (.app (.app (.var 1) (.app (.var 0) (.var 2)))
           (.app (.var 0) (.var 2)))) (.arr (.arr pTy pTy) pTy) :=
       .lam (.arr kp kp) xBody
     exact .app outer u
-  have h : Omega.HasType [] [] candidate
+  have h : Q043ConsumerSets.SystemF [] [] candidate
       (.arr kTy (.arr pTy (.arr pTy (.arr hTy pTy))) ) := by
     exact .lam kk (.lam kp (.lam kp (.lam kh body)))
   exact .app h k
+
+theorem targetEscape : Omega.HasType [] [] (.app candidate Term.kestrel)
+    (.arr pTy (.arr pTy (.arr hTy pTy))) := Q043ConsumerSets.embed systemFEscape
 
 end Problem5.Work.Q060NonlinearEscape
