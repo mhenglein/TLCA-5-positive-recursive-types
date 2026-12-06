@@ -126,16 +126,21 @@ open Q053IndexedClients (endo push supplier kestrelSupplier)
 /-- The ordinary type of a Church iterator over one atomic type. -/
 def church (i : Nat) : SimpleTy := .arr (endo i) (endo i)
 
-private def asStream : SimpleTy → StreamTy
+def asStream : SimpleTy → StreamTy
   | .atom _ => .stream
   | .arr a b => .arr (asStream a) (asStream b)
 
-private theorem toSource (h : SimplyTyped g m a) (d : SimpleTy) :
-    Source d (g.map asStream) m (asStream a) := by
+private theorem toSource (h : SimplyTyped g m a) (d : SimpleTy) (tail : List StreamTy := []) :
+    Source d (g.map asStream ++ tail) m (asStream a) := by
   induction h with
-  | var loc => exact .var (by simp [loc])
+  | @var g i a loc =>
+    have found : (g.map asStream)[i]? = some (asStream a) := by simp [loc]
+    exact .var (by rwa [List.getElem?_append_left (List.getElem?_eq_some_iff.mp found).choose])
   | lam _ ih => exact .lam ih
   | app _ _ hf hu => exact .app hf hu
+
+theorem closedSource (h : SimplyTyped [] m a) (d : SimpleTy) (tail : List StreamTy) :
+    Source d tail m (asStream a) := toSource h d tail
 
 private theorem specialize {i : Ty} {n : Nat}
     (c : Conv (.app (.app (i.rename (fun j => j + 2)) (.var 1)) (.var 0))
