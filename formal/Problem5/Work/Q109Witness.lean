@@ -1,5 +1,6 @@
 import Problem5.Work.Q109UnequalGaps
 import Problem5.Work.Q006NormalAssignment
+import Problem5.Work.Q007
 import Problem5.Work.Q039LinearExpansion
 
 namespace Problem5.Work.Q109Witness
@@ -38,6 +39,37 @@ theorem source : Positive.HasType [] witness (.arr atom step) := by
     apply Positive.HasType.app (a := R) (.var rfl rfl)
     apply Positive.HasType.fold (b := .arr (.var 1) (.var 0)) rfl
     exact .lam rfl (.app (.var rfl rfl) (.app (.var rfl rfl) (.var rfl rfl)))
+
+abbrev namedAtom : Q007.Named.Ty := .var 0
+abbrev namedStreamBody : Q007.Named.Ty := .arr namedAtom (.var 1)
+abbrev namedStream : Q007.Named.Ty := .mu 1 namedStreamBody
+abbrev namedEndo : Q007.Named.Ty := .arr namedStream namedStream
+
+/-- The only named substitution in the positive proof substitutes for 1 in
+0 → 1. The body contains no binder, so no variable can be captured. -/
+theorem namedUnfold : Q007.Named.NamedSubst.unfold 1 namedStreamBody = .arr namedAtom namedStream := rfl
+
+/-- A second derivation uses explicit names for the positive recursive binder
+and the single free type variable. Its subject is the displayed named term. -/
+theorem namedSource : Q007.Named.HasType [0] [] (named.code []) (.arr namedAtom namedEndo) := by
+  apply Q007.Named.HasType.lam rfl
+  apply Q007.Named.HasType.lam rfl
+  apply Q007.Named.HasType.app (a := .arr namedEndo namedEndo)
+  · apply Q007.Named.HasType.lam rfl
+    apply Q007.Named.HasType.app (a := namedStream)
+    · apply Q007.Named.HasType.app (a := namedEndo) (.var rfl rfl)
+      apply Q007.Named.HasType.lam rfl
+      exact .app (.unfold (name := 1) (body := namedStreamBody) (.var rfl rfl)) (.var rfl rfl)
+    · apply Q007.Named.HasType.app (a := namedStream) _ (.var rfl rfl)
+      exact .app (.var rfl rfl) (.lam rfl (.fold rfl (.lam rfl (.var rfl rfl))))
+  · apply Q007.Named.HasType.lam rfl
+    apply Q007.Named.HasType.lam rfl
+    apply Q007.Named.HasType.app (a := namedStream) (.var rfl rfl)
+    apply Q007.Named.HasType.fold (name := 1) (body := namedStreamBody) rfl
+    exact .lam rfl (.app (.var rfl rfl) (.app (.var rfl rfl) (.var rfl rfl)))
+
+theorem size : Q039LinearExpansion.nodes witness = 28 := rfl
+
 
 theorem closed : Q001Basis.InScope 0 witness := Q001Basis.scopeOfPositive source
 
