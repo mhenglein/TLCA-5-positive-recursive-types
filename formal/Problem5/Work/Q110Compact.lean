@@ -44,8 +44,9 @@ theorem suppliedInstance (origin : Q109SharedDomain.Origin dk G e seed)
 
 /-- The two suppliers may occur anywhere in the client body, including inside
 one another. No bound is imposed on result types, contexts, or constructor kinds. -/
-theorem redexImpossible (zeroGap : Gap 0 0 cb) (oneGap : Gap 0 1 cb)
-    (push : Supplies 0 Term.kestrel body)
+theorem redexSeedImpossible (zeroGap : Gap 0 0 cb) (oneGap : Gap 0 1 cb)
+    (shape : Q104RigidReserve.SeedShape 0 0 extra seedBody)
+    (push : Supplies 0 (.lam seedBody) body)
     (peel : Supplies 0 (.lam (.app (.var 0) u)) body) (good : Good d ctx) :
     ¬ HasType d ctx (.app (.lam body) (.lam cb)) result := by
   intro typed
@@ -57,7 +58,14 @@ theorem redexImpossible (zeroGap : Gap 0 0 cb) (oneGap : Gap 0 1 cb)
     have gc := Q015Reduction.goodConsFull kt wf
     obtain ⟨_,_,_,gp,wp,p⟩ := suppliedInstance origin kg client gc push rfl Q109CallbackOrigin.viewId
     obtain ⟨_,_,_,gl,wl,l⟩ := suppliedInstance origin kg client gc peel rfl Q109CallbackOrigin.viewId
-    exact Q109Separation.excludeGaps kg bodyTy rfl zeroGap oneGap p wp gp l wl gl
+    exact Q109Separation.excludeGapsSeed kg bodyTy rfl zeroGap oneGap shape p wp gp l wl gl
+
+/-- Specialization to the original push operator K. -/
+theorem redexImpossible (zeroGap : Gap 0 0 cb) (oneGap : Gap 0 1 cb)
+    (push : Supplies 0 Term.kestrel body)
+    (peel : Supplies 0 (.lam (.app (.var 0) u)) body) (good : Good d ctx) :
+    ¬ HasType d ctx (.app (.lam body) (.lam cb)) result :=
+  redexSeedImpossible zeroGap oneGap (.binder (.seed .start)) push peel good
 
 open Q055PushPeel (atom R step)
 open Q109UnequalGaps (gapBody twoGaps)
@@ -71,6 +79,13 @@ def witness : Term := .lam (.app (.lam clientBody) (.lam (.lam gapBody)))
 
 theorem size : Q039LinearExpansion.nodes witness = 25 := rfl
 
+theorem callbackPositive : Positive.HasType ctx (.lam (.lam gapBody)) (.arr step step) := by
+  apply Positive.HasType.lam rfl
+  apply Positive.HasType.lam rfl
+  apply Positive.HasType.app (a := R) (.var rfl rfl)
+  exact .fold (b := .arr (.var 1) (.var 0)) rfl
+    (.lam rfl (.app (.var rfl rfl) (.app (.var rfl rfl) (.var rfl rfl))))
+
 theorem positive : Positive.HasType [] witness (.arr (.arr step atom) step) := by
   apply Positive.HasType.lam rfl
   apply Positive.HasType.app (a := .arr step step)
@@ -81,11 +96,7 @@ theorem positive : Positive.HasType [] witness (.arr (.arr step atom) step) := b
     apply Positive.HasType.app (a := step) (.var rfl rfl)
     apply Positive.HasType.app (a := step) (.var rfl rfl)
     exact .lam rfl (.fold (b := .arr (.var 1) (.var 0)) rfl (.lam rfl (.var rfl rfl)))
-  · apply Positive.HasType.lam rfl
-    apply Positive.HasType.lam rfl
-    apply Positive.HasType.app (a := R) (.var rfl rfl)
-    exact .fold (b := .arr (.var 1) (.var 0)) rfl
-      (.lam rfl (.app (.var rfl rfl) (.app (.var rfl rfl) (.var rfl rfl))))
+  · exact callbackPositive
 
 theorem closed : Q001Basis.InScope 0 witness := Q001Basis.scopeOfPositive positive
 
