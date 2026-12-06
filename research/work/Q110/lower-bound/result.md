@@ -69,9 +69,19 @@ three distinct lambda sites imply at least three literal lambda nodes. A
 separate beta induction proves `lambdaCount m + 3 ≤ nodes m` for every beta
 step. Combining these with `separatorHasRedex` gives the six-node floor.
 
+The reusable public entry point is
+`threeConflictHeadsGiveLambdaNodes`: it accepts the C126 existential of three
+distinct `Conflicts` vertices and returns `3 ≤ lambdaCount M`. The exact Q110
+wrapper is `closedSeparatorHasThreeLambdaNodes`.
+
 The bridge counts lambda nodes, not conflict heads as a quotient cardinality;
 it does not claim that each head is a separate raw graph vertex beyond the
 three distinct heads supplied by C126.
 
 The direct module builds against Lean 4.33.1. It does not alter shared imports,
 the registry or the axiom ledger until an integrator reviews the result.
+
+Integrator status: the master track has since checked a stronger ten-node
+global floor (`36e019f`) and a 24-node witness (`cba3dd1`). This scoped branch
+contributes the independently replayable C126-to-lambda bridge and the
+six-node fallback; it does not replace that stronger master result.

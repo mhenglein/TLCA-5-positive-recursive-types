@@ -447,6 +447,33 @@ private theorem threeConflictHeadsHaveThreeLambdaSites {M : Term} {ty : Positive
     apply ac
     exact esa.symm.trans (congrArg _ same) |>.trans esc
 
+/-!
+The quotient-to-syntax bridge is public so later lower-bound work can reuse it
+without replaying the dependent `Producer` and `LambdaSite` bookkeeping.
+-/
+theorem threeConflictHeadsGiveLambdaNodes {M : Term}
+    (heads : ∃ a b c, Conflicts M a ∧ Conflicts M b ∧ Conflicts M c ∧
+      a ≠ b ∧ b ≠ c ∧ a ≠ c) :
+    3 ≤ lambdaCount M := by
+  rcases heads with ⟨a, b, c, ha, hb, hc, ab, bc, ac⟩
+  obtain ⟨xa, ya, hxa⟩ := ha
+  obtain ⟨xb, yb, hxb⟩ := hb
+  obtain ⟨xc, yc, hxc⟩ := hc
+  obtain ⟨sa, hsa, esa⟩ := hxa.1
+  obtain ⟨sb, hsb, esb⟩ := hxb.1
+  obtain ⟨sc, hsc, esc⟩ := hxc.1
+  apply threeLambdaSites
+  refine ⟨sa, sb, sc, hsa, hsb, hsc, ?_, ?_, ?_⟩
+  · intro same
+    apply ab
+    exact esa.symm.trans (congrArg _ same) |>.trans esb
+  · intro same
+    apply bc
+    exact esb.symm.trans (congrArg _ same) |>.trans esc
+  · intro same
+    apply ac
+    exact esa.symm.trans (congrArg _ same) |>.trans esc
+
 private theorem nodesAtLeastLambdaPlusOne (m : Term) :
     lambdaCount m + 1 ≤ nodes m := by
   induction m with
@@ -518,5 +545,13 @@ theorem closedSeparatorHasThreeConflictHeadsQ110 {M : Term}
       a ≠ b ∧ b ≠ c ∧ a ≠ c := by
   obtain ⟨ty, closed⟩ := closedPositive scope positive
   exact closedSeparatorHasThreeConflictHeads closed untypable
+
+theorem closedSeparatorHasThreeLambdaNodes {M : Term}
+    (scope : InScope 0 M) (positive : Positive.Typable M)
+    (untypable : ¬Omega.Typable M) :
+    3 ≤ lambdaCount M := by
+  obtain ⟨ty, closed⟩ := closedPositive scope positive
+  exact threeConflictHeadsGiveLambdaNodes
+    (closedSeparatorHasThreeConflictHeads closed untypable)
 
 end Problem5.Work.Q110LowerBound
