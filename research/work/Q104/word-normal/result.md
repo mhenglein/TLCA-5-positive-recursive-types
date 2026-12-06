@@ -81,11 +81,6 @@ also passed for the full audited repository (`1589` declarations). The wrapper
 `python3 scripts/check.py` was attempted but is unavailable in this checkout's
 Python 3.9.6; it requires Python 3.11 or newer.
 
-## Limits and next use
+## Uniform counts and target typing
 
-This is only the operational premise for #106. It does not prove that
-`supplied w` has a Curry-style System Fω type, nor does it classify the pair
-`(u,v)` or give a target type from it. The next proof should combine this
-canonical action with the finite-client typing/obstruction argument. The fixed
-seed in `Related` is the interface: any downstream theorem may specialize the
-result to a rigid variable `x` and use the same `(u,v)` witness.
+The coordinator strengthened the operational result to `uniformAction`. One pair (u,v) works for every a and x. This follows by substituting the actual arguments in a reduction on two fresh variables. In the combined result every actual rigid-tail typing lies on the same diagonal, and existence of any such typing gives a least cutoff. The outstanding question is whether all ordinary clients have one. [Combined proof](../../../../formal/Problem5/Work/Q104WordSpectrum.lean)

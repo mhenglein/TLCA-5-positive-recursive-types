@@ -9,3 +9,5 @@ If the original term is a literal lambda, any successful b implies every larger 
 The seed also has a bound at every subterm of every reduct. The proof follows the original variable under term binders, applications and constructor generalizations. This detects applications inside erased operands before the erasing step. [Subterm bound](../../../../formal/Problem5/Work/Q104SeedSubterms.lean)
 
 Run `lake build Problem5.Work.Q104RigidReserve` and `lake env leanchecker Problem5.Work.Q104RigidReserve` from `formal/`. The public theorems are `rigidBalance`, `reductBalance`, `necessaryReserve`, `addReserve` and `spectrum`.
+
+For every arbitrary closed ordinary word client, the same two counts work for every pair of actual raw arguments. Substitution in a reduction on two fresh variables proves this stronger quantifier order. The combined word-spectrum theorem gives the dichotomy at those counts. In the erased control the result is the original seed, while the operand uses it once as a function. The exact cutoff is one. [Combined theorem and erased control](../../../../formal/Problem5/Work/Q104WordSpectrum.lean)

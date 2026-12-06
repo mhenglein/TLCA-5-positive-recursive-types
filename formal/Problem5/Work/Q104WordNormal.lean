@@ -360,6 +360,62 @@ theorem wordNormal (typed : SimplyTyped [] w wordTy) (a x : Term) :
   obtain ⟨u, v, steps⟩ := result
   exact ⟨u, v, Q001Basis.appendSteps (suppliedExpand typed a x) steps⟩
 
+private theorem substituteBeta (step : Beta m n) (σ : Nat → Term) :
+    Beta (substTerm σ m) (substTerm σ n) := by
+  induction step generalizing σ with
+  | @root b a =>
+    change Beta (.app (.lam (substTerm (liftTerms σ) b)) (substTerm σ a)) _
+    have eq : substTerm σ (substTerm (fun | 0 => a | i+1 => .var i) b) =
+        substTerm (fun | 0 => substTerm σ a | i+1 => σ i) b := by
+      rw [substCompose]
+      congr 1
+      funext i
+      cases i <;> rfl
+    have one := Beta.root (a := substTerm σ a) (b := substTerm (liftTerms σ) b)
+    exact Eq.mp (congrArg (Beta (.app (.lam (substTerm (liftTerms σ) b)) (substTerm σ a)))
+      ((substBetaLift σ (substTerm σ a) b).trans eq.symm)) one
+  | lam _ ih => exact .lam (ih (liftTerms σ))
+  | left _ ih => exact .left (ih σ)
+  | right _ ih => exact .right (ih σ)
+
+private theorem substituteSteps (path : Steps m n) (σ : Nat → Term) :
+    Steps (substTerm σ m) (substTerm σ n) := by
+  induction path with
+  | refl => exact .refl
+  | next one _ ih => exact .next (substituteBeta one σ) ih
+
+private theorem subMany (σ : Nat → Term) (m a : Term) (n : Nat) :
+    substTerm σ (applyMany m a n) = applyMany (substTerm σ m) (substTerm σ a) n := by
+  induction n with
+  | zero => rfl
+  | succ _ ih => exact congrArg (fun z => Term.app z (substTerm σ a)) ih
+
+private theorem subNest (σ : Nat → Term) (v : Nat) (m : Term) :
+    substTerm σ (nest v m) = nest v (substTerm σ m) := by
+  induction v with
+  | zero => rfl
+  | succ _ ih =>
+    change Term.lam (substTerm (liftTerms σ) (renameTerm Nat.succ _)) = .lam (renameTerm Nat.succ _)
+    rw [← ih,substRename,renameSubst]
+    rfl
+
+/-- One pair of counts, chosen using two rigid variables, works for every
+    actual pair of arguments, including open terms and arbitrary redexes. -/
+theorem uniformAction (typed : SimplyTyped [] w wordTy) :
+    ∃ u v, ∀ a x, Steps (.app (.app (supplied w) a) x) (action a x u v) := by
+  obtain ⟨u,v,path⟩ := wordNormal typed (.var 1) (.var 0)
+  refine ⟨u,v,?_⟩
+  intro a x
+  let σ : Nat → Term
+    | 0 => x
+    | 1 => a
+    | i+2 => .var i
+  have sc : InScope 0 (supplied w) := Q001Basis.scopeOfPositive (Q055PushPeel.positive typed)
+  have same : substTerm σ (supplied w) = supplied w :=
+    substScoped _ sc (fun i hi => (Nat.not_lt_zero i hi).elim)
+  have sub := substituteSteps path σ
+  simpa only [action,substTerm,same,subNest,subMany,σ] using sub
+
 def Wzero : Term := .lam (.lam (.lam (.var 0)))
 
 def Werase : Term :=

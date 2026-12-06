@@ -12,7 +12,7 @@ inductive Contains : Nat → Nat → Term → Prop where
   | fn : Contains i u f → Contains i u (.app f a)
   | arg : Contains i u a → Contains i u (.app f a)
 
-private theorem callsRen (h : Calls i u m) (r : Nat → Nat) :
+theorem callsRen (h : Calls i u m) (r : Nat → Nat) :
     Calls (r i) u (renameTerm r m) := by
   induction h with
   | start => exact .start
