@@ -47,6 +47,15 @@ and the control `alpha = mu p.(q -> p)`.
    substitution equation as a premise:
    `encode env (NamedSubst.unfold name body) =
    Positive.unfoldBody body'`.
+6. The follow-up checked a precise alpha-renaming failure of the current named
+   substitution.  `collisionBody := mu 1.(var 0)` is fresh under `[0]`, but
+   `NamedSubst.unfold 0 collisionBody` is not `FreshScoped []`; consequently
+   `collisionUnfoldNoNaming` proves that no `Naming` witness exists for that
+   exact named syntax.  Nevertheless `collisionDeBruijnSubstitution` proves
+   by reduction that its de Bruijn encoding is exactly the target
+   `Positive.unfoldBody`.  `collisionRepaired` renames the colliding inner
+   binder to `2`; `collisionRepairSameEncoding` and
+   `collisionRepairedNaming` check the local alpha-repair.
 
 ## Known risk and stopping rule
 
@@ -54,10 +63,12 @@ The printed TLCA5 statement does not specify alpha-conversion, freshness, or
 the exact named substitution convention.  The checked module therefore does
 not claim a full two-way paper correspondence.  In particular, it does not
 silently assert the substitution equation above, nor does it reconstruct names
-from every de-Bruijn type.  Establishing that equation needs a capture-avoiding
-named substitution theorem plus an alpha-renaming convention.  The remaining
-gap is explicit in the type of `namedFoldToPositive`, rather than hidden in a
-copied typing relation.
+from every de-Bruijn type.  The collision theorem shows why an alpha step is
+not optional: the existing raw named substitution can leave the alpha-normal
+fragment even though its de Bruijn encoding is correct.  A general theorem
+must freshen inserted binders, as the checked `collisionRepaired` control does
+locally.  The remaining gap is explicit in the type of `namedFoldToPositive`,
+rather than hidden in a copied typing relation.
 
 ## Validation
 

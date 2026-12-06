@@ -64,6 +64,28 @@ All declarations are in `formal/Problem5/Work/Q007.lean`.
   This premise is the capture-avoiding named-substitution/alpha-transfer that
   TLCA5 leaves implicit.  It is intentionally not asserted as a theorem.
 
+## Substitution follow-up
+
+The current named substitution has a concrete alpha-normality failure, not a
+de Bruijn substitution failure.  In Lean:
+
+```text
+collisionBody := mu 1.(var 0)
+FreshScoped [0] collisionBody
+not (FreshScoped [] (NamedSubst.unfold 0 collisionBody))
+not (exists a, Naming [] (NamedSubst.unfold 0 collisionBody) a)
+encode [] (NamedSubst.unfold 0 collisionBody)
+  = Positive.unfoldBody (encode [0] collisionBody)
+```
+
+The source body is alpha-normal under the outer binder `0`.  Unfolding copies
+that body under an existing binder `1`, so the copied inner binder `1` is no
+longer fresh.  The target de Bruijn term is still exactly right.  The checked
+repair `collisionRepaired` renames that copied binder to `2`; it has the same
+de Bruijn encoding and admits a `Naming` witness.  This proves that the full
+correspondence needs a general freshening/alpha-conversion step, not a stronger
+claim about the raw `NamedSubst` function.
+
 ## Validation
 
 From the `formal/` directory on branch `codex/q007-source-correspondence`:
@@ -75,10 +97,10 @@ lake env lean Problem5/Work/Q007.lean
 Result: `PASS` (exit code 0, no warnings).  The module is not imported into
 the shared aggregate files; the integrator owns those paths.
 
-The repository gate `python3 scripts/check.py` was also attempted.  It did not
-run the research or formal checks because this host exposes Python `3.9.6`,
-while the gate requires Python 3.11 or newer.  This is an environment failure,
-not a Lean failure; `scripts/check_formal.py` itself passed as reported above.
+The repository gate was run with `/opt/homebrew/bin/python3.12 scripts/check.py`.
+It passed its infrastructure and repository tests (`36 tests`, Python 3.12.5);
+the gate reported `INFRASTRUCTURE_ONLY` because no research experiment suite
+was requested.  `scripts/check_formal.py` also passed as reported above.
 
 ## Remaining gap and next test
 
@@ -88,7 +110,8 @@ direction needs a total fresh-name decoder for finite kind/type-variable
 contexts and a proof that the decoder is inverse to `encode` on scoped types.
 The fold direction additionally needs the substitution equation above.
 
-The next independent test should prove a general capture-avoiding substitution
-lemma for `encode` under `FreshScoped`, or produce a counterexample showing
-that the chosen `NamedSubst` operation needs alpha-renaming before it matches
-`Positive.Ty.subst`.
+The next independent test should prove a general capture-avoiding
+`encode`/named-substitution lemma under `FreshScoped`, using a fresh-name
+allocator for every inserted binder.  The collision control already rules out
+the simpler claim that the existing raw named syntax remains alpha-normal
+automatically.
