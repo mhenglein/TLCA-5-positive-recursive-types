@@ -252,4 +252,34 @@ theorem declarationDichotomy (proper : HasKind d t .star) :
       (fun _ impossible => impossible.elim)
     exact lambdaBound kept typed
 
+/-- A declaration that permits arbitrarily long applications of its generic
+    variable has a uniform bound on leading lambdas across all its instances. -/
+def ArbitraryCalls (d : List Kind) (t : Ty) : Prop :=
+  ∀ n, ∃ g i m z, g[i]? = some t ∧ Calls i n m ∧ HasType d g m z
+
+structure Declaration where
+  kinds : List Kind
+  type : Ty
+  proper : HasKind kinds type .star
+
+/-- A finite list of declarations, each usable at unbounded application depth
+    in its own generic context, still gives one bound for all its instances. -/
+theorem finiteLambdaBound (ds : List Declaration)
+    (peels : ∀ a ∈ ds, ArbitraryCalls a.kinds a.type) :
+    ∃ n, ∀ a ∈ ds, ∀ (s : Nat → Ty) {e g m}, HasType e g m (a.type.subst s) → leadingLambdas m ≤ n := by
+  induction ds with
+  | nil => exact ⟨0,by simp⟩
+  | cons a ds ih =>
+    obtain ⟨tail,rest⟩ := ih (fun b mem => peels b (.tail _ mem))
+    obtain ⟨n,bound⟩ := declarationDichotomy a.proper
+    rcases bound with calls | head
+    · obtain ⟨_,_,_,_,loc,args,typed⟩ := peels a (.head _) (n+1)
+      have impossible := calls loc args typed
+      omega
+    · refine ⟨max n tail,?_⟩
+      intro b mem s e g m typed
+      rcases List.mem_cons.mp mem with rfl | mem
+      · exact Nat.le_trans (head s typed) (Nat.le_max_left _ _)
+      · exact Nat.le_trans (rest b mem s typed) (Nat.le_max_right _ _)
+
 end Problem5.Work.Q103JointFamily
