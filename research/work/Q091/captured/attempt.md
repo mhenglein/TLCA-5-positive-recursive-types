@@ -95,10 +95,19 @@ The repository's full formal gate also passed on the pinned toolchain:
 formal checks: PASS (v4.33.1; 1355 audited declaration(s); kernel replay)
 ```
 
-The Python infrastructure gate was not runnable in this macOS environment:
-`scripts/check.py` requires Python 3.11 or newer, while the available runtime
-is Python 3.9.6. This does not affect the direct Lean check or the formal
-kernel replay above.
+The repository infrastructure gate passed with the installed Python 3.12
+runtime:
+
+```text
+/opt/homebrew/bin/python3.12 -E -B scripts/check.py
+python: 3.12.5; gate: PASS; status: INFRASTRUCTURE_ONLY
+```
+
+The formal checker also passed after this module was added:
+
+```text
+formal checks: PASS (v4.33.1; 1376 audited declaration(s); kernel replay)
+```
 
 ## Genuine selected/link control
 
@@ -129,3 +138,45 @@ This stronger example closes the main weakness of the first control: it is a
 positive source term with a selected open operand and a real one-way conflict
 link. It still does not prove `AtMostTwo`, a universal reconstruction, or the
 pending-external case.
+
+## Requested two-head external-terminal control
+
+`Q091CapturedTwoHead.lean` checks the exact two-head shape requested by the
+coordinator:
+
+```text
+W = λp. (λz.y) (p y)
+M = λy. λa. (λx. x a) W
+```
+
+The terminal `y` is captured from the outer `λy`; inside `W` it is index `3`
+and `terminalExternal` checks `pending = 0`. The `p y` call makes the supplier
+head selected, while `x a` makes the outer redex operand selected.
+
+The module proves:
+
+* `positive`: `M` has a positive source typing.
+* `strictTarget` and `strict`: the unchanged whole `M` has a proper closed
+  System F target, not merely a typing for the supplier or contractum.
+* `operandSelected`: the exact operand class is selected in the literal graph.
+* `link`: the literal graph has the requested one-way link from the redex
+  head to the supplier head.
+* `atMostTwo`: a finite `Label` annotation and `Q072CanonicalCut.conflictAtSites`
+  cover every conflict head by the two actual sites `bindSite` and
+  `supplierSite`.
+
+The finite proof uses a separate `quiet` label for the inner `λz` binder.
+Its only possible producer edge has a non-producer `p` head, so `Need` can
+never reach `quiet`; this rules out the inner lambda as a third conflict.
+Thus the checked subject has exactly the two-head cover needed by the
+reconstruction hypotheses, while retaining a genuine captured external
+terminal.
+
+The direct and kernel checks for the new sibling are:
+
+```text
+cd formal
+lake env lean Problem5/Work/Q091CapturedTwoHead.lean
+lake build +Problem5.Work.Q091CapturedTwoHead
+lake env leanchecker Problem5.Work.Q091CapturedTwoHead
+```
