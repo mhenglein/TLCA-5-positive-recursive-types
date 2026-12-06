@@ -229,3 +229,4 @@ import Problem5.Work.Q109UnequalGaps
 import Problem5.Work.Q109GapSpines
 import Problem5.Work.Q109EndpointBounds
 import Problem5.Work.Q109TelescopeObstruction
+import Problem5.Work.Q006NormalAssignment

@@ -1832,3 +1832,12 @@ import Problem5
 #print axioms Problem5.Work.Q109EndpointBounds.peelHeight
 
 #print axioms Problem5.Work.Q109TelescopeObstruction.excludeOpened
+
+#print axioms Problem5.Work.Q006NormalAssignment.alphaCode
+#print axioms Problem5.Work.Q006NormalAssignment.replaceCode
+#print axioms Problem5.Work.Q006NormalAssignment.equalCode
+#print axioms Problem5.Work.Q006NormalAssignment.kindingCode
+#print axioms Problem5.Work.Q006NormalAssignment.assignmentCode
+#print axioms Problem5.Work.Q006NormalAssignment.typableCode
+#print axioms Problem5.Work.Q006NormalAssignment.normalInstance
+#print axioms Problem5.Work.Q006NormalAssignment.avoidsCapture

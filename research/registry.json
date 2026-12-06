@@ -167,15 +167,19 @@
       "status": "open",
       "path": "research/questions/Q006.md",
       "owner": "",
-      "next_step": "Prove the legal named-context and binder translation for BLRU97 under explicit erasure.",
-      "depends_on": [],
+      "next_step": "Construct the reverse Omega-to-named translation for the two-way correspondence.",
+      "depends_on": [
+        "C140"
+      ],
       "evidence": [
         "formal/Problem5/Work/Q006Confluence.lean",
         "research/work/Q006/confluence/constructor-confluence.md",
         "formal/Problem5/Work/Q023Normalization.lean",
         "formal/Problem5/Work/Q025UniversalDomains.lean",
         "formal/Problem5/Work/Q006Published.lean",
-        "research/work/Q006/published/rule-correspondence.md"
+        "research/work/Q006/published/rule-correspondence.md",
+        "formal/Problem5/Work/Q006NormalAssignment.lean",
+        "research/work/Q006/normal-assignment/result.md"
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md",
@@ -5346,6 +5350,22 @@
         "formal/Problem5/Work/Q109EndpointBounds.lean",
         "formal/Problem5/Work/Q109TelescopeObstruction.lean",
         "research/work/Q109/unequal-gaps/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C140",
+      "title": "Every well-formed named Curry F\u03c9 assignment gives an Omega typing of the same subject",
+      "status": "established",
+      "path": "research/claims/C140.md",
+      "owner": "",
+      "next_step": "Use the forward translation to transport an unrestricted target obstruction.",
+      "depends_on": [],
+      "evidence": [
+        "formal/Problem5/Work/Q006NormalAssignment.lean",
+        "research/work/Q006/normal-assignment/result.md"
       ],
       "reviews": [
         "reviews/eleventh-parallel-pass.md"

@@ -566,6 +566,10 @@ No records yet.
   - Owner: unassigned
   - Next: Generate the shared declaration and its specializations from unrestricted typing.
 
+- [C140: Every well-formed named Curry Fω assignment gives an Omega typing of the same subject](../research/claims/C140.md) (established)
+  - Owner: unassigned
+  - Next: Use the forward translation to transport an unrestricted target obstruction.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -608,7 +612,7 @@ No records yet.
 
 - [Q006: Check correspondence of the Lean Fω judgment with Urzyczyn’s calculus](../research/questions/Q006.md) (open)
   - Owner: unassigned
-  - Next: Prove the legal named-context and binder translation for BLRU97 under explicit erasure.
+  - Next: Construct the reverse Omega-to-named translation for the two-way correspondence.
 
 - [Q007: Check correspondence of the Lean positive judgment with the TLCA rules](../research/questions/Q007.md) (open)
   - Owner: unassigned

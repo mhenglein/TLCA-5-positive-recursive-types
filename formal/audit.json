@@ -13123,6 +13123,65 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q006NormalAssignment.alphaCode",
+      "module": "Problem5.Work.Q006NormalAssignment",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006NormalAssignment.replaceCode",
+      "module": "Problem5.Work.Q006NormalAssignment",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006NormalAssignment.equalCode",
+      "module": "Problem5.Work.Q006NormalAssignment",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006NormalAssignment.kindingCode",
+      "module": "Problem5.Work.Q006NormalAssignment",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006NormalAssignment.assignmentCode",
+      "module": "Problem5.Work.Q006NormalAssignment",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006NormalAssignment.typableCode",
+      "module": "Problem5.Work.Q006NormalAssignment",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006NormalAssignment.normalInstance",
+      "module": "Problem5.Work.Q006NormalAssignment",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q006NormalAssignment.avoidsCapture",
+      "module": "Problem5.Work.Q006NormalAssignment",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
