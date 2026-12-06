@@ -199,3 +199,8 @@ import Problem5.Work.Q100ExternalSpine
 import Problem5.Work.Q100FrameRoute
 import Problem5.Work.Q100TwoHead
 import Problem5.Work.Q100RepeatedInput
+import Problem5.Work.Q099ClientProtocol
+import Problem5.Work.Q100SupplierProtocol
+import Problem5.Work.Q100ProtocolRoute
+import Problem5.Work.Q100ProtocolPending
+import Problem5.Work.Q100TwoHeadTyping

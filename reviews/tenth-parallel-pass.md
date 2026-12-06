@@ -23,3 +23,7 @@ The terminal variable can take pending operands. The raw-site argument distingui
 ## Repeated frames and the three-head boundary
 
 Checked the scope of Q095's direct-redex case, then extended it to an arbitrary unmatched position by following the actual output edges. Replayed the four-conflict control, including three equal frames. For the separate numeral result, inspected the actual named head parameters, the map under reduction, and all five labels in the constructed semantic model. The three-label coloring is realized on a graph supplied to the term. It leaves the least graph of the literal 22K at four. [C123](../research/claims/C123.md) · [C124](../research/claims/C124.md)
+
+## Strict typing of the full two-head fragment
+
+Read the statement from the actual raw term and both empty target contexts. C120 transports a strict derivation back without changing its result type. The terminal classification uses the actual lambda scope and pending count. C125 instantiates each constrained input independently and the client receives the same type as the supplier. The empty pending list, partial use, surplus arguments, repeated calls and selected captures are all covered. The generic marked induction specializes to the old package/caller relation as well as the new declaration. Its two existing public typing statements retain their original types. Checked the 128 unreduced controls and the arbitrary-term theorem separately. [C125](../research/claims/C125.md) · [C126](../research/claims/C126.md)

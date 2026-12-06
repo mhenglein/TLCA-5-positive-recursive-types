@@ -2955,10 +2955,10 @@
     {
       "id": "Q068",
       "title": "Can every positive term with exactly two linked conflicting classes be typed in F\u03c9?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q068.md",
       "owner": "",
-      "next_step": "Resolve repeated selected positions for an externally headed operand through Q095 or Q099 and Q100.",
+      "next_step": "Apply the whole-term theorem to eliminate two-head candidates; use Q101 for the three-head boundary.",
       "depends_on": [
         "C070"
       ],
@@ -2999,10 +2999,13 @@
         "formal/Problem5/Work/Q094CapturedContext.lean",
         "research/work/Q094/captured-context/check_graphs.py",
         "formal/Problem5/Work/Q097GuardedForm.lean",
-        "formal/Problem5/Work/Q098RepeatedFrames.lean"
+        "formal/Problem5/Work/Q098RepeatedFrames.lean",
+        "formal/Problem5/Work/Q100TwoHeadTyping.lean",
+        "research/work/Q100/multiple-supplier/result.md"
       ],
       "reviews": [
-        "reviews/seventh-parallel-pass.md"
+        "reviews/seventh-parallel-pass.md",
+        "reviews/tenth-parallel-pass.md"
       ]
     },
     {
@@ -4268,10 +4271,10 @@
     {
       "id": "Q091",
       "title": "Can a selected two-head operand capture an outer parameter?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q091.md",
       "owner": "",
-      "next_step": "Resolve repeated selected positions for an externally headed operand through Q095 or Q099 and Q100.",
+      "next_step": "Apply the whole-term theorem to eliminate two-head candidates; use Q101 for the three-head boundary.",
       "depends_on": [
         "C090",
         "C110"
@@ -4290,10 +4293,13 @@
         "research/work/Q091/arbitrary-client/check_graphs.py",
         "formal/Problem5/Work/Q094CapturedContext.lean",
         "formal/Problem5/Work/Q091OpenMarked.lean",
-        "formal/Problem5/Work/Q098RepeatedFrames.lean"
+        "formal/Problem5/Work/Q098RepeatedFrames.lean",
+        "formal/Problem5/Work/Q100TwoHeadTyping.lean",
+        "research/work/Q100/multiple-supplier/result.md"
       ],
       "reviews": [
-        "reviews/ninth-parallel-pass.md"
+        "reviews/ninth-parallel-pass.md",
+        "reviews/tenth-parallel-pass.md"
       ]
     },
     {
@@ -4554,7 +4560,7 @@
       "status": "open",
       "path": "research/questions/Q095.md",
       "owner": "",
-      "next_step": "Prove uniqueness of a selected frame, or exhibit an actual positive two-head counterexample.",
+      "next_step": "Settle the existence of an actual two-head collision as a structural question; C126 types all terms in either case.",
       "depends_on": [
         "C104",
         "C117"
@@ -4739,15 +4745,17 @@
     {
       "id": "Q099",
       "title": "Can an arbitrary client share a finite sequence of constrained inputs?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q099.md",
       "owner": "",
-      "next_step": "Construct a strict client typing for repeated constrained inputs.",
+      "next_step": "Apply the whole-term theorem to eliminate two-head candidates; use Q101 for the three-head boundary.",
       "depends_on": [
         "C122"
       ],
       "evidence": [
-        "formal/Problem5/Work/Q098ExternalSupplier.lean"
+        "formal/Problem5/Work/Q098ExternalSupplier.lean",
+        "formal/Problem5/Work/Q100TwoHeadTyping.lean",
+        "research/work/Q100/multiple-supplier/result.md"
       ],
       "reviews": [
         "reviews/tenth-parallel-pass.md"
@@ -4756,15 +4764,17 @@
     {
       "id": "Q100",
       "title": "Does every externally headed supplier inhabit its finite constrained input sequence?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q100.md",
       "owner": "",
-      "next_step": "Handle several proper residual types in the actual side arguments and terminal.",
+      "next_step": "Apply the whole-term theorem to eliminate two-head candidates; use Q101 for the three-head boundary.",
       "depends_on": [
         "C122"
       ],
       "evidence": [
-        "formal/Problem5/Work/Q098FramePaths.lean"
+        "formal/Problem5/Work/Q098FramePaths.lean",
+        "formal/Problem5/Work/Q100TwoHeadTyping.lean",
+        "research/work/Q100/multiple-supplier/result.md"
       ],
       "reviews": [
         "reviews/tenth-parallel-pass.md"
@@ -4819,7 +4829,7 @@
       "status": "open",
       "path": "research/questions/Q101.md",
       "owner": "",
-      "next_step": "Construct a three-head strict F exclusion or prove strict F inclusion for the whole fragment.",
+      "next_step": "Test positive three-head ancestors for C124's merger; C126 proves the lower bound for strict F exclusion.",
       "depends_on": [
         "C111",
         "C124"
@@ -4827,6 +4837,54 @@
       "evidence": [
         "research/work/Q101/three-head/result.md",
         "formal/Problem5/Work/Q101ThreeHeadMerge.lean"
+      ],
+      "reviews": [
+        "reviews/tenth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C125",
+      "title": "One shared declaration handles every selected input of an externally headed supplier",
+      "status": "established",
+      "path": "research/claims/C125.md",
+      "owner": "",
+      "next_step": "Use the finite protocol for partial and repeated clients.",
+      "depends_on": [
+        "C117",
+        "C122"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q099ClientProtocol.lean",
+        "formal/Problem5/Work/Q100Heterogeneous.lean",
+        "formal/Problem5/Work/Q100SupplierProtocol.lean",
+        "formal/Problem5/Work/Q100ProtocolRoute.lean",
+        "formal/Problem5/Work/Q100ProtocolPending.lean",
+        "formal/Problem5/Work/Q094CapturedContext.lean",
+        "research/work/Q100/multiple-supplier/result.md",
+        "research/work/Q100/multiple-supplier/check_protocols.py",
+        "research/work/Q099/client-protocol/proof-outline.md"
+      ],
+      "reviews": [
+        "reviews/tenth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C126",
+      "title": "Every closed positive term with at most two conflicting heads has a strict System F typing",
+      "status": "established",
+      "path": "research/claims/C126.md",
+      "owner": "",
+      "next_step": "Decide the first unresolved case of three raw conflict heads; restrict global searches to three or more.",
+      "depends_on": [
+        "C120",
+        "C121",
+        "C125"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q100TwoHeadTyping.lean",
+        "formal/Problem5/Work/Q100TwoHead.lean",
+        "formal/Problem5/Work/Q097GuardedForm.lean",
+        "research/work/Q100/multiple-supplier/result.md"
       ],
       "reviews": [
         "reviews/tenth-parallel-pass.md"

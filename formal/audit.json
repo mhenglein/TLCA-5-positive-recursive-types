@@ -11705,6 +11705,259 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q099ClientProtocol.Protocol.prefixSub",
+      "module": "Problem5.Work.Q099ClientProtocol",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q099ClientProtocol.Protocol.prefixRenameClosed",
+      "module": "Problem5.Work.Q099ClientProtocol",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q099ClientProtocol.Protocol.prefixSubstClosed",
+      "module": "Problem5.Work.Q099ClientProtocol",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q099ClientProtocol.Protocol.tyRenameClosed",
+      "module": "Problem5.Work.Q099ClientProtocol",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q099ClientProtocol.Protocol.tySubstClosed",
+      "module": "Problem5.Work.Q099ClientProtocol",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q099ClientProtocol.Protocol.proper",
+      "module": "Problem5.Work.Q099ClientProtocol",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q099ClientProtocol.Protocol.skipInstantiate",
+      "module": "Problem5.Work.Q099ClientProtocol",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q099ClientProtocol.Protocol.constrainedInstantiate",
+      "module": "Problem5.Work.Q099ClientProtocol",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q099ClientProtocol.skipStep",
+      "module": "Problem5.Work.Q099ClientProtocol",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q099ClientProtocol.constrainedStep",
+      "module": "Problem5.Work.Q099ClientProtocol",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q099ClientProtocol.twoConstrainedTrace",
+      "module": "Problem5.Work.Q099ClientProtocol",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q099ClientProtocol.replay",
+      "module": "Problem5.Work.Q099ClientProtocol",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q099ClientProtocol.packageTail",
+      "module": "Problem5.Work.Q099ClientProtocol",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q099ClientProtocol.replayThenPackage",
+      "module": "Problem5.Work.Q099ClientProtocol",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091OpenMarked.consumePackage",
+      "module": "Problem5.Work.Q091OpenMarked",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091OpenMarked.ruleOfAllowed",
+      "module": "Problem5.Work.Q091OpenMarked",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091OpenMarked.closedRules",
+      "module": "Problem5.Work.Q091OpenMarked",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q094CapturedContext.originalOfRule",
+      "module": "Problem5.Work.Q094CapturedContext",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100SupplierProtocol.hasConstraint",
+      "module": "Problem5.Work.Q100SupplierProtocol",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100SupplierProtocol.value",
+      "module": "Problem5.Work.Q100SupplierProtocol",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100SupplierProtocol.atRoot",
+      "module": "Problem5.Work.Q100SupplierProtocol",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100ProtocolRoute.certify",
+      "module": "Problem5.Work.Q100ProtocolRoute",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100ProtocolPending.high",
+      "module": "Problem5.Work.Q100ProtocolPending",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q100ProtocolPending.consume",
+      "module": "Problem5.Work.Q100ProtocolPending",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100ProtocolPending.atSupplier",
+      "module": "Problem5.Work.Q100ProtocolPending",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100TwoHeadTyping.rule",
+      "module": "Problem5.Work.Q100TwoHeadTyping",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100TwoHeadTyping.external",
+      "module": "Problem5.Work.Q100TwoHeadTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100TwoHeadTyping.strict",
+      "module": "Problem5.Work.Q100TwoHeadTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100TwoHeadTyping.omegaTyping",
+      "module": "Problem5.Work.Q100TwoHeadTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100TwoHeadTyping.three",
+      "module": "Problem5.Work.Q100TwoHeadTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100TwoHeadTyping.separationIffThree",
+      "module": "Problem5.Work.Q100TwoHeadTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

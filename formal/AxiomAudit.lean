@@ -1601,3 +1601,41 @@ import Problem5
 #print axioms Problem5.Work.Q098ExternalSupplier.prune
 
 #print axioms Problem5.Work.Q100RepeatedInput.away
+
+#print axioms Problem5.Work.Q099ClientProtocol.Protocol.prefixSub
+#print axioms Problem5.Work.Q099ClientProtocol.Protocol.prefixRenameClosed
+#print axioms Problem5.Work.Q099ClientProtocol.Protocol.prefixSubstClosed
+#print axioms Problem5.Work.Q099ClientProtocol.Protocol.tyRenameClosed
+#print axioms Problem5.Work.Q099ClientProtocol.Protocol.tySubstClosed
+#print axioms Problem5.Work.Q099ClientProtocol.Protocol.proper
+#print axioms Problem5.Work.Q099ClientProtocol.Protocol.skipInstantiate
+#print axioms Problem5.Work.Q099ClientProtocol.Protocol.constrainedInstantiate
+#print axioms Problem5.Work.Q099ClientProtocol.skipStep
+#print axioms Problem5.Work.Q099ClientProtocol.constrainedStep
+#print axioms Problem5.Work.Q099ClientProtocol.twoConstrainedTrace
+#print axioms Problem5.Work.Q099ClientProtocol.replay
+#print axioms Problem5.Work.Q099ClientProtocol.packageTail
+#print axioms Problem5.Work.Q099ClientProtocol.replayThenPackage
+
+#print axioms Problem5.Work.Q091OpenMarked.consumePackage
+#print axioms Problem5.Work.Q091OpenMarked.ruleOfAllowed
+#print axioms Problem5.Work.Q091OpenMarked.closedRules
+
+#print axioms Problem5.Work.Q094CapturedContext.originalOfRule
+
+#print axioms Problem5.Work.Q100SupplierProtocol.hasConstraint
+#print axioms Problem5.Work.Q100SupplierProtocol.value
+#print axioms Problem5.Work.Q100SupplierProtocol.atRoot
+
+#print axioms Problem5.Work.Q100ProtocolRoute.certify
+
+#print axioms Problem5.Work.Q100ProtocolPending.high
+#print axioms Problem5.Work.Q100ProtocolPending.consume
+#print axioms Problem5.Work.Q100ProtocolPending.atSupplier
+
+#print axioms Problem5.Work.Q100TwoHeadTyping.rule
+#print axioms Problem5.Work.Q100TwoHeadTyping.external
+#print axioms Problem5.Work.Q100TwoHeadTyping.strict
+#print axioms Problem5.Work.Q100TwoHeadTyping.omegaTyping
+#print axioms Problem5.Work.Q100TwoHeadTyping.three
+#print axioms Problem5.Work.Q100TwoHeadTyping.separationIffThree

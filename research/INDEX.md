@@ -506,6 +506,14 @@ No records yet.
   - Owner: unassigned
   - Next: Construct a positive three-head ancestor or prove a stronger constraint from syntax.
 
+- [C125: One shared declaration handles every selected input of an externally headed supplier](../research/claims/C125.md) (established)
+  - Owner: unassigned
+  - Next: Use the finite protocol for partial and repeated clients.
+
+- [C126: Every closed positive term with at most two conflicting heads has a strict System F typing](../research/claims/C126.md) (established)
+  - Owner: unassigned
+  - Next: Decide the first unresolved case of three raw conflict heads; restrict global searches to three or more.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -794,9 +802,9 @@ No records yet.
   - Owner: unassigned
   - Next: Find a nonnormal body with a typing at bottom and no result type at the universal arrow.
 
-- [Q068: Can every positive term with exactly two linked conflicting classes be typed in Fω?](../research/questions/Q068.md) (open)
+- [Q068: Can every positive term with exactly two linked conflicting classes be typed in Fω?](../research/questions/Q068.md) (resolved)
   - Owner: unassigned
-  - Next: Resolve repeated selected positions for an externally headed operand through Q095 or Q099 and Q100.
+  - Next: Apply the whole-term theorem to eliminate two-head candidates; use Q101 for the three-head boundary.
 
 - [Q069: Do conflicts ending only at immediately applied lambdas extend the graph criterion?](../research/questions/Q069.md) (resolved)
   - Owner: unassigned
@@ -886,9 +894,9 @@ No records yet.
   - Owner: unassigned
   - Next: Extend the checked two-leaf target interface to a compositional theorem for arbitrary finite trees.
 
-- [Q091: Can a selected two-head operand capture an outer parameter?](../research/questions/Q091.md) (open)
+- [Q091: Can a selected two-head operand capture an outer parameter?](../research/questions/Q091.md) (resolved)
   - Owner: unassigned
-  - Next: Resolve repeated selected positions for an externally headed operand through Q095 or Q099 and Q100.
+  - Next: Apply the whole-term theorem to eliminate two-head candidates; use Q101 for the three-head boundary.
 
 - [Q092: Can every even directed cycle attain the minimum of one outside conflict head?](../research/questions/Q092.md) (open)
   - Owner: unassigned
@@ -904,7 +912,7 @@ No records yet.
 
 - [Q095: Can two selected unmatched external-head frames share one conflict class?](../research/questions/Q095.md) (open)
   - Owner: unassigned
-  - Next: Prove uniqueness of a selected frame, or exhibit an actual positive two-head counterexample.
+  - Next: Settle the existence of an actual two-head collision as a structural question; C126 types all terms in either case.
 
 - [Q096: Can an internally bound head share its scheme while side arguments use external variables?](../research/questions/Q096.md) (resolved)
   - Owner: unassigned
@@ -918,14 +926,14 @@ No records yet.
   - Owner: unassigned
   - Next: Apply C122 to locate repeated selected positions in any remaining failure.
 
-- [Q099: Can an arbitrary client share a finite sequence of constrained inputs?](../research/questions/Q099.md) (open)
+- [Q099: Can an arbitrary client share a finite sequence of constrained inputs?](../research/questions/Q099.md) (resolved)
   - Owner: unassigned
-  - Next: Construct a strict client typing for repeated constrained inputs.
+  - Next: Apply the whole-term theorem to eliminate two-head candidates; use Q101 for the three-head boundary.
 
-- [Q100: Does every externally headed supplier inhabit its finite constrained input sequence?](../research/questions/Q100.md) (open)
+- [Q100: Does every externally headed supplier inhabit its finite constrained input sequence?](../research/questions/Q100.md) (resolved)
   - Owner: unassigned
-  - Next: Handle several proper residual types in the actual side arguments and terminal.
+  - Next: Apply the whole-term theorem to eliminate two-head candidates; use Q101 for the three-head boundary.
 
 - [Q101: Can a positive term with three conflicting heads require higher kinds?](../research/questions/Q101.md) (open)
   - Owner: unassigned
-  - Next: Construct a three-head strict F exclusion or prove strict F inclusion for the whole fragment.
+  - Next: Test positive three-head ancestors for C124's merger; C126 proves the lower bound for strict F exclusion.
