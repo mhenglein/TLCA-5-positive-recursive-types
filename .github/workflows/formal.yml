@@ -63,6 +63,9 @@ jobs:
           python3 -E -B research/work/Q085/closed-original/check_graphs.py
           python3 -E -B research/work/Q091/captured/check_graphs.py
           python3 -E -B research/work/Q091/arbitrary-client/check_graphs.py
+          python3 -E -B research/work/Q094/captured-context/check_graphs.py
+          python3 -E -B research/work/Q095/frames/check_graphs.py
+          python3 -E -B research/work/Q090/numeral-trees/check_pairs.py
           python3 -E -B research/work/Q087/fold-cycles/controls.py
           python3 -E -B research/work/Q088/mixed-cycles/controls.py
           python3 -E -B research/work/Q089/rechoose/controls.py

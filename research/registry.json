@@ -2995,7 +2995,9 @@
         "formal/Problem5/Work/Q091CapturedIteration.lean",
         "research/work/Q091/captured/check_graphs.py",
         "formal/Problem5/Work/Q091CapturedClient.lean",
-        "research/work/Q091/arbitrary-client/check_graphs.py"
+        "research/work/Q091/arbitrary-client/check_graphs.py",
+        "formal/Problem5/Work/Q094CapturedContext.lean",
+        "research/work/Q094/captured-context/check_graphs.py"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -4199,14 +4201,18 @@
       "status": "open",
       "path": "research/questions/Q090.md",
       "owner": "",
-      "next_step": "Construct the F\u03c9 typing for the original numeral application tree with one shared binder.",
+      "next_step": "Extend the checked two-leaf target interface to a compositional theorem for arbitrary finite trees.",
       "depends_on": [
         "C108"
       ],
       "evidence": [
         "formal/Problem5/Work/Q090ShapeReduction.lean",
         "research/work/Q090/shape-reduction/attempt.md",
-        "research/work/Q090/shape-reduction/controls.py"
+        "research/work/Q090/shape-reduction/controls.py",
+        "formal/Problem5/Work/Q090NumeralTrees.lean",
+        "research/work/Q090/numeral-trees/attempt.md",
+        "research/work/Q090/numeral-trees/proof-outline.md",
+        "research/work/Q090/numeral-trees/check_pairs.py"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md"
@@ -4263,7 +4269,7 @@
       "status": "open",
       "path": "research/questions/Q091.md",
       "owner": "",
-      "next_step": "Extend the captured-operand proof to arbitrary surrounding contexts and supplier shapes.",
+      "next_step": "Classify open suppliers with several selected frames or an internally bound terminal.",
       "depends_on": [
         "C090",
         "C110"
@@ -4279,7 +4285,9 @@
         "research/work/Q091/captured/proof-outline.md",
         "research/work/Q091/captured/check_graphs.py",
         "formal/Problem5/Work/Q091CapturedClient.lean",
-        "research/work/Q091/arbitrary-client/check_graphs.py"
+        "research/work/Q091/arbitrary-client/check_graphs.py",
+        "formal/Problem5/Work/Q094CapturedContext.lean",
+        "formal/Problem5/Work/Q091OpenMarked.lean"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md"
@@ -4467,16 +4475,110 @@
     {
       "id": "Q094",
       "title": "Can delayed typing retain the actual declarations of captured variables?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q094.md",
       "owner": "",
-      "next_step": "Prove context-indexed marked synthesis with protected unsupplied binders.",
+      "next_step": "Use the context reduction to construct schemes for other suppliers in Q095 and Q096.",
       "depends_on": [
         "C116"
       ],
       "evidence": [
         "formal/Problem5/Work/Q091CapturedClient.lean",
-        "formal/Problem5/Work/Q080DelayedTyping.lean"
+        "formal/Problem5/Work/Q080DelayedTyping.lean",
+        "formal/Problem5/Work/Q094CapturedContext.lean",
+        "formal/Problem5/Work/Q091OpenMarked.lean",
+        "formal/Problem5/Work/Q081InnerQuiet.lean",
+        "research/work/Q094/captured-context/attempt.md",
+        "research/work/Q094/captured-context/proof-outline.md",
+        "research/work/Q094/captured-context/check_graphs.py",
+        "research/work/Q091/open-marked/attempt.md",
+        "research/work/Q091/open-marked/proof-outline.md"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C117",
+      "title": "A selected captured erasing supplier works in every context and client",
+      "status": "established",
+      "path": "research/claims/C117.md",
+      "owner": "",
+      "next_step": "Construct one shareable interface for arbitrary selected open operands.",
+      "depends_on": [
+        "C090",
+        "C115",
+        "C116"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q094CapturedContext.lean",
+        "formal/Problem5/Work/Q091OpenMarked.lean",
+        "formal/Problem5/Work/Q081InnerQuiet.lean",
+        "research/work/Q094/captured-context/attempt.md",
+        "research/work/Q094/captured-context/proof-outline.md",
+        "research/work/Q094/captured-context/check_graphs.py",
+        "research/work/Q091/open-marked/attempt.md",
+        "research/work/Q091/open-marked/proof-outline.md"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C118",
+      "title": "Every unreduced pair of Church numerals has a shared push/peel declaration in F\u03c9",
+      "status": "established",
+      "path": "research/claims/C118.md",
+      "owner": "",
+      "next_step": "Compose the shared method for trees of three or more numeral leaves.",
+      "depends_on": [
+        "C108",
+        "C109"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q090NumeralTrees.lean",
+        "research/work/Q090/numeral-trees/attempt.md",
+        "research/work/Q090/numeral-trees/proof-outline.md",
+        "research/work/Q090/numeral-trees/check_pairs.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q095",
+      "title": "Can two selected unmatched external-head frames share one conflict class?",
+      "status": "open",
+      "path": "research/questions/Q095.md",
+      "owner": "",
+      "next_step": "Prove uniqueness of a selected frame, or exhibit an actual positive two-head counterexample.",
+      "depends_on": [
+        "C104",
+        "C117"
+      ],
+      "evidence": [
+        "research/work/Q095/frames/check_graphs.py",
+        "formal/Problem5/Work/Q094CapturedContext.lean"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q096",
+      "title": "Can an internally bound head share its scheme while side arguments use external variables?",
+      "status": "open",
+      "path": "research/questions/Q096.md",
+      "owner": "",
+      "next_step": "Extend frame extraction and open side typing to the actual enclosing scope.",
+      "depends_on": [
+        "C104",
+        "C110",
+        "C117"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q094CapturedContext.lean",
+        "formal/Problem5/Work/Q085ClosedOriginal.lean"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md"

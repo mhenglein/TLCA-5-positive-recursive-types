@@ -11076,6 +11076,121 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q081InnerQuiet.embedInj",
+      "module": "Problem5.Work.Q081InnerQuiet",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q091OpenMarked.typing",
+      "module": "Problem5.Work.Q091OpenMarked",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091OpenMarked.closedTyping",
+      "module": "Problem5.Work.Q091OpenMarked",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q094CapturedContext.selectedReturn",
+      "module": "Problem5.Work.Q094CapturedContext",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q094CapturedContext.interface",
+      "module": "Problem5.Work.Q094CapturedContext",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q094CapturedContext.quietElsewhere",
+      "module": "Problem5.Work.Q094CapturedContext",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q094CapturedContext.originalOfInterface",
+      "module": "Problem5.Work.Q094CapturedContext",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q094CapturedContext.original",
+      "module": "Problem5.Work.Q094CapturedContext",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.pairCommon",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.pair00",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.pair01",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.pair10",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.pair22",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.allPairs",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

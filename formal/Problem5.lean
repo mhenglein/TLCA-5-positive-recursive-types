@@ -175,3 +175,6 @@ import Problem5.Work.Q091CapturedHead
 import Problem5.Work.Q091CapturedTwoHead
 import Problem5.Work.Q091CapturedIteration
 import Problem5.Work.Q091CapturedClient
+import Problem5.Work.Q091OpenMarked
+import Problem5.Work.Q094CapturedContext
+import Problem5.Work.Q090NumeralTrees

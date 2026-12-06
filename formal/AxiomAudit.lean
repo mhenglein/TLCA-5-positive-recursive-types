@@ -1493,3 +1493,21 @@ import Problem5
 
 #print axioms Problem5.Work.Q091CapturedClient.retainedSplit
 #print axioms Problem5.Work.Q091CapturedClient.original
+
+#print axioms Problem5.Work.Q081InnerQuiet.embedInj
+
+#print axioms Problem5.Work.Q091OpenMarked.typing
+#print axioms Problem5.Work.Q091OpenMarked.closedTyping
+
+#print axioms Problem5.Work.Q094CapturedContext.selectedReturn
+#print axioms Problem5.Work.Q094CapturedContext.interface
+#print axioms Problem5.Work.Q094CapturedContext.quietElsewhere
+#print axioms Problem5.Work.Q094CapturedContext.originalOfInterface
+#print axioms Problem5.Work.Q094CapturedContext.original
+
+#print axioms Problem5.Work.Q090NumeralTrees.pairCommon
+#print axioms Problem5.Work.Q090NumeralTrees.pair00
+#print axioms Problem5.Work.Q090NumeralTrees.pair01
+#print axioms Problem5.Work.Q090NumeralTrees.pair10
+#print axioms Problem5.Work.Q090NumeralTrees.pair22
+#print axioms Problem5.Work.Q090NumeralTrees.allPairs

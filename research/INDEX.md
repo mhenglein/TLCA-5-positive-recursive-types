@@ -474,6 +474,14 @@ No records yet.
   - Owner: unassigned
   - Next: Extend the actual environment proof to arbitrary surrounding contexts.
 
+- [C117: A selected captured erasing supplier works in every context and client](../research/claims/C117.md) (established)
+  - Owner: unassigned
+  - Next: Construct one shareable interface for arbitrary selected open operands.
+
+- [C118: Every unreduced pair of Church numerals has a shared push/peel declaration in Fω](../research/claims/C118.md) (established)
+  - Owner: unassigned
+  - Next: Compose the shared method for trees of three or more numeral leaves.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -852,11 +860,11 @@ No records yet.
 
 - [Q090: Can the shared push and peel observer use an unreduced numeral application tree?](../research/questions/Q090.md) (open)
   - Owner: unassigned
-  - Next: Construct the Fω typing for the original numeral application tree with one shared binder.
+  - Next: Extend the checked two-leaf target interface to a compositional theorem for arbitrary finite trees.
 
 - [Q091: Can a selected two-head operand capture an outer parameter?](../research/questions/Q091.md) (open)
   - Owner: unassigned
-  - Next: Extend the captured-operand proof to arbitrary surrounding contexts and supplier shapes.
+  - Next: Classify open suppliers with several selected frames or an internally bound terminal.
 
 - [Q092: Can every even directed cycle attain the minimum of one outside conflict head?](../research/questions/Q092.md) (open)
   - Owner: unassigned
@@ -866,6 +874,14 @@ No records yet.
   - Owner: unassigned
   - Next: Force sharing in every target typing, including against the constant-constructor escape exhibited by C113.
 
-- [Q094: Can delayed typing retain the actual declarations of captured variables?](../research/questions/Q094.md) (open)
+- [Q094: Can delayed typing retain the actual declarations of captured variables?](../research/questions/Q094.md) (resolved)
   - Owner: unassigned
-  - Next: Prove context-indexed marked synthesis with protected unsupplied binders.
+  - Next: Use the context reduction to construct schemes for other suppliers in Q095 and Q096.
+
+- [Q095: Can two selected unmatched external-head frames share one conflict class?](../research/questions/Q095.md) (open)
+  - Owner: unassigned
+  - Next: Prove uniqueness of a selected frame, or exhibit an actual positive two-head counterexample.
+
+- [Q096: Can an internally bound head share its scheme while side arguments use external variables?](../research/questions/Q096.md) (open)
+  - Owner: unassigned
+  - Next: Extend frame extraction and open side typing to the actual enclosing scope.
