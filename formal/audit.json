@@ -11044,6 +11044,38 @@
       "name": "Problem5.Work.Q091CapturedIteration.firstControl",
       "module": "Problem5.Work.Q091CapturedIteration",
       "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedTyping.Route",
+      "module": "Problem5.Work.Q080DelayedTyping",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q080DelayedTyping.typingWithBinder",
+      "module": "Problem5.Work.Q080DelayedTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedClient.retainedSplit",
+      "module": "Problem5.Work.Q091CapturedClient",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedClient.original",
+      "module": "Problem5.Work.Q091CapturedClient",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

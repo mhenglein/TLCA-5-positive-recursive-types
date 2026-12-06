@@ -1487,3 +1487,9 @@ import Problem5
 
 #print axioms Problem5.Work.Q091CapturedIteration.original
 #print axioms Problem5.Work.Q091CapturedIteration.firstControl
+
+#print axioms Problem5.Work.Q080DelayedTyping.Route
+#print axioms Problem5.Work.Q080DelayedTyping.typingWithBinder
+
+#print axioms Problem5.Work.Q091CapturedClient.retainedSplit
+#print axioms Problem5.Work.Q091CapturedClient.original

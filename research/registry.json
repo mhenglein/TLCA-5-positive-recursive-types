@@ -2993,7 +2993,9 @@
         "formal/Problem5/Work/Q085ClosedOriginal.lean",
         "research/work/Q085/closed-original/attempt.md",
         "formal/Problem5/Work/Q091CapturedIteration.lean",
-        "research/work/Q091/captured/check_graphs.py"
+        "research/work/Q091/captured/check_graphs.py",
+        "formal/Problem5/Work/Q091CapturedClient.lean",
+        "research/work/Q091/arbitrary-client/check_graphs.py"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -4261,7 +4263,7 @@
       "status": "open",
       "path": "research/questions/Q091.md",
       "owner": "",
-      "next_step": "Extend C115 to arbitrary clients by tracking the actual types of captured declarations.",
+      "next_step": "Extend the captured-operand proof to arbitrary surrounding contexts and supplier shapes.",
       "depends_on": [
         "C090",
         "C110"
@@ -4275,7 +4277,9 @@
         "formal/Problem5/Work/Q091CapturedIteration.lean",
         "research/work/Q091/captured/attempt.md",
         "research/work/Q091/captured/proof-outline.md",
-        "research/work/Q091/captured/check_graphs.py"
+        "research/work/Q091/captured/check_graphs.py",
+        "formal/Problem5/Work/Q091CapturedClient.lean",
+        "research/work/Q091/arbitrary-client/check_graphs.py"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md"
@@ -4433,6 +4437,46 @@
         "research/work/Q091/captured/attempt.md",
         "research/work/Q091/captured/proof-outline.md",
         "research/work/Q091/captured/check_graphs.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C116",
+      "title": "Any client of the captured erasing supplier shares a strict System F declaration",
+      "status": "established",
+      "path": "research/claims/C116.md",
+      "owner": "",
+      "next_step": "Extend the actual environment proof to arbitrary surrounding contexts.",
+      "depends_on": [
+        "C115",
+        "C087"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q091CapturedClient.lean",
+        "formal/Problem5/Work/Q080DelayedTyping.lean",
+        "research/work/Q091/arbitrary-client/attempt.md",
+        "research/work/Q091/arbitrary-client/proof-outline.md",
+        "research/work/Q091/arbitrary-client/check_graphs.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q094",
+      "title": "Can delayed typing retain the actual declarations of captured variables?",
+      "status": "open",
+      "path": "research/questions/Q094.md",
+      "owner": "",
+      "next_step": "Prove context-indexed marked synthesis with protected unsupplied binders.",
+      "depends_on": [
+        "C116"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q091CapturedClient.lean",
+        "formal/Problem5/Work/Q080DelayedTyping.lean"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md"

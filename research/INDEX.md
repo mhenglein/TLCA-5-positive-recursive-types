@@ -470,6 +470,10 @@ No records yet.
   - Owner: unassigned
   - Next: Extend the captured-operand translation to clients that constrain the actual enclosing declaration.
 
+- [C116: Any client of the captured erasing supplier shares a strict System F declaration](../research/claims/C116.md) (established)
+  - Owner: unassigned
+  - Next: Extend the actual environment proof to arbitrary surrounding contexts.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -852,7 +856,7 @@ No records yet.
 
 - [Q091: Can a selected two-head operand capture an outer parameter?](../research/questions/Q091.md) (open)
   - Owner: unassigned
-  - Next: Extend C115 to arbitrary clients by tracking the actual types of captured declarations.
+  - Next: Extend the captured-operand proof to arbitrary surrounding contexts and supplier shapes.
 
 - [Q092: Can every even directed cycle attain the minimum of one outside conflict head?](../research/questions/Q092.md) (open)
   - Owner: unassigned
@@ -861,3 +865,7 @@ No records yet.
 - [Q093: Can a positive term force Church two to be both an observer input and its endomorphism?](../research/questions/Q093.md) (open)
   - Owner: unassigned
   - Next: Force sharing in every target typing, including against the constant-constructor escape exhibited by C113.
+
+- [Q094: Can delayed typing retain the actual declarations of captured variables?](../research/questions/Q094.md) (open)
+  - Owner: unassigned
+  - Next: Prove context-indexed marked synthesis with protected unsupplied binders.
