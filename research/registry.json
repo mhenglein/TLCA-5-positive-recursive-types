@@ -36,11 +36,13 @@
     {
       "id": "Q002",
       "title": "Construct a same-term translation from positive derivations into F\u03c9",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Extend the multi-consumer proof to the sole conflicting input in Q045.",
-      "depends_on": [],
+      "next_step": "Use the checked witness as the upper bound in Q110.",
+      "depends_on": [
+        "C141"
+      ],
       "evidence": [
         "research/work/Q002/unfold-only.md",
         "formal/Problem5/Work/Q002.lean",
@@ -60,14 +62,16 @@
         "research/work/Q042/attempt.md",
         "formal/Problem5/Work/Q043ConsumerSets.lean",
         "formal/Problem5/Work/Q043LeastSet.lean",
-        "research/work/Q043/proof/attempt.md"
+        "research/work/Q043/proof/attempt.md",
+        "formal/Problem5/Solution.lean"
       ],
       "reviews": [
         "reviews/first-parallel-pass.md",
         "reviews/second-parallel-pass.md",
         "reviews/third-parallel-pass.md",
         "reviews/fourth-parallel-pass.md",
-        "reviews/fifth-parallel-pass.md"
+        "reviews/fifth-parallel-pass.md",
+        "reviews/problem-5-separation.md"
       ]
     },
     {
@@ -586,14 +590,15 @@
     {
       "id": "Q014",
       "title": "Type a positive term with one shared recursive output cycle",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q014.md",
       "owner": "",
-      "next_step": "Treat a nonnormal two-cast filling for a single stream, beyond known shared higher-order and numeral controls.",
+      "next_step": "Use the checked witness as the upper bound in Q110.",
       "depends_on": [
         "C010",
         "C011",
-        "C138"
+        "C138",
+        "C141"
       ],
       "evidence": [
         "research/work/Q004/signed-graph.md",
@@ -605,12 +610,14 @@
         "research/work/Q042/attempt.md",
         "formal/Problem5/Work/Q043ConsumerSets.lean",
         "formal/Problem5/Work/Q043LeastSet.lean",
-        "research/work/Q043/proof/attempt.md"
+        "research/work/Q043/proof/attempt.md",
+        "formal/Problem5/Solution.lean"
       ],
       "reviews": [
         "reviews/third-parallel-pass.md",
         "reviews/fourth-parallel-pass.md",
-        "reviews/fifth-parallel-pass.md"
+        "reviews/fifth-parallel-pass.md",
+        "reviews/problem-5-separation.md"
       ]
     },
     {
@@ -2500,25 +2507,28 @@
     {
       "id": "Q055",
       "title": "Can one closed ordinary client separate push and peel?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q055.md",
       "owner": "",
-      "next_step": "Treat an arbitrary ordinary higher-order client or rule out every target input of one example.",
+      "next_step": "Use the checked witness as the upper bound in Q110.",
       "depends_on": [
         "C063",
         "C136",
-        "C138"
+        "C138",
+        "C141"
       ],
       "evidence": [
         "formal/Problem5/Work/Q055PushPeel.lean",
         "research/work/Q055/attempt.md",
         "research/work/Q055/graph.py",
         "research/work/Q055/shared-callback.md",
-        "formal/Problem5/Work/Q102PureIteratorFamily.lean"
+        "formal/Problem5/Work/Q102PureIteratorFamily.lean",
+        "formal/Problem5/Solution.lean"
       ],
       "reviews": [
         "reviews/sixth-parallel-pass.md",
-        "reviews/eleventh-parallel-pass.md"
+        "reviews/eleventh-parallel-pass.md",
+        "reviews/problem-5-separation.md"
       ]
     },
     {
@@ -5038,16 +5048,17 @@
     {
       "id": "Q104",
       "title": "Does every ordinary Church-word client admit a finite stack reserve?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q104.md",
       "owner": "",
-      "next_step": "Decide whether any closed ordinary word can have an empty rigid stack spectrum.",
+      "next_step": "Use the checked witness as the upper bound in Q110.",
       "depends_on": [
         "C130",
         "Q055",
         "C131",
         "C134",
-        "C135"
+        "C135",
+        "C141"
       ],
       "evidence": [
         "research/work/Q055/attempt.md",
@@ -5059,10 +5070,12 @@
         "formal/Problem5/Work/Q104SeedSubterms.lean",
         "research/work/Q104/word-normal/result.md",
         "formal/Problem5/Work/Q104LiteralReserve.lean",
-        "research/work/Q104/rigid-reserve/literal-words.md"
+        "research/work/Q104/rigid-reserve/literal-words.md",
+        "formal/Problem5/Solution.lean"
       ],
       "reviews": [
-        "reviews/eleventh-parallel-pass.md"
+        "reviews/eleventh-parallel-pass.md",
+        "reviews/problem-5-separation.md"
       ]
     },
     {
@@ -5317,21 +5330,25 @@
     {
       "id": "Q109",
       "title": "Does one shared callback with two unequal gaps separate the systems?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q109.md",
-      "owner": "callback and telescope workers",
-      "next_step": "Combine shared-origin extraction and telescope opening with C139.",
+      "owner": "",
+      "next_step": "Use the checked witness as the upper bound in Q110.",
       "depends_on": [
-        "C139"
+        "C139",
+        "C141"
       ],
       "evidence": [
         "formal/Problem5/Work/Q109UnequalGaps.lean",
         "formal/Problem5/Work/Q109GapSpines.lean",
         "formal/Problem5/Work/Q109EndpointBounds.lean",
         "formal/Problem5/Work/Q109TelescopeObstruction.lean",
-        "research/work/Q109/unequal-gaps/result.md"
+        "research/work/Q109/unequal-gaps/result.md",
+        "formal/Problem5/Solution.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/problem-5-separation.md"
+      ]
     },
     {
       "id": "C139",
@@ -5339,7 +5356,7 @@
       "status": "established",
       "path": "research/claims/C139.md",
       "owner": "",
-      "next_step": "Generate the shared declaration and its specializations from unrestricted typing.",
+      "next_step": "Used by C141 to finish the unrestricted separation.",
       "depends_on": [
         "C130",
         "C131"
@@ -5370,6 +5387,49 @@
       "reviews": [
         "reviews/eleventh-parallel-pass.md"
       ]
+    },
+    {
+      "id": "C141",
+      "title": "A closed positive recursive term has no Curry-style System F\u03c9 typing",
+      "status": "established",
+      "path": "research/claims/C141.md",
+      "owner": "",
+      "next_step": "Investigate the minimum number of nodes in a closed separating term.",
+      "depends_on": [
+        "C139",
+        "C140"
+      ],
+      "evidence": [
+        "formal/Problem5/Solution.lean",
+        "formal/Problem5/Work/Q109Witness.lean",
+        "formal/Problem5/Work/Q109Separation.lean",
+        "formal/Problem5/Work/Q109CallbackOrigin.lean",
+        "formal/Problem5/Work/Q109SharedDomain.lean",
+        "formal/Problem5/Work/Q109TelescopeViews.lean",
+        "research/work/Q109/unequal-gaps/separation.md",
+        "research/work/Q109/unequal-gaps/check_graph.py"
+      ],
+      "reviews": [
+        "reviews/problem-5-separation.md"
+      ]
+    },
+    {
+      "id": "Q110",
+      "title": "What is the smallest closed separator in pure lambda syntax?",
+      "status": "open",
+      "path": "research/questions/Q110.md",
+      "owner": "",
+      "next_step": "Produce a smaller verified witness or an exhaustive lower bound in pure lambda syntax.",
+      "depends_on": [
+        "C141",
+        "C069",
+        "C126"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q109Witness.lean",
+        "research/questions/Q110.md"
+      ],
+      "reviews": []
     }
   ]
 }

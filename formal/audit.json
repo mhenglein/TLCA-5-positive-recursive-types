@@ -13182,6 +13182,348 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q109SharedDomain.generic",
+      "module": "Problem5.Work.Q109SharedDomain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109SharedDomain.domainAt",
+      "module": "Problem5.Work.Q109SharedDomain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109CallbackOrigin.appInputs",
+      "module": "Problem5.Work.Q109CallbackOrigin",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109CallbackOrigin.lambdaArrow",
+      "module": "Problem5.Work.Q109CallbackOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109CallbackOrigin.originView",
+      "module": "Problem5.Work.Q109CallbackOrigin",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109CallbackOrigin.lambdaOrigin",
+      "module": "Problem5.Work.Q109CallbackOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109CallbackOrigin.variableOrderedAt",
+      "module": "Problem5.Work.Q109CallbackOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109CallbackOrigin.viewId",
+      "module": "Problem5.Work.Q109CallbackOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109CallbackOrigin.appInputsAt",
+      "module": "Problem5.Work.Q109CallbackOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109CallbackOrigin.sharedCallsAt",
+      "module": "Problem5.Work.Q109CallbackOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109CallbackOrigin.callbackBodyCalls",
+      "module": "Problem5.Work.Q109CallbackOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109CallbackOrigin.heldTypableOrigin",
+      "module": "Problem5.Work.Q109CallbackOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.telescopeGood",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.openLambdaViewAt",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.openLambdaView",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.lambdaViewTyping",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.properLambdaShape",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.kestrelProperShape",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.peelProperShape",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.applicationOperator",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.ambientVariableCannotCall",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.oneCallNotZeroSpine",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.zeroLambdaSpineBound",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.hasKindTelescopeOrZeroSpine",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.openLambdaTelescope",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.openLambdaSubst",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.unaryApplicationOpen",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.kestrelOpen",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeViews.peelOpen",
+      "module": "Problem5.Work.Q109TelescopeViews",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109Witness.namedCode",
+      "module": "Problem5.Work.Q109Witness",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q109Witness.source",
+      "module": "Problem5.Work.Q109Witness",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109Witness.closed",
+      "module": "Problem5.Work.Q109Witness",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109Witness.shorten",
+      "module": "Problem5.Work.Q109Witness",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109Witness.sameTypability",
+      "module": "Problem5.Work.Q109Witness",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109Witness.namedUnfold",
+      "module": "Problem5.Work.Q109Witness",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q109Witness.namedSource",
+      "module": "Problem5.Work.Q109Witness",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109Witness.size",
+      "module": "Problem5.Work.Q109Witness",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q109Separation.heldUntypable",
+      "module": "Problem5.Work.Q109Separation",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109Separation.suppliedUntypable",
+      "module": "Problem5.Work.Q109Separation",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Solution.positive",
+      "module": "Problem5.Solution",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Solution.noOmega",
+      "module": "Problem5.Solution",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Solution.noNamedAssignment",
+      "module": "Problem5.Solution",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Solution.separation",
+      "module": "Problem5.Solution",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Solution.noInclusion",
+      "module": "Problem5.Solution",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

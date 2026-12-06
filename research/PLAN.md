@@ -1,5 +1,7 @@
 # Proof routes
 
+**Resolved.** The shared-callback construction gives the affirmative answer. The routes below document the original search and independent structural questions. [Proof and verification](work/Q109/unequal-gaps/separation.md) · [Smallest witness question](questions/Q110.md)
+
 A positive answer needs one term with a positive typing and a proof excluding every Fω typing. A negative answer needs a transformation or existence proof for every positive derivation. Either route must use the same unannotated term on both sides. [Target and quantifiers](problem.md)
 
 | Route | Independent starting questions | Evidence that advances the route |

@@ -1,5 +1,7 @@
 # Running and extending the Lean proofs
 
+The checked answer to TLCA Problem 5 is `Problem5.Solution.separation : Problem5.Target.Separation`. The term, its exact positive type, and the proofs excluding every Omega and named Curry Fω typing are accessible from [Solution.lean](Problem5/Solution.lean). To check just this entry point, run `cd formal && lake build Problem5.Solution && lake env leanchecker Problem5.Solution` from the repository root.
+
 Use Git, Python 3.11 or newer (CI uses 3.12), and Lean **4.33.1** with the Lake and leanchecker from the same distribution. There are no external Lean packages. With [elan](https://github.com/leanprover/elan) installed, run the following from the repository root.
 
 ```sh
