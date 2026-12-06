@@ -33,7 +33,7 @@ either use it directly or open an ordinary `packageTy 0` declaration. The
 `finiteSide` adapter records the exact zero-pending invocation of
 `Q081FiniteArguments.synthesize` for arbitrary side arguments.
 
-## Remaining bridge
+## Bridge at the first checkpoint
 
 The graph-side worker must construct a `BeforePath` witness from:
 
@@ -64,7 +64,7 @@ lake build Problem5.Work.Q085MixedScheme
 passed on the isolated branch. The source is intentionally unregistered and
 does not modify shared indexes or ledgers.
 
-## Bridge invariant for the graph worker
+## Bridge invariant
 
 The indexed witness is not a phantom application stack. In the exact wrapper,
 the initial state is `BeforePath ... q=j k=0 g=[] W ...`. Here `j` is the
@@ -96,8 +96,4 @@ frames, `selectedBinder` says the frame input is selected iff its frame index is
 unselected. Side arguments use `finiteSide`; before the special frame use
 `packageTy 0` as the proper tail, and after it use the `r` from `AfterEnv`.
 
-`SideAfter` quantifies over every `D`, including `D=0`. In the linked case,
-`Q081InnerQuiet.closedInside` discharges this with one type proper in every
-kind context and a typing in every term context. The `finiteSide` adapter is
-still useful for the fixed-D C101 proof, but a callback using only the global
-`D` is not strong enough for the current unparameterized `AfterPath`.
+The first design asked `SideAfter` for every D, including zero. An early suggestion was to call `closedInside` on each side argument. A side argument can refer to an enclosing parameter of W, so the suggestion fails on open occurrences. The final path carries D = nodes W and an actual proper result type r, types the argument under its true declarations, and discharges all graph obligations. [Exact construction and checks](../closed-original/attempt.md)

@@ -56,7 +56,7 @@ theorem scopeAt (p : Occ M m) : ∃ ss, RawScope M p ss := by
   | fn _ ih => obtain ⟨ss,h⟩ := ih; exact ⟨ss,.fn h⟩
   | arg _ ih => obtain ⟨ss,h⟩ := ih; exact ⟨ss,.arg h⟩
 
-private theorem occurrenceLaws {V : Type u} {e : V → V → V → Prop} {prod use : V → Prop}
+theorem occurrenceLaws {V : Type u} {e : V → V → V → Prop} {prod use : V → Prop}
     {g : List V} {M m : Term} {l : Site M → V} {p : Occ M m} {ss : List (Site M)}
     (h : Laws e prod use g M l) (r : RawScope M p ss) :
     Laws e prod use (ss.map l ++ g) m (fun s => l (embedSite p s)) := by

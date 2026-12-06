@@ -88,7 +88,7 @@ private theorem fromArguments (C : Context) (us : List Term) (lt : j < k)
   simpa only [Q080DelayedHeads.leadingNest] using @scheme
 
 
-private theorem asBounded (scope : InScope n u) : Q062PrincipalGraph.RawBounded n u := by
+theorem asBounded (scope : InScope n u) : Q062PrincipalGraph.RawBounded n u := by
   induction u generalizing n with
   | var => exact .var scope
   | lam u ih => exact .lam (ih scope)

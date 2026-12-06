@@ -1384,3 +1384,23 @@ import Problem5
 #print axioms Problem5.Work.Q090ShapeReduction.treeSource
 #print axioms Problem5.Work.Q090ShapeReduction.everyTree
 #print axioms Problem5.Work.Q090ShapeReduction.treeControls
+
+#print axioms Problem5.Work.Q072CanonicalCut.occurrenceLaws
+
+#print axioms Problem5.Work.Q081HeadNormal.asBounded
+
+#print axioms Problem5.Work.Q085MixedScheme.bindingApp
+#print axioms Problem5.Work.Q085MixedScheme.bindingLamSuccFrame
+#print axioms Problem5.Work.Q085MixedScheme.bindingLamSuccFrameInv
+#print axioms Problem5.Work.Q085MixedScheme.bindingLamSuccOutside
+#print axioms Problem5.Work.Q085MixedScheme.bindingLamSuccSupplied
+#print axioms Problem5.Work.Q085MixedScheme.bindingLamZeroFrame
+#print axioms Problem5.Work.Q085MixedScheme.bindingLamZeroSelected
+#print axioms Problem5.Work.Q085MixedScheme.bindingLamZeroOutside
+#print axioms Problem5.Work.Q085MixedScheme.bindingLamZeroFrameInv
+
+#print axioms Problem5.Work.Q085Extract.afterExtractAt
+#print axioms Problem5.Work.Q085Extract.beforeExtractAt
+
+#print axioms Problem5.Work.Q085ClosedOriginal.original
+#print axioms Problem5.Work.Q085ClosedOriginal.mustCapture

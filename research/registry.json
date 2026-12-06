@@ -2954,7 +2954,7 @@
       "status": "open",
       "path": "research/questions/Q068.md",
       "owner": "",
-      "next_step": "Handle open suppliers, head redexes, or a supply pending across other syntax. Canonical separating H K applications need three heads or more.",
+      "next_step": "Treat an operand capturing an outer variable in its actual client context, or a selected binder supplied across intervening syntax.",
       "depends_on": [
         "C070"
       ],
@@ -2985,7 +2985,9 @@
         "research/work/Q078/unary-package/attempt.md",
         "formal/Problem5/Work/Q080NormalClients.lean",
         "formal/Problem5/Work/Q068NormalPair.lean",
-        "formal/Problem5/Work/Q081HeadNormal.lean"
+        "formal/Problem5/Work/Q081HeadNormal.lean",
+        "formal/Problem5/Work/Q085ClosedOriginal.lean",
+        "research/work/Q085/closed-original/attempt.md"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -3791,10 +3793,10 @@
     {
       "id": "Q082",
       "title": "Can every selected closed supplier with a redex on its head spine be shared?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q082.md",
       "owner": "",
-      "next_step": "Handle general head redexes with the shared-scheme and graph-route obligations of Q085.",
+      "next_step": "Treat an operand capturing an outer variable in its actual client context, or a selected binder supplied across intervening syntax.",
       "depends_on": [
         "C097"
       ],
@@ -3803,7 +3805,9 @@
         "research/work/Q082/head-redex/controls.py",
         "research/work/Q082/head-redex/attempt.md",
         "formal/Problem5/Work/Q082RebuildErasing.lean",
-        "research/work/Q082/rebuild/attempt.md"
+        "research/work/Q082/rebuild/attempt.md",
+        "formal/Problem5/Work/Q085ClosedOriginal.lean",
+        "research/work/Q085/closed-original/attempt.md"
       ],
       "reviews": []
     },
@@ -3852,7 +3856,7 @@
       "status": "established",
       "path": "research/claims/C101.md",
       "owner": "",
-      "next_step": "Treat captured variables, head redexes and supplies across intervening syntax.",
+      "next_step": "Treat an operand capturing an outer variable in its actual client context, or a selected binder supplied across intervening syntax.",
       "depends_on": [
         "C095",
         "C096",
@@ -3868,7 +3872,9 @@
         "research/work/Q081/dependent-control/attempt.md",
         "research/work/Q081/dependent-control/graph_check.py",
         "research/work/Q081/quiet-body/attempt.md",
-        "research/work/Q081/quiet-body/replay.py"
+        "research/work/Q081/quiet-body/replay.py",
+        "formal/Problem5/Work/Q085ClosedOriginal.lean",
+        "research/work/Q085/closed-original/attempt.md"
       ],
       "reviews": [
         "reviews/eighth-parallel-pass.md"
@@ -3942,7 +3948,7 @@
       "status": "established",
       "path": "research/claims/C104.md",
       "owner": "",
-      "next_step": "Construct the shared target scheme and graph route at this binder.",
+      "next_step": "Treat an operand capturing an outer variable in its actual client context, or a selected binder supplied across intervening syntax.",
       "depends_on": [
         "C095",
         "C097"
@@ -3950,7 +3956,9 @@
       "evidence": [
         "formal/Problem5/Work/Q084SupplierSpine.lean",
         "research/work/Q084/supplier-spine/controls.py",
-        "research/work/Q084/supplier-spine/attempt.md"
+        "research/work/Q084/supplier-spine/attempt.md",
+        "formal/Problem5/Work/Q085ClosedOriginal.lean",
+        "research/work/Q085/closed-original/attempt.md"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md"
@@ -3979,10 +3987,10 @@
     {
       "id": "Q085",
       "title": "Can every selected closed operand be shared in an arbitrary two-head client?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q085.md",
       "owner": "",
-      "next_step": "Extract the full indexed path with its open side arguments from the actual closed operand and apply the checked scheme replay.",
+      "next_step": "Treat an operand capturing an outer variable in its actual client context, or a selected binder supplied across intervening syntax.",
       "depends_on": [
         "C101",
         "C103",
@@ -3995,7 +4003,12 @@
         "research/work/Q085/mixed-route/attempt.md",
         "formal/Problem5/Work/Q085MixedScheme.lean",
         "formal/Problem5/Work/Q085SideArguments.lean",
-        "research/work/Q085/open-arguments/attempt.md"
+        "research/work/Q085/open-arguments/attempt.md",
+        "formal/Problem5/Work/Q085ClosedOriginal.lean",
+        "formal/Problem5/Work/Q085Extract.lean",
+        "research/work/Q085/closed-original/attempt.md",
+        "research/work/Q085/closed-original/proof-outline.md",
+        "research/work/Q085/closed-original/check_graphs.py"
       ],
       "reviews": []
     },
@@ -4198,6 +4211,51 @@
         "formal/Problem5/Work/Q090ShapeReduction.lean",
         "research/work/Q090/shape-reduction/attempt.md",
         "research/work/Q090/shape-reduction/controls.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C110",
+      "title": "Every selected closed operand of an explicit two-head redex types in its original client",
+      "status": "established",
+      "path": "research/claims/C110.md",
+      "owner": "",
+      "next_step": "Treat operands referring to binders outside their own occurrence.",
+      "depends_on": [
+        "C081",
+        "C101",
+        "C104"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q085ClosedOriginal.lean",
+        "formal/Problem5/Work/Q085Extract.lean",
+        "formal/Problem5/Work/Q085MixedScheme.lean",
+        "formal/Problem5/Work/Q085MixedRoute.lean",
+        "formal/Problem5/Work/Q085SideArguments.lean",
+        "research/work/Q085/closed-original/attempt.md",
+        "research/work/Q085/closed-original/proof-outline.md",
+        "research/work/Q085/closed-original/check_graphs.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q091",
+      "title": "Can a selected two-head operand capture an outer parameter?",
+      "status": "open",
+      "path": "research/questions/Q091.md",
+      "owner": "",
+      "next_step": "Track the actual declaration of an external variable in the original client.",
+      "depends_on": [
+        "C090",
+        "C110"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q085ClosedOriginal.lean",
+        "research/work/Q085/closed-original/attempt.md"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md"

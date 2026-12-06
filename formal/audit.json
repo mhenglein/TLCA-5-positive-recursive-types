@@ -10433,6 +10433,97 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q072CanonicalCut.occurrenceLaws",
+      "module": "Problem5.Work.Q072CanonicalCut",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q081HeadNormal.asBounded",
+      "module": "Problem5.Work.Q081HeadNormal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q085MixedScheme.bindingApp",
+      "module": "Problem5.Work.Q085MixedScheme",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q085MixedScheme.bindingLamSuccFrame",
+      "module": "Problem5.Work.Q085MixedScheme",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q085MixedScheme.bindingLamSuccFrameInv",
+      "module": "Problem5.Work.Q085MixedScheme",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q085MixedScheme.bindingLamSuccOutside",
+      "module": "Problem5.Work.Q085MixedScheme",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q085MixedScheme.bindingLamSuccSupplied",
+      "module": "Problem5.Work.Q085MixedScheme",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q085MixedScheme.bindingLamZeroFrame",
+      "module": "Problem5.Work.Q085MixedScheme",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q085MixedScheme.bindingLamZeroSelected",
+      "module": "Problem5.Work.Q085MixedScheme",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q085MixedScheme.bindingLamZeroOutside",
+      "module": "Problem5.Work.Q085MixedScheme",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q085MixedScheme.bindingLamZeroFrameInv",
+      "module": "Problem5.Work.Q085MixedScheme",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q085Extract.afterExtractAt",
+      "module": "Problem5.Work.Q085Extract",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q085Extract.beforeExtractAt",
+      "module": "Problem5.Work.Q085Extract",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q085ClosedOriginal.original",
+      "module": "Problem5.Work.Q085ClosedOriginal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q085ClosedOriginal.mustCapture",
+      "module": "Problem5.Work.Q085ClosedOriginal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

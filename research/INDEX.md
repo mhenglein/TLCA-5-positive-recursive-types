@@ -412,7 +412,7 @@ No records yet.
 
 - [C101: Every selected closed supplier in head normal form works in its original two-head term](../research/claims/C101.md) (established)
   - Owner: unassigned
-  - Next: Treat captured variables, head redexes and supplies across intervening syntax.
+  - Next: Treat an operand capturing an outer variable in its actual client context, or a selected binder supplied across intervening syntax.
 
 - [C102: A canonical K separator needs two directed links on four distinct vertices](../research/claims/C102.md) (established)
   - Owner: unassigned
@@ -424,7 +424,7 @@ No records yet.
 
 - [C104: The terminal variable identifies the only selected binder on a closed supplier's unreduced head path](../research/claims/C104.md) (established)
   - Owner: unassigned
-  - Next: Construct the shared target scheme and graph route at this binder.
+  - Next: Treat an operand capturing an outer variable in its actual client context, or a selected binder supplied across intervening syntax.
 
 - [C105: All unfolds and exactly the folds with non-arrow unfoldings work at the fixed erasure](../research/claims/C105.md) (established)
   - Owner: unassigned
@@ -445,6 +445,10 @@ No records yet.
 - [C109: A forbidden finite shape in any reduct forces a mixed cycle in every original certificate](../research/claims/C109.md) (established)
   - Owner: unassigned
   - Next: Construct the Fω typing for the original numeral application tree with one shared binder.
+
+- [C110: Every selected closed operand of an explicit two-head redex types in its original client](../research/claims/C110.md) (established)
+  - Owner: unassigned
+  - Next: Treat operands referring to binders outside their own occurrence.
 
 ## Experiments
 
@@ -736,7 +740,7 @@ No records yet.
 
 - [Q068: Can every positive term with exactly two linked conflicting classes be typed in Fω?](../research/questions/Q068.md) (open)
   - Owner: unassigned
-  - Next: Handle open suppliers, head redexes, or a supply pending across other syntax. Canonical separating H K applications need three heads or more.
+  - Next: Treat an operand capturing an outer variable in its actual client context, or a selected binder supplied across intervening syntax.
 
 - [Q069: Do conflicts ending only at immediately applied lambdas extend the graph criterion?](../research/questions/Q069.md) (resolved)
   - Owner: unassigned
@@ -790,9 +794,9 @@ No records yet.
   - Owner: unassigned
   - Next: Use headNormalOriginal. Issue #84 covers head redexes.
 
-- [Q082: Can every selected closed supplier with a redex on its head spine be shared?](../research/questions/Q082.md) (open)
+- [Q082: Can every selected closed supplier with a redex on its head spine be shared?](../research/questions/Q082.md) (resolved)
   - Owner: unassigned
-  - Next: Handle general head redexes with the shared-scheme and graph-route obligations of Q085.
+  - Next: Treat an operand capturing an outer variable in its actual client context, or a selected binder supplied across intervening syntax.
 
 - [Q083: Must a canonical K separator retain a link outside its wrapper?](../research/questions/Q083.md) (resolved)
   - Owner: unassigned
@@ -802,9 +806,9 @@ No records yet.
   - Owner: unassigned
   - Next: Use C104 in the target typing of an arbitrary closed supplier.
 
-- [Q085: Can every selected closed operand be shared in an arbitrary two-head client?](../research/questions/Q085.md) (open)
+- [Q085: Can every selected closed operand be shared in an arbitrary two-head client?](../research/questions/Q085.md) (resolved)
   - Owner: unassigned
-  - Next: Extract the full indexed path with its open side arguments from the actual closed operand and apply the checked scheme replay.
+  - Next: Treat an operand capturing an outer variable in its actual client context, or a selected binder supplied across intervening syntax.
 
 - [Q086: Which fold and unfold slot types admit I under the fixed arrow erasure?](../research/questions/Q086.md) (resolved)
   - Owner: unassigned
@@ -825,3 +829,7 @@ No records yet.
 - [Q090: Can the shared push and peel observer use an unreduced numeral application tree?](../research/questions/Q090.md) (open)
   - Owner: unassigned
   - Next: Construct the Fω typing for the original numeral application tree with one shared binder.
+
+- [Q091: Can a selected two-head operand capture an outer parameter?](../research/questions/Q091.md) (open)
+  - Owner: unassigned
+  - Next: Track the actual declaration of an external variable in the original client.
