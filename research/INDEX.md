@@ -558,6 +558,10 @@ No records yet.
   - Owner: unassigned
   - Next: Apply the classification only after linking a graph to the declarations required by the actual raw term.
 
+- [C138: Every normal positive joint stream client has a same-term strict System F typing](../research/claims/C138.md) (established)
+  - Owner: unassigned
+  - Next: Find a shared input for higher-order nonlinear redexes in the remaining clients.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -1001,3 +1005,11 @@ No records yet.
 - [Q106: Do distinct ordinary base types suffice for a joint push and peel client?](../research/questions/Q106.md) (resolved)
   - Owner: unassigned
   - Next: Use the all-equal necessary condition on proposed separating clients.
+
+- [Q107: Can a normal positive stream client receive push and peel together?](../research/questions/Q107.md) (resolved)
+  - Owner: unassigned
+  - Next: Study nonlinear expansions of positive stream clients.
+
+- [Q108: Do ordinary word clients with only ground and unary binders always have a finite strict F reserve?](../research/questions/Q108.md) (open)
+  - Owner: word and obstruction workers
+  - Next: Construct a shared strict F declaration for each captured unary closure or rule out every reserve for a concrete client.

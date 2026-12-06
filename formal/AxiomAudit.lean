@@ -1793,3 +1793,15 @@ import Problem5
 #print axioms Problem5.Work.Q106ForcedClient.forcedOrdinary
 #print axioms Problem5.Work.Q106ForcedClient.forcedOmega
 #print axioms Problem5.Work.Q106ForcedClient.forcedPositive
+
+#print axioms Problem5.Work.Q055PushPeel.ordinarySource
+
+#print axioms Problem5.Work.Q057SimpleStream.cofinalOfTower
+#print axioms Problem5.Work.Q057SimpleStream.normalInputsAt
+
+#print axioms Problem5.Work.Q107NormalJointClients.peelAction
+#print axioms Problem5.Work.Q107NormalJointClients.normalJoint
+#print axioms Problem5.Work.Q107NormalJointClients.sourceJoint
+#print axioms Problem5.Work.Q107NormalJointClients.bothSystems
+#print axioms Problem5.Work.Q107NormalJointClients.ordinaryNormal
+#print axioms Problem5.Work.Q107NormalJointClients.expandsFromNormal

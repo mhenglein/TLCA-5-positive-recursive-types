@@ -588,7 +588,8 @@
       "next_step": "Treat a nonnormal two-cast filling for a single stream, beyond known shared higher-order and numeral controls.",
       "depends_on": [
         "C010",
-        "C011"
+        "C011",
+        "C138"
       ],
       "evidence": [
         "research/work/Q004/signed-graph.md",
@@ -2501,7 +2502,8 @@
       "next_step": "Treat an arbitrary ordinary higher-order client or rule out every target input of one example.",
       "depends_on": [
         "C063",
-        "C136"
+        "C136",
+        "C138"
       ],
       "evidence": [
         "formal/Problem5/Work/Q055PushPeel.lean",
@@ -5247,6 +5249,66 @@
       "reviews": [
         "reviews/eleventh-parallel-pass.md"
       ]
+    },
+    {
+      "id": "Q107",
+      "title": "Can a normal positive stream client receive push and peel together?",
+      "status": "resolved",
+      "path": "research/questions/Q107.md",
+      "owner": "",
+      "next_step": "Study nonlinear expansions of positive stream clients.",
+      "depends_on": [
+        "C065",
+        "C138"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q107NormalJointClients.lean",
+        "formal/Problem5/Work/Q057SimpleStream.lean",
+        "formal/Problem5/Work/Q055PushPeel.lean",
+        "research/work/Q107/normal-clients/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C138",
+      "title": "Every normal positive joint stream client has a same-term strict System F typing",
+      "status": "established",
+      "path": "research/claims/C138.md",
+      "owner": "",
+      "next_step": "Find a shared input for higher-order nonlinear redexes in the remaining clients.",
+      "depends_on": [
+        "C065"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q107NormalJointClients.lean",
+        "formal/Problem5/Work/Q057SimpleStream.lean",
+        "formal/Problem5/Work/Q055PushPeel.lean",
+        "research/work/Q107/normal-clients/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q108",
+      "title": "Do ordinary word clients with only ground and unary binders always have a finite strict F reserve?",
+      "status": "open",
+      "path": "research/questions/Q108.md",
+      "owner": "word and obstruction workers",
+      "next_step": "Construct a shared strict F declaration for each captured unary closure or rule out every reserve for a concrete client.",
+      "depends_on": [
+        "C131",
+        "C134",
+        "C135",
+        "C136",
+        "C138"
+      ],
+      "evidence": [
+        "research/questions/Q108.md"
+      ],
+      "reviews": []
     }
   ]
 }

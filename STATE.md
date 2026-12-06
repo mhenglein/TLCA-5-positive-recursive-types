@@ -36,6 +36,8 @@ Every closed ordinary Church-word program has one pair of push and peel counts f
 
 For any ordinary W accepting push and peel in the same call, one ordinary typing that distinguishes any two of their four endpoint types gives a positive and an Fω typing of λa.W K (λr.r a). A separator in this class must equate all four in every such typing. [Whole-term theorem](research/claims/C136.md)
 
+Every closed β-normal positive client H of two endomorphisms on R=μX.D→X, for D simple, admits both real operations in one call. Strict System F types the original λa.H K (λr.r a). This includes all normal ordinary clients at every result type. Nonlinear unreduced clients remain open. [Normal positive theorem](research/claims/C138.md) · [Unary binders](research/questions/Q108.md)
+
 A subterm of any reduct can now force a guarded mixed cycle in every positive certificate of the original term. This covers all unreduced Church-numeral application trees of value at least two in the shared push/peel observer. [Hereditary proof](research/claims/C109.md)
 
 A closed family now forces a cycle of recursive types used in both directions in **every possible positive typing**. Binding a Church numeral once and using it with both push and peel admits a cycle-free certificate exactly at counts zero and one. From two onward the cycle is unavoidable, and higher-kinded type projections still give the original term an Fω typing at every count. [Exact cutoff and target construction](research/claims/C108.md)

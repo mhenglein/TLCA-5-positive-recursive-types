@@ -224,3 +224,4 @@ import Problem5.Work.Q106ColoredClient
 import Problem5.Work.Q105GraphObstruction
 import Problem5.Work.Q105FiniteClassification
 import Problem5.Work.Q106ForcedClient
+import Problem5.Work.Q107NormalJointClients

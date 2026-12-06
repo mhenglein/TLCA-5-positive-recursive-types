@@ -12886,6 +12886,83 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.ordinarySource",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q057SimpleStream.cofinalOfTower",
+      "module": "Problem5.Work.Q057SimpleStream",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q057SimpleStream.normalInputsAt",
+      "module": "Problem5.Work.Q057SimpleStream",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q107NormalJointClients.peelAction",
+      "module": "Problem5.Work.Q107NormalJointClients",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q107NormalJointClients.normalJoint",
+      "module": "Problem5.Work.Q107NormalJointClients",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q107NormalJointClients.sourceJoint",
+      "module": "Problem5.Work.Q107NormalJointClients",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q107NormalJointClients.bothSystems",
+      "module": "Problem5.Work.Q107NormalJointClients",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q107NormalJointClients.ordinaryNormal",
+      "module": "Problem5.Work.Q107NormalJointClients",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q107NormalJointClients.expandsFromNormal",
+      "module": "Problem5.Work.Q107NormalJointClients",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
