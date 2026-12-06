@@ -1,0 +1,7 @@
+# What three conflicting labels can express
+
+Lean checks a five-label deterministic annotation of (2 2) K. Its four edges are left(middle,middle), middle(step,step), step(tail,tail), and tail(atom,tail). Exactly left, middle and step conflict. The interpretation of tail satisfies tail = atom → tail in the source semantics. Both the graph edges and the annotation of every original application and binder are checked. C083 forces a triangle in every realized annotation, so three is the exact minimum over this class of annotations.
+
+In any closed positive term with at most three heads whose reduct contains 2 2, the induced map from that subterm into the ancestor must identify its result site with its right numeral's head. This follows for **every** map. The proof uses the four actual edges forced by the two typed numerals, producer determinacy, positivity, and the three-head bound. [Model and lower bound](../../../../formal/Problem5/Work/Q101ThreeHeadModel.lean) · [Named-site merger and ancestor theorem](../../../../formal/Problem5/Work/Q101ThreeHeadMerge.lean)
+
+The literal term's own least graph still has four conflicts. Finding a positive ancestor whose own graph realizes the required merger remains open. The abstract model rules out proving a four-head lower bound from realized annotations alone. An independent witness search can discard any candidate in which the two named sites stay apart. The published System F exclusion is unnecessary for these graph theorems.
