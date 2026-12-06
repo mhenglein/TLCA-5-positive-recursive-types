@@ -48,3 +48,26 @@ cd formal && lake env lean Problem5/Work/Q110Shorter.lean
 
 This is a negative result for this optimization only.  It is not a lower bound
 for all closed terms below 25 nodes.
+
+## New 22-node candidate
+
+The next callback reduction removes the inner call `g (g y)` rather than the
+seed binder:
+
+```text
+Fshort = λg y.g (λz.g y)
+M₂₂    = λa.(λf.f (λr.r (a (f I)))) Fshort
+```
+
+`Q110Shorter.shortSize` checks that `M₂₂` has 22 nodes, and
+`shortPositiveTypable` plus `shortClosed` check its positive typability and
+closure.  The proof uses `R = μX.o→X`, `I : R→R`, and assigns the callback the
+positive type `(R→R)→(R→R)`.
+
+This callback does not satisfy the old two-gap obstruction: Lean checks only
+`Gap 1 1 shortGapBody`.  There is no `Gap 1 0` because the remaining inner
+call is `g y`, not a call whose argument is another `g` call;
+`shortNoZeroGap` checks this by constructor elimination.  Therefore the
+existing `Q110Compact.redexSeedImpossible` theorem cannot be applied.  The
+22-node term is consequently a live candidate, with unrestricted Fω status
+currently `UNKNOWN`; no separation claim is made yet.
