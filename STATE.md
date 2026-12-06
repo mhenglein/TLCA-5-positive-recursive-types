@@ -72,6 +72,8 @@ A separate obstruction concerns I. If every Fω input of a closed H lets its var
 
 If a closed positive two-head term fails strict System F, exactly one literal lambda receives an argument and binds a selected class. Every selected closed normal supplier with exactly one leading lambda now types in strict System F for every client, including arbitrary bare uses. [Unrestricted unary clients](research/claims/C094.md) Its collector can require a new type. [Identity theorem](research/claims/C093.md) Every closed normal supplier now has a shared Fω declaration for fully applied package arguments of independent ranks. [Site uniqueness](research/claims/C090.md) · [Identity boundary](research/claims/C091.md) · [Normal suppliers](research/claims/C092.md)
 
+The closed candidate M=λa.W K (λr.r a) uses one higher-order function twice. Its generic body contains two unequal gaps. No opened Fω arrow declaration supports both gaps and both operations under independent specializations. Extracting such a declaration from an arbitrary typing of M is the remaining step. [Term and theorem](research/claims/C139.md) · [Work on #111](research/questions/Q109.md)
+
 ## What a candidate must do
 
 1. **Pass the exact source test.** Build its arrow equations. Any cycle with an odd number of input edges rules out a positive typing. Otherwise finite positive μ types and permitted head conversions reconstruct one. [Source theorem and executable](research/claims/C010.md)

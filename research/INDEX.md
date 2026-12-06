@@ -562,6 +562,10 @@ No records yet.
   - Owner: unassigned
   - Next: Find a shared input for higher-order nonlinear redexes in the remaining clients.
 
+- [C139: A shared callback with unequal gaps excludes every opened Fω arrow declaration](../research/claims/C139.md) (established)
+  - Owner: unassigned
+  - Next: Generate the shared declaration and its specializations from unrestricted typing.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -1013,3 +1017,7 @@ No records yet.
 - [Q108: Do ordinary word clients with only ground and unary binders always have a finite strict F reserve?](../research/questions/Q108.md) (open)
   - Owner: word and obstruction workers
   - Next: Construct a shared strict F declaration for each captured unary closure or rule out every reserve for a concrete client.
+
+- [Q109: Does one shared callback with two unequal gaps separate the systems?](../research/questions/Q109.md) (open)
+  - Owner: callback and telescope workers
+  - Next: Combine shared-origin extraction and telescope opening with C139.

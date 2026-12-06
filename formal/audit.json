@@ -12963,6 +12963,166 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointFamily.Spine.lift",
+      "module": "Problem5.Work.Q103JointFamily",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointFamily.Spine.inst",
+      "module": "Problem5.Work.Q103JointFamily",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointFamily.partition",
+      "module": "Problem5.Work.Q103JointFamily",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109UnequalGaps.ordinary",
+      "module": "Problem5.Work.Q109UnequalGaps",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109UnequalGaps.positive",
+      "module": "Problem5.Work.Q109UnequalGaps",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109UnequalGaps.exposeSharing",
+      "module": "Problem5.Work.Q109UnequalGaps",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q109UnequalGaps.exposeGaps",
+      "module": "Problem5.Work.Q109UnequalGaps",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q109UnequalGaps.twoGaps",
+      "module": "Problem5.Work.Q109UnequalGaps",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q109UnequalGaps.excludesFixed",
+      "module": "Problem5.Work.Q109UnequalGaps",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109UnequalGaps.probeReduces",
+      "module": "Problem5.Work.Q109UnequalGaps",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q109UnequalGaps.rigidDifference",
+      "module": "Problem5.Work.Q109UnequalGaps",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109GapSpines.seedResult",
+      "module": "Problem5.Work.Q109GapSpines",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109GapSpines.sameHeight",
+      "module": "Problem5.Work.Q109GapSpines",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109GapSpines.gapHeight",
+      "module": "Problem5.Work.Q109GapSpines",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109GapSpines.equalGaps",
+      "module": "Problem5.Work.Q109GapSpines",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109EndpointBounds.prefixOf",
+      "module": "Problem5.Work.Q109EndpointBounds",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q109EndpointBounds.Prefix.sub",
+      "module": "Problem5.Work.Q109EndpointBounds",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109EndpointBounds.compareBounds",
+      "module": "Problem5.Work.Q109EndpointBounds",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109EndpointBounds.gapBounds",
+      "module": "Problem5.Work.Q109EndpointBounds",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109EndpointBounds.pushMinimum",
+      "module": "Problem5.Work.Q109EndpointBounds",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109EndpointBounds.peelHeight",
+      "module": "Problem5.Work.Q109EndpointBounds",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeObstruction.excludeOpened",
+      "module": "Problem5.Work.Q109TelescopeObstruction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

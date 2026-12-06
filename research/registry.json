@@ -5309,6 +5309,47 @@
         "research/questions/Q108.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "Q109",
+      "title": "Does one shared callback with two unequal gaps separate the systems?",
+      "status": "open",
+      "path": "research/questions/Q109.md",
+      "owner": "callback and telescope workers",
+      "next_step": "Combine shared-origin extraction and telescope opening with C139.",
+      "depends_on": [
+        "C139"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q109UnequalGaps.lean",
+        "formal/Problem5/Work/Q109GapSpines.lean",
+        "formal/Problem5/Work/Q109EndpointBounds.lean",
+        "formal/Problem5/Work/Q109TelescopeObstruction.lean",
+        "research/work/Q109/unequal-gaps/result.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C139",
+      "title": "A shared callback with unequal gaps excludes every opened F\u03c9 arrow declaration",
+      "status": "established",
+      "path": "research/claims/C139.md",
+      "owner": "",
+      "next_step": "Generate the shared declaration and its specializations from unrestricted typing.",
+      "depends_on": [
+        "C130",
+        "C131"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q109UnequalGaps.lean",
+        "formal/Problem5/Work/Q109GapSpines.lean",
+        "formal/Problem5/Work/Q109EndpointBounds.lean",
+        "formal/Problem5/Work/Q109TelescopeObstruction.lean",
+        "research/work/Q109/unequal-gaps/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
     }
   ]
 }

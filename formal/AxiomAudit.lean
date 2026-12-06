@@ -1805,3 +1805,30 @@ import Problem5
 #print axioms Problem5.Work.Q107NormalJointClients.bothSystems
 #print axioms Problem5.Work.Q107NormalJointClients.ordinaryNormal
 #print axioms Problem5.Work.Q107NormalJointClients.expandsFromNormal
+
+#print axioms Problem5.Work.Q103JointFamily.Spine.lift
+#print axioms Problem5.Work.Q103JointFamily.Spine.inst
+#print axioms Problem5.Work.Q103JointFamily.partition
+
+#print axioms Problem5.Work.Q109UnequalGaps.ordinary
+#print axioms Problem5.Work.Q109UnequalGaps.positive
+#print axioms Problem5.Work.Q109UnequalGaps.exposeSharing
+#print axioms Problem5.Work.Q109UnequalGaps.exposeGaps
+#print axioms Problem5.Work.Q109UnequalGaps.twoGaps
+#print axioms Problem5.Work.Q109UnequalGaps.excludesFixed
+#print axioms Problem5.Work.Q109UnequalGaps.probeReduces
+#print axioms Problem5.Work.Q109UnequalGaps.rigidDifference
+
+#print axioms Problem5.Work.Q109GapSpines.seedResult
+#print axioms Problem5.Work.Q109GapSpines.sameHeight
+#print axioms Problem5.Work.Q109GapSpines.gapHeight
+#print axioms Problem5.Work.Q109GapSpines.equalGaps
+
+#print axioms Problem5.Work.Q109EndpointBounds.prefixOf
+#print axioms Problem5.Work.Q109EndpointBounds.Prefix.sub
+#print axioms Problem5.Work.Q109EndpointBounds.compareBounds
+#print axioms Problem5.Work.Q109EndpointBounds.gapBounds
+#print axioms Problem5.Work.Q109EndpointBounds.pushMinimum
+#print axioms Problem5.Work.Q109EndpointBounds.peelHeight
+
+#print axioms Problem5.Work.Q109TelescopeObstruction.excludeOpened
