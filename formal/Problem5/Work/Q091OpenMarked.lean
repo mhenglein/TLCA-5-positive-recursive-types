@@ -106,7 +106,7 @@ private theorem envExtendBy (ctx : EnvBy admit sel protect d g e)
     obtain ⟨u,loc,pu,ua,ug⟩ := ctx i v atI
     exact ⟨_,loc,pu,ua,by simpa using ug⟩
 
-private theorem envTermRen (h : SystemF d e m t)
+theorem envTermRen (h : SystemF d e m t)
     (keep : ∀ i a, e[i]? = some a → e'[r i]? = some a) :
     SystemF d e' (renameTerm r m) t := by
   induction h generalizing e' r with
