@@ -1274,3 +1274,17 @@ import Problem5
 
 #print axioms Problem5.Work.Q085MixedRoute.atFrame
 #print axioms Problem5.Work.Q085MixedRoute.originalOfScheme
+
+#print axioms Problem5.Work.Q005CanonicalForcing.canonicalTarget
+#print axioms Problem5.Work.Q005CanonicalForcing.foldStreamSlotBreaksDiagonal
+#print axioms Problem5.Work.Q005CanonicalForcing.foldStreamIdentityRejected
+#print axioms Problem5.Work.Q005CanonicalForcing.homomorphicFoldStreamIdentityRejected
+
+#print axioms Problem5.Work.Q086DirectionalSlots.cast
+#print axioms Problem5.Work.Q086DirectionalSlots.noArrowToBottom
+#print axioms Problem5.Work.Q086DirectionalSlots.slotIff
+#print axioms Problem5.Work.Q086DirectionalSlots.translate
+#print axioms Problem5.Work.Q086DirectionalSlots.everyCertificate
+#print axioms Problem5.Work.Q086DirectionalSlots.canonical
+#print axioms Problem5.Work.Q086DirectionalSlots.directionControls
+#print axioms Problem5.Work.Q086DirectionalSlots.rejectedSlotControl

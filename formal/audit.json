@@ -9733,6 +9733,103 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q005CanonicalForcing.canonicalTarget",
+      "module": "Problem5.Work.Q005CanonicalForcing",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005CanonicalForcing.foldStreamSlotBreaksDiagonal",
+      "module": "Problem5.Work.Q005CanonicalForcing",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005CanonicalForcing.foldStreamIdentityRejected",
+      "module": "Problem5.Work.Q005CanonicalForcing",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q005CanonicalForcing.homomorphicFoldStreamIdentityRejected",
+      "module": "Problem5.Work.Q005CanonicalForcing",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q086DirectionalSlots.cast",
+      "module": "Problem5.Work.Q086DirectionalSlots",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q086DirectionalSlots.noArrowToBottom",
+      "module": "Problem5.Work.Q086DirectionalSlots",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q086DirectionalSlots.slotIff",
+      "module": "Problem5.Work.Q086DirectionalSlots",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q086DirectionalSlots.translate",
+      "module": "Problem5.Work.Q086DirectionalSlots",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q086DirectionalSlots.everyCertificate",
+      "module": "Problem5.Work.Q086DirectionalSlots",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q086DirectionalSlots.canonical",
+      "module": "Problem5.Work.Q086DirectionalSlots",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q086DirectionalSlots.directionControls",
+      "module": "Problem5.Work.Q086DirectionalSlots",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q086DirectionalSlots.rejectedSlotControl",
+      "module": "Problem5.Work.Q086DirectionalSlots",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

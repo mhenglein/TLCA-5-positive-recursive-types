@@ -146,7 +146,10 @@
         "research/work/Q049/attempt.md",
         "formal/Problem5/Work/Q050CycleConsumer.lean",
         "research/work/Q050/attempt.md",
-        "formal/Problem5/Work/Q050SharedObserver.lean"
+        "formal/Problem5/Work/Q050SharedObserver.lean",
+        "formal/Problem5/Work/Q005CanonicalForcing.lean",
+        "research/work/Q005/canonical-forcing/attempt.md",
+        "formal/Problem5/Work/Q086DirectionalSlots.lean"
       ],
       "reviews": [
         "reviews/first-parallel-pass.md",
@@ -3990,6 +3993,50 @@
         "research/work/Q085/mixed-route/attempt.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "Q086",
+      "title": "Which fold and unfold slot types admit I under the fixed arrow erasure?",
+      "status": "resolved",
+      "path": "research/questions/Q086.md",
+      "owner": "",
+      "next_step": "Force an incompatible judgment across all target assignments to one raw term.",
+      "depends_on": [
+        "C006",
+        "C034",
+        "C062"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q086DirectionalSlots.lean",
+        "formal/Problem5/Work/Q005CanonicalForcing.lean",
+        "research/work/Q086/directional-slots/attempt.md",
+        "research/work/Q005/canonical-forcing/attempt.md"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C105",
+      "title": "All unfolds and exactly the folds with non-arrow unfoldings work at the fixed erasure",
+      "status": "established",
+      "path": "research/claims/C105.md",
+      "owner": "",
+      "next_step": "Force an incompatible judgment across all target assignments to one raw term.",
+      "depends_on": [
+        "C006",
+        "C034",
+        "C062"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q086DirectionalSlots.lean",
+        "formal/Problem5/Work/Q005CanonicalForcing.lean",
+        "research/work/Q086/directional-slots/attempt.md",
+        "research/work/Q005/canonical-forcing/attempt.md"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
     }
   ]
 }

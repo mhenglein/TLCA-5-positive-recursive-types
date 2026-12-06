@@ -426,6 +426,10 @@ No records yet.
   - Owner: unassigned
   - Next: Construct the shared target scheme and graph route at this binder.
 
+- [C105: All unfolds and exactly the folds with non-arrow unfoldings work at the fixed erasure](../research/claims/C105.md) (established)
+  - Owner: unassigned
+  - Next: Force an incompatible judgment across all target assignments to one raw term.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -785,3 +789,7 @@ No records yet.
 - [Q085: Can every selected closed operand be shared in an arbitrary two-head client?](../research/questions/Q085.md) (open)
   - Owner: unassigned
   - Next: Type the original closed operand at its computed delay. The graph route is checked.
+
+- [Q086: Which fold and unfold slot types admit I under the fixed arrow erasure?](../research/questions/Q086.md) (resolved)
+  - Owner: unassigned
+  - Next: Force an incompatible judgment across all target assignments to one raw term.
