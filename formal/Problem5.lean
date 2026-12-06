@@ -204,3 +204,8 @@ import Problem5.Work.Q100SupplierProtocol
 import Problem5.Work.Q100ProtocolRoute
 import Problem5.Work.Q100ProtocolPending
 import Problem5.Work.Q100TwoHeadTyping
+import Problem5.Work.Q101ThreeHeadReduction
+import Problem5.Work.Q090IteratedMethod
+import Problem5.Work.Q101WitnessAlias
+import Problem5.Work.Q102PureIterator
+import Problem5.Work.Q102PureIteratorFamily

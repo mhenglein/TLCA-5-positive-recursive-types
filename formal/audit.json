@@ -11958,6 +11958,269 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q091OpenMarked.envTermRen",
+      "module": "Problem5.Work.Q091OpenMarked",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097PendingSupply.strictLambdaBody",
+      "module": "Problem5.Work.Q097PendingSupply",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q101ThreeHeadReduction.step",
+      "module": "Problem5.Work.Q101ThreeHeadReduction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q101ThreeHeadReduction.steps",
+      "module": "Problem5.Work.Q101ThreeHeadReduction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q101ThreeHeadReduction.excludedAncestor",
+      "module": "Problem5.Work.Q101ThreeHeadReduction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.iterRename",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.iterTySubst",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.unaryKind",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.unaryNumeral",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.methodFamilyKind",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.powerKind",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.powerApply",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.iterAdd",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.iterPower",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.powerRename",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.powerCompose",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.methodFamilyBeta",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090IteratedMethod.powerTower",
+      "module": "Problem5.Work.Q090IteratedMethod",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090IteratedMethod.unary",
+      "module": "Problem5.Work.Q090IteratedMethod",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q101WitnessAlias.selfAliasReduces",
+      "module": "Problem5.Work.Q101WitnessAlias",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q101WitnessAlias.selfApplicationRedexExcluded",
+      "module": "Problem5.Work.Q101WitnessAlias",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q101WitnessAlias.selfAliasExcluded",
+      "module": "Problem5.Work.Q101WitnessAlias",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q102PureIterator.pureIndex",
+      "module": "Problem5.Work.Q102PureIterator",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q102PureIterator.numeralAction",
+      "module": "Problem5.Work.Q102PureIterator",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q102PureIterator.supplierScheme",
+      "module": "Problem5.Work.Q102PureIterator",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q102PureIterator.normalClient",
+      "module": "Problem5.Work.Q102PureIterator",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q102PureIterator.hiddenOrdinary",
+      "module": "Problem5.Work.Q102PureIterator",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q102PureIterator.shortIdentityOrdinary",
+      "module": "Problem5.Work.Q102PureIterator",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q102PureIterator.closedSource",
+      "module": "Problem5.Work.Q102PureIterator",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q102PureIteratorFamily.sharedIn",
+      "module": "Problem5.Work.Q102PureIteratorFamily",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q102PureIteratorFamily.twoCalls",
+      "module": "Problem5.Work.Q102PureIteratorFamily",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q102PureIteratorFamily.bothSystems",
+      "module": "Problem5.Work.Q102PureIteratorFamily",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q102PureIteratorFamily.treeOrdinary",
+      "module": "Problem5.Work.Q102PureIteratorFamily",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q102PureIteratorFamily.treeObserver",
+      "module": "Problem5.Work.Q102PureIteratorFamily",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

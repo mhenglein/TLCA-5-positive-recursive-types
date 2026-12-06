@@ -2506,10 +2506,12 @@
         "formal/Problem5/Work/Q055PushPeel.lean",
         "research/work/Q055/attempt.md",
         "research/work/Q055/graph.py",
-        "research/work/Q055/shared-callback.md"
+        "research/work/Q055/shared-callback.md",
+        "formal/Problem5/Work/Q102PureIteratorFamily.lean"
       ],
       "reviews": [
-        "reviews/sixth-parallel-pass.md"
+        "reviews/sixth-parallel-pass.md",
+        "reviews/eleventh-parallel-pass.md"
       ]
     },
     {
@@ -4206,7 +4208,7 @@
       "status": "open",
       "path": "research/questions/Q090.md",
       "owner": "",
-      "next_step": "Extend the checked two-leaf target interface to a compositional theorem for arbitrary finite trees.",
+      "next_step": "Existential F\u03c9 typing is proved for all trees; check the stronger joint stack declaration at the exact tree value.",
       "depends_on": [
         "C108"
       ],
@@ -4217,10 +4219,14 @@
         "formal/Problem5/Work/Q090NumeralTrees.lean",
         "research/work/Q090/numeral-trees/attempt.md",
         "research/work/Q090/numeral-trees/proof-outline.md",
-        "research/work/Q090/numeral-trees/check_pairs.py"
+        "research/work/Q090/numeral-trees/check_pairs.py",
+        "formal/Problem5/Work/Q090IteratedMethod.lean",
+        "formal/Problem5/Work/Q102PureIteratorFamily.lean",
+        "research/work/Q090/iterated-method/result.md"
       ],
       "reviews": [
-        "reviews/ninth-parallel-pass.md"
+        "reviews/ninth-parallel-pass.md",
+        "reviews/eleventh-parallel-pass.md"
       ]
     },
     {
@@ -4539,7 +4545,7 @@
       "status": "established",
       "path": "research/claims/C118.md",
       "owner": "",
-      "next_step": "Compose the shared method for trees of three or more numeral leaves.",
+      "next_step": "Use C127 for arbitrary iterator kinds and C128 for the entire raw observer.",
       "depends_on": [
         "C108",
         "C109"
@@ -4817,10 +4823,12 @@
         "formal/Problem5/Work/Q101ThreeHeadMerge.lean",
         "formal/Problem5/Work/Q101ThreeHeadModel.lean",
         "research/work/Q101/three-head/result.md",
-        "research/work/Q101/three-head/proof-outline.md"
+        "research/work/Q101/three-head/proof-outline.md",
+        "formal/Problem5/Work/Q101ThreeHeadReduction.lean"
       ],
       "reviews": [
-        "reviews/tenth-parallel-pass.md"
+        "reviews/tenth-parallel-pass.md",
+        "reviews/eleventh-parallel-pass.md"
       ]
     },
     {
@@ -4836,10 +4844,14 @@
       ],
       "evidence": [
         "research/work/Q101/three-head/result.md",
-        "formal/Problem5/Work/Q101ThreeHeadMerge.lean"
+        "formal/Problem5/Work/Q101ThreeHeadMerge.lean",
+        "formal/Problem5/Work/Q101ThreeHeadReduction.lean",
+        "formal/Problem5/Work/Q101WitnessAlias.lean",
+        "research/work/Q101/three-head-candidates/attempt.md"
       ],
       "reviews": [
-        "reviews/tenth-parallel-pass.md"
+        "reviews/tenth-parallel-pass.md",
+        "reviews/eleventh-parallel-pass.md"
       ]
     },
     {
@@ -4888,6 +4900,84 @@
       ],
       "reviews": [
         "reviews/tenth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C127",
+      "title": "Every raw numeral tree realizes an iterator at every constructor kind",
+      "status": "established",
+      "path": "research/claims/C127.md",
+      "owner": "",
+      "next_step": "Use the uniform method in tree composition and separate projection tests.",
+      "depends_on": [
+        "C118",
+        "C109"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q090IteratedMethod.lean",
+        "research/work/Q090/iterated-method/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C128",
+      "title": "Ordinary endomorphism clients can be bound once and supplied both push and peel",
+      "status": "established",
+      "path": "research/claims/C128.md",
+      "owner": "",
+      "next_step": "Test a joint family for the ordinary two-argument client in Q103.",
+      "depends_on": [
+        "C061",
+        "C071",
+        "C108"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q102PureIterator.lean",
+        "formal/Problem5/Work/Q102PureIteratorFamily.lean",
+        "research/work/Q102/pure-iterator/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q102",
+      "title": "Can ordinary Church programs serve the original stream clients?",
+      "status": "resolved",
+      "path": "research/questions/Q102.md",
+      "owner": "",
+      "next_step": "Both obligations are proved; use the joint family question for a single live call.",
+      "depends_on": [
+        "C071",
+        "C128"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q102PureIterator.lean",
+        "formal/Problem5/Work/Q102PureIteratorFamily.lean",
+        "research/work/Q102/pure-iterator/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q103",
+      "title": "Can push and peel act on every index of the same constructor family?",
+      "status": "open",
+      "path": "research/questions/Q103.md",
+      "owner": "",
+      "next_step": "Prove or refute a total joint action for arbitrary finite constructor kind.",
+      "depends_on": [
+        "C128"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q102PureIteratorFamily.lean",
+        "research/questions/Q055.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
       ]
     }
   ]

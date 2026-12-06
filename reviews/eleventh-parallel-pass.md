@@ -1,0 +1,7 @@
+# Review of numeral trees and ordinary programs
+
+In C127 the induction quantifies over the family, kind and constructor context before analyzing a tree. The power lemma compares applications to actual indices, including a zero exponent. The source and target use the original unreduced tree.
+
+For C128 the Church program stays at the original syntax while its pure constructor index supplies one number for all D. In the separate two-call theorem, both variable lookups refer to the same binder declaration. The fresh type interpretation changes when that declaration is instantiated. The discarded call applies its input to the captured argument. The required bottom type is a declaration for the input of that function; the proof assumes no closed inhabitant of bottom. Ordinary typing permits arbitrarily many higher-order redexes. The observer theorem has no normality hypothesis on W. The other theorem requires a β-normal positive external client. [Precise statements](../research/claims/C128.md)
+
+For #103, strict System F exclusion transfers backwards through full β-reduction, including under binders, conditional on the endpoint exclusion. The canonical direct alias fails positive typing in every context. The checked depth-three inverse-β search has 34,340 distinct third-layer terms and excludes no other candidates. [Strict reduction](../formal/Problem5/Work/Q101ThreeHeadReduction.lean) · [Alias and census](../research/work/Q101/three-head-candidates/attempt.md)
