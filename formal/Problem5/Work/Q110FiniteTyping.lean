@@ -281,7 +281,7 @@ private theorem listed (m : Term) (scope : InScope depth m) (fit : nodes m ≤ f
       rw [sub]
       exact hu su (by omega)
 
-private def covered (m : Term) : Bool := selfCall m || (infer 10 [] m).isSome
+private def covered (m : Term) : Bool := selfCall m || (infer (nodes m) [] m).isSome
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 16000000 in
@@ -297,10 +297,10 @@ private theorem coveredSound (ok : covered m = true) (positive : Positive.Typabl
   obtain ⟨_, _, _, source⟩ := positive
   have clear := selfClear (Q038SourceSemantics.sourceEquations source (fun _ _ => False))
   simp only [covered, clear, Bool.false_or] at ok
-  cases found : infer 10 [] m with
+  cases found : infer (nodes m) [] m with
   | none => simp [found] at ok
   | some s =>
-    exact ⟨[], [], s.code, by simp, inferSound (d := []) 10 found⟩
+    exact ⟨[], [], s.code, by simp, inferSound (d := []) (nodes m) found⟩
 
 /-- Every closed positive-recursive typable term with at most nine nodes has an Fω typing. -/
 theorem targetThroughNine (closed : InScope 0 m) (small : nodes m ≤ 9)
@@ -331,5 +331,18 @@ theorem elevenNodeLowerBound (closed : InScope 0 m) (positive : Positive.Typable
   by_cases small : nodes m ≤ 10
   · exact False.elim (obstructed (targetThroughTen closed small positive))
   · omega
+
+/-- Residual obligations for any given size after the certified partial type assignment. -/
+def unresolvedAt (size : Nat) : List Term :=
+  (terms size size 0).filter fun m => !covered m
+
+/-- Any genuine closed separator occurs in the residual list at its own size. -/
+theorem separatorListed (closed : InScope 0 m) (positive : Positive.Typable m)
+    (obstructed : ¬ Omega.Typable m) : m ∈ unresolvedAt (nodes m) := by
+  apply List.mem_filter.mpr
+  refine ⟨listed m closed (Nat.le_refl _), ?_⟩
+  cases hit : covered m with
+  | false => rfl
+  | true => exact False.elim (obstructed (coveredSound hit positive))
 
 end Problem5.Work.Q110FiniteTyping
