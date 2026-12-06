@@ -170,3 +170,4 @@ import Problem5.Work.Q085ClosedOriginal
 import Problem5.Work.Q079ThreeHeads
 import Problem5.Work.Q018SharedInterface
 import Problem5.Work.Q093ForceTwo
+import Problem5.Work.Q093SharedObserver

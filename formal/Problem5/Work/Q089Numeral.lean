@@ -162,6 +162,75 @@ theorem useAt (n : Nat) (input : HasType [] (D :: g) m (common n)) :
 theorem twoUses (n : Nat) : HasType [] [] (Q089Rechoose.use (numeral n)) (.arr D (method fst n)) :=
   useAt n (numeralCommon n)
 
+private abbrev unary := Kind.arr .star .star
+
+/-- Use an abstract unary constructor H for the cumulative effect of the numeral. -/
+private def variableMethod (C : Family) (i : Nat) :=
+  let effect := fun x => Ty.app (.var (i+2)) x
+  Ty.all .star (.all .star (.arr (C 2 (.var 1) (effect (.var 0)))
+    (C 2 (effect (.var 1)) (.var 0))))
+
+private def variableCommon (i : Nat) := Ty.all binary
+  (.arr (method (ctor 0) 1) (variableMethod (ctor 0) (i+1)))
+
+/-- A single polymorphic type for the observer, before choosing any count. -/
+def observerScheme := Ty.all unary (.arr (variableCommon 0) (.arr D (variableMethod fst 0)))
+
+private theorem variableLeft (v : HasType [unary] g m (variableCommon 0)) :
+    HasType [unary] g m (.arr (method fst 1) (variableMethod fst 0)) := by
+  apply HasType.conv (v.inst (show HasKind [unary] left binary by kinds))
+  · simp only [variableMethod,method,ctor,instantiate,Ty.subst,stackSub]
+    repeat' first | exact Conv.refl | apply Conv.all | apply Conv.arr | apply projectLeft
+  · kinds
+
+private theorem variableRight (v : HasType [unary] g m (variableCommon 0)) :
+    HasType [unary] g m (.arr (method snd 1) (variableMethod snd 0)) := by
+  apply HasType.conv (v.inst (show HasKind [unary] right binary by kinds))
+  · simp only [variableMethod,method,ctor,instantiate,Ty.subst,stackSub]
+    repeat' first | exact Conv.refl | apply Conv.all | apply Conv.arr | apply projectRight
+  · kinds
+
+/-- One declaration of O works before a constructor or numeral count is chosen. -/
+theorem oneObserverIn : HasType [] g (.lam (Q089Rechoose.use (.var 1))) observerScheme := by
+  apply HasType.gen
+  have kn : HasKind [unary] (variableCommon 0) .star := by kinds
+  apply HasType.lam kn
+  let ctx := variableCommon 0 :: D :: variableCommon 0 :: g.map (Ty.rename Nat.succ)
+  have nk : HasType [unary] (variableMethod snd 0 :: ctx) (.var 1) (variableCommon 0) := .var rfl kn
+  have np : HasType [unary] ctx (.var 0) (variableCommon 0) := .var rfl kn
+  have left := HasType.app (variableLeft nk) kType
+  have right := HasType.app (variableRight np) (pType (i := 1) (g := ctx) rfl)
+  exact .lam (by kinds) (.app (.lam kn (.app (.lam (by kinds) left) right)) (.var rfl kn))
+
+theorem oneObserver : HasType [] [] (.lam (Q089Rechoose.use (.var 1))) observerScheme := oneObserverIn
+
+private def stacker (n : Nat) := Ty.abs .star (stack n (.var 0))
+
+private theorem stackerClosed (n : Nat) (r : Nat → Nat) : (stacker n).rename r = stacker n := by
+  have ren (x : Ty) (s : Nat → Nat) : (stack n x).rename s = stack n (x.rename s) := by
+    induction n with
+    | zero => rfl
+    | succ n ih => exact congrArg (Ty.arr D) ih
+  simp only [stacker,Ty.rename,ren]; rfl
+
+private theorem runStacker (n : Nat) (x : Ty) : Conv (.app (stacker n) x) (stack n x) := by
+  have law : instantiate (stack n (.var 0)) x = stack n x := by
+    simp only [instantiate,stackSub,Ty.subst]
+  exact law ▸ Conv.beta (k := .star) (b := stack n (.var 0)) (a := x)
+
+abbrev observerOut (n : Nat) := Ty.arr D (method fst n)
+
+/-- From that one declaration, each count recovers the exact binary-constructor input
+    and result used by the original observer proof. -/
+theorem atCount (o : HasType [] g m observerScheme) (n : Nat) :
+    HasType [] g m (.arr (common n) (.arr D (method fst n))) := by
+  have k : HasKind [] (stacker n) unary := .abs (stackKind n (.var rfl))
+  apply HasType.conv (o.inst k)
+  · simp only [variableCommon,variableMethod,common,method,ctor,fst,instantiate,
+      Ty.subst,liftSub,stackSub,stackerClosed]
+    repeat' first | exact Conv.refl | apply Conv.all | apply Conv.arr | apply Conv.app | apply runStacker
+  · exact .arr (commonKind n) (.arr (by kinds) (.all (.all (.arr (.var rfl) (stackKind _ (.var rfl))))))
+
 /-- The term whose every positive certificate has a guarded mixed cycle still
     has a target derivation with the exact same variables, lambdas and applications. -/
 theorem control : Typable Q089Rechoose.subject := ⟨[],[],_,by simp,twoUses 2⟩

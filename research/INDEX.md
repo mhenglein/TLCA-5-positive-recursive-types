@@ -462,6 +462,10 @@ No records yet.
   - Owner: unassigned
   - Next: Force the same interface from every target typing.
 
+- [C114: One bound observer declaration serves all Church counts at different arrow instances](../research/claims/C114.md) (established)
+  - Owner: unassigned
+  - Next: Force equality of the actual input at multiple calls despite constructor polymorphism.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)

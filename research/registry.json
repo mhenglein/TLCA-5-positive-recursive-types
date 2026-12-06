@@ -4352,7 +4352,11 @@
         "formal/Problem5/Work/Q089Numeral.lean",
         "research/work/Q093/force-two/attempt.md",
         "research/work/Q093/force-two/proof-outline.md",
-        "research/work/Q093/force-two/check_terms.py"
+        "research/work/Q093/force-two/check_terms.py",
+        "formal/Problem5/Work/Q093SharedObserver.lean",
+        "research/work/Q093/shared-observer/attempt.md",
+        "research/work/Q093/shared-observer/proof-outline.md",
+        "research/work/Q093/shared-observer/check_terms.py"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md"
@@ -4374,6 +4378,28 @@
         "research/work/Q093/force-two/attempt.md",
         "research/work/Q093/force-two/proof-outline.md",
         "research/work/Q093/force-two/check_terms.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C114",
+      "title": "One bound observer declaration serves all Church counts at different arrow instances",
+      "status": "established",
+      "path": "research/claims/C114.md",
+      "owner": "",
+      "next_step": "Force equality of the actual input at multiple calls despite constructor polymorphism.",
+      "depends_on": [
+        "C108",
+        "C112"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q089Numeral.lean",
+        "formal/Problem5/Work/Q093SharedObserver.lean",
+        "research/work/Q093/shared-observer/attempt.md",
+        "research/work/Q093/shared-observer/proof-outline.md",
+        "research/work/Q093/shared-observer/check_terms.py"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md"

@@ -10768,6 +10768,52 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q089Numeral.oneObserverIn",
+      "module": "Problem5.Work.Q089Numeral",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Numeral.oneObserver",
+      "module": "Problem5.Work.Q089Numeral",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Numeral.atCount",
+      "module": "Problem5.Work.Q089Numeral",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q093SharedObserver.everyInstance",
+      "module": "Problem5.Work.Q093SharedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q093SharedObserver.target",
+      "module": "Problem5.Work.Q093SharedObserver",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q093SharedObserver.positive",
+      "module": "Problem5.Work.Q093SharedObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }

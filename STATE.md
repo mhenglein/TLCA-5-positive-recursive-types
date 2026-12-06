@@ -24,6 +24,8 @@ The positive system admits one type Θ for three judgments involving just two cl
 
 A closed program now forces the incompatible observer, seed and endomorphism values at their actual sites in **every** solution of its positive arrow equations. It binds the identity once to equate the source inputs, and returns all three fields. A constant binary constructor at the target lets the original program retain the fields at independent types for every two numeral counts. [C113](research/claims/C113.md)
 
+One closed polymorphic Fω declaration of the push/peel observer supplies a usable arrow for every numeral count. Binding the observer once works for every finite list of counts, although each individual arrow accepts bounded values. [C114](research/claims/C114.md)
+
 A subterm of any reduct can now force a guarded mixed cycle in every positive certificate of the original term. This covers all unreduced Church-numeral application trees of value at least two in the shared push/peel observer. [Hereditary proof](research/claims/C109.md)
 
 A closed family now forces a cycle of recursive types used in both directions in **every possible positive typing**. Binding a Church numeral once and using it with both push and peel admits a cycle-free certificate exactly at counts zero and one. From two onward the cycle is unavoidable, and higher-kinded type projections still give the original term an Fω typing at every count. [Exact cutoff and target construction](research/claims/C108.md)

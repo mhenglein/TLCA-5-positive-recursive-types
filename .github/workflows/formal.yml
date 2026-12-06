@@ -67,3 +67,4 @@ jobs:
           python3 -E -B research/work/Q090/shape-reduction/controls.py
           python3 -E -B research/work/Q018/shared-interface/check_terms.py
           python3 -E -B research/work/Q093/force-two/check_terms.py
+          python3 -E -B research/work/Q093/shared-observer/check_terms.py

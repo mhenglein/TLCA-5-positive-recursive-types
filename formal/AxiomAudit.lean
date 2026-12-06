@@ -1444,3 +1444,11 @@ import Problem5
 #print axioms Problem5.Work.Q093ForceTwo.positive
 #print axioms Problem5.Work.Q093ForceTwo.target
 #print axioms Problem5.Work.Q093ForceTwo.noTargetSharing
+
+#print axioms Problem5.Work.Q089Numeral.oneObserverIn
+#print axioms Problem5.Work.Q089Numeral.oneObserver
+#print axioms Problem5.Work.Q089Numeral.atCount
+
+#print axioms Problem5.Work.Q093SharedObserver.everyInstance
+#print axioms Problem5.Work.Q093SharedObserver.target
+#print axioms Problem5.Work.Q093SharedObserver.positive
