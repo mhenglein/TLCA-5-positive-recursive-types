@@ -15,17 +15,17 @@ one-step method has type `∀x : k. P x -> P (F x)`.  This is the interface
 needed to pass one numeral as the method argument of another numeral.
 -/
 
-private def iterTy (f x : Ty) : Nat → Ty
+def iterTy (f x : Ty) : Nat → Ty
   | 0 => x
   | n+1 => .app f (iterTy f x n)
 
-private theorem iterRename (f x : Ty) (n : Nat) (r : Nat → Nat) :
+theorem iterRename (f x : Ty) (n : Nat) (r : Nat → Nat) :
     (iterTy f x n).rename r = iterTy (f.rename r) (x.rename r) n := by
   induction n with
   | zero => rfl
   | succ n ih => simp [iterTy, Ty.rename, ih]
 
-private theorem iterTySubst (f x : Ty) (s : Nat → Ty) (n : Nat) :
+theorem iterTySubst (f x : Ty) (s : Nat → Ty) (n : Nat) :
     (iterTy f x n).subst s = iterTy (f.subst s) (x.subst s) n := by
   induction n with
   | zero => rfl
@@ -48,17 +48,17 @@ private theorem kindRen (h : HasKind d t j)
     | zero => exact entry
     | succ i => exact keep i l entry
 
-private def methodTy (k : Kind) (p : Ty) : Ty :=
+def methodTy (k : Kind) (p : Ty) : Ty :=
   .all k
     (.arr (.app (p.rename Nat.succ) (.var 0))
       (.app (p.rename Nat.succ) (.app (.var 1) (.var 0))))
 
-private def resultTy (k : Kind) (p : Ty) (n : Nat) : Ty :=
+def resultTy (k : Kind) (p : Ty) (n : Nat) : Ty :=
   .all k
     (.arr (.app (p.rename Nat.succ) (.var 0))
       (.app (p.rename Nat.succ) (iterTy (.var 1) (.var 0) n)))
 
-private def unaryTy (k : Kind) (p : Ty) (n : Nat) : Ty :=
+def unaryTy (k : Kind) (p : Ty) (n : Nat) : Ty :=
   .all (.arr k k)
     (.arr (methodTy k (p.rename Nat.succ)) (resultTy k (p.rename Nat.succ) n))
 
@@ -83,14 +83,14 @@ private theorem resultKind (hp : HasKind (.arr k k :: d) p (.arr k .star)) (n : 
   · exact .app (kindRen hp (by intro i l h; simp; omega))
       (iterKind (.var rfl) (.var rfl))
 
-private theorem unaryKind (hp : HasKind d p (.arr k .star)) (n : Nat) :
+theorem unaryKind (hp : HasKind d p (.arr k .star)) (n : Nat) :
     HasKind d (unaryTy k p n) .star := by
   apply HasKind.all
   apply HasKind.arr
   · exact methodKind (kindRen hp (by intro i l h; simp; omega))
   · exact resultKind (kindRen hp (by intro i l h; simp; omega)) n
 
-private theorem unaryNumeral (hp : HasKind d p (.arr k .star)) (n : Nat) :
+theorem unaryNumeral (hp : HasKind d p (.arr k .star)) (n : Nat) :
     HasType d [] (numeral n) (unaryTy k p n) := by
   apply HasType.gen
   apply HasType.lam
@@ -143,18 +143,18 @@ outer interface from the research note: the inner numeral is a method for the
 outer numeral at constructor kind `k -> k`.
 -/
 
-private def methodFamily (k : Kind) (p : Ty) : Ty :=
+def methodFamily (k : Kind) (p : Ty) : Ty :=
   .abs (.arr k k) (methodTy k (p.rename Nat.succ))
 
-private def power (k : Kind) (n : Nat) : Ty :=
+def power (k : Kind) (n : Nat) : Ty :=
   .abs (.arr k k) (.abs k (iterTy (.var 1) (.var 0) n))
 
-private theorem methodFamilyKind (hp : HasKind d p (.arr k .star)) :
+theorem methodFamilyKind (hp : HasKind d p (.arr k .star)) :
     HasKind d (methodFamily k p) (.arr (.arr k k) .star) := by
   apply HasKind.abs
   exact methodKind (kindRen hp (by intro i l h; simp; omega))
 
-private theorem powerKind (k : Kind) (n : Nat) :
+theorem powerKind (k : Kind) (n : Nat) :
     HasKind d (power k n) (.arr (.arr k k) (.arr k k)) := by
   apply HasKind.abs
   apply HasKind.abs
@@ -182,7 +182,7 @@ private theorem iterInstantiateArg (h x : Ty) (n : Nat) :
   | succ n ih =>
     simp [iterTy, Ty.subst, ih, Q006Confluence.tySR, Q006Confluence.tyIdentity]
 
-private theorem powerApply (k : Kind) (n : Nat) (h x : Ty) :
+theorem powerApply (k : Kind) (n : Nat) (h x : Ty) :
     Conv (.app (.app (power k n) h) x) (iterTy h x n) := by
   have betaOuter := Conv.beta (k := .arr k k)
     (b := .abs k (iterTy (.var 1) (.var 0) n)) (a := h)
@@ -211,13 +211,13 @@ private theorem powerApply (k : Kind) (n : Nat) (h x : Ty) :
     Q006Confluence.tySR, Q006Confluence.tyRR, Q023Normalization.substVarRename,
     Nat.succ_eq_add_one] using both
 
-private theorem iterAdd (f x : Ty) (m n : Nat) :
+theorem iterAdd (f x : Ty) (m n : Nat) :
     iterTy f (iterTy f x m) n = iterTy f x (m + n) := by
   induction n with
   | zero => rfl
   | succ n ih => simp [iterTy, ih]
 
-private theorem iterPower (k : Kind) (r n : Nat) (h x : Ty) :
+theorem iterPower (k : Kind) (r n : Nat) (h x : Ty) :
     Conv (iterTy (.app (power k r) h) x n)
       (iterTy h x (n * r)) := by
   induction n with
@@ -228,11 +228,11 @@ private theorem iterPower (k : Kind) (r n : Nat) (h x : Ty) :
       (powerApply k r h (iterTy h x (n * r)))
     simpa [iterTy, iterAdd, Nat.succ_mul] using step
 
-private theorem powerRename (k : Kind) (n : Nat) (r : Nat → Nat) :
+theorem powerRename (k : Kind) (n : Nat) (r : Nat → Nat) :
     (power k n).rename r = power k n := by
   simp [power, Ty.rename, upRen, iterRename]
 
-private theorem powerCompose (k : Kind) (r n : Nat) (h : Ty) :
+theorem powerCompose (k : Kind) (r n : Nat) (h : Ty) :
     Conv (Ty.app (power k n) (Ty.app (power k r) h))
       (Ty.app (power k (n * r)) h) := by
   have outerBeta := Conv.beta (k := .arr k k)
@@ -282,7 +282,7 @@ private theorem powerCompose (k : Kind) (r n : Nat) (h : Ty) :
     exact Conv.trans beta red
   exact Conv.trans sourceReduced targetReduced.sym
 
-private theorem methodFamilyBeta (n : Nat) :
+theorem methodFamilyBeta (n : Nat) :
     Conv
       (instantiate (methodTy (.arr k k) ((methodFamily k p).rename Nat.succ)) (power k n))
       (unaryTy k p n) := by
