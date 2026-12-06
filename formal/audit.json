@@ -11191,6 +11191,79 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q097PendingSupply.inContext",
+      "module": "Problem5.Work.Q097PendingSupply",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q097PendingSupply.strictOriginal",
+      "module": "Problem5.Work.Q097PendingSupply",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097PendingSource.sourceForward",
+      "module": "Problem5.Work.Q097PendingSource",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097PendingOmega.omegaOriginal",
+      "module": "Problem5.Work.Q097PendingOmega",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097PendingOmega.typableOriginal",
+      "module": "Problem5.Work.Q097PendingOmega",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097ExposedForm.exposesByMoves",
+      "module": "Problem5.Work.Q097ExposedForm",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q097ExposedForm.exposes",
+      "module": "Problem5.Work.Q097ExposedForm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097ExposedForm.literalSupply",
+      "module": "Problem5.Work.Q097ExposedForm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097ExposedForm.separationIffExposed",
+      "module": "Problem5.Work.Q097ExposedForm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097ExposedForm.inclusionIffExposed",
+      "module": "Problem5.Work.Q097ExposedForm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

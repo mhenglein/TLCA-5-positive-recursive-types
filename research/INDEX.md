@@ -482,6 +482,10 @@ No records yet.
   - Owner: unassigned
   - Next: Compose the shared method for trees of three or more numeral leaves.
 
+- [C119: Exposing pending arguments preserves positive typings forward and Fomega typings backward](../research/claims/C119.md) (established)
+  - Owner: unassigned
+  - Next: Transport the two-head bound under the moves that expose a selected supply.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -885,3 +889,7 @@ No records yet.
 - [Q096: Can an internally bound head share its scheme while side arguments use external variables?](../research/questions/Q096.md) (open)
   - Owner: unassigned
   - Next: Extend frame extraction and open side typing to the actual enclosing scope.
+
+- [Q097: Do pending-argument moves preserve the two-head fragment when the called head exposes a lambda?](../research/questions/Q097.md) (open)
+  - Owner: unassigned
+  - Next: Prove a producer guard on the conflict graph and use it to expose the unique selected supply.

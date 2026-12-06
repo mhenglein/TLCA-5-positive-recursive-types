@@ -1511,3 +1511,17 @@ import Problem5
 #print axioms Problem5.Work.Q090NumeralTrees.pair10
 #print axioms Problem5.Work.Q090NumeralTrees.pair22
 #print axioms Problem5.Work.Q090NumeralTrees.allPairs
+
+#print axioms Problem5.Work.Q097PendingSupply.inContext
+#print axioms Problem5.Work.Q097PendingSupply.strictOriginal
+
+#print axioms Problem5.Work.Q097PendingSource.sourceForward
+
+#print axioms Problem5.Work.Q097PendingOmega.omegaOriginal
+#print axioms Problem5.Work.Q097PendingOmega.typableOriginal
+
+#print axioms Problem5.Work.Q097ExposedForm.exposesByMoves
+#print axioms Problem5.Work.Q097ExposedForm.exposes
+#print axioms Problem5.Work.Q097ExposedForm.literalSupply
+#print axioms Problem5.Work.Q097ExposedForm.separationIffExposed
+#print axioms Problem5.Work.Q097ExposedForm.inclusionIffExposed

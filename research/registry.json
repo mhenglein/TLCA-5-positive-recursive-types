@@ -4583,6 +4583,54 @@
       "reviews": [
         "reviews/ninth-parallel-pass.md"
       ]
+    },
+    {
+      "id": "Q097",
+      "title": "Do pending-argument moves preserve the two-head fragment when the called head exposes a lambda?",
+      "status": "open",
+      "path": "research/questions/Q097.md",
+      "owner": "",
+      "next_step": "Prove a producer guard on the conflict graph and use it to expose the unique selected supply.",
+      "depends_on": [
+        "C090",
+        "C117"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q097PendingSupply.lean",
+        "formal/Problem5/Work/Q097PendingSource.lean",
+        "formal/Problem5/Work/Q097PendingOmega.lean",
+        "formal/Problem5/Work/Q097ExposedForm.lean",
+        "research/work/Q097/pending-supply/proof-outline.md",
+        "research/work/Q097/pending-supply/attempt.md",
+        "research/work/Q097/pending-supply/check_moves.py"
+      ],
+      "reviews": [
+        "reviews/tenth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C119",
+      "title": "Exposing pending arguments preserves positive typings forward and Fomega typings backward",
+      "status": "established",
+      "path": "research/claims/C119.md",
+      "owner": "",
+      "next_step": "Transport the two-head bound under the moves that expose a selected supply.",
+      "depends_on": [
+        "C081",
+        "C090"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q097PendingSupply.lean",
+        "formal/Problem5/Work/Q097PendingSource.lean",
+        "formal/Problem5/Work/Q097PendingOmega.lean",
+        "formal/Problem5/Work/Q097ExposedForm.lean",
+        "research/work/Q097/pending-supply/proof-outline.md",
+        "research/work/Q097/pending-supply/attempt.md",
+        "research/work/Q097/pending-supply/check_moves.py"
+      ],
+      "reviews": [
+        "reviews/tenth-parallel-pass.md"
+      ]
     }
   ]
 }

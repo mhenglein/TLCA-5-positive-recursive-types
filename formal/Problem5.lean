@@ -178,3 +178,7 @@ import Problem5.Work.Q091CapturedClient
 import Problem5.Work.Q091OpenMarked
 import Problem5.Work.Q094CapturedContext
 import Problem5.Work.Q090NumeralTrees
+import Problem5.Work.Q097PendingSupply
+import Problem5.Work.Q097PendingSource
+import Problem5.Work.Q097PendingOmega
+import Problem5.Work.Q097ExposedForm
