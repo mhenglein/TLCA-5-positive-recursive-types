@@ -14,6 +14,8 @@ If the selected operand is closed and in head normal form λa₁…aₖ.aⱼ U�
 
 In the explicit canonical K application, one link goes from the outer lambda to K. A separator needs another link on two further vertices. If every link touches the outer lambda or K, the original term and its retained identity feed share a strict System F type. Searching with exactly one retained identity still covers the full problem. [Proof and graph controls](research/claims/C102.md)
 
+For an arbitrary closed operand W of a selected explicit redex in a linked two-head term, follow its functions and lambda bodies without reducing. The final variable identifies the one selected binder along that path. If W is any finite chain of closed erasing redexes ending in I, the original client has a strict System F typing. [Spine theorem](research/claims/C104.md) · [Erasing-chain construction](research/claims/C103.md) · [Shared-scheme question](research/questions/Q085.md)
+
 For every n ≥ 1, the literal iterator λa.(λx.xⁿ a) K has exactly one directed link and types in strict System F. Guarded uses of K admit exact reconstruction at every Fω result type. Four heads suffice for opposite links. [Iterator](research/claims/C085.md) · [Guarded K](research/claims/C089.md) · [Reciprocal control](research/claims/C086.md)
 
 Every closed β-normal positive client of R→R also accepts (num m num n) K in Fω at all natural m,n, including the literal 22K. For an atomic stream, one nonlinear let with normal producer and body can share one input stream across every use, provided the producer has a real stream seed. [Numeral suppliers](research/claims/C071.md) · [Nonlinear stream let](research/claims/C074.md)

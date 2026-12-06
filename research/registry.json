@@ -3789,14 +3789,16 @@
       "status": "open",
       "path": "research/questions/Q082.md",
       "owner": "",
-      "next_step": "Carry a shared declaration through (\u03bbz h.h z) I and arbitrary chains of head redexes.",
+      "next_step": "Handle general head redexes with the shared-scheme and graph-route obligations of Q085.",
       "depends_on": [
         "C097"
       ],
       "evidence": [
         "formal/Problem5/Work/Q082HeadRedex.lean",
         "research/work/Q082/head-redex/controls.py",
-        "research/work/Q082/head-redex/attempt.md"
+        "research/work/Q082/head-redex/attempt.md",
+        "formal/Problem5/Work/Q082RebuildErasing.lean",
+        "research/work/Q082/rebuild/attempt.md"
       ],
       "reviews": []
     },
@@ -3907,6 +3909,85 @@
       "reviews": [
         "reviews/ninth-parallel-pass.md"
       ]
+    },
+    {
+      "id": "C103",
+      "title": "Closed erasing chains ending in I type in every selected two-head client",
+      "status": "established",
+      "path": "research/claims/C103.md",
+      "owner": "",
+      "next_step": "Handle arbitrary passing and nested head redexes in closed operands.",
+      "depends_on": [
+        "C088",
+        "C093",
+        "C097"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q082RebuildErasing.lean",
+        "formal/Problem5/Work/Q082RebuildValues.lean",
+        "research/work/Q082/rebuild/attempt.md"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C104",
+      "title": "The terminal variable identifies the only selected binder on a closed supplier's unreduced head path",
+      "status": "established",
+      "path": "research/claims/C104.md",
+      "owner": "",
+      "next_step": "Construct the shared target scheme and graph route at this binder.",
+      "depends_on": [
+        "C095",
+        "C097"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q084SupplierSpine.lean",
+        "research/work/Q084/supplier-spine/controls.py",
+        "research/work/Q084/supplier-spine/attempt.md"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q084",
+      "title": "Can the selected binder be found on the unreduced spine of every closed operand?",
+      "status": "resolved",
+      "path": "research/questions/Q084.md",
+      "owner": "",
+      "next_step": "Use C104 in the target typing of an arbitrary closed supplier.",
+      "depends_on": [
+        "C095",
+        "C097"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q084SupplierSpine.lean",
+        "research/work/Q084/supplier-spine/attempt.md",
+        "research/work/Q084/supplier-spine/controls.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q085",
+      "title": "Can every selected closed operand be shared in an arbitrary two-head client?",
+      "status": "open",
+      "path": "research/questions/Q085.md",
+      "owner": "",
+      "next_step": "Build the graph route and the strict scheme at the one selected binder.",
+      "depends_on": [
+        "C101",
+        "C103",
+        "C104"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q084SupplierSpine.lean",
+        "formal/Problem5/Work/Q082RebuildErasing.lean"
+      ],
+      "reviews": []
     }
   ]
 }

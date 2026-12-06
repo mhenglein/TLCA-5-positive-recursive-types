@@ -418,6 +418,14 @@ No records yet.
   - Owner: unassigned
   - Next: Decide whether an interior link in a one-identity test can force exclusion at every kind.
 
+- [C103: Closed erasing chains ending in I type in every selected two-head client](../research/claims/C103.md) (established)
+  - Owner: unassigned
+  - Next: Handle arbitrary passing and nested head redexes in closed operands.
+
+- [C104: The terminal variable identifies the only selected binder on a closed supplier's unreduced head path](../research/claims/C104.md) (established)
+  - Owner: unassigned
+  - Next: Construct the shared target scheme and graph route at this binder.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -764,8 +772,16 @@ No records yet.
 
 - [Q082: Can every selected closed supplier with a redex on its head spine be shared?](../research/questions/Q082.md) (open)
   - Owner: unassigned
-  - Next: Carry a shared declaration through (λz h.h z) I and arbitrary chains of head redexes.
+  - Next: Handle general head redexes with the shared-scheme and graph-route obligations of Q085.
 
 - [Q083: Must a canonical K separator retain a link outside its wrapper?](../research/questions/Q083.md) (resolved)
   - Owner: unassigned
   - Next: Use the one-identity form of C102 to study surviving interior links.
+
+- [Q084: Can the selected binder be found on the unreduced spine of every closed operand?](../research/questions/Q084.md) (resolved)
+  - Owner: unassigned
+  - Next: Use C104 in the target typing of an arbitrary closed supplier.
+
+- [Q085: Can every selected closed operand be shared in an arbitrary two-head client?](../research/questions/Q085.md) (open)
+  - Owner: unassigned
+  - Next: Build the graph route and the strict scheme at the one selected binder.

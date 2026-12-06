@@ -9617,6 +9617,104 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q082RebuildValues.erasedRedexValue",
+      "module": "Problem5.Work.Q082RebuildValues",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q082RebuildValues.forwardedRedexValue",
+      "module": "Problem5.Work.Q082RebuildValues",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q082RebuildValues.forwardedSource",
+      "module": "Problem5.Work.Q082RebuildValues",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q082RebuildValues.erasedSource",
+      "module": "Problem5.Work.Q082RebuildValues",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q082RebuildValues.erasedStrict",
+      "module": "Problem5.Work.Q082RebuildValues",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q082RebuildValues.forwardedStrict",
+      "module": "Problem5.Work.Q082RebuildValues",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q082RebuildErasing.outputToIdentity",
+      "module": "Problem5.Work.Q082RebuildErasing",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q082RebuildErasing.identityWitness",
+      "module": "Problem5.Work.Q082RebuildErasing",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q082RebuildErasing.chainTarget",
+      "module": "Problem5.Work.Q082RebuildErasing",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q082RebuildErasing.erasingFirst",
+      "module": "Problem5.Work.Q082RebuildErasing",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q082RebuildErasing.erasingClosed",
+      "module": "Problem5.Work.Q082RebuildErasing",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q082RebuildErasing.erasingOriginal",
+      "module": "Problem5.Work.Q082RebuildErasing",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q084SupplierSpine.selectedBinder",
+      "module": "Problem5.Work.Q084SupplierSpine",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

@@ -1255,3 +1255,19 @@ import Problem5
 #print axioms Problem5.Work.Q083CanonicalCore.residualLink
 #print axioms Problem5.Work.Q083CanonicalCore.separationIffDisjoint
 #print axioms Problem5.Work.Q083CanonicalCore.singleFeedSearch
+
+#print axioms Problem5.Work.Q082RebuildValues.erasedRedexValue
+#print axioms Problem5.Work.Q082RebuildValues.forwardedRedexValue
+#print axioms Problem5.Work.Q082RebuildValues.forwardedSource
+#print axioms Problem5.Work.Q082RebuildValues.erasedSource
+#print axioms Problem5.Work.Q082RebuildValues.erasedStrict
+#print axioms Problem5.Work.Q082RebuildValues.forwardedStrict
+
+#print axioms Problem5.Work.Q082RebuildErasing.outputToIdentity
+#print axioms Problem5.Work.Q082RebuildErasing.identityWitness
+#print axioms Problem5.Work.Q082RebuildErasing.chainTarget
+#print axioms Problem5.Work.Q082RebuildErasing.erasingFirst
+#print axioms Problem5.Work.Q082RebuildErasing.erasingClosed
+#print axioms Problem5.Work.Q082RebuildErasing.erasingOriginal
+
+#print axioms Problem5.Work.Q084SupplierSpine.selectedBinder
