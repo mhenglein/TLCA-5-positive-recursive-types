@@ -3866,6 +3866,47 @@
       "reviews": [
         "reviews/eighth-parallel-pass.md"
       ]
+    },
+    {
+      "id": "Q083",
+      "title": "Must a canonical K separator retain a link outside its wrapper?",
+      "status": "resolved",
+      "path": "research/questions/Q083.md",
+      "owner": "",
+      "next_step": "Use the one-identity form of C102 to study surviving interior links.",
+      "depends_on": [
+        "C062",
+        "C081"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q083CanonicalCore.lean",
+        "research/work/Q083/canonical-core/attempt.md",
+        "research/work/Q083/canonical-core/controls.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C102",
+      "title": "A canonical K separator needs two directed links on four distinct vertices",
+      "status": "established",
+      "path": "research/claims/C102.md",
+      "owner": "",
+      "next_step": "Decide whether an interior link in a one-identity test can force exclusion at every kind.",
+      "depends_on": [
+        "C062",
+        "C081",
+        "C100"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q083CanonicalCore.lean",
+        "research/work/Q083/canonical-core/attempt.md",
+        "research/work/Q083/canonical-core/controls.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
     }
   ]
 }

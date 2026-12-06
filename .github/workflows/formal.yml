@@ -56,3 +56,4 @@ jobs:
           python3 -E -B research/work/Q075/controls.py --through 12 --lean
           python3 -E -B research/work/Q081/dependent-control/graph_check.py
           python3 -E -B research/work/Q082/head-redex/controls.py
+          python3 -E -B research/work/Q083/canonical-core/controls.py

@@ -9566,6 +9566,57 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q083CanonicalCore.asOperator",
+      "module": "Problem5.Work.Q083CanonicalCore",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q083CanonicalCore.strictExpand",
+      "module": "Problem5.Work.Q083CanonicalCore",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q083CanonicalCore.strictOfNoInterior",
+      "module": "Problem5.Work.Q083CanonicalCore",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q083CanonicalCore.residualLink",
+      "module": "Problem5.Work.Q083CanonicalCore",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q083CanonicalCore.separationIffDisjoint",
+      "module": "Problem5.Work.Q083CanonicalCore",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q083CanonicalCore.singleFeedSearch",
+      "module": "Problem5.Work.Q083CanonicalCore",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

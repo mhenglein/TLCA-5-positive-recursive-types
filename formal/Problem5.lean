@@ -150,3 +150,4 @@ import Problem5.Work.Q081FiniteArguments
 import Problem5.Work.Q081HeadNormal
 import Problem5.Work.Q081HeadNormalControl
 import Problem5.Work.Q081DependentControl
+import Problem5.Work.Q083CanonicalCore

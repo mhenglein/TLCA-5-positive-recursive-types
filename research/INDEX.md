@@ -414,6 +414,10 @@ No records yet.
   - Owner: unassigned
   - Next: Treat captured variables, head redexes and supplies across intervening syntax.
 
+- [C102: A canonical K separator needs two directed links on four distinct vertices](../research/claims/C102.md) (established)
+  - Owner: unassigned
+  - Next: Decide whether an interior link in a one-identity test can force exclusion at every kind.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -761,3 +765,7 @@ No records yet.
 - [Q082: Can every selected closed supplier with a redex on its head spine be shared?](../research/questions/Q082.md) (open)
   - Owner: unassigned
   - Next: Carry a shared declaration through (λz h.h z) I and arbitrary chains of head redexes.
+
+- [Q083: Must a canonical K separator retain a link outside its wrapper?](../research/questions/Q083.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the one-identity form of C102 to study surviving interior links.

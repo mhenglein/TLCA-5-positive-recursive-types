@@ -1248,3 +1248,10 @@ import Problem5
 #print axioms Problem5.Work.Q081HeadNormalControl.strict
 #print axioms Problem5.Work.Q081DependentControl.sourceTyping
 #print axioms Problem5.Work.Q081DependentControl.strictTyping
+
+#print axioms Problem5.Work.Q083CanonicalCore.asOperator
+#print axioms Problem5.Work.Q083CanonicalCore.strictExpand
+#print axioms Problem5.Work.Q083CanonicalCore.strictOfNoInterior
+#print axioms Problem5.Work.Q083CanonicalCore.residualLink
+#print axioms Problem5.Work.Q083CanonicalCore.separationIffDisjoint
+#print axioms Problem5.Work.Q083CanonicalCore.singleFeedSearch
