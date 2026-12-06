@@ -200,7 +200,7 @@ theorem relatedSteps {a x : Term} {ty : SimpleTy} {m n : Term}
   | refl => intro h; exact h
   | next red _ ih => intro h; exact relatedBackward red (ih h)
 
-private theorem kestrelStep (r : Term) :
+theorem kestrelStep (r : Term) :
     Steps (.app Term.kestrel r) (.lam (renameTerm Nat.succ r)) := by
   apply Steps.next Beta.root
   exact .refl
@@ -216,7 +216,7 @@ private theorem relatedK (a x : Term) : Related a x endo Term.kestrel := by
 def peelAt (a : Term) : Term :=
   .lam (.app (.var 0) (renameTerm Nat.succ a))
 
-private theorem peelStep (a r : Term) :
+theorem peelStep (a r : Term) :
     Beta (.app (peelAt a) r) (.app r a) := by
   unfold peelAt
   change Beta (.app (.lam _) r) _
@@ -226,12 +226,12 @@ private theorem peelStep (a r : Term) :
         (.app (.var 0) (renameTerm Nat.succ a))) := Beta.root
   simpa only [substTerm, renameTerm, substRename, substId] using root
 
-private theorem actionZeroApp (a x : Term) (u : Nat) :
+theorem actionZeroApp (a x : Term) (u : Nat) :
     Steps (.app (action a x u 0) a) (action a x (u + 1) 0) := by
   change Steps (.app (applyMany x a u) a) (applyMany x a (u + 1))
   exact .refl
 
-private theorem actionSuccApp (a x : Term) (u v : Nat) :
+theorem actionSuccApp (a x : Term) (u v : Nat) :
     Beta (.app (action a x u (v + 1)) a) (action a x u v) := by
   change Beta (.app (.lam (renameTerm Nat.succ (nest v (applyMany x a u)))) a)
     (nest v (applyMany x a u))
@@ -324,7 +324,7 @@ private theorem substScoped (m : Term) (sc : InScope n m)
     | zero => rfl
     | succ i => simp [agree i (Nat.lt_of_succ_lt_succ lt), renameTerm]
 
-private theorem suppliedExpand {w : Term} (typed : SimplyTyped [] w wordTy) (a x : Term) :
+theorem suppliedExpand {w : Term} (typed : SimplyTyped [] w wordTy) (a x : Term) :
     Steps (.app (.app (supplied w) a) x)
       (.app (.app (.app w Term.kestrel) (peelAt a)) x) := by
   apply Steps.next (Beta.left (Beta.root (a := a)))
