@@ -5423,14 +5423,16 @@
       "status": "open",
       "path": "research/questions/Q110.md",
       "owner": "",
-      "next_step": "Beat the checked 25-node upper bound or certify a universal lower bound.",
+      "next_step": "Seek a witness below 24 nodes or improve the universal lower bound.",
       "depends_on": [
         "C141",
         "C069",
         "C126",
-        "C143"
+        "C143",
+        "C144"
       ],
       "evidence": [
+        "formal/Problem5/Work/Q110Identity.lean",
         "formal/Problem5/Work/Q110Compact.lean",
         "formal/Problem5/Work/Q109Witness.lean",
         "research/questions/Q110.md"
@@ -5470,6 +5472,26 @@
       "evidence": [
         "formal/Problem5/Work/Q110Compact.lean",
         "research/work/Q110/compact/result.md"
+      ],
+      "reviews": [
+        "reviews/q110-size.md"
+      ]
+    },
+    {
+      "id": "C144",
+      "title": "Identity and a peel give a 24-node closed separator",
+      "status": "established",
+      "path": "research/claims/C144.md",
+      "owner": "",
+      "next_step": "Test smaller client shapes or prove lower bounds under the same node grammar.",
+      "depends_on": [
+        "C143"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110Identity.lean",
+        "formal/Problem5/Work/Q109TelescopeObstruction.lean",
+        "research/work/Q110/compact/identity.md",
+        "formal/Problem5/Work/Q110Shorter.lean"
       ],
       "reviews": [
         "reviews/q110-size.md"

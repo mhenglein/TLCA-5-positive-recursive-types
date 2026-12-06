@@ -238,3 +238,5 @@ import Problem5.Work.Q109Separation
 import Problem5.Solution
 import Problem5.Work.Q109OneFold
 import Problem5.Work.Q110Compact
+import Problem5.Work.Q110Identity
+import Problem5.Work.Q110Shorter

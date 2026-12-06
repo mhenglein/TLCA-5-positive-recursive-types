@@ -13631,6 +13631,105 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q109EndpointBounds.seedMinimum",
+      "module": "Problem5.Work.Q109EndpointBounds",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109TelescopeObstruction.excludeOpenedSeed",
+      "module": "Problem5.Work.Q109TelescopeObstruction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109Separation.excludeGapsSeed",
+      "module": "Problem5.Work.Q109Separation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Compact.redexSeedImpossible",
+      "module": "Problem5.Work.Q110Compact",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Compact.callbackPositive",
+      "module": "Problem5.Work.Q110Compact",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Identity.size",
+      "module": "Problem5.Work.Q110Identity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q110Identity.positive",
+      "module": "Problem5.Work.Q110Identity",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Identity.closed",
+      "module": "Problem5.Work.Q110Identity",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Identity.noOmega",
+      "module": "Problem5.Work.Q110Identity",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Identity.separatorAt24",
+      "module": "Problem5.Work.Q110Identity",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Shorter.callbackNotPositive",
+      "module": "Problem5.Work.Q110Shorter",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Shorter.size",
+      "module": "Problem5.Work.Q110Shorter",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q110Shorter.noPositive",
+      "module": "Problem5.Work.Q110Shorter",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

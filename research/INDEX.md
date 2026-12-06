@@ -582,6 +582,10 @@ No records yet.
   - Owner: unassigned
   - Next: Investigate the smallest possible closed separator in Q110.
 
+- [C144: Identity and a peel give a 24-node closed separator](../research/claims/C144.md) (established)
+  - Owner: unassigned
+  - Next: Test smaller client shapes or prove lower bounds under the same node grammar.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -1040,4 +1044,4 @@ No records yet.
 
 - [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (open)
   - Owner: unassigned
-  - Next: Beat the checked 25-node upper bound or certify a universal lower bound.
+  - Next: Seek a witness below 24 nodes or improve the universal lower bound.

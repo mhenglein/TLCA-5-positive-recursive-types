@@ -1,6 +1,6 @@
 # Positive recursive types versus System Fω
 
-**Yes. There is a closed, 28-node lambda term with a positive recursive type and no Curry-style Fω typing.** Lean proves the original proposition `Problem5.Target.Separation`. [Proof and witness](research/work/Q109/unequal-gaps/separation.md) · [Lean theorem](formal/Problem5/Solution.lean) · [Published question](https://tlca.di.unito.it/opltlca/opltlcasu12.html)
+**Yes. A closed lambda term has a positive recursive type and no Curry-style Fω typing. The smallest verified witness currently has 24 nodes.** The original 28-node witness below proves the proposition `Problem5.Target.Separation`. [Proof and witness](research/work/Q109/unequal-gaps/separation.md) · [Lean theorem](formal/Problem5/Solution.lean) · [Published question](https://tlca.di.unito.it/opltlca/opltlcasu12.html)
 
 ```text
 K  = λr z. r
@@ -11,7 +11,7 @@ M  = λa x. (λf. (f Lₐ) ((f K) x)) F
 
 With R=μX.o→X, the identical M has type o→R→R. Any Fω typing would have to supply both K and Lₐ to instances of one shared parameter declaration. The body of F calls that parameter across gaps of zero and one lambda. The four possible cases for its polymorphic arrow endpoints all contradict a required call. [Calculus comparison](research/work/Q006/normal-assignment/result.md) · [Reproduction](formal/README.md)
 
-A second witness has **25 nodes**. One call to the shared function occurs inside the argument passed to the other. The least possible size remains open. [Shorter witness](research/claims/C143.md) · [Size question](research/questions/Q110.md)
+A shorter witness has **24 nodes**. One call to the shared function occurs inside the argument passed to the other. The least possible size remains open. [Shorter witness](research/claims/C144.md) · [Size question](research/questions/Q110.md)
 
 Start with the [current state](STATE.md), the [source guide and bibliography](sources/README.md), and the [hypothesis index](research/INDEX.md). Each [open research issue](https://github.com/mhenglein/positive-recursive-types/issues) gives an independent first task, its source material, write scope and evidence needed to finish it.
 

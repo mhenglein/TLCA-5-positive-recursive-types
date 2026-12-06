@@ -1911,3 +1911,22 @@ import Problem5
 #print axioms Problem5.Work.Q110Compact.closed
 #print axioms Problem5.Work.Q110Compact.noOmega
 #print axioms Problem5.Work.Q110Compact.shorterThan28
+
+#print axioms Problem5.Work.Q109EndpointBounds.seedMinimum
+
+#print axioms Problem5.Work.Q109TelescopeObstruction.excludeOpenedSeed
+
+#print axioms Problem5.Work.Q109Separation.excludeGapsSeed
+
+#print axioms Problem5.Work.Q110Compact.redexSeedImpossible
+#print axioms Problem5.Work.Q110Compact.callbackPositive
+
+#print axioms Problem5.Work.Q110Identity.size
+#print axioms Problem5.Work.Q110Identity.positive
+#print axioms Problem5.Work.Q110Identity.closed
+#print axioms Problem5.Work.Q110Identity.noOmega
+#print axioms Problem5.Work.Q110Identity.separatorAt24
+
+#print axioms Problem5.Work.Q110Shorter.callbackNotPositive
+#print axioms Problem5.Work.Q110Shorter.size
+#print axioms Problem5.Work.Q110Shorter.noPositive
