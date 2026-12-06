@@ -9830,6 +9830,73 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q087FoldCycles.typeWithoutCycle",
+      "module": "Problem5.Work.Q087FoldCycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q087FoldCycles.everyCertificate",
+      "module": "Problem5.Work.Q087FoldCycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q087FoldCycles.separationNeedsCycles",
+      "module": "Problem5.Work.Q087FoldCycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q087FoldCycles.uniformIff",
+      "module": "Problem5.Work.Q087FoldCycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q087FoldCycles.aliasControl",
+      "module": "Problem5.Work.Q087FoldCycles",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q087FoldCycles.mutualControl",
+      "module": "Problem5.Work.Q087FoldCycles",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q087FoldCycles.acyclicArrowFold",
+      "module": "Problem5.Work.Q087FoldCycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q087FoldCycles.cyclicTypableControl",
+      "module": "Problem5.Work.Q087FoldCycles",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

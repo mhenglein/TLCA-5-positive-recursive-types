@@ -4037,6 +4037,46 @@
       "reviews": [
         "reviews/ninth-parallel-pass.md"
       ]
+    },
+    {
+      "id": "Q087",
+      "title": "Must the folded types of a separator contain a cycle through an arrow?",
+      "status": "resolved",
+      "path": "research/questions/Q087.md",
+      "owner": "",
+      "next_step": "Test whether a term forces all target typings to share the types on a guarded fold cycle.",
+      "depends_on": [
+        "C019",
+        "C105"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q087FoldCycles.lean",
+        "research/work/Q087/fold-cycles/attempt.md",
+        "research/work/Q087/fold-cycles/controls.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C106",
+      "title": "A separator requires a guarded cycle among the bodies actually folded in every positive certificate",
+      "status": "established",
+      "path": "research/claims/C106.md",
+      "owner": "",
+      "next_step": "Test whether a term forces all target typings to share the types on a guarded fold cycle.",
+      "depends_on": [
+        "C019",
+        "C105"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q087FoldCycles.lean",
+        "research/work/Q087/fold-cycles/attempt.md",
+        "research/work/Q087/fold-cycles/controls.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
     }
   ]
 }

@@ -17,3 +17,9 @@ The C104 proof follows the actual variable index. It counts applications on the 
 ## Fixed erasure and the all-kinds identity test
 
 The coordinator checked the canonical forcing worker's positive theorem against its explicit equality premise for every slot. A valid recursive stream violates that premise in the fold direction. This is a fixed-image impossibility, related to C006 and proved for the actual identity at the slot using C034. The separate directional proof accepts every unfold even when the endpoint images differ, translates whole original marked derivations, and rules out each remaining prescribed arrow at every kind and term context. Its concrete positive and strict derivations use the same original K application. [C105](../research/claims/C105.md)
+
+## Folded-type cycles
+
+For C106 the source graph takes vertices only from actual fold steps. It descends arrows and stops at μ bodies after performing the real de Bruijn unfolding. An alias-only cycle is permitted, including μX.X. On an active cycle, following deterministic aliases reaches an arrow by the inductive activity witness. This supplies the strict rank decrease for the finite unfolding table. The translator handles unlisted unfolds by B-instantiation at the required proper type.
+
+For the converse, the model quantifies over one proper constructor per source type and preserves equations only up to β-conversion. Normalization and confluence remove that conversion before measuring constructor size. The impossibility applies to these uniform assignments. The open-variable stream certificate explicitly distinguishes it from Fω untypability of the original term. Independent alias unification checks all 8,151 labeled tables through three vertices. [C106](../research/claims/C106.md) · [Independent solver](../research/work/Q087/fold-cycles/controls.py)

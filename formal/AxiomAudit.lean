@@ -1288,3 +1288,12 @@ import Problem5
 #print axioms Problem5.Work.Q086DirectionalSlots.canonical
 #print axioms Problem5.Work.Q086DirectionalSlots.directionControls
 #print axioms Problem5.Work.Q086DirectionalSlots.rejectedSlotControl
+
+#print axioms Problem5.Work.Q087FoldCycles.typeWithoutCycle
+#print axioms Problem5.Work.Q087FoldCycles.everyCertificate
+#print axioms Problem5.Work.Q087FoldCycles.separationNeedsCycles
+#print axioms Problem5.Work.Q087FoldCycles.uniformIff
+#print axioms Problem5.Work.Q087FoldCycles.aliasControl
+#print axioms Problem5.Work.Q087FoldCycles.mutualControl
+#print axioms Problem5.Work.Q087FoldCycles.acyclicArrowFold
+#print axioms Problem5.Work.Q087FoldCycles.cyclicTypableControl

@@ -58,3 +58,4 @@ jobs:
           python3 -E -B research/work/Q082/head-redex/controls.py
           python3 -E -B research/work/Q083/canonical-core/controls.py
           python3 -E -B research/work/Q084/supplier-spine/controls.py
+          python3 -E -B research/work/Q087/fold-cycles/controls.py

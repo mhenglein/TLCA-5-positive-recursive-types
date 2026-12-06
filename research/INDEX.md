@@ -430,6 +430,10 @@ No records yet.
   - Owner: unassigned
   - Next: Force an incompatible judgment across all target assignments to one raw term.
 
+- [C106: A separator requires a guarded cycle among the bodies actually folded in every positive certificate](../research/claims/C106.md) (established)
+  - Owner: unassigned
+  - Next: Test whether a term forces all target typings to share the types on a guarded fold cycle.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -793,3 +797,7 @@ No records yet.
 - [Q086: Which fold and unfold slot types admit I under the fixed arrow erasure?](../research/questions/Q086.md) (resolved)
   - Owner: unassigned
   - Next: Force an incompatible judgment across all target assignments to one raw term.
+
+- [Q087: Must the folded types of a separator contain a cycle through an arrow?](../research/questions/Q087.md) (resolved)
+  - Owner: unassigned
+  - Next: Test whether a term forces all target typings to share the types on a guarded fold cycle.
