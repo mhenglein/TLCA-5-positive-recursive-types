@@ -10265,6 +10265,174 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.collisionBodyFresh",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.collisionUnfoldNotFresh",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.collisionUnfoldNoNaming",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.collisionDeBruijnSubstitution",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.collisionRepairedFresh",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.collisionRepairSameEncoding",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.collisionRepairedNaming",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012.numeralTreeSource",
+      "module": "Problem5.Work.Q012",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018JointObserver.numeralRuns",
+      "module": "Problem5.Work.Q018JointObserver",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q072CanonicalCut.bindLabel",
+      "module": "Problem5.Work.Q072CanonicalCut",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q085SideArguments.lookup",
+      "module": "Problem5.Work.Q085SideArguments",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Rechoose.relax",
+      "module": "Problem5.Work.Q089Rechoose",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Rechoose.lamBody",
+      "module": "Problem5.Work.Q089Rechoose",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Rechoose.useSource",
+      "module": "Problem5.Work.Q089Rechoose",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090ShapeReduction.step",
+      "module": "Problem5.Work.Q090ShapeReduction",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090ShapeReduction.steps",
+      "module": "Problem5.Work.Q090ShapeReduction",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090ShapeReduction.hereditary",
+      "module": "Problem5.Work.Q090ShapeReduction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090ShapeReduction.doubleInReduct",
+      "module": "Problem5.Work.Q090ShapeReduction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090ShapeReduction.computedOperand",
+      "module": "Problem5.Work.Q090ShapeReduction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090ShapeReduction.treeReduction",
+      "module": "Problem5.Work.Q090ShapeReduction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090ShapeReduction.treeSource",
+      "module": "Problem5.Work.Q090ShapeReduction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090ShapeReduction.everyTree",
+      "module": "Problem5.Work.Q090ShapeReduction",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090ShapeReduction.treeControls",
+      "module": "Problem5.Work.Q090ShapeReduction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

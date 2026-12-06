@@ -444,7 +444,7 @@ inductive NumeralTree where
   | numeral (n : Nat)
   | app (left right : NumeralTree)
 
-private def iterateVar : Nat → Term
+def iterateVar : Nat → Term
   | 0 => .var 0
   | n+1 => .app (.var 1) (iterateVar n)
 
@@ -483,6 +483,12 @@ private theorem numeralTreeSimple (t : NumeralTree) (a : Ty) (ok : valid a = tru
     | zero => exact .var rfl ok
     | succ _ ih => exact .app (.var rfl okf) ih
   | app _ _ left right => exact .app (left (endo a) (by simp [valid, ok])) (right a ok)
+
+/-- Ordinary numerals can be instantiated at any valid positive carrier
+    throughout an unreduced tree of numeral applications. -/
+theorem numeralTreeSource (t : NumeralTree) (a : Ty) (ok : valid a = true) :
+    HasType g t.term (endo (endo a)) :=
+  foldOnlyPositive (simpleFold (numeralTreeSimple t a ok))
 
 theorem treeOneFold (t : NumeralTree) : OneFold [] (.app t.term expandedK) (endo stream) := by
   apply OneFold.arg (simpleUnfold (numeralTreeSimple t stream rfl))

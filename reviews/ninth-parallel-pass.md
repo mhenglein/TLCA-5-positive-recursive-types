@@ -35,3 +35,7 @@ The C108 impossibility proof forgets indices in *any* passing certificate before
 ## Source correspondence and open supplier arguments
 
 Q007 uses explicit fresh named types and a finite context lookup. Its established source-to-de-Bruijn result covers the fold-free fragment. Its fold theorem explicitly assumes the unresolved named substitution equation. Q085 separates the finite-index typing replay from graph extraction. For an open side argument, transfer selection from the operand graph to its original term, use its actual declaration and apply finite-argument synthesis at zero pending arguments. Requiring every side argument to be closed would drop cases. [Named interface](../research/work/Q007/source-correspondence/result.md) · [Open-argument theorem](../research/work/Q085/open-arguments/attempt.md)
+
+## Hereditary finite-shape obstruction
+
+C109 carries exact binder declarations through substitution and β-reduction in the weak judgment. At a literal variable, conversion uses only the original terminal flow. The proof applies to all occurrences, including under a binder. The numeral tree evaluator permits both β representatives of one. The independent replay checks 130 original observer inputs and their operands' complete normal forms. [Claim and unrestricted quantifiers](../research/claims/C109.md)

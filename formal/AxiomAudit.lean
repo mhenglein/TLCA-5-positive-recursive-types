@@ -1354,3 +1354,33 @@ import Problem5
 #print axioms Problem5.Work.Q085MixedScheme.mixedSchemeOfPath
 
 #print axioms Problem5.Work.Q085SideArguments.side
+
+#print axioms Problem5.Work.Q007.Named.collisionBodyFresh
+#print axioms Problem5.Work.Q007.Named.collisionUnfoldNotFresh
+#print axioms Problem5.Work.Q007.Named.collisionUnfoldNoNaming
+#print axioms Problem5.Work.Q007.Named.collisionDeBruijnSubstitution
+#print axioms Problem5.Work.Q007.Named.collisionRepairedFresh
+#print axioms Problem5.Work.Q007.Named.collisionRepairSameEncoding
+#print axioms Problem5.Work.Q007.Named.collisionRepairedNaming
+
+#print axioms Problem5.Work.Q012.numeralTreeSource
+
+#print axioms Problem5.Work.Q018JointObserver.numeralRuns
+
+#print axioms Problem5.Work.Q072CanonicalCut.bindLabel
+
+#print axioms Problem5.Work.Q085SideArguments.lookup
+
+#print axioms Problem5.Work.Q089Rechoose.relax
+#print axioms Problem5.Work.Q089Rechoose.lamBody
+#print axioms Problem5.Work.Q089Rechoose.useSource
+
+#print axioms Problem5.Work.Q090ShapeReduction.step
+#print axioms Problem5.Work.Q090ShapeReduction.steps
+#print axioms Problem5.Work.Q090ShapeReduction.hereditary
+#print axioms Problem5.Work.Q090ShapeReduction.doubleInReduct
+#print axioms Problem5.Work.Q090ShapeReduction.computedOperand
+#print axioms Problem5.Work.Q090ShapeReduction.treeReduction
+#print axioms Problem5.Work.Q090ShapeReduction.treeSource
+#print axioms Problem5.Work.Q090ShapeReduction.everyTree
+#print axioms Problem5.Work.Q090ShapeReduction.treeControls

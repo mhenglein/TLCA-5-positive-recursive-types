@@ -442,6 +442,10 @@ No records yet.
   - Owner: unassigned
   - Next: Characterize when higher-kinded projections can combine opposing uses of a shared step.
 
+- [C109: A forbidden finite shape in any reduct forces a mixed cycle in every original certificate](../research/claims/C109.md) (established)
+  - Owner: unassigned
+  - Next: Construct the Fω typing for the original numeral application tree with one shared binder.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -817,3 +821,7 @@ No records yet.
 - [Q089: Can every positive term be retyped without a guarded mixed cycle?](../research/questions/Q089.md) (resolved)
   - Owner: unassigned
   - Next: Characterize when higher-kinded projections can combine opposing uses of a shared step.
+
+- [Q090: Can the shared push and peel observer use an unreduced numeral application tree?](../research/questions/Q090.md) (open)
+  - Owner: unassigned
+  - Next: Construct the Fω typing for the original numeral application tree with one shared binder.

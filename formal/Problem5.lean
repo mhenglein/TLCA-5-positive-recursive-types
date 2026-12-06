@@ -164,3 +164,4 @@ import Problem5.Work.Q089Numeral
 import Problem5.Work.Q007
 import Problem5.Work.Q085MixedScheme
 import Problem5.Work.Q085SideArguments
+import Problem5.Work.Q090ShapeReduction

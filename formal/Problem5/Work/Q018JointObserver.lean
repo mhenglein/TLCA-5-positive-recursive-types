@@ -132,7 +132,7 @@ private theorem undoOne (m z : Term) :
   | zero => rfl
   | succ _ ih => simp only [iterTerm, renameTerm, ih]
 
-private theorem numeralRuns (n : Nat) (s z : Term) :
+theorem numeralRuns (n : Nat) (s z : Term) :
     Steps (.app (.app (numeral n) s) z) (iterTerm s z n) := by
   apply Steps.next (.left Beta.root)
   apply Steps.next Beta.root

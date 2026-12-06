@@ -20,6 +20,8 @@ For every n ≥ 1, the literal iterator λa.(λx.xⁿ a) K has exactly one direc
 
 Every closed β-normal positive client of R→R also accepts (num m num n) K in Fω at all natural m,n, including the literal 22K. For an atomic stream, one nonlinear let with normal producer and body can share one input stream across every use, provided the producer has a real stream seed. [Numeral suppliers](research/claims/C071.md) · [Nonlinear stream let](research/claims/C074.md)
 
+A subterm of any reduct can now force a guarded mixed cycle in every positive certificate of the original term. This covers all unreduced Church-numeral application trees of value at least two in the shared push/peel observer. [Hereditary proof](research/claims/C109.md)
+
 A closed family now forces a cycle of recursive types used in both directions in **every possible positive typing**. Binding a Church numeral once and using it with both push and peel admits a cycle-free certificate exactly at counts zero and one. From two onward the cycle is unavoidable, and higher-kinded type projections still give the original term an Fω typing at every count. [Exact cutoff and target construction](research/claims/C108.md)
 
 Every positive certificate of a separator needs a cycle through an arrow among the types both folded and unfolded below its first application. Without one, the same raw term has a Curry Fω typing, even if the fold-only and unfold-only graphs each contain cycles. [Mixed-cycle theorem and controls](research/claims/C107.md)

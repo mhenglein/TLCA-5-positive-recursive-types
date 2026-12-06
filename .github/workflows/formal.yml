@@ -61,3 +61,4 @@ jobs:
           python3 -E -B research/work/Q087/fold-cycles/controls.py
           python3 -E -B research/work/Q088/mixed-cycles/controls.py
           python3 -E -B research/work/Q089/rechoose/controls.py
+          python3 -E -B research/work/Q090/shape-reduction/controls.py

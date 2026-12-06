@@ -22,7 +22,7 @@ inductive Weak : List Shape → Term → Shape → Prop where
   | lam : Weak (a::g) m b → Flow (.arr a b) v → Weak g (.lam m) v
   | app : Weak g f (.arr a b) → Weak g u a → Flow b v → Weak g (.app f u) v
 
-private theorem relax (h : Weak g m a) (bigger : Flow a b) : Weak g m b := by
+theorem relax (h : Weak g m a) (bigger : Flow a b) : Weak g m b := by
   cases h with
   | var loc fl => exact .var loc (compose fl bigger)
   | lam body fl => exact .lam body (compose fl bigger)
@@ -85,7 +85,7 @@ private theorem lamParts (h : Weak g (.lam m) t) :
     ∃ a b, Weak (a::g) m b ∧ Flow (.arr a b) t := by
   cases h with | lam hb fl => exact ⟨_,_,hb,fl⟩
 
-private theorem lamBody (h : Weak g (.lam m) (.arr a b)) : Weak (a::g) m b := by
+theorem lamBody (h : Weak g (.lam m) (.arr a b)) : Weak (a::g) m b := by
   obtain ⟨x,y,h,fl⟩ := lamParts h
   rcases fl with bot | top | eq
   · cases bot
@@ -157,7 +157,8 @@ theorem noWeakDouble (tail : Term) :
 
 theorem noWeak : ¬ Weak g subject t := noWeakDouble (.var 0)
 
-theorem numeralPositive (n : Nat) : Positive.HasType [] (use (Q010.numeral n))
+theorem useSource (hn : Positive.HasType [Q012.atom] m
+    (Positive.Ty.arr (.arr Q012.stream Q012.stream) (.arr Q012.stream Q012.stream))) : Positive.HasType [] (use m)
     (.arr Q012.atom (.arr Q012.stream Q012.stream)) := by
   let R := Q012.stream
   let E := Positive.Ty.arr R R
@@ -166,12 +167,19 @@ theorem numeralPositive (n : Nat) : Positive.HasType [] (use (Q010.numeral n))
     .lam rfl (.fold (b := Q012.body) rfl (.lam rfl (.var rfl rfl)))
   have peel : Positive.HasType [N,Q012.atom] (.lam (.app (.var 0) (.var 2))) E :=
     .lam rfl (.app (.unfold (b := Q012.body) (.var rfl rfl)) (.var rfl rfl))
+  exact .lam rfl (.app (.lam rfl (.app (.lam rfl (.app (.var rfl rfl) k)) (.app (.var rfl rfl) peel))) hn)
+
+theorem numeralPositive (n : Nat) : Positive.HasType [] (use (Q010.numeral n))
+    (.arr Q012.atom (.arr Q012.stream Q012.stream)) := by
+  let R := Q012.stream
+  let E := Positive.Ty.arr R R
+  let N := Positive.Ty.arr E E
   have loop (j : Nat) : Positive.HasType [R,E,Q012.atom] (Q010.iterTerm (.var 1) (.var 0) j) R := by
     induction j with
     | zero => exact .var rfl rfl
     | succ _ ih => exact .app (.var rfl rfl) ih
   have num : Positive.HasType [Q012.atom] (Q010.numeral n) N := .lam rfl (.lam rfl (loop n))
-  exact .lam rfl (.app (.lam rfl (.app (.lam rfl (.app (.var rfl rfl) k)) (.app (.var rfl rfl) peel))) num)
+  exact useSource num
 
 theorem source : Positive.HasType [] subject (.arr Q012.atom (.arr Q012.stream Q012.stream)) :=
   numeralPositive 2
