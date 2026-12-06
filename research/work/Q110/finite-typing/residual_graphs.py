@@ -12,6 +12,12 @@ sys.path.insert(0, str(ROOT / "research/work/Q004"))
 from signed_graph import classify, term_graph
 
 
+def lean_term(term):
+    if isinstance(term, int):
+        return f"(.var {term})"
+    return "(." + term[0] + " " + " ".join(lean_term(child) for child in term[1:]) + ")"
+
+
 def run(size, show):
     # The term list and ordinary typings are computed by the same functions
     # whose completeness and soundness statements are checked in Lean.
@@ -32,6 +38,7 @@ private def serial : Term → String
     result = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=formal, input=program,
                             check=True, capture_output=True, text=True)
     counter = Counter()
+    positives = []
     for row in result.stdout.splitlines():
         term, typed = json.loads(row)
         if typed:
@@ -44,9 +51,19 @@ private def serial : Term → String
                 assert start == walk[i - 1][2]
                 assert graph[start][0 if side == "input" else 1] == end
             assert sum(side == "input" for _, side, _ in walk) % 2 == 1
+        if verdict == "positive_recursive":
+            positives.append(term)
         counter[verdict] += 1
         if show:
             print(json.dumps(dict(term=term, graph=graph, verdict=verdict, walk=walk)))
+    if size == 13:
+        subprocess.run(["lake", "build", "Problem5.Work.Q110Thirteen"],
+                       cwd=formal, check=True, stdout=sys.stderr)
+        expressions = ", ".join(lean_term(t) for t in positives)
+        match = ("import Problem5.Work.Q110Thirteen\n"
+                 f"example : Problem5.Work.Q110Thirteen.four = [{expressions}] := rfl\n")
+        subprocess.run(["lake", "env", "lean", "--stdin"], cwd=formal, input=match,
+                       text=True, check=True)
     print(f"Size {size}, {sum(counter.values())} residual terms")
     for name, n in sorted(counter.items()):
         print(f"{name}: {n}")
