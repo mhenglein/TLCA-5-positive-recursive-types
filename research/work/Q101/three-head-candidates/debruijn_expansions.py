@@ -4,6 +4,8 @@ This is a falsification control, not a quantified theorem.  Terms are
 de Bruijn syntax, so an expansion is checked by the actual capture-avoiding
 substitution used by the source graph.  A generated term is retained only
 when contracting the new redex reconstructs its input site exactly.
+Selected factors may occur at different local lambda depths; their
+depth-dependent shifts are normalized before an alias is accepted.
 """
 
 from collections import Counter, defaultdict
@@ -146,12 +148,26 @@ def expand_at(term, site_path, factor_paths):
     site = get(term, site_path)
     raw_argument = get(site, factor_paths[0])
     depth = lambda_depth_at(site, factor_paths[0])
-    assert all(lambda_depth_at(site, path) == depth for path in factor_paths)
     assert argument_is_safe(raw_argument, depth)
     argument = unshift(raw_argument, depth)
 
-    # The fresh redex binder is at index ``depth`` at each selected factor.
-    body = replace_many(shift(site), {path: depth for path in factor_paths})
+    # The selected copies need not sit at the same lambda depth.  A copy of
+    # an argument below d lambdas appears as shift(argument, d) after
+    # substitution.  Requiring equal depths would therefore miss aliases
+    # between a bare value and a value under a lambda.  Normalize each raw
+    # factor back to the redex boundary before replacing it by its bound
+    # variable.  This is also the exact condition checked by the assertion
+    # below, so the generator cannot silently admit an invalid expansion.
+    for path in factor_paths[1:]:
+        path_depth = lambda_depth_at(site, path)
+        path_argument = get(site, path)
+        assert argument_is_safe(path_argument, path_depth)
+        assert unshift(path_argument, path_depth) == argument
+
+    # At each selected factor the fresh binder's index is the local depth.
+    body = replace_many(shift(site), {
+        path: lambda_depth_at(site, path) for path in factor_paths
+    })
     assert substitute_zero(body, argument) == site
     expanded = ("app", ("lam", body), argument)
     return replace(term, site_path, expanded)
@@ -179,7 +195,10 @@ def expansions(term):
         for factor_path, argument, depth in paths(site):
             if not argument_is_safe(argument, depth):
                 continue
-            groups[(repr(argument), depth)].append(factor_path)
+            # Factors at different local depths can be copies of one
+            # argument.  Compare them at the redex boundary, after undoing
+            # the depth-dependent shift introduced by substitution.
+            groups[repr(unshift(argument, depth))].append(factor_path)
         for factor_paths in groups.values():
             if not antichain(factor_paths):
                 continue
