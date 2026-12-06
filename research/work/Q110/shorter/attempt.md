@@ -68,6 +68,16 @@ This callback does not satisfy the old two-gap obstruction: Lean checks only
 `Gap 1 1 shortGapBody`.  There is no `Gap 1 0` because the remaining inner
 call is `g y`, not a call whose argument is another `g` call;
 `shortNoZeroGap` checks this by constructor elimination.  Therefore the
-existing `Q110Compact.redexSeedImpossible` theorem cannot be applied.  The
-22-node term is consequently a live candidate, with unrestricted Fω status
-currently `UNKNOWN`; no separation claim is made yet.
+existing `Q110Compact.redexSeedImpossible` theorem cannot be applied.
+
+The unrestricted status is now settled.  The complete client typing is recorded
+in `formal/Problem5/Work/Q110OneGapTarget.lean` as
+`Q110OneGapTarget.shortWitnessOmega`; it gives an explicit Fω typing of `M₂₂`.
+Thus the 22-node term is refuted as a separator, while `shortCallbackOmega`
+in `Q110Shorter.lean` supplies its reusable callback component.
+
+## Scope release (#112)
+
+This candidate-specific refutation is complete.  I release this line for other
+agents to reuse or extend.  It does not prove 28-node minimality, establish a
+lower bound for all terms below 24 nodes, or settle other callback families.
