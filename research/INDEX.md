@@ -538,6 +538,18 @@ No records yet.
   - Owner: unassigned
   - Next: Prove necessity for arbitrary kinds and relate finite schedules to the actual raw client.
 
+- [C133: The finite walk bounds hold exactly when a positive closed walk cannot reach a negative one](../research/claims/C133.md) (established)
+  - Owner: unassigned
+  - Next: Test the necessity of the same condition for arbitrary Fω families.
+
+- [C134: Every ordinary word client has uniform operational counts and an empty or exact upper ray of rigid stack types](../research/claims/C134.md) (established)
+  - Owner: unassigned
+  - Next: Establish nonemptiness of the rigid stack types or exclude them all for one actual ordinary client.
+
+- [C135: Every finite least reserve occurs among programs returning the unchanged seed](../research/claims/C135.md) (established)
+  - Owner: unassigned
+  - Next: Use the erased-word equivalence to test any proposed bound for arbitrary clients.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -972,7 +984,7 @@ No records yet.
 
 - [Q104: Does every ordinary Church-word client admit a finite stack reserve?](../research/questions/Q104.md) (open)
   - Owner: unassigned
-  - Next: Prove the normal-action lemma and seek a term-specific typing or counterexample.
+  - Next: Decide whether any closed ordinary word can have an empty rigid stack spectrum.
 
 - [Q105: Which finite graphs admit uniform push and peel transitions?](../research/questions/Q105.md) (open)
   - Owner: unassigned

@@ -5034,17 +5034,25 @@
       "status": "open",
       "path": "research/questions/Q104.md",
       "owner": "",
-      "next_step": "Prove the normal-action lemma and seek a term-specific typing or counterexample.",
+      "next_step": "Decide whether any closed ordinary word can have an empty rigid stack spectrum.",
       "depends_on": [
         "C130",
         "Q055",
-        "C131"
+        "C131",
+        "C134",
+        "C135"
       ],
       "evidence": [
         "research/work/Q055/attempt.md",
         "formal/Problem5/Work/Q055PushPeel.lean",
         "formal/Problem5/Work/Q104RigidReserve.lean",
-        "research/work/Q104/rigid-reserve/result.md"
+        "research/work/Q104/rigid-reserve/result.md",
+        "formal/Problem5/Work/Q104WordNormal.lean",
+        "formal/Problem5/Work/Q104WordSpectrum.lean",
+        "formal/Problem5/Work/Q104SeedSubterms.lean",
+        "research/work/Q104/word-normal/result.md",
+        "formal/Problem5/Work/Q104LiteralReserve.lean",
+        "research/work/Q104/rigid-reserve/literal-words.md"
       ],
       "reviews": [
         "reviews/eleventh-parallel-pass.md"
@@ -5077,12 +5085,15 @@
       "next_step": "Prove or refute the positive-cycle to negative-cycle criterion.",
       "depends_on": [
         "C130",
-        "C132"
+        "C132",
+        "C133"
       ],
       "evidence": [
         "formal/Problem5/Work/Q103JointFamilyObstruction.lean",
         "formal/Problem5/Work/Q105GraphFamilies.lean",
-        "research/work/Q105/graph-families/result.md"
+        "research/work/Q105/graph-families/result.md",
+        "formal/Problem5/Work/Q105FiniteWalks.lean",
+        "research/work/Q105/finite-walks/result.md"
       ],
       "reviews": [
         "reviews/eleventh-parallel-pass.md"
@@ -5101,6 +5112,64 @@
       "evidence": [
         "formal/Problem5/Work/Q105GraphFamilies.lean",
         "research/work/Q105/graph-families/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C133",
+      "title": "The finite walk bounds hold exactly when a positive closed walk cannot reach a negative one",
+      "status": "established",
+      "path": "research/claims/C133.md",
+      "owner": "",
+      "next_step": "Test the necessity of the same condition for arbitrary F\u03c9 families.",
+      "depends_on": [
+        "C132"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q105FiniteWalks.lean",
+        "research/work/Q105/finite-walks/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C134",
+      "title": "Every ordinary word client has uniform operational counts and an empty or exact upper ray of rigid stack types",
+      "status": "established",
+      "path": "research/claims/C134.md",
+      "owner": "",
+      "next_step": "Establish nonemptiness of the rigid stack types or exclude them all for one actual ordinary client.",
+      "depends_on": [
+        "C131"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q104WordNormal.lean",
+        "formal/Problem5/Work/Q104WordSpectrum.lean",
+        "formal/Problem5/Work/Q104SeedSubterms.lean",
+        "research/work/Q104/word-normal/result.md",
+        "research/work/Q104/rigid-reserve/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C135",
+      "title": "Every finite least reserve occurs among programs returning the unchanged seed",
+      "status": "established",
+      "path": "research/claims/C135.md",
+      "owner": "",
+      "next_step": "Use the erased-word equivalence to test any proposed bound for arbitrary clients.",
+      "depends_on": [
+        "C131",
+        "C134"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q104LiteralReserve.lean",
+        "research/work/Q104/rigid-reserve/literal-words.md"
       ],
       "reviews": [
         "reviews/eleventh-parallel-pass.md"

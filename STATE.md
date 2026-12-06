@@ -32,7 +32,7 @@ The shared push/peel observer has an F蠅 typing for every closed ordinary W:(o鈫
 
 Every unreduced tree of Church numerals has exactly the shared push and peel declaration of its numerical value. Two other quantifiers give a different result. No single family can type both operations at every index of any finite kind, even with separate transitions. It remains open whether each finite ordinary client receiving both operations together has its own sufficient stack reserve. [Exact numeral-tree theorem](research/claims/C129.md) 路 [Uniform family obstruction](research/claims/C130.md) 路 [Finite client question](research/questions/Q104.md)
 
-For a program whose probe reduces to v lambdas above u applications of the seed, the possible rigid stack types form an empty set or a ray with a least reserve. One family per graph vertex suffices when each vertex bounds past gain or future loss. [Stack spectrum](research/claims/C131.md) 路 [Graph construction](research/claims/C132.md)
+Every closed ordinary Church-word program has one pair of push and peel counts for all arguments. The rigid stack types of its original supplied term form an empty set or a ray with a least reserve. At a graph of uniform operations, no positive-weight cycle reaching a negative one is a sufficient finite test. [Word theorem](research/claims/C134.md) 路 [Stack spectrum](research/claims/C131.md) 路 [Graph proof](research/claims/C133.md)
 
 A subterm of any reduct can now force a guarded mixed cycle in every positive certificate of the original term. This covers all unreduced Church-numeral application trees of value at least two in the shared push/peel observer. [Hereditary proof](research/claims/C109.md)
 

@@ -12540,6 +12540,238 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q105FiniteWalks.boundsOfNoCycles",
+      "module": "Problem5.Work.Q105FiniteWalks",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q105FiniteWalks.noCyclesOfBounds",
+      "module": "Problem5.Work.Q105FiniteWalks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q105FiniteWalks.finiteCriterion",
+      "module": "Problem5.Work.Q105FiniteWalks",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q105FiniteWalks.finiteRealizable",
+      "module": "Problem5.Work.Q105FiniteWalks",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q105FiniteWalks.orderedLoops",
+      "module": "Problem5.Work.Q105FiniteWalks",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q104RigidReserve.probeTyping",
+      "module": "Problem5.Work.Q104RigidReserve",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104RigidReserve.probeGood",
+      "module": "Problem5.Work.Q104RigidReserve",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104SeedSubterms.callsRen",
+      "module": "Problem5.Work.Q104SeedSubterms",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q104SeedSubterms.Contains.rename",
+      "module": "Problem5.Work.Q104SeedSubterms",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q104SeedSubterms.ofSeedShape",
+      "module": "Problem5.Work.Q104SeedSubterms",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q104SeedSubterms.bound",
+      "module": "Problem5.Work.Q104SeedSubterms",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104SeedSubterms.reductBound",
+      "module": "Problem5.Work.Q104SeedSubterms",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104SeedSubterms.probeBound",
+      "module": "Problem5.Work.Q104SeedSubterms",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104WordNormal.relatedBackward",
+      "module": "Problem5.Work.Q104WordNormal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q104WordNormal.relatedSteps",
+      "module": "Problem5.Work.Q104WordNormal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q104WordNormal.fundamental",
+      "module": "Problem5.Work.Q104WordNormal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104WordNormal.wordNormal",
+      "module": "Problem5.Work.Q104WordNormal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104WordNormal.uniformAction",
+      "module": "Problem5.Work.Q104WordNormal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104WordNormal.controlZero",
+      "module": "Problem5.Work.Q104WordNormal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104WordNormal.controlErase",
+      "module": "Problem5.Work.Q104WordNormal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104WordSpectrum.wordSpectrum",
+      "module": "Problem5.Work.Q104WordSpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104WordSpectrum.erasedSpectrum",
+      "module": "Problem5.Work.Q104WordSpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104WordNormal.kestrelStep",
+      "module": "Problem5.Work.Q104WordNormal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q104WordNormal.peelStep",
+      "module": "Problem5.Work.Q104WordNormal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104WordNormal.actionZeroApp",
+      "module": "Problem5.Work.Q104WordNormal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q104WordNormal.actionSuccApp",
+      "module": "Problem5.Work.Q104WordNormal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104WordNormal.suppliedExpand",
+      "module": "Problem5.Work.Q104WordNormal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104WordSpectrum.actionShape",
+      "module": "Problem5.Work.Q104WordSpectrum",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q104LiteralReserve.literalSpectrum",
+      "module": "Problem5.Work.Q104LiteralReserve",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104LiteralReserve.discardedSpectrum",
+      "module": "Problem5.Work.Q104LiteralReserve",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104LiteralReserve.everyLeastReserve",
+      "module": "Problem5.Work.Q104LiteralReserve",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

@@ -1735,3 +1735,42 @@ import Problem5
 #print axioms Problem5.Work.Q105GraphFamilies.boundedWalks
 #print axioms Problem5.Work.Q105GraphFamilies.realizableOfBounds
 #print axioms Problem5.Work.Q105GraphFamilies.separateLoops
+
+#print axioms Problem5.Work.Q105FiniteWalks.boundsOfNoCycles
+#print axioms Problem5.Work.Q105FiniteWalks.noCyclesOfBounds
+#print axioms Problem5.Work.Q105FiniteWalks.finiteCriterion
+#print axioms Problem5.Work.Q105FiniteWalks.finiteRealizable
+#print axioms Problem5.Work.Q105FiniteWalks.orderedLoops
+
+#print axioms Problem5.Work.Q104RigidReserve.probeTyping
+#print axioms Problem5.Work.Q104RigidReserve.probeGood
+
+#print axioms Problem5.Work.Q104SeedSubterms.callsRen
+#print axioms Problem5.Work.Q104SeedSubterms.Contains.rename
+#print axioms Problem5.Work.Q104SeedSubterms.ofSeedShape
+#print axioms Problem5.Work.Q104SeedSubterms.bound
+#print axioms Problem5.Work.Q104SeedSubterms.reductBound
+#print axioms Problem5.Work.Q104SeedSubterms.probeBound
+
+#print axioms Problem5.Work.Q104WordNormal.relatedBackward
+#print axioms Problem5.Work.Q104WordNormal.relatedSteps
+#print axioms Problem5.Work.Q104WordNormal.fundamental
+#print axioms Problem5.Work.Q104WordNormal.wordNormal
+#print axioms Problem5.Work.Q104WordNormal.uniformAction
+#print axioms Problem5.Work.Q104WordNormal.controlZero
+#print axioms Problem5.Work.Q104WordNormal.controlErase
+
+#print axioms Problem5.Work.Q104WordSpectrum.wordSpectrum
+#print axioms Problem5.Work.Q104WordSpectrum.erasedSpectrum
+
+#print axioms Problem5.Work.Q104WordNormal.kestrelStep
+#print axioms Problem5.Work.Q104WordNormal.peelStep
+#print axioms Problem5.Work.Q104WordNormal.actionZeroApp
+#print axioms Problem5.Work.Q104WordNormal.actionSuccApp
+#print axioms Problem5.Work.Q104WordNormal.suppliedExpand
+
+#print axioms Problem5.Work.Q104WordSpectrum.actionShape
+
+#print axioms Problem5.Work.Q104LiteralReserve.literalSpectrum
+#print axioms Problem5.Work.Q104LiteralReserve.discardedSpectrum
+#print axioms Problem5.Work.Q104LiteralReserve.everyLeastReserve

@@ -80,3 +80,5 @@ One specific test with a shared higher-order binder is to let e=o→o, U=λg z.p
 ## Verification
 
 Lean 4.33.1 built the scoped module. The independent kernel checker replayed it; public axiom readback uses only `propext` and `Quot.sound` where needed. Run from `formal/` with `lake build +Problem5.Work.Q055PushPeel` and `lake env leanchecker Problem5.Work.Q055PushPeel`. The repository infrastructure and existing formal inventory have separate checks, `python3.11 scripts/check.py` and `python3.11 scripts/check_formal.py`. The coordinator owns the shared inventory. Independent mathematical review of the converse is pending.
+
+The all-kinds converses for literal and erased words, including the all-N least reserve, are now kernel-checked. [C135](../../claims/C135.md).

@@ -24,6 +24,7 @@ Start with the three sources named in the first three rows. Cite a key and locat
 | [GIR86](https://doi.org/10.1016/0304-3975%2886%2990044-7), Appendix A.1 | Defines the finite constructor hierarchy. Q009 needs a theorem lowering the kinds of a typing for its chosen family. A stronger calculus typing a term gives no lower bound on the kinds it actually needs. |
 | [KRTU99](https://doi.org/10.1006/inco.1998.2756), Fω alpha-conversion result | A source for testing binder renaming in Q006. Suppressing renaming of quantified variables can change typability. |
 | [WELLS99](https://doi.org/10.1016/S0168-0072%2898%2900047-5), main System F result | Systems F and Fω already pose reconstruction problems. Undecidability alone gives no separator for this pair. |
+| [WDMT02](https://doi.org/10.1017/S0956796801004245), §3.2, pp. 197–198 | Intersection types record separate uses at finitely many types. The authors show how their calculus accepts Urzyczyn’s Fω counterexample. Q104 still requires one Fω declaration for the shared raw binder. |
 
 ### Positive recursion, data and translations
 
