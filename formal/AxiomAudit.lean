@@ -1683,3 +1683,37 @@ import Problem5
 
 #print axioms Problem5.Work.Q102PureIteratorFamily.treeOrdinary
 #print axioms Problem5.Work.Q102PureIteratorFamily.treeObserver
+
+#print axioms Problem5.Work.Q090NumeralTrees.bidirTyRename
+#print axioms Problem5.Work.Q090NumeralTrees.pFamilyKind
+#print axioms Problem5.Work.Q090NumeralTrees.valuePowerApply
+#print axioms Problem5.Work.Q090NumeralTrees.bidirNumeralKind
+#print axioms Problem5.Work.Q090NumeralTrees.bidirNumeral
+#print axioms Problem5.Work.Q090NumeralTrees.prependKind
+#print axioms Problem5.Work.Q090NumeralTrees.innerBeta
+#print axioms Problem5.Work.Q090NumeralTrees.appendWeak
+
+#print axioms Problem5.Work.Q090PointwiseTree.treeBidir
+#print axioms Problem5.Work.Q090PointwiseTree.common
+#print axioms Problem5.Work.Q090PointwiseTree.observer
+#print axioms Problem5.Work.Q090PointwiseTree.deepControl
+#print axioms Problem5.Work.Q090PointwiseTree.controls
+
+#print axioms Problem5.Work.Q103JointOperations.pushTowerLeading
+#print axioms Problem5.Work.Q103JointOperations.peelSpineFresh
+#print axioms Problem5.Work.Q103JointOperations.pushTowerFresh
+
+#print axioms Problem5.Work.Q103JointFamily.Spine.sub
+#print axioms Problem5.Work.Q103JointFamily.callBound
+#print axioms Problem5.Work.Q103JointFamily.lambdaBound
+#print axioms Problem5.Work.Q103JointFamily.freshDichotomy
+#print axioms Problem5.Work.Q103JointFamily.declarationDichotomy
+#print axioms Problem5.Work.Q103JointFamily.finiteLambdaBound
+
+#print axioms Problem5.Work.Q103JointFamilyObstruction.noJoint
+#print axioms Problem5.Work.Q103JointFamilyObstruction.separateControls
+
+#print axioms Problem5.Work.Q103JointOperations.peelSpineIn
+#print axioms Problem5.Work.Q103JointOperations.pushTowerIn
+
+#print axioms Problem5.Work.Q103JointFamilyObstruction.noJointIn

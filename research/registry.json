@@ -4205,12 +4205,13 @@
     {
       "id": "Q090",
       "title": "Can the shared push and peel observer use an unreduced numeral application tree?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q090.md",
       "owner": "",
-      "next_step": "Existential F\u03c9 typing is proved for all trees; check the stronger joint stack declaration at the exact tree value.",
+      "next_step": "Use the exact shared type at the value of any finite tree.",
       "depends_on": [
-        "C108"
+        "C108",
+        "C129"
       ],
       "evidence": [
         "formal/Problem5/Work/Q090ShapeReduction.lean",
@@ -4222,7 +4223,9 @@
         "research/work/Q090/numeral-trees/check_pairs.py",
         "formal/Problem5/Work/Q090IteratedMethod.lean",
         "formal/Problem5/Work/Q102PureIteratorFamily.lean",
-        "research/work/Q090/iterated-method/result.md"
+        "research/work/Q090/iterated-method/result.md",
+        "formal/Problem5/Work/Q090PointwiseTree.lean",
+        "research/work/Q090/pointwise/result.md"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md",
@@ -4927,7 +4930,7 @@
       "status": "established",
       "path": "research/claims/C128.md",
       "owner": "",
-      "next_step": "Test a joint family for the ordinary two-argument client in Q103.",
+      "next_step": "Use separate instances for separate calls; test finite simultaneous clients in Q104.",
       "depends_on": [
         "C061",
         "C071",
@@ -4965,16 +4968,80 @@
     {
       "id": "Q103",
       "title": "Can push and peel act on every index of the same constructor family?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q103.md",
       "owner": "",
-      "next_step": "Prove or refute a total joint action for arbitrary finite constructor kind.",
+      "next_step": "Study the term-specific reserve question in Q104.",
+      "depends_on": [
+        "C128",
+        "C130"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q102PureIteratorFamily.lean",
+        "research/questions/Q055.md",
+        "formal/Problem5/Work/Q103JointFamilyObstruction.lean",
+        "formal/Problem5/Work/Q103JointFamily.lean",
+        "formal/Problem5/Work/Q103JointOperations.lean",
+        "research/work/Q103/joint-family/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C129",
+      "title": "Every unreduced numeral tree has the exact two-sided type of its value",
+      "status": "established",
+      "path": "research/claims/C129.md",
+      "owner": "",
+      "next_step": "Use the exact type for separate tree observations.",
+      "depends_on": [
+        "C108",
+        "C118",
+        "C127"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q090PointwiseTree.lean",
+        "research/work/Q090/pointwise/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C130",
+      "title": "No one F\u03c9 family admits total push and peel actions at every index",
+      "status": "established",
+      "path": "research/claims/C130.md",
+      "owner": "",
+      "next_step": "Determine what finite clients can force at their actual target typings.",
       "depends_on": [
         "C128"
       ],
       "evidence": [
-        "formal/Problem5/Work/Q102PureIteratorFamily.lean",
-        "research/questions/Q055.md"
+        "formal/Problem5/Work/Q103JointFamilyObstruction.lean",
+        "formal/Problem5/Work/Q103JointFamily.lean",
+        "formal/Problem5/Work/Q103JointOperations.lean",
+        "research/work/Q103/joint-family/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q104",
+      "title": "Does every ordinary Church-word client admit a finite stack reserve?",
+      "status": "open",
+      "path": "research/questions/Q104.md",
+      "owner": "",
+      "next_step": "Prove the normal-action lemma and seek a term-specific typing or counterexample.",
+      "depends_on": [
+        "C130",
+        "Q055"
+      ],
+      "evidence": [
+        "research/work/Q055/attempt.md",
+        "formal/Problem5/Work/Q055PushPeel.lean"
       ],
       "reviews": [
         "reviews/eleventh-parallel-pass.md"

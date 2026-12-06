@@ -520,7 +520,15 @@ No records yet.
 
 - [C128: Ordinary endomorphism clients can be bound once and supplied both push and peel](../research/claims/C128.md) (established)
   - Owner: unassigned
-  - Next: Test a joint family for the ordinary two-argument client in Q103.
+  - Next: Use separate instances for separate calls; test finite simultaneous clients in Q104.
+
+- [C129: Every unreduced numeral tree has the exact two-sided type of its value](../research/claims/C129.md) (established)
+  - Owner: unassigned
+  - Next: Use the exact type for separate tree observations.
+
+- [C130: No one Fω family admits total push and peel actions at every index](../research/claims/C130.md) (established)
+  - Owner: unassigned
+  - Next: Determine what finite clients can force at their actual target typings.
 
 ## Experiments
 
@@ -898,9 +906,9 @@ No records yet.
   - Owner: unassigned
   - Next: Characterize when higher-kinded projections can combine opposing uses of a shared step.
 
-- [Q090: Can the shared push and peel observer use an unreduced numeral application tree?](../research/questions/Q090.md) (open)
+- [Q090: Can the shared push and peel observer use an unreduced numeral application tree?](../research/questions/Q090.md) (resolved)
   - Owner: unassigned
-  - Next: Existential Fω typing is proved for all trees; check the stronger joint stack declaration at the exact tree value.
+  - Next: Use the exact shared type at the value of any finite tree.
 
 - [Q091: Can a selected two-head operand capture an outer parameter?](../research/questions/Q091.md) (resolved)
   - Owner: unassigned
@@ -950,6 +958,10 @@ No records yet.
   - Owner: unassigned
   - Next: Both obligations are proved; use the joint family question for a single live call.
 
-- [Q103: Can push and peel act on every index of the same constructor family?](../research/questions/Q103.md) (open)
+- [Q103: Can push and peel act on every index of the same constructor family?](../research/questions/Q103.md) (resolved)
   - Owner: unassigned
-  - Next: Prove or refute a total joint action for arbitrary finite constructor kind.
+  - Next: Study the term-specific reserve question in Q104.
+
+- [Q104: Does every ordinary Church-word client admit a finite stack reserve?](../research/questions/Q104.md) (open)
+  - Owner: unassigned
+  - Next: Prove the normal-action lemma and seek a term-specific typing or counterexample.

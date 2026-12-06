@@ -12221,6 +12221,217 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.bidirTyRename",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.pFamilyKind",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.valuePowerApply",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.bidirNumeralKind",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.bidirNumeral",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.prependKind",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.innerBeta",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090NumeralTrees.appendWeak",
+      "module": "Problem5.Work.Q090NumeralTrees",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090PointwiseTree.treeBidir",
+      "module": "Problem5.Work.Q090PointwiseTree",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090PointwiseTree.common",
+      "module": "Problem5.Work.Q090PointwiseTree",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090PointwiseTree.observer",
+      "module": "Problem5.Work.Q090PointwiseTree",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090PointwiseTree.deepControl",
+      "module": "Problem5.Work.Q090PointwiseTree",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090PointwiseTree.controls",
+      "module": "Problem5.Work.Q090PointwiseTree",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointOperations.pushTowerLeading",
+      "module": "Problem5.Work.Q103JointOperations",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointOperations.peelSpineFresh",
+      "module": "Problem5.Work.Q103JointOperations",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointOperations.pushTowerFresh",
+      "module": "Problem5.Work.Q103JointOperations",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointFamily.Spine.sub",
+      "module": "Problem5.Work.Q103JointFamily",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointFamily.callBound",
+      "module": "Problem5.Work.Q103JointFamily",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointFamily.lambdaBound",
+      "module": "Problem5.Work.Q103JointFamily",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointFamily.freshDichotomy",
+      "module": "Problem5.Work.Q103JointFamily",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointFamily.declarationDichotomy",
+      "module": "Problem5.Work.Q103JointFamily",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointFamily.finiteLambdaBound",
+      "module": "Problem5.Work.Q103JointFamily",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointFamilyObstruction.noJoint",
+      "module": "Problem5.Work.Q103JointFamilyObstruction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointFamilyObstruction.separateControls",
+      "module": "Problem5.Work.Q103JointFamilyObstruction",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointOperations.peelSpineIn",
+      "module": "Problem5.Work.Q103JointOperations",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointOperations.pushTowerIn",
+      "module": "Problem5.Work.Q103JointOperations",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q103JointFamilyObstruction.noJointIn",
+      "module": "Problem5.Work.Q103JointFamilyObstruction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

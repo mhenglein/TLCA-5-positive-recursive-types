@@ -30,7 +30,7 @@ One closed polymorphic Fω declaration of the push/peel observer supplies a usab
 
 The shared push/peel observer has an Fω typing for every closed ordinary W:(o→o)→τ, including all unreduced numeral trees. The same declaration serves both calls. Separately, every ordinary Church program W gives W K one depth independent of the simple stream element and can feed every normal positive stream client. [C128](research/claims/C128.md) · [Arbitrary constructor kinds for numeral trees](research/claims/C127.md)
 
-The broader ordinary client taking push and peel in the same call remains open. A direct test is whether both operations can act on all indices of one common family. [Q103](research/questions/Q103.md)
+Every unreduced tree of Church numerals has exactly the shared push and peel declaration of its numerical value. Two other quantifiers give a different result. No single family can type both operations at every index of any finite kind, even with separate transitions. It remains open whether each finite ordinary client receiving both operations together has its own sufficient stack reserve. [Exact numeral-tree theorem](research/claims/C129.md) · [Uniform family obstruction](research/claims/C130.md) · [Finite client question](research/questions/Q104.md)
 
 A subterm of any reduct can now force a guarded mixed cycle in every positive certificate of the original term. This covers all unreduced Church-numeral application trees of value at least two in the shared push/peel observer. [Hereditary proof](research/claims/C109.md)
 

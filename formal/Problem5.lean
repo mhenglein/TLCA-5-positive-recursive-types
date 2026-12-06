@@ -209,3 +209,7 @@ import Problem5.Work.Q090IteratedMethod
 import Problem5.Work.Q101WitnessAlias
 import Problem5.Work.Q102PureIterator
 import Problem5.Work.Q102PureIteratorFamily
+import Problem5.Work.Q090PointwiseTree
+import Problem5.Work.Q103JointOperations
+import Problem5.Work.Q103JointFamily
+import Problem5.Work.Q103JointFamilyObstruction
