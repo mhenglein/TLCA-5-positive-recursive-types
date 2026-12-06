@@ -8,7 +8,7 @@ open Omega
 open Q013 (Beta renameTerm substTerm)
 open Q001Basis (kindRen)
 open Q055PushPeel (D peel)
-open Q015Reduction (Good goodConsFull subjectReduction typeLiftFull)
+open Q015Reduction (Good goodConsFull genGoodFull subjectReduction typeLiftFull)
 open Q039LinearExpansion (weakenRen)
 open Q020Spine (leadingLambdas)
 
@@ -66,17 +66,6 @@ private theorem iterKind (hf : HasKind d f (.arr k k))
   | zero => exact hx
   | succ n ih => exact .app hf ih
 
-private theorem stepKind (hp : HasKind d p (.arr k .star))
-    (hf : HasKind d f (.arr k k)) : HasKind d (step k p f) .star := by
-  apply HasKind.all
-  apply HasKind.arr
-  · exact .app (kindRen hp (r := Nat.succ) (d' := k :: d)
-      (fun _ _ h => by simpa using h)) (.var rfl)
-  · exact .app (kindRen hp (r := Nat.succ) (d' := k :: d)
-      (fun _ _ h => by simpa using h))
-      (.app (kindRen hf (r := Nat.succ) (d' := k :: d)
-        (fun _ _ h => by simpa using h)) (.var rfl))
-
 private theorem stepAtKind (hp : HasKind d p (.arr k .star))
     (hf : HasKind d f (.arr k k)) (hx : HasKind d x k) :
     HasKind d (stepAt p f x) .star := by
@@ -109,6 +98,31 @@ private theorem shiftedKBeta (u : Term) :
   rw [shiftedKShape]
   exact .root
 
+private theorem freshPeelIn
+    (hp : HasKind d p (.arr k .star))
+    (hg : HasKind d g (.arr k k))
+    (hpeel : HasType d (a :: g₀) peel (step k p g))
+    (x : Ty) (hx : HasKind (k :: d) x k) :
+    HasType (k :: d)
+      (Ty.app (p.rename Nat.succ) (.var 0) ::
+        (a :: g₀).map (Ty.rename Nat.succ))
+      shiftedPeel (stepAt (p.rename Nat.succ) (g.rename Nat.succ) x) := by
+  have lifted := typeLiftFull hpeel k
+  have weakened := weakenRen
+    (w := Ty.app (p.rename Nat.succ) (.var 0) ::
+      (a :: g₀).map (Ty.rename Nat.succ))
+    lifted Nat.succ (by
+      intro i
+      simp)
+  have instantiated := weakened.inst hx
+  have eq := stepInstantiate (k := k) (p := p) (f := g) x
+  exact instantiated.conv (by rw [eq]; exact .refl) (stepAtKind
+    (d := k :: d) (p := p.rename Nat.succ) (f := g.rename Nat.succ) (x := x)
+    (kindRen hp (r := Nat.succ) (d' := k :: d)
+      (fun _ _ h => by simpa only [List.getElem?_cons_succ] using h))
+    (kindRen hg (r := Nat.succ) (d' := k :: d)
+      (fun _ _ h => by simpa only [List.getElem?_cons_succ] using h)) hx)
+
 private theorem freshPeel
     (hp : HasKind [] p (.arr k .star))
     (hg : HasKind [] g (.arr k k))
@@ -117,17 +131,43 @@ private theorem freshPeel
     HasType [k]
       [Ty.app (p.rename Nat.succ) (.var 0), D]
       shiftedPeel (stepAt (p.rename Nat.succ) (g.rename Nat.succ) x) := by
-  have lifted := typeLiftFull hpeel k
-  have weakened := weakenRen (w := [Ty.app (p.rename Nat.succ) (.var 0), D])
-    lifted Nat.succ (by
-    intro i
-    simp [Q055PushPeel.D, Ty.rename, upRen])
-  have instantiated := weakened.inst hx
-  have eq := stepInstantiate (k := k) (p := p) (f := g) x
-  exact instantiated.conv (by rw [eq]; exact .refl) (stepAtKind
-    (d := [k]) (p := p.rename Nat.succ) (f := g.rename Nat.succ) (x := x)
-    (kindRen hp (r := Nat.succ) (d' := [k]) (fun _ _ h => by simp at h))
-    (kindRen hg (r := Nat.succ) (d' := [k]) (fun _ _ h => by simp at h)) hx)
+  simpa [Q055PushPeel.D, Ty.rename, upRen] using
+    (freshPeelIn (d := []) (a := D) (g₀ := []) hp hg hpeel x hx)
+
+theorem peelSpineIn
+    (hp : HasKind d p (.arr k .star))
+    (hg : HasKind d g (.arr k k))
+    (hpeel : HasType d (a :: g₀) peel (step k p g))
+    (good : Good d (a :: g₀)) :
+    ∀ n, HasType (k :: d)
+      (Ty.app (p.rename Nat.succ) (.var 0) ::
+        (a :: g₀).map (Ty.rename Nat.succ))
+      (peelSpine n)
+      (Ty.app (p.rename Nat.succ)
+        (iterTy (g.rename Nat.succ) (.var 0) n)) := by
+  intro n
+  induction n with
+  | zero =>
+    exact .var rfl (.app (kindRen hp (r := Nat.succ) (d' := k :: d)
+      (fun _ _ h => by simpa only [List.getElem?_cons_succ] using h)) (.var rfl))
+  | succ n ih =>
+    have xk : HasKind (k :: d) (iterTy (g.rename Nat.succ) (.var 0) n) k :=
+      iterKind (kindRen hg (r := Nat.succ) (d' := k :: d)
+        (fun _ _ h => by simpa only [List.getElem?_cons_succ] using h)) (.var rfl)
+    have op := freshPeelIn (d := d) (a := a) (g₀ := g₀)
+      hp hg hpeel (iterTy (g.rename Nat.succ) (.var 0) n) xk
+    have applied := HasType.app op ih
+    have goodLift : Good (k :: d) ((a :: g₀).map (Ty.rename Nat.succ)) :=
+      genGoodFull good k
+    have goodAll : Good (k :: d)
+        (Ty.app (p.rename Nat.succ) (.var 0) ::
+          (a :: g₀).map (Ty.rename Nat.succ)) :=
+      goodConsFull
+        (.app (kindRen hp (r := Nat.succ) (d' := k :: d)
+          (fun _ _ h => by simpa only [List.getElem?_cons_succ] using h)) (.var rfl)) goodLift
+    have reduced := subjectReduction applied goodAll
+      (shiftedPeelBeta (peelSpine n))
+    simpa [peelSpine, iterTy] using reduced
 
 theorem peelSpineFresh
     (hp : HasKind [] p (.arr k .star))
@@ -215,6 +255,67 @@ theorem pushTowerFresh
           (fun _ _ h => by simp at h)) (.var rfl)
       | succ i => simp only [List.getElem?_cons_succ, List.getElem?_nil] at h; cases h
     have reduced := subjectReduction applied good (shiftedKBeta (pushTower n))
+    simpa [pushTower, iterTy] using reduced
+
+private theorem freshPushIn
+    (hp : HasKind d p (.arr k .star))
+    (hf : HasKind d f (.arr k k))
+    (hpush : HasType d g₀ Term.kestrel (step k p f))
+    (x : Ty) (hx : HasKind (k :: d) x k) :
+    HasType (k :: d)
+      (Ty.app (p.rename Nat.succ) (.var 0) ::
+        g₀.map (Ty.rename Nat.succ))
+      shiftedK (stepAt (p.rename Nat.succ) (f.rename Nat.succ) x) := by
+  have lifted := typeLiftFull hpush k
+  have weakened := weakenRen
+    (w := Ty.app (p.rename Nat.succ) (.var 0) ::
+      g₀.map (Ty.rename Nat.succ))
+    lifted Nat.succ (by
+      intro i
+      simp)
+  have instantiated := weakened.inst hx
+  have eq := stepInstantiate (k := k) (p := p) (f := f) x
+  exact instantiated.conv (by rw [eq]; exact .refl) (stepAtKind
+    (d := k :: d) (p := p.rename Nat.succ) (f := f.rename Nat.succ) (x := x)
+    (kindRen hp (r := Nat.succ) (d' := k :: d)
+      (fun _ _ h => by simpa only [List.getElem?_cons_succ] using h))
+    (kindRen hf (r := Nat.succ) (d' := k :: d)
+      (fun _ _ h => by simpa only [List.getElem?_cons_succ] using h)) hx)
+
+theorem pushTowerIn
+    (hp : HasKind d p (.arr k .star))
+    (hf : HasKind d f (.arr k k))
+    (hpush : HasType d g₀ Term.kestrel (step k p f))
+    (good : Good d g₀) :
+    ∀ n, HasType (k :: d)
+      (Ty.app (p.rename Nat.succ) (.var 0) ::
+        g₀.map (Ty.rename Nat.succ))
+      (pushTower n)
+      (Ty.app (p.rename Nat.succ)
+        (iterTy (f.rename Nat.succ) (.var 0) n)) := by
+  intro n
+  induction n with
+  | zero =>
+    exact .var rfl (.app (kindRen hp (r := Nat.succ) (d' := k :: d)
+      (fun _ _ h => by simpa only [List.getElem?_cons_succ] using h)) (.var rfl))
+  | succ n ih =>
+    have xk : HasKind (k :: d) (iterTy (f.rename Nat.succ) (.var 0) n) k :=
+      iterKind (kindRen hf (r := Nat.succ) (d' := k :: d)
+        (fun _ _ h => by simpa only [List.getElem?_cons_succ] using h)) (.var rfl)
+    have op := freshPushIn (d := d) (g₀ := g₀) hp hf hpush
+      (iterTy (f.rename Nat.succ) (.var 0) n) xk
+    have applied := HasType.app op ih
+    have goodLift : Good (k :: d) (g₀.map (Ty.rename Nat.succ)) :=
+      genGoodFull good k
+    have goodAll : Good (k :: d)
+        (Ty.app (p.rename Nat.succ) (.var 0) ::
+          g₀.map (Ty.rename Nat.succ)) :=
+      goodConsFull
+        (.app (kindRen hp (r := Nat.succ) (d' := k :: d)
+          (fun _ _ h => by simpa only [List.getElem?_cons_succ] using h)) (.var rfl))
+        goodLift
+    have reduced := subjectReduction applied goodAll
+      (shiftedKBeta (pushTower n))
     simpa [pushTower, iterTy] using reduced
 
 end Problem5.Work.Q103JointOperations

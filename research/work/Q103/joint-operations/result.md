@@ -25,16 +25,45 @@ HasType [] [D] peel (step k p g)
 where `D` is the repository's polymorphic identity type and
 `peel = lambda r. r a`.
 
-`peelSpineFresh` lifts the peel premise to a fresh constructor variable and
-proves, for every `n`, that the original left-associated term
-`r a ... a` has type `p (g^n X)`. The term context is
-`[p X, D]`, with the fresh `X` at constructor index zero. Each application is
-typed first as the unreduced application of the shifted peel lambda, then
-transported through one ordinary beta step by the full F-omega subject
-reduction theorem.
+`peelSpineIn` is the ambient-context form. For any constructor context `d`,
+captured term declaration `a`, unused term context `g₀`, and proof that
+`a :: g₀` is well-kinded, it has the following shape:
 
-`pushTowerFresh` proves the corresponding result for `kestrel`. It types the
-beta-normal tower
+```text
+HasKind d p (k -> *)
+HasKind d g (k -> k)
+HasType d (a :: g₀) peel (step k p g)
+Good d (a :: g₀)
+------------------------------------------------------------
+HasType (k :: d)
+  (p X :: (a :: g₀).map rename succ)
+  (peelSpine n)
+  (p (g^n X))
+```
+
+Here `X` is the fresh type variable at constructor index zero. The previous
+`peelSpineFresh` theorem remains as the closed-context wrapper. Each
+application is typed first as the unreduced application of the shifted peel
+lambda, then transported through one ordinary beta step by the full F-omega
+subject reduction theorem.
+
+`pushTowerIn` gives the corresponding result for `kestrel` in an arbitrary
+ambient context and well-kinded unused term context:
+
+```text
+HasKind d p (k -> *)
+HasKind d f (k -> k)
+HasType d g₀ kestrel (step k p f)
+Good d g₀
+------------------------------------------------------------
+HasType (k :: d)
+  (p X :: g₀.map rename succ)
+  (pushTower n)
+  (p (f^n X))
+```
+
+The previous `pushTowerFresh` theorem remains as the empty-context wrapper.
+The beta-normal tower is
 
 ```text
 X, lambda _.X, lambda _.lambda _.X, ...
@@ -42,6 +71,8 @@ X, lambda _.X, lambda _.lambda _.X, ...
 
 at `p (f^n X)` in the context `[p X]`. `pushTowerLeading` proves that its
 leading lambda count is exactly `n`.
+
+`pushTowerLeading` proves that its leading lambda count is exactly `n`.
 
 These are conditional operational facts. They do not yet show that a single
 family `p` and transitions `f,g` satisfying both premises exist or are
@@ -58,3 +89,7 @@ lake env leanchecker Problem5.Work.Q103JointOperations
 
 The module imports the existing constructor conversion and full subject
 reduction proofs. It introduces no axioms or admitted declarations.
+
+The two generalized theorems kernel-check with the repository's ordinary
+`propext` and `Quot.sound` foundations only; they use no project-specific
+axiom or `sorry`.
