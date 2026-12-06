@@ -1,6 +1,15 @@
 # Positive recursive types versus System Fω
 
-This repository investigates [TLCA Problem 5](research/problem.md). Can positive recursive types assign a type to a pure lambda term that admits no type at all in Curry-style System Fω? The answer is open in this workspace.
+**Yes. There is a closed, 28-node lambda term with a positive recursive type and no Curry-style Fω typing.** Lean proves the original proposition `Problem5.Target.Separation`. [Proof and witness](research/work/Q109/unequal-gaps/separation.md) · [Lean theorem](formal/Problem5/Solution.lean) · [Published question](https://tlca.di.unito.it/opltlca/opltlcasu12.html)
+
+```text
+K  = λr z. r
+Lₐ = λr. r a
+F  = λg y. g (λz. g (g y))
+M  = λa x. (λf. (f Lₐ) ((f K) x)) F
+```
+
+With R=μX.o→X, the identical M has type o→R→R. Any Fω typing would have to supply both K and Lₐ to instances of one shared parameter declaration. The body of F calls that parameter across gaps of zero and one lambda. The four possible cases for its polymorphic arrow endpoints all contradict a required call. [Calculus comparison](research/work/Q006/normal-assignment/result.md) · [Reproduction](formal/README.md)
 
 Start with the [current state](STATE.md), the [source guide and bibliography](sources/README.md), and the [hypothesis index](research/INDEX.md). Each [open research issue](https://github.com/mhenglein/positive-recursive-types/issues) gives an independent first task, its source material, write scope and evidence needed to finish it.
 

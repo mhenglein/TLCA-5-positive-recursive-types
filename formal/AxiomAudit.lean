@@ -1805,3 +1805,90 @@ import Problem5
 #print axioms Problem5.Work.Q107NormalJointClients.bothSystems
 #print axioms Problem5.Work.Q107NormalJointClients.ordinaryNormal
 #print axioms Problem5.Work.Q107NormalJointClients.expandsFromNormal
+
+#print axioms Problem5.Work.Q103JointFamily.Spine.lift
+#print axioms Problem5.Work.Q103JointFamily.Spine.inst
+#print axioms Problem5.Work.Q103JointFamily.partition
+
+#print axioms Problem5.Work.Q109UnequalGaps.ordinary
+#print axioms Problem5.Work.Q109UnequalGaps.positive
+#print axioms Problem5.Work.Q109UnequalGaps.exposeSharing
+#print axioms Problem5.Work.Q109UnequalGaps.exposeGaps
+#print axioms Problem5.Work.Q109UnequalGaps.twoGaps
+#print axioms Problem5.Work.Q109UnequalGaps.excludesFixed
+#print axioms Problem5.Work.Q109UnequalGaps.probeReduces
+#print axioms Problem5.Work.Q109UnequalGaps.rigidDifference
+
+#print axioms Problem5.Work.Q109GapSpines.seedResult
+#print axioms Problem5.Work.Q109GapSpines.sameHeight
+#print axioms Problem5.Work.Q109GapSpines.gapHeight
+#print axioms Problem5.Work.Q109GapSpines.equalGaps
+
+#print axioms Problem5.Work.Q109EndpointBounds.prefixOf
+#print axioms Problem5.Work.Q109EndpointBounds.Prefix.sub
+#print axioms Problem5.Work.Q109EndpointBounds.compareBounds
+#print axioms Problem5.Work.Q109EndpointBounds.gapBounds
+#print axioms Problem5.Work.Q109EndpointBounds.pushMinimum
+#print axioms Problem5.Work.Q109EndpointBounds.peelHeight
+
+#print axioms Problem5.Work.Q109TelescopeObstruction.excludeOpened
+
+#print axioms Problem5.Work.Q006NormalAssignment.alphaCode
+#print axioms Problem5.Work.Q006NormalAssignment.replaceCode
+#print axioms Problem5.Work.Q006NormalAssignment.equalCode
+#print axioms Problem5.Work.Q006NormalAssignment.kindingCode
+#print axioms Problem5.Work.Q006NormalAssignment.assignmentCode
+#print axioms Problem5.Work.Q006NormalAssignment.typableCode
+#print axioms Problem5.Work.Q006NormalAssignment.normalInstance
+#print axioms Problem5.Work.Q006NormalAssignment.avoidsCapture
+
+#print axioms Problem5.Work.Q109SharedDomain.generic
+#print axioms Problem5.Work.Q109SharedDomain.domainAt
+
+#print axioms Problem5.Work.Q109CallbackOrigin.appInputs
+#print axioms Problem5.Work.Q109CallbackOrigin.lambdaArrow
+#print axioms Problem5.Work.Q109CallbackOrigin.originView
+#print axioms Problem5.Work.Q109CallbackOrigin.lambdaOrigin
+#print axioms Problem5.Work.Q109CallbackOrigin.variableOrderedAt
+#print axioms Problem5.Work.Q109CallbackOrigin.viewId
+#print axioms Problem5.Work.Q109CallbackOrigin.appInputsAt
+#print axioms Problem5.Work.Q109CallbackOrigin.sharedCallsAt
+#print axioms Problem5.Work.Q109CallbackOrigin.callbackBodyCalls
+#print axioms Problem5.Work.Q109CallbackOrigin.heldTypableOrigin
+
+#print axioms Problem5.Work.Q109TelescopeViews.telescopeGood
+#print axioms Problem5.Work.Q109TelescopeViews.openLambdaViewAt
+#print axioms Problem5.Work.Q109TelescopeViews.openLambdaView
+#print axioms Problem5.Work.Q109TelescopeViews.lambdaViewTyping
+#print axioms Problem5.Work.Q109TelescopeViews.properLambdaShape
+#print axioms Problem5.Work.Q109TelescopeViews.kestrelProperShape
+#print axioms Problem5.Work.Q109TelescopeViews.peelProperShape
+#print axioms Problem5.Work.Q109TelescopeViews.applicationOperator
+#print axioms Problem5.Work.Q109TelescopeViews.ambientVariableCannotCall
+#print axioms Problem5.Work.Q109TelescopeViews.oneCallNotZeroSpine
+#print axioms Problem5.Work.Q109TelescopeViews.zeroLambdaSpineBound
+#print axioms Problem5.Work.Q109TelescopeViews.hasKindTelescopeOrZeroSpine
+#print axioms Problem5.Work.Q109TelescopeViews.openLambdaTelescope
+#print axioms Problem5.Work.Q109TelescopeViews.openLambdaSubst
+#print axioms Problem5.Work.Q109TelescopeViews.unaryApplicationOpen
+#print axioms Problem5.Work.Q109TelescopeViews.kestrelOpen
+#print axioms Problem5.Work.Q109TelescopeViews.peelOpen
+
+#print axioms Problem5.Work.Q109Witness.namedCode
+#print axioms Problem5.Work.Q109Witness.source
+#print axioms Problem5.Work.Q109Witness.closed
+#print axioms Problem5.Work.Q109Witness.shorten
+#print axioms Problem5.Work.Q109Witness.sameTypability
+
+#print axioms Problem5.Work.Q109Witness.namedUnfold
+#print axioms Problem5.Work.Q109Witness.namedSource
+#print axioms Problem5.Work.Q109Witness.size
+
+#print axioms Problem5.Work.Q109Separation.heldUntypable
+#print axioms Problem5.Work.Q109Separation.suppliedUntypable
+
+#print axioms Problem5.Solution.positive
+#print axioms Problem5.Solution.noOmega
+#print axioms Problem5.Solution.noNamedAssignment
+#print axioms Problem5.Solution.separation
+#print axioms Problem5.Solution.noInclusion

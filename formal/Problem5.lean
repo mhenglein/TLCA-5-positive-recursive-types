@@ -225,3 +225,14 @@ import Problem5.Work.Q105GraphObstruction
 import Problem5.Work.Q105FiniteClassification
 import Problem5.Work.Q106ForcedClient
 import Problem5.Work.Q107NormalJointClients
+import Problem5.Work.Q109UnequalGaps
+import Problem5.Work.Q109GapSpines
+import Problem5.Work.Q109EndpointBounds
+import Problem5.Work.Q109TelescopeObstruction
+import Problem5.Work.Q006NormalAssignment
+import Problem5.Work.Q109SharedDomain
+import Problem5.Work.Q109CallbackOrigin
+import Problem5.Work.Q109TelescopeViews
+import Problem5.Work.Q109Witness
+import Problem5.Work.Q109Separation
+import Problem5.Solution

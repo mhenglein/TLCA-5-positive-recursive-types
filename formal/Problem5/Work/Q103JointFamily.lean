@@ -70,7 +70,7 @@ theorem Spine.sub (h : Spine bound fixed t n)
     | succ i => exact (keep i ok).ren (r := Nat.succ) (fun _ hi => hi)
   | conv _ cv ih => exact .conv (ih keep) (Q001Basis.convSub cv s)
 
-private theorem Spine.lift (h : Spine bound fixed t n) :
+theorem Spine.lift (h : Spine bound fixed t n) :
     Spine bound (extend bound fixed) (t.rename Nat.succ) n := by
   simpa only [Q023Normalization.substVarRename] using
     h.sub (s := fun i => .var (Nat.succ i)) (fun i ok => Head.var (show extend bound fixed (i+1) from ok))
@@ -91,7 +91,7 @@ private theorem Spine.body (h : Spine bound fixed t n) (eq : Conv t (.all k b)) 
   | all h _ => exact .conv h (allBinderKind eq).2
   | conv _ prev ih => exact ih (prev.trans eq)
 
-private theorem Spine.inst (h : Spine false fixed (.all k t) n) (a : Ty) :
+theorem Spine.inst (h : Spine false fixed (.all k t) n) (a : Ty) :
     Spine false fixed (instantiate t a) n := by
   apply (h.body Conv.refl).sub
   intro i ok
@@ -215,6 +215,15 @@ private theorem classify (norm : BetaNormal t) (proper : HasKind d t .star)
       rcases both with l | r
       · exact .inl (.all l)
       · exact .inr (.all r)
+
+/-- Partition the possible terminal heads by any covering pair of groups
+    of ambient variables. A head bound inside the type falls in the second group. -/
+theorem partition (proper : HasKind d t .star)
+    (cover : ∀ i k, d[i]? = some k → left i ∨ right i) :
+    ∃ n, Spine false left t n ∨ Spine true right t n := by
+  obtain ⟨v,norm,eq⟩ := Q023Normalization.normalizeKind proper
+  have kn := Q025UniversalDomains.normalKind proper norm eq
+  exact ⟨_,(classify norm kn cover).imp (fun h => h.conv eq.sym) (fun h => h.conv eq.sym)⟩
 
 /-- With one free constructor variable, a proper type has one finite
     bound on either its variable applications or its leading lambdas

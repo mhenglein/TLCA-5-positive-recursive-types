@@ -562,6 +562,18 @@ No records yet.
   - Owner: unassigned
   - Next: Find a shared input for higher-order nonlinear redexes in the remaining clients.
 
+- [C139: A shared callback with unequal gaps excludes every opened Fω arrow declaration](../research/claims/C139.md) (established)
+  - Owner: unassigned
+  - Next: Used by C141 to finish the unrestricted separation.
+
+- [C140: Every well-formed named Curry Fω assignment gives an Omega typing of the same subject](../research/claims/C140.md) (established)
+  - Owner: unassigned
+  - Next: Use the forward translation to transport an unrestricted target obstruction.
+
+- [C141: A closed positive recursive term has no Curry-style System Fω typing](../research/claims/C141.md) (established)
+  - Owner: unassigned
+  - Next: Investigate the minimum number of nodes in a closed separating term.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -586,9 +598,9 @@ No records yet.
   - Owner: unassigned
   - Next: Find a source-positive application with no target typing, beyond the size-17 bound.
 
-- [Q002: Construct a same-term translation from positive derivations into Fω](../research/questions/Q002.md) (open)
+- [Q002: Construct a same-term translation from positive derivations into Fω](../research/questions/Q002.md) (resolved)
   - Owner: unassigned
-  - Next: Extend the multi-consumer proof to the sole conflicting input in Q045.
+  - Next: Use the checked witness as the upper bound in Q110.
 
 - [Q003: Find an Fω untypability certificate using a model or invariant](../research/questions/Q003.md) (open)
   - Owner: unassigned
@@ -604,7 +616,7 @@ No records yet.
 
 - [Q006: Check correspondence of the Lean Fω judgment with Urzyczyn’s calculus](../research/questions/Q006.md) (open)
   - Owner: unassigned
-  - Next: Prove the legal named-context and binder translation for BLRU97 under explicit erasure.
+  - Next: Construct the reverse Omega-to-named translation for the two-way correspondence.
 
 - [Q007: Check correspondence of the Lean positive judgment with the TLCA rules](../research/questions/Q007.md) (open)
   - Owner: unassigned
@@ -634,9 +646,9 @@ No records yet.
   - Owner: unassigned
   - Next: Use both probes and the replacement control when attempting the full scheme argument in Q005.
 
-- [Q014: Type a positive term with one shared recursive output cycle](../research/questions/Q014.md) (open)
+- [Q014: Type a positive term with one shared recursive output cycle](../research/questions/Q014.md) (resolved)
   - Owner: unassigned
-  - Next: Treat a nonnormal two-cast filling for a single stream, beyond known shared higher-order and numeral controls.
+  - Next: Use the checked witness as the upper bound in Q110.
 
 - [Q015: Prove full Curry Fω beta subject reduction](../research/questions/Q015.md) (resolved)
   - Owner: unassigned
@@ -798,9 +810,9 @@ No records yet.
   - Owner: unassigned
   - Next: Use the selector test on a positive represented feed, or seek a nonnormal operator on the fixed-stream route.
 
-- [Q055: Can one closed ordinary client separate push and peel?](../research/questions/Q055.md) (open)
+- [Q055: Can one closed ordinary client separate push and peel?](../research/questions/Q055.md) (resolved)
   - Owner: unassigned
-  - Next: Treat an arbitrary ordinary higher-order client or rule out every target input of one example.
+  - Next: Use the checked witness as the upper bound in Q110.
 
 - [Q056: Does every arrow typing of K strictly increase the maximum count of leading lambdas?](../research/questions/Q056.md) (resolved)
   - Owner: unassigned
@@ -994,9 +1006,9 @@ No records yet.
   - Owner: unassigned
   - Next: Study the term-specific reserve question in Q104.
 
-- [Q104: Does every ordinary Church-word client admit a finite stack reserve?](../research/questions/Q104.md) (open)
+- [Q104: Does every ordinary Church-word client admit a finite stack reserve?](../research/questions/Q104.md) (resolved)
   - Owner: unassigned
-  - Next: Decide whether any closed ordinary word can have an empty rigid stack spectrum.
+  - Next: Use the checked witness as the upper bound in Q110.
 
 - [Q105: Which finite graphs admit uniform push and peel transitions?](../research/questions/Q105.md) (resolved)
   - Owner: unassigned
@@ -1013,3 +1025,11 @@ No records yet.
 - [Q108: Do ordinary word clients with only ground and unary binders always have a finite strict F reserve?](../research/questions/Q108.md) (open)
   - Owner: word and obstruction workers
   - Next: Construct a shared strict F declaration for each captured unary closure or rule out every reserve for a concrete client.
+
+- [Q109: Does one shared callback with two unequal gaps separate the systems?](../research/questions/Q109.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the checked witness as the upper bound in Q110.
+
+- [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (open)
+  - Owner: unassigned
+  - Next: Produce a smaller verified witness or an exhaustive lower bound in pure lambda syntax.
