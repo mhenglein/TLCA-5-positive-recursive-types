@@ -122,4 +122,110 @@ theorem shortPositiveTypable : Positive.Typable shortWitness :=
 theorem shortClosed : Q001Basis.InScope 0 shortWitness :=
   Q001Basis.scopeOfPositive shortPositive
 
+/-! The one-gap candidate is target-typable.  We keep one base constructor
+    variable O in the kind context and quantify the higher-kinded T inside the
+    callback.  Write S X = O → X. -/
+
+abbrev omegaO : Omega.Ty := .var 0
+abbrev omegaK : Omega.Kind := .arr .star .star
+
+def omegaG (o t : Omega.Ty) : Omega.Ty :=
+  .all .star (.arr
+    (.arr (o.rename Nat.succ) ((t.rename Nat.succ).app (.var 0)))
+    ((t.rename Nat.succ).app (.arr (o.rename Nat.succ) (.var 0))))
+
+def omegaH (o t : Omega.Ty) : Omega.Ty :=
+  .all .star (.arr
+    (.arr (o.rename Nat.succ) ((t.rename Nat.succ).app (.var 0)))
+    ((t.rename Nat.succ).app
+      (.arr (o.rename Nat.succ) (.arr (o.rename Nat.succ) (.var 0)))))
+
+abbrev omegaF : Omega.Ty :=
+  .all omegaK (.arr (omegaG (.var 1) (.var 0)) (omegaH (.var 1) (.var 0)))
+
+private theorem omegaShift (h : Omega.HasKind d t k) :
+    Omega.HasKind (j :: d) (t.rename Nat.succ) k :=
+  Q001Basis.kindRen h (fun _ _ e => e)
+
+theorem omegaGKind (ko : Omega.HasKind d o .star)
+    (kt : Omega.HasKind d t omegaK) : Omega.HasKind d (omegaG o t) .star := by
+  apply Omega.HasKind.all
+  apply Omega.HasKind.arr
+  · apply Omega.HasKind.arr
+    · exact omegaShift ko
+    · exact .app (omegaShift kt) (.var rfl)
+  · exact .app (omegaShift kt) (.arr (omegaShift ko) (.var rfl))
+
+theorem omegaHKind (ko : Omega.HasKind d o .star)
+    (kt : Omega.HasKind d t omegaK) : Omega.HasKind d (omegaH o t) .star := by
+  apply Omega.HasKind.all
+  apply Omega.HasKind.arr
+  · apply Omega.HasKind.arr
+    · exact omegaShift ko
+    · exact .app (omegaShift kt) (.var rfl)
+  · exact .app (omegaShift kt)
+      (.arr (omegaShift ko) (.arr (omegaShift ko) (.var rfl)))
+
+theorem omegaOKind : Omega.HasKind [.star] omegaO .star := .var rfl
+
+theorem omegaFKind : Omega.HasKind [.star] omegaF .star := by
+  apply Omega.HasKind.all
+  apply Omega.HasKind.arr
+  · exact omegaGKind (.var rfl) (.var rfl)
+  · exact omegaHKind (.var rfl) (.var rfl)
+
+theorem shortCallbackOmega :
+    Omega.HasType [.star] ctx shortCallback omegaF := by
+  apply Omega.HasType.gen
+  have ko : Omega.HasKind [omegaK, .star] (.var 1) .star := .var rfl
+  have kt : Omega.HasKind [omegaK, .star] (.var 0) omegaK := .var rfl
+  apply Omega.HasType.lam (omegaGKind ko kt)
+  apply Omega.HasType.gen
+  have ko' : Omega.HasKind [.star, omegaK, .star] (.var 2) .star := .var rfl
+  have kt' : Omega.HasKind [.star, omegaK, .star] (.var 1) omegaK := .var rfl
+  apply Omega.HasType.lam
+  · apply Omega.HasKind.arr
+    · exact ko'
+    · exact .app kt' (.var rfl)
+  let argTy : Omega.Ty := .arr (Omega.Ty.var 2)
+    ((Omega.Ty.var 1).app (.arr (Omega.Ty.var 2) (Omega.Ty.var 0)))
+  apply Omega.HasType.app (a := argTy)
+  · have g : Omega.HasType [.star, omegaK, .star]
+        ((.arr (Omega.Ty.var 2) ((Omega.Ty.var 1).app (Omega.Ty.var 0))) ::
+          (omegaG (Omega.Ty.var 1) (Omega.Ty.var 0)).rename Nat.succ ::
+          (ctx.map (Omega.Ty.rename Nat.succ)).map (Omega.Ty.rename Nat.succ))
+        (Term.var 1) ((omegaG (Omega.Ty.var 1) (Omega.Ty.var 0)).rename Nat.succ) := by
+      exact Omega.HasType.var rfl
+        (omegaShift (omegaGKind (d := [omegaK, .star]) (o := .var 1) (t := .var 0)
+          (Omega.HasKind.var rfl) (Omega.HasKind.var rfl)))
+    have sx : Omega.HasKind [.star, omegaK, .star]
+        (.arr (Omega.Ty.var 2) (Omega.Ty.var 0)) .star :=
+      .arr ko' (.var rfl)
+    simpa [argTy, omegaG, Omega.Ty.rename, Omega.Ty.subst, Omega.liftSub,
+      Omega.instantiate, upRen] using g.inst sx
+  · apply Omega.HasType.lam ko'
+    apply Omega.HasType.app
+    · have g : Omega.HasType [.star, omegaK, .star]
+          (Omega.Ty.var 2 ::
+            (.arr (Omega.Ty.rename Nat.succ (Omega.Ty.var 1))
+              ((Omega.Ty.rename Nat.succ (Omega.Ty.var 0)).app (Omega.Ty.var 0))) ::
+            (List.map (Omega.Ty.rename Nat.succ)
+              (omegaG (Omega.Ty.var 1) (Omega.Ty.var 0) ::
+                (ctx.map (Omega.Ty.rename Nat.succ)))))
+          (Term.var 2) ((omegaG (Omega.Ty.var 1) (Omega.Ty.var 0)).rename Nat.succ) := by
+        exact Omega.HasType.var (by simp)
+          (omegaShift (omegaGKind (d := [omegaK, .star]) (o := .var 1) (t := .var 0)
+            (Omega.HasKind.var rfl) (Omega.HasKind.var rfl)))
+      have sx : Omega.HasKind [.star, omegaK, .star]
+          (Omega.Ty.var 0) .star :=
+        Omega.HasKind.var rfl
+      simpa [argTy, omegaG, Omega.Ty.rename, Omega.Ty.subst, Omega.liftSub,
+        Omega.instantiate, upRen] using g.inst sx
+    · have ky : Omega.HasKind [.star, omegaK, .star]
+          ((Omega.Ty.rename Nat.succ (Omega.Ty.var 1)).arr
+            ((Omega.Ty.rename Nat.succ (Omega.Ty.var 0)).app (Omega.Ty.var 0))) .star := by
+        simpa [Omega.Ty.rename] using
+          (Omega.HasKind.arr ko' (.app kt' (Omega.HasKind.var rfl)))
+      exact Omega.HasType.var (by simp [Omega.Ty.rename]) ky
+
 end Problem5.Work.Q110Shorter
