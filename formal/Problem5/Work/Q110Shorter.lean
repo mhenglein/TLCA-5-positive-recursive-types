@@ -59,9 +59,10 @@ theorem noPositive : ¬ Positive.Typable witness := by
   obtain ⟨_, _, callbackTyping⟩ := callbackAt h rfl
   exact callbackNotPositive callbackTyping
 
-/-! A shorter callback has the two syntactic gaps, but changes the result
-    interface from `step` to `R`.  Check its positive side before attempting
-    to transport the unrestricted obstruction. -/
+/-! A shorter callback has one syntactic gap and changes the result interface
+    from `step` to `R`.  Its positive and unrestricted typings are checked
+    separately; the complete 22-node client refutation is
+    `Q110OneGapTarget.shortWitnessOmega`. -/
 
 def shortGapBody : Term :=
   .app (.var 1) (.lam (.app (.var 2) (.var 1)))
