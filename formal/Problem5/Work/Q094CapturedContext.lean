@@ -122,7 +122,8 @@ open Q076Contraction (holeOcc slot atHole)
 private abbrev keep (M : Term) (h : Vertex (Literal M)) :=
   fun v => Producer (Literal M) v ∧ v ≠ h
 private abbrev Mark (M : Term) (h : Vertex (Literal M)) :=
-  Q091OpenMarked.Marked (Edge (Literal M)) (keep M h) (Selected M) (Selected M)
+  Q091OpenMarked.MarkedBy (Edge (Literal M)) (keep M h) (Selected M) (Selected M)
+    (Q091OpenMarked.Rule (Edge (Literal M)) (keep M h) (Selected M))
 
 /-- All chosen entries in the saved syntax context have a protected declaration. -/
 private def Covered (M : Term) (ss : List (Site M)) (flags : List Bool) : Prop :=
@@ -136,7 +137,7 @@ private theorem coverCons (old : Covered M ss flags)
   | succ i => exact old i v loc chosen
 
 private theorem fromEnv (covers : Covered M ss flags)
-    (env : Q091OpenMarked.Env (Edge (Literal M)) (keep M h) (Selected M) (Selected M) flags d
+    (env : Q091OpenMarked.EnvBy (Q091OpenMarked.Rule (Edge (Literal M)) (keep M h) (Selected M)) (Selected M) flags d
       (ss.map (vertex (Literal M))) e) : Captures M ss d e := by
   intro i s loc
   obtain ⟨t,found,pt,_,guard⟩ := env i (vertex (Literal M) s) (by simp [loc])
@@ -159,10 +160,10 @@ private theorem ordinary {m : Term} (bound : Q062PrincipalGraph.RawBounded 0 M) 
     have made : keep M h (vertex (Literal M) (embedSite p .result)) := ⟨laws.1,free .result⟩
     cases pe : pending p with
     | zero =>
-      apply Q091OpenMarked.Marked.lamZero (prod := keep M h) false made laws.2.1
+      apply Q091OpenMarked.MarkedBy.lamZero (prod := keep M h) false made laws.2.1
       simpa only [Mark,pending,pe,List.map_cons,embedSite,Nat.pred_zero,Nat.pred_succ] using ih (.body p) (.body sc) (false :: flags) (fun s => free (.body s))
     | succ k =>
-      apply Q091OpenMarked.Marked.lamSucc (prod := keep M h) made laws.2.1
+      apply Q091OpenMarked.MarkedBy.lamSucc (prod := keep M h) made laws.2.1
       simpa only [Mark,pending,pe,List.map_cons,embedSite,Nat.pred_zero,Nat.pred_succ] using ih (.body p) (.body sc) (false :: flags) (fun s => free (.body s))
 
 private theorem surround (C : Context) (p : Occ M (C.fill (redex b W)))
@@ -190,13 +191,13 @@ private theorem surround (C : Context) (p : Occ M (C.fill (redex b W)))
       Site.body.inj (only (.body s) eq)
     cases pe : pending p with
     | zero =>
-      apply Q091OpenMarked.Marked.lamZero (prod := keep M h) true made ls.2.1
+      apply Q091OpenMarked.MarkedBy.lamZero (prod := keep M h) true made ls.2.1
       have sub := ih (.body p) (.body sc) (true :: flags) (coverCons covers (fun _ => rfl)) inside hole
       have pp : pending (.body p) = 0 := congrArg Nat.pred pe
       rw [pp] at sub
       exact sub
     | succ k =>
-      apply Q091OpenMarked.Marked.lamSucc (prod := keep M h) made ls.2.1
+      apply Q091OpenMarked.MarkedBy.lamSucc (prod := keep M h) made ls.2.1
       have no := quiet p ne (show 0 < pending p from pe.symm ▸ Nat.zero_lt_succ k)
       have sub := ih (.body p) (.body sc) (false :: flags) (coverCons covers (fun h => (no h).elim)) inside hole
       have pp : pending (.body p) = k := congrArg Nat.pred pe
@@ -204,13 +205,13 @@ private theorem surround (C : Context) (p : Occ M (C.fill (redex b W)))
       exact sub
   | left C u ih =>
     have ls := lawsAt bound p sc
-    apply Q091OpenMarked.Marked.app (.call ls.1) ls.2.1
+    apply Q091OpenMarked.MarkedBy.app (.call ls.1) ls.2.1
     · exact ih (.fn p) (.fn sc) flags covers (fun s eq => Site.fn.inj (only (.fn s) eq)) hole
     · apply ordinary bound (.arg p) (.arg sc) flags
       intro s eq; have clash := only (.arg s) eq; cases clash
   | right f C ih =>
     have ls := lawsAt bound p sc
-    apply Q091OpenMarked.Marked.app (.call ls.1) ls.2.1
+    apply Q091OpenMarked.MarkedBy.app (.call ls.1) ls.2.1
     · apply ordinary bound (.fn p) (.fn sc) flags
       intro s eq; have clash := only (.fn s) eq; cases clash
     · exact ih (.arg p) (.arg sc) flags covers (fun s eq => Site.arg.inj (only (.arg s) eq)) hole
@@ -238,17 +239,23 @@ def ShareableAt (p : Occ M (.app (.lam b) W)) (ss : List (Site M)) : Prop :=
       (vertex (Literal M) (embedSite (.arg p) .result)) ∧
     ∀ {d e}, Captures M ss d e → SystemF d e W (prefixTy k t)
 
+/-- One closed declaration that handles any pending use in the client's actual graph. -/
+def RuleAt (q : Occ M (redex b W)) (ss : List (Site M)) : Prop :=
+  ∃ t, Q091OpenMarked.Rule (Edge (Literal M)) (keep M (redexHead q)) (Selected M)
+      (vertex (Literal M) (embedSite (.arg q) .result)) t ∧
+    ∀ {d e}, Captures M ss d e → SystemF d e W t
+
 /-- The actual types of selected captures can always be chosen to be bottom.
-    For any selected explicit operand, constructing its package or routed caller
-    in these contexts suffices to type the whole original two-head term. -/
-theorem originalOfInterface (C : Context)
+    Any supplied declaration reusable at all partial applications in the actual
+    environment suffices for the whole original two-head term. -/
+theorem originalOfRule (C : Context)
     (pos : Positive.HasType [] (C.fill (redex b W)) ty)
     (two : Q073Reduction.AtMostTwo (C.fill (redex b W)))
     (need : Selected _ (Q076Contraction.operand C b W))
     (provide : let M := C.fill (redex b W)
       ∀ {i k}, Linked M i k → ∀ (q : Occ M (redex b W)) (ss : List (Site M)),
         redexHead q = redexHead (holeOcc (redex b W) C) → RawScope M q ss →
-        Selected M (vertex (Literal M) (embedSite (.arg q) .result)) → ShareableAt q ss) :
+        Selected M (vertex (Literal M) (embedSite (.arg q) .result)) → RuleAt q ss) :
     ∃ t, Proper [] t ∧ SystemF [] [] (C.fill (redex b W)) t := by
   classical
   let R := redex b W
@@ -291,12 +298,29 @@ theorem originalOfInterface (C : Context)
         have atOut := (deterministic _ fn.1 fn.2.1 ls.2.1).2
         change lab (embedSite (.body (.fn q)) .result) = lab (embedSite q .result) at atOut
         rw [atQ,atOut] at body
-        rcases provide edge q ss sameHead scope reached with ⟨n,value⟩ | ⟨k,t,scheme,route,value⟩
-        · exact Q091OpenMarked.Marked.supplyPackage (r := n) (fun env => value (fromEnv covers env)) body
-        · rw [sameHead] at route
-          exact Q091OpenMarked.Marked.supply scheme (fun env => value (fromEnv covers env)) route body)
-    exact Q091OpenMarked.closedTyping ann rfl (fun keep => deterministic _ keep.1) rules
+        obtain ⟨t,rule,value⟩ := provide edge q ss sameHead scope reached
+        rw [sameHead] at rule
+        exact Q091OpenMarked.MarkedBy.supply rule.proper rule (fun env => value (fromEnv covers env)) body)
+    exact Q091OpenMarked.closedRules ann (fun keep => deterministic _ keep.1) rules
   · exact closedNoLinks bound (fun i j e => linked ⟨i,j,e⟩)
+
+/-- The actual types of selected captures can always be chosen to be bottom.
+    For any selected explicit operand, constructing its package or routed caller
+    in these contexts suffices to type the whole original two-head term. -/
+theorem originalOfInterface (C : Context)
+    (pos : Positive.HasType [] (C.fill (redex b W)) ty)
+    (two : Q073Reduction.AtMostTwo (C.fill (redex b W)))
+    (need : Selected _ (Q076Contraction.operand C b W))
+    (provide : let M := C.fill (redex b W)
+      ∀ {i k}, Linked M i k → ∀ (q : Occ M (redex b W)) (ss : List (Site M)),
+        redexHead q = redexHead (holeOcc (redex b W) C) → RawScope M q ss →
+        Selected M (vertex (Literal M) (embedSite (.arg q) .result)) → ShareableAt q ss) :
+    ∃ t, Proper [] t ∧ SystemF [] [] (C.fill (redex b W)) t := by
+  apply originalOfRule C pos two need
+  intro M i k link q ss same sc used
+  rcases provide link q ss same sc used with ⟨n,value⟩ | ⟨k,t,scheme,route,value⟩
+  · exact ⟨_,Q091OpenMarked.ruleOfAllowed (Or.inl ⟨n,rfl⟩),fun env => value env⟩
+  · exact ⟨_,Q091OpenMarked.ruleOfAllowed (Or.inr ⟨k,t,rfl,scheme,route⟩),fun env => value env⟩
 
 /-- In any surrounding context, for every client body and arbitrary unreduced
     side computation, the selected open supplier yields a strict System F
