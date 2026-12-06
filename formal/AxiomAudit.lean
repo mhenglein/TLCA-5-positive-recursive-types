@@ -1411,3 +1411,27 @@ import Problem5
 #print axioms Problem5.Work.Q079ThreeHeads.principalCycle
 #print axioms Problem5.Work.Q079ThreeHeads.atMostThree
 #print axioms Problem5.Work.Q079ThreeHeads.notAtMostTwo
+
+#print axioms Problem5.Work.Q089Rechoose.useSourceIn
+
+#print axioms Problem5.Work.Q089Numeral.useAt
+
+#print axioms Problem5.Work.Q090ShapeReduction.closedNum
+#print axioms Problem5.Work.Q090ShapeReduction.leafTerm
+
+#print axioms Problem5.Work.Q018SharedInterface.positiveInterface
+#print axioms Problem5.Work.Q018SharedInterface.atEveryCount
+#print axioms Problem5.Work.Q018SharedInterface.numeralAt
+#print axioms Problem5.Work.Q018SharedInterface.positivePowerInterface
+#print axioms Problem5.Work.Q018SharedInterface.successorRuns
+#print axioms Problem5.Work.Q018SharedInterface.inputBound
+#print axioms Problem5.Work.Q018SharedInterface.noFiniteCover
+#print axioms Problem5.Work.Q018SharedInterface.treeInputBound
+#print axioms Problem5.Work.Q018SharedInterface.noPowerInterface
+#print axioms Problem5.Work.Q018SharedInterface.noSharedTwo
+#print axioms Problem5.Work.Q018SharedInterface.noAdvancingInterface
+#print axioms Problem5.Work.Q018SharedInterface.properSubsets
+#print axioms Problem5.Work.Q018SharedInterface.noTargetInterface
+#print axioms Problem5.Work.Q018SharedInterface.noSharedBundle
+#print axioms Problem5.Work.Q018SharedInterface.bundlePositive
+#print axioms Problem5.Work.Q018SharedInterface.bundleTarget

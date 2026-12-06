@@ -1,0 +1,5 @@
+# One shared input for an observer, zero and successor
+
+Use exactly three pure terms. The observer abstracts over the numeral in the push/peel construction. The other two terms are the literal Church zero and ordinary Church successor. In the positive calculus choose R=μX.o→X, E=R→R, Θ=E→E. Give the observer Θ→(o→E), zero Θ and successor Θ→Θ.
+
+In Fω take any one declared arrow Θ→B for that observer. Subject reduction and the leading-lambda bound of C108 bound the count of every numeral at Θ. If zero and successor had the two other requested typings, iteration of the actual successor at Θ would type each literal numeral at Θ, contradicting that bound. Retain arbitrary finite constructor kinds, good ambient term contexts, and arbitrary proper result types. For an unreduced tree of numerals, first reduce the argument to the computed numeral when its value is at least two. The conclusion is about three judgments connected by one type variable. A separating term still has to force that exact sharing in every single target derivation.

@@ -65,3 +65,4 @@ jobs:
           python3 -E -B research/work/Q088/mixed-cycles/controls.py
           python3 -E -B research/work/Q089/rechoose/controls.py
           python3 -E -B research/work/Q090/shape-reduction/controls.py
+          python3 -E -B research/work/Q018/shared-interface/check_terms.py

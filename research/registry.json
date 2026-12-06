@@ -112,7 +112,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Force a target declaration to cycle in every domain of the operator; the actual source cycle alone still admits System F.",
+      "next_step": "Find a positive context that forces the three jointly impossible judgments in every target typing.",
       "depends_on": [],
       "evidence": [
         "research/work/Q005/third-argument.md",
@@ -149,7 +149,9 @@
         "formal/Problem5/Work/Q050SharedObserver.lean",
         "formal/Problem5/Work/Q005CanonicalForcing.lean",
         "research/work/Q005/canonical-forcing/attempt.md",
-        "formal/Problem5/Work/Q086DirectionalSlots.lean"
+        "formal/Problem5/Work/Q086DirectionalSlots.lean",
+        "formal/Problem5/Work/Q018SharedInterface.lean",
+        "research/work/Q018/shared-interface/attempt.md"
       ],
       "reviews": [
         "reviews/first-parallel-pass.md",
@@ -683,7 +685,7 @@
       "status": "open",
       "path": "research/questions/Q018.md",
       "owner": "",
-      "next_step": "Test an observer forcing cyclic variable instances across all constructor choices.",
+      "next_step": "Find a positive context that forces the three jointly impossible judgments in every target typing.",
       "depends_on": [
         "C017"
       ],
@@ -698,7 +700,9 @@
         "formal/Problem5/Work/Q018JointObserver.lean",
         "research/work/Q018/joint-observer/attempt.md",
         "formal/Problem5/Work/Q050CycleConsumer.lean",
-        "research/work/Q050/attempt.md"
+        "research/work/Q050/attempt.md",
+        "formal/Problem5/Work/Q018SharedInterface.lean",
+        "research/work/Q018/shared-interface/attempt.md"
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md",
@@ -4303,6 +4307,47 @@
       "evidence": [
         "research/work/Q092/cycles/check_graphs.py",
         "formal/Problem5/Work/Q079ThreeHeads.lean"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C112",
+      "title": "Two closed terms give a minimal jointly impossible F\u03c9 typing interface",
+      "status": "established",
+      "path": "research/claims/C112.md",
+      "owner": "",
+      "next_step": "Force the three judgments in every typing of one positive term.",
+      "depends_on": [
+        "C108",
+        "C109"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q018SharedInterface.lean",
+        "formal/Problem5/Work/Q089Numeral.lean",
+        "formal/Problem5/Work/Q090ShapeReduction.lean",
+        "research/work/Q018/shared-interface/attempt.md",
+        "research/work/Q018/shared-interface/proof-outline.md",
+        "research/work/Q018/shared-interface/check_terms.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q093",
+      "title": "Can a positive term force Church two to be both an observer input and its endomorphism?",
+      "status": "open",
+      "path": "research/questions/Q093.md",
+      "owner": "",
+      "next_step": "Find a positive context that enforces the common domain or certify an escape in a proposed context.",
+      "depends_on": [
+        "C112"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q018SharedInterface.lean",
+        "research/work/Q018/shared-interface/attempt.md"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md"

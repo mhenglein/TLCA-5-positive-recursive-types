@@ -139,7 +139,7 @@ private theorem numeralHead (n : Nat) (f : Term) :
   simp only [substTerm,iterSub]
   exact .refl
 
-private theorem closedNum (n : Nat) (r : Nat → Nat) : renameTerm r (numeral n) = numeral n := by
+theorem closedNum (n : Nat) (r : Nat → Nat) : renameTerm r (numeral n) = numeral n := by
   simp only [numeral,renameTerm,iterRen]
   rfl
 
@@ -175,7 +175,7 @@ private theorem combine (lf : Rep m f) (rt : Rep n u) :
       have rest := multiplyRuns Term.identity (.var 0) 0 (fun _ => .next Beta.root .refl) (.var 0) m
       exact ⟨Term.identity,appendSteps (numeralHead m _) (lamSteps (by simpa [iterTerm,Term.identity,renameTerm,upRen] using rest)),by simpa using Rep.id⟩
 
-private theorem leafTerm (n : Nat) : (NumeralTree.numeral n).term = numeral n := by
+theorem leafTerm (n : Nat) : (NumeralTree.numeral n).term = numeral n := by
   have same : Q012.iterateVar n = iterTerm (.var 1) (.var 0) n := by
     induction n with
     | zero => rfl

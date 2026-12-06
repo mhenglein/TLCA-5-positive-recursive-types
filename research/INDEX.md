@@ -454,6 +454,10 @@ No records yet.
   - Owner: unassigned
   - Next: Determine whether the outside-head bound is attained on all even cycles.
 
+- [C112: Two closed terms give a minimal jointly impossible Fω typing interface](../research/claims/C112.md) (established)
+  - Owner: unassigned
+  - Next: Force the three judgments in every typing of one positive term.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -492,7 +496,7 @@ No records yet.
 
 - [Q005: Extract the necessary constraints from the published Fω counterexample](../research/questions/Q005.md) (open)
   - Owner: unassigned
-  - Next: Force a target declaration to cycle in every domain of the operator; the actual source cycle alone still admits System F.
+  - Next: Find a positive context that forces the three jointly impossible judgments in every target typing.
 
 - [Q006: Check correspondence of the Lean Fω judgment with Urzyczyn’s calculus](../research/questions/Q006.md) (open)
   - Owner: unassigned
@@ -544,7 +548,7 @@ No records yet.
 
 - [Q018: Force zero and successor at one common input of the stream consumer](../research/questions/Q018.md) (open)
   - Owner: unassigned
-  - Next: Test an observer forcing cyclic variable instances across all constructor choices.
+  - Next: Find a positive context that forces the three jointly impossible judgments in every target typing.
 
 - [Q019: Reduce separation to one fixed closed Fω judgment](../research/questions/Q019.md) (resolved)
   - Owner: unassigned
@@ -841,3 +845,7 @@ No records yet.
 - [Q092: Can every even directed cycle attain the minimum of one outside conflict head?](../research/questions/Q092.md) (open)
   - Owner: unassigned
   - Next: Give a uniform proof for the raw graph and target typing of the cycle family.
+
+- [Q093: Can a positive term force Church two to be both an observer input and its endomorphism?](../research/questions/Q093.md) (open)
+  - Owner: unassigned
+  - Next: Find a positive context that enforces the common domain or certify an escape in a proposed context.

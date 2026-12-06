@@ -157,17 +157,21 @@ theorem noWeakDouble (tail : Term) :
 
 theorem noWeak : ¬ Weak g subject t := noWeakDouble (.var 0)
 
-theorem useSource (hn : Positive.HasType [Q012.atom] m
-    (Positive.Ty.arr (.arr Q012.stream Q012.stream) (.arr Q012.stream Q012.stream))) : Positive.HasType [] (use m)
+theorem useSourceIn (hn : Positive.HasType (Q012.atom :: g) m
+    (Positive.Ty.arr (.arr Q012.stream Q012.stream) (.arr Q012.stream Q012.stream))) : Positive.HasType g (use m)
     (.arr Q012.atom (.arr Q012.stream Q012.stream)) := by
   let R := Q012.stream
   let E := Positive.Ty.arr R R
   let N := Positive.Ty.arr E E
-  have k : Positive.HasType [E,N,Q012.atom] Term.kestrel E :=
+  have k : Positive.HasType (E::N::Q012.atom::g) Term.kestrel E :=
     .lam rfl (.fold (b := Q012.body) rfl (.lam rfl (.var rfl rfl)))
-  have peel : Positive.HasType [N,Q012.atom] (.lam (.app (.var 0) (.var 2))) E :=
+  have peel : Positive.HasType (N::Q012.atom::g) (.lam (.app (.var 0) (.var 2))) E :=
     .lam rfl (.app (.unfold (b := Q012.body) (.var rfl rfl)) (.var rfl rfl))
   exact .lam rfl (.app (.lam rfl (.app (.lam rfl (.app (.var rfl rfl) k)) (.app (.var rfl rfl) peel))) hn)
+
+theorem useSource (hn : Positive.HasType [Q012.atom] m
+    (Positive.Ty.arr (.arr Q012.stream Q012.stream) (.arr Q012.stream Q012.stream))) : Positive.HasType [] (use m)
+    (.arr Q012.atom (.arr Q012.stream Q012.stream)) := useSourceIn hn
 
 theorem numeralPositive (n : Nat) : Positive.HasType [] (use (Q010.numeral n))
     (.arr Q012.atom (.arr Q012.stream Q012.stream)) := by

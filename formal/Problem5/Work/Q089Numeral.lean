@@ -134,14 +134,18 @@ private theorem pType (atA : g[i]? = some D) :
 
 /-- At one use of the bound numeral retain the first component. At the
     other use retain the second. Each projection is a genuine Fω type application. -/
-theorem twoUses (n : Nat) : HasType [] [] (Q089Rechoose.use (numeral n)) (.arr D (method fst n)) := by
+theorem useAt (n : Nat) (input : HasType [] (D :: g) m (common n)) :
+    HasType [] g (Q089Rechoose.use m) (.arr D (method fst n)) := by
   have km : HasKind [] (method snd n) .star := .all (.all (.arr (stackKind n (.var rfl)) (.var rfl)))
-  let ctx := [common n,D]
+  let ctx := common n :: D :: g
   have nk : HasType [] (method snd n :: ctx) (.var 1) (common n) := .var rfl (commonKind n)
   have np : HasType [] ctx (.var 0) (common n) := .var rfl (commonKind n)
   have push := HasType.app (castLeft nk) (kType (d := []) (g := method snd n :: ctx))
   have peel := HasType.app (castRight np) (pType (i := 1) (g := ctx) (d := []) rfl)
-  exact .lam (by kinds) (.app (.lam (commonKind n) (.app (.lam km push) peel)) (numeralCommon n))
+  exact .lam (by kinds) (.app (.lam (commonKind n) (.app (.lam km push) peel)) input)
+
+theorem twoUses (n : Nat) : HasType [] [] (Q089Rechoose.use (numeral n)) (.arr D (method fst n)) :=
+  useAt n (numeralCommon n)
 
 /-- The term whose every positive certificate has a guarded mixed cycle still
     has a target derivation with the exact same variables, lambdas and applications. -/

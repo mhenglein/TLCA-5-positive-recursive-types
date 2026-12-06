@@ -10570,6 +10570,157 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q089Rechoose.useSourceIn",
+      "module": "Problem5.Work.Q089Rechoose",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Numeral.useAt",
+      "module": "Problem5.Work.Q089Numeral",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090ShapeReduction.closedNum",
+      "module": "Problem5.Work.Q090ShapeReduction",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q090ShapeReduction.leafTerm",
+      "module": "Problem5.Work.Q090ShapeReduction",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.positiveInterface",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.atEveryCount",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.numeralAt",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.positivePowerInterface",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.successorRuns",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.inputBound",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.noFiniteCover",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.treeInputBound",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.noPowerInterface",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.noSharedTwo",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.noAdvancingInterface",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.properSubsets",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.noTargetInterface",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.noSharedBundle",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.bundlePositive",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.bundleTarget",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
