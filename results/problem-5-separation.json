@@ -1,6 +1,6 @@
 {
-  "revision": "55fa3d61ce62e64aee808d738212f4a0bb5561e7",
-  "created_utc": "2026-12-06T18:50:50.503287+00:00",
+  "revision": "aa25e63f710578598d8574c80d2630f3f9e86c62",
+  "created_utc": "2026-12-06T19:02:07.433259+00:00",
   "scope": "Fresh source checkout with existing installed runtimes; not an OS or toolchain installation test.",
   "status": "PASS",
   "target": "Problem5.Target.Separation",
@@ -9,7 +9,7 @@
   "python": "3.12.5",
   "platform": "macOS-15.7.9-arm64-arm-64bit",
   "kernel_replay": "PASS",
-  "audited_declarations": 1758,
+  "audited_declarations": 1763,
   "theorem_axioms": [
     "propext",
     "Classical.choice",
@@ -52,13 +52,16 @@
   "hosted_checks": [
     {
       "conclusion": "success",
-      "name": "Research checks",
-      "url": "https://github.com/mhenglein/positive-recursive-types/actions/runs/47687750134"
+      "name": "Lean proof checks",
+      "url": "https://github.com/mhenglein/positive-recursive-types/actions/runs/47688894684"
     },
     {
       "conclusion": "success",
-      "name": "Lean proof checks",
-      "url": "https://github.com/mhenglein/positive-recursive-types/actions/runs/47687750190"
+      "name": "Research checks",
+      "url": "https://github.com/mhenglein/positive-recursive-types/actions/runs/47688894932"
     }
-  ]
+  ],
+  "source_files_hashed": 906,
+  "clean_receipt_sha256": "c8cc48b54a8d6e8a22ccd921f7721c72ef0950bd8a07a01f627f5af40589e5d8",
+  "solution_source_sha256": "bd7b34a4ade8d29b25751a78d23f5d2e38d83daced00a0333664ea0a7723abc2"
 }
