@@ -2958,7 +2958,7 @@
       "status": "open",
       "path": "research/questions/Q068.md",
       "owner": "",
-      "next_step": "Type explicit selected open operands in Q091. C120 covers indirect supplies.",
+      "next_step": "Resolve repeated selected positions for an externally headed operand through Q095 or Q099 and Q100.",
       "depends_on": [
         "C070"
       ],
@@ -2998,7 +2998,8 @@
         "research/work/Q091/arbitrary-client/check_graphs.py",
         "formal/Problem5/Work/Q094CapturedContext.lean",
         "research/work/Q094/captured-context/check_graphs.py",
-        "formal/Problem5/Work/Q097GuardedForm.lean"
+        "formal/Problem5/Work/Q097GuardedForm.lean",
+        "formal/Problem5/Work/Q098RepeatedFrames.lean"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -4270,7 +4271,7 @@
       "status": "open",
       "path": "research/questions/Q091.md",
       "owner": "",
-      "next_step": "Classify open suppliers with several selected frames or an internally bound terminal.",
+      "next_step": "Resolve repeated selected positions for an externally headed operand through Q095 or Q099 and Q100.",
       "depends_on": [
         "C090",
         "C110"
@@ -4288,7 +4289,8 @@
         "formal/Problem5/Work/Q091CapturedClient.lean",
         "research/work/Q091/arbitrary-client/check_graphs.py",
         "formal/Problem5/Work/Q094CapturedContext.lean",
-        "formal/Problem5/Work/Q091OpenMarked.lean"
+        "formal/Problem5/Work/Q091OpenMarked.lean",
+        "formal/Problem5/Work/Q098RepeatedFrames.lean"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md"
@@ -4568,10 +4570,10 @@
     {
       "id": "Q096",
       "title": "Can an internally bound head share its scheme while side arguments use external variables?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q096.md",
       "owner": "",
-      "next_step": "Extend frame extraction and open side typing to the actual enclosing scope.",
+      "next_step": "Use the actual-context theorem to exclude internal terminal heads in Q068.",
       "depends_on": [
         "C104",
         "C110",
@@ -4579,7 +4581,11 @@
       ],
       "evidence": [
         "formal/Problem5/Work/Q094CapturedContext.lean",
-        "formal/Problem5/Work/Q085ClosedOriginal.lean"
+        "formal/Problem5/Work/Q085ClosedOriginal.lean",
+        "formal/Problem5/Work/Q084SupplierSpine.lean",
+        "formal/Problem5/Work/Q096InternalHead.lean",
+        "research/work/Q096/internal-head/result.md",
+        "research/work/Q096/internal-head/proof-outline.md"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md"
@@ -4657,6 +4663,108 @@
         "formal/Problem5/Work/Q097PermutationSites.lean",
         "research/work/Q097/pending-supply/attempt.md",
         "research/work/Q097/pending-supply/check_guard.py"
+      ],
+      "reviews": [
+        "reviews/tenth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C121",
+      "title": "Open suppliers with internally bound heads type in strict System F",
+      "status": "established",
+      "path": "research/claims/C121.md",
+      "owner": "",
+      "next_step": "Handle selected inputs when the terminal belongs to the surrounding context.",
+      "depends_on": [
+        "C104",
+        "C110",
+        "C117"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q084SupplierSpine.lean",
+        "formal/Problem5/Work/Q096InternalHead.lean",
+        "research/work/Q096/internal-head/result.md",
+        "research/work/Q096/internal-head/proof-outline.md"
+      ],
+      "reviews": [
+        "reviews/tenth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C122",
+      "title": "Every selected supplier with at most one selected unmatched input has a strict typing",
+      "status": "established",
+      "path": "research/claims/C122.md",
+      "owner": "",
+      "next_step": "Rule out the necessary repeated-frame collision or type multiple selected inputs.",
+      "depends_on": [
+        "C117",
+        "C120"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q098ExternalSupplier.lean",
+        "formal/Problem5/Work/Q098FramePaths.lean",
+        "formal/Problem5/Work/Q098RepeatedFrames.lean",
+        "research/work/Q098/external-frames/attempt.md",
+        "research/work/Q098/external-frames/proof-outline.md",
+        "research/work/Q098/external-frames/check_cases.py"
+      ],
+      "reviews": [
+        "reviews/tenth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q098",
+      "title": "Can an externally headed supplier with at most one selected frame be shared?",
+      "status": "resolved",
+      "path": "research/questions/Q098.md",
+      "owner": "",
+      "next_step": "Apply C122 to locate repeated selected positions in any remaining failure.",
+      "depends_on": [
+        "C117",
+        "C120"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q098ExternalSupplier.lean",
+        "formal/Problem5/Work/Q098FramePaths.lean",
+        "formal/Problem5/Work/Q098RepeatedFrames.lean",
+        "research/work/Q098/external-frames/attempt.md",
+        "research/work/Q098/external-frames/proof-outline.md",
+        "research/work/Q098/external-frames/check_cases.py"
+      ],
+      "reviews": [
+        "reviews/tenth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q099",
+      "title": "Can an arbitrary client share a finite sequence of constrained inputs?",
+      "status": "open",
+      "path": "research/questions/Q099.md",
+      "owner": "",
+      "next_step": "Construct a strict client typing for repeated constrained inputs.",
+      "depends_on": [
+        "C122"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q098ExternalSupplier.lean"
+      ],
+      "reviews": [
+        "reviews/tenth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q100",
+      "title": "Does every externally headed supplier inhabit its finite constrained input sequence?",
+      "status": "open",
+      "path": "research/questions/Q100.md",
+      "owner": "",
+      "next_step": "Handle several proper residual types in the actual side arguments and terminal.",
+      "depends_on": [
+        "C122"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q098FramePaths.lean"
       ],
       "reviews": [
         "reviews/tenth-parallel-pass.md"

@@ -1546,3 +1546,20 @@ import Problem5
 #print axioms Problem5.Work.Q097GuardedForm.explicitOfExclusion
 #print axioms Problem5.Work.Q097GuardedForm.twoHeadIffExplicit
 #print axioms Problem5.Work.Q097GuardedForm.strictOfExplicit
+
+#print axioms Problem5.Work.Q084SupplierSpine.positions
+#print axioms Problem5.Work.Q084SupplierSpine.terminalAt
+
+#print axioms Problem5.Work.Q096InternalHead.openAfterExtractAt
+#print axioms Problem5.Work.Q096InternalHead.openBeforeExtractAt
+#print axioms Problem5.Work.Q096InternalHead.original
+#print axioms Problem5.Work.Q096InternalHead.openControlInternal
+#print axioms Problem5.Work.Q096InternalHead.openControlNotClosed
+
+#print axioms Problem5.Work.Q098FramePaths.afterPath
+#print axioms Problem5.Work.Q098FramePaths.beforePath
+
+#print axioms Problem5.Work.Q098ExternalSupplier.shareable
+#print axioms Problem5.Work.Q098ExternalSupplier.original
+
+#print axioms Problem5.Work.Q098RepeatedFrames.necessary

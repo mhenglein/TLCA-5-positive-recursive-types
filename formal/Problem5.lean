@@ -186,3 +186,7 @@ import Problem5.Work.Q097PermutationSites
 import Problem5.Work.Q097PermutationLaws
 import Problem5.Work.Q097GuardedMove
 import Problem5.Work.Q097GuardedForm
+import Problem5.Work.Q096InternalHead
+import Problem5.Work.Q098FramePaths
+import Problem5.Work.Q098ExternalSupplier
+import Problem5.Work.Q098RepeatedFrames

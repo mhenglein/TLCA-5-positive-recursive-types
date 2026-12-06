@@ -11389,6 +11389,102 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q084SupplierSpine.positions",
+      "module": "Problem5.Work.Q084SupplierSpine",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q084SupplierSpine.terminalAt",
+      "module": "Problem5.Work.Q084SupplierSpine",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q096InternalHead.openAfterExtractAt",
+      "module": "Problem5.Work.Q096InternalHead",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q096InternalHead.openBeforeExtractAt",
+      "module": "Problem5.Work.Q096InternalHead",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q096InternalHead.original",
+      "module": "Problem5.Work.Q096InternalHead",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q096InternalHead.openControlInternal",
+      "module": "Problem5.Work.Q096InternalHead",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q096InternalHead.openControlNotClosed",
+      "module": "Problem5.Work.Q096InternalHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q098FramePaths.afterPath",
+      "module": "Problem5.Work.Q098FramePaths",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q098FramePaths.beforePath",
+      "module": "Problem5.Work.Q098FramePaths",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q098ExternalSupplier.shareable",
+      "module": "Problem5.Work.Q098ExternalSupplier",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q098ExternalSupplier.original",
+      "module": "Problem5.Work.Q098ExternalSupplier",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q098RepeatedFrames.necessary",
+      "module": "Problem5.Work.Q098RepeatedFrames",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

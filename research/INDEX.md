@@ -490,6 +490,14 @@ No records yet.
   - Owner: unassigned
   - Next: Prove the explicit open-operand theorem or find a separating operand.
 
+- [C121: Open suppliers with internally bound heads type in strict System F](../research/claims/C121.md) (established)
+  - Owner: unassigned
+  - Next: Handle selected inputs when the terminal belongs to the surrounding context.
+
+- [C122: Every selected supplier with at most one selected unmatched input has a strict typing](../research/claims/C122.md) (established)
+  - Owner: unassigned
+  - Next: Rule out the necessary repeated-frame collision or type multiple selected inputs.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -780,7 +788,7 @@ No records yet.
 
 - [Q068: Can every positive term with exactly two linked conflicting classes be typed in Fω?](../research/questions/Q068.md) (open)
   - Owner: unassigned
-  - Next: Type explicit selected open operands in Q091. C120 covers indirect supplies.
+  - Next: Resolve repeated selected positions for an externally headed operand through Q095 or Q099 and Q100.
 
 - [Q069: Do conflicts ending only at immediately applied lambdas extend the graph criterion?](../research/questions/Q069.md) (resolved)
   - Owner: unassigned
@@ -872,7 +880,7 @@ No records yet.
 
 - [Q091: Can a selected two-head operand capture an outer parameter?](../research/questions/Q091.md) (open)
   - Owner: unassigned
-  - Next: Classify open suppliers with several selected frames or an internally bound terminal.
+  - Next: Resolve repeated selected positions for an externally headed operand through Q095 or Q099 and Q100.
 
 - [Q092: Can every even directed cycle attain the minimum of one outside conflict head?](../research/questions/Q092.md) (open)
   - Owner: unassigned
@@ -890,10 +898,22 @@ No records yet.
   - Owner: unassigned
   - Next: Prove uniqueness of a selected frame, or exhibit an actual positive two-head counterexample.
 
-- [Q096: Can an internally bound head share its scheme while side arguments use external variables?](../research/questions/Q096.md) (open)
+- [Q096: Can an internally bound head share its scheme while side arguments use external variables?](../research/questions/Q096.md) (resolved)
   - Owner: unassigned
-  - Next: Extend frame extraction and open side typing to the actual enclosing scope.
+  - Next: Use the actual-context theorem to exclude internal terminal heads in Q068.
 
 - [Q097: Do pending-argument moves preserve the two-head fragment when the called head exposes a lambda?](../research/questions/Q097.md) (resolved)
   - Owner: unassigned
   - Next: Apply the guarded reduction to construct an explicit open-operand typing in Q091.
+
+- [Q098: Can an externally headed supplier with at most one selected frame be shared?](../research/questions/Q098.md) (resolved)
+  - Owner: unassigned
+  - Next: Apply C122 to locate repeated selected positions in any remaining failure.
+
+- [Q099: Can an arbitrary client share a finite sequence of constrained inputs?](../research/questions/Q099.md) (open)
+  - Owner: unassigned
+  - Next: Construct a strict client typing for repeated constrained inputs.
+
+- [Q100: Does every externally headed supplier inhabit its finite constrained input sequence?](../research/questions/Q100.md) (open)
+  - Owner: unassigned
+  - Next: Handle several proper residual types in the actual side arguments and terminal.
