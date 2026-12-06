@@ -32,6 +32,8 @@ The shared push/peel observer has an Fω typing for every closed ordinary W:(o�
 
 Every unreduced tree of Church numerals has exactly the shared push and peel declaration of its numerical value. Two other quantifiers give a different result. No single family can type both operations at every index of any finite kind, even with separate transitions. It remains open whether each finite ordinary client receiving both operations together has its own sufficient stack reserve. [Exact numeral-tree theorem](research/claims/C129.md) · [Uniform family obstruction](research/claims/C130.md) · [Finite client question](research/questions/Q104.md)
 
+For a program whose probe reduces to v lambdas above u applications of the seed, the possible rigid stack types form an empty set or a ray with a least reserve. One family per graph vertex suffices when each vertex bounds past gain or future loss. [Stack spectrum](research/claims/C131.md) · [Graph construction](research/claims/C132.md)
+
 A subterm of any reduct can now force a guarded mixed cycle in every positive certificate of the original term. This covers all unreduced Church-numeral application trees of value at least two in the shared push/peel observer. [Hereditary proof](research/claims/C109.md)
 
 A closed family now forces a cycle of recursive types used in both directions in **every possible positive typing**. Binding a Church numeral once and using it with both push and peel admits a cycle-free certificate exactly at counts zero and one. From two onward the cycle is unavoidable, and higher-kinded type projections still give the original term an Fω typing at every count. [Exact cutoff and target construction](research/claims/C108.md)

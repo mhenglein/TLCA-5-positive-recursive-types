@@ -1717,3 +1717,21 @@ import Problem5
 #print axioms Problem5.Work.Q103JointOperations.pushTowerIn
 
 #print axioms Problem5.Work.Q103JointFamilyObstruction.noJointIn
+
+#print axioms Problem5.Work.Q055PushPeel.stackAdd
+#print axioms Problem5.Work.Q055PushPeel.stackSub
+#print axioms Problem5.Work.Q055PushPeel.schemeRen
+
+#print axioms Problem5.Work.Q103JointFamily.Spine.normalCount
+
+#print axioms Problem5.Work.Q104RigidReserve.rigidBalance
+#print axioms Problem5.Work.Q104RigidReserve.reductBalance
+#print axioms Problem5.Work.Q104RigidReserve.necessaryReserve
+#print axioms Problem5.Work.Q104RigidReserve.addReserve
+#print axioms Problem5.Work.Q104RigidReserve.spectrum
+
+#print axioms Problem5.Work.Q105GraphFamilies.realize
+#print axioms Problem5.Work.Q105GraphFamilies.decreasing
+#print axioms Problem5.Work.Q105GraphFamilies.boundedWalks
+#print axioms Problem5.Work.Q105GraphFamilies.realizableOfBounds
+#print axioms Problem5.Work.Q105GraphFamilies.separateLoops

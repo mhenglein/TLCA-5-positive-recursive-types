@@ -12432,6 +12432,114 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.stackAdd",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.stackSub",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q055PushPeel.schemeRen",
+      "module": "Problem5.Work.Q055PushPeel",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q103JointFamily.Spine.normalCount",
+      "module": "Problem5.Work.Q103JointFamily",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104RigidReserve.rigidBalance",
+      "module": "Problem5.Work.Q104RigidReserve",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104RigidReserve.reductBalance",
+      "module": "Problem5.Work.Q104RigidReserve",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104RigidReserve.necessaryReserve",
+      "module": "Problem5.Work.Q104RigidReserve",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104RigidReserve.addReserve",
+      "module": "Problem5.Work.Q104RigidReserve",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q104RigidReserve.spectrum",
+      "module": "Problem5.Work.Q104RigidReserve",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q105GraphFamilies.realize",
+      "module": "Problem5.Work.Q105GraphFamilies",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q105GraphFamilies.decreasing",
+      "module": "Problem5.Work.Q105GraphFamilies",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q105GraphFamilies.boundedWalks",
+      "module": "Problem5.Work.Q105GraphFamilies",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q105GraphFamilies.realizableOfBounds",
+      "module": "Problem5.Work.Q105GraphFamilies",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q105GraphFamilies.separateLoops",
+      "module": "Problem5.Work.Q105GraphFamilies",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

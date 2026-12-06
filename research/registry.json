@@ -5037,11 +5037,70 @@
       "next_step": "Prove the normal-action lemma and seek a term-specific typing or counterexample.",
       "depends_on": [
         "C130",
-        "Q055"
+        "Q055",
+        "C131"
       ],
       "evidence": [
         "research/work/Q055/attempt.md",
-        "formal/Problem5/Work/Q055PushPeel.lean"
+        "formal/Problem5/Work/Q055PushPeel.lean",
+        "formal/Problem5/Work/Q104RigidReserve.lean",
+        "research/work/Q104/rigid-reserve/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C131",
+      "title": "Rigid stack types of an actual lambda with a seed action form a ray or are empty",
+      "status": "established",
+      "path": "research/claims/C131.md",
+      "owner": "",
+      "next_step": "Determine whether an ordinary client can have an empty set of rigid-tail typings.",
+      "depends_on": [
+        "C130"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q104RigidReserve.lean",
+        "research/work/Q104/rigid-reserve/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q105",
+      "title": "Which finite graphs admit uniform push and peel transitions?",
+      "status": "open",
+      "path": "research/questions/Q105.md",
+      "owner": "",
+      "next_step": "Prove or refute the positive-cycle to negative-cycle criterion.",
+      "depends_on": [
+        "C130",
+        "C132"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q103JointFamilyObstruction.lean",
+        "formal/Problem5/Work/Q105GraphFamilies.lean",
+        "research/work/Q105/graph-families/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C132",
+      "title": "Uniform graph families exist when each vertex bounds future loss or past gain",
+      "status": "established",
+      "path": "research/claims/C132.md",
+      "owner": "",
+      "next_step": "Prove necessity for arbitrary kinds and relate finite schedules to the actual raw client.",
+      "depends_on": [
+        "C130"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q105GraphFamilies.lean",
+        "research/work/Q105/graph-families/result.md"
       ],
       "reviews": [
         "reviews/eleventh-parallel-pass.md"

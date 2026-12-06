@@ -530,6 +530,14 @@ No records yet.
   - Owner: unassigned
   - Next: Determine what finite clients can force at their actual target typings.
 
+- [C131: Rigid stack types of an actual lambda with a seed action form a ray or are empty](../research/claims/C131.md) (established)
+  - Owner: unassigned
+  - Next: Determine whether an ordinary client can have an empty set of rigid-tail typings.
+
+- [C132: Uniform graph families exist when each vertex bounds future loss or past gain](../research/claims/C132.md) (established)
+  - Owner: unassigned
+  - Next: Prove necessity for arbitrary kinds and relate finite schedules to the actual raw client.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -965,3 +973,7 @@ No records yet.
 - [Q104: Does every ordinary Church-word client admit a finite stack reserve?](../research/questions/Q104.md) (open)
   - Owner: unassigned
   - Next: Prove the normal-action lemma and seek a term-specific typing or counterexample.
+
+- [Q105: Which finite graphs admit uniform push and peel transitions?](../research/questions/Q105.md) (open)
+  - Owner: unassigned
+  - Next: Prove or refute the positive-cycle to negative-cycle criterion.
