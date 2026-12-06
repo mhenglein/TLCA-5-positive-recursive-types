@@ -28,7 +28,10 @@ not forced by the original syntax.
 `debruijn_expansions.py` enumerates capture-safe inverse-beta expansions in
 de Bruijn syntax.  It checks every generated redex by the same substitution
 operation used by the source representation, then runs the Q071 source and
-least-conflict checker.
+least-conflict checker.  A selected argument occurrence may lie under a
+different number of local lambdas from another selected occurrence: the
+enumerator compares each occurrence after undoing its depth-dependent shift.
+This covers cross-depth aliases that the first checkpoint did not test.
 
 The bounded breadth-first control starts from 22K and continues only through
 source-positive rows.  Duplicate syntax is removed between depths.
@@ -36,18 +39,22 @@ source-positive rows.  Duplicate syntax is removed between depths.
 | expansion depth | unique rows | source result | positive frontier | positive rows with 3 conflicts |
 | ---: | ---: | --- | ---: | ---: |
 | 1 | 47 | 45 positive with 5; 2 negative-cycle | 45 | 0 |
-| 2 | 1,358 | 1,334 positive with 6; 24 negative-cycle | 1,334 | 0 |
-| 3 | 34,340 | 33,614 positive with 7; 149 positive with 6; 2 positive with 5; 575 negative-cycle | 33,765 | 0 |
+| 2 | 1,366 | 1,334 positive with 6; 32 negative-cycle | 1,334 | 0 |
+| 3 | 34,697 | 33,614 positive with 7; 187 positive with 6; 16 positive with 5; 880 negative-cycle | 33,817 | 0 |
 
 The raw one-step generator emits 48 rows (two duplicate syntax paths), all
 46 positive rows having five conflicts.  The obvious alias
 `(λq. q q) TWO` is one of the two negative-cycle rows.  Its graph contains an
 odd input self-loop, so it cannot be used to identify the two copies of `TWO`.
 
-The search includes unused, one-use, and repeated-factor aliases.  A repeated
+The separate `search_expansions.py` control also checks unused closed-identity
+redexes and one-use named aliases; it reports 19 unused positive rows with the
+original four conflicts and 20 one-use positive rows with five conflicts.
+The de Bruijn search covers one-use and repeated-factor aliases.  A repeated
 factor is allowed only when the moved argument is capture-safe; all selected
 factors are an antichain and all beta contractions are checked definitionally
-by the Python de Bruijn reducer.
+by the Python de Bruijn reducer.  The result remains a bounded UNKNOWN, not a
+universal no-three-head theorem.
 
 ## Kernel checkpoint
 
