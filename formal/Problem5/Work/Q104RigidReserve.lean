@@ -81,8 +81,8 @@ private theorem seedKind (s : Nat) : HasKind (.star :: d) (stack s (.var 0)) .st
 /-- Probe the actual program with fresh variables a (index 1) and x (index 0). -/
 def probe (m : Term) : Term := .app (.app m (.var 1)) (.var 0)
 
-private theorem probeTyping (typed : HasType [] [] m (.arr D (scheme ⟨s,t⟩))) :
-    HasType [.star] (seedCtx s) (probe m) (stack t (.var 0)) := by
+theorem probeTyping (typed : HasType [] [] m (.arr D (scheme ⟨s,t⟩))) :
+    HasType [.star] [stack s (.var 0),D] (probe m) (stack t (.var 0)) := by
   have lift : HasType [.star] [] m (.arr D (scheme ⟨s,t⟩)) := by
     have raised := Q015Reduction.typeLiftFull typed .star
     change HasType [.star] [] m (.arr (D.rename Nat.succ) ((scheme ⟨s,t⟩).rename Nat.succ)) at raised
@@ -95,14 +95,17 @@ private theorem probeTyping (typed : HasType [] [] m (.arr D (scheme ⟨s,t⟩))
   cases Q012.resultKind openAt with
   | arr domain _ => exact .app openAt (.var rfl domain)
 
+theorem probeGood (s : Nat) : Q015Reduction.Good [.star] [stack s (.var 0),D] :=
+  Q015Reduction.goodConsFull (seedKind s)
+    (Q015Reduction.goodConsFull dKind (by simp [Q015Reduction.Good]))
+
 /-- Any closed program at a rigid-tail scheme must supply one common spare
     height at both ends of every canonical action that its probe reaches. -/
 theorem necessaryReserve (typed : HasType [] [] m (.arr D (scheme ⟨s,t⟩)))
     (red : Steps (probe m) normal) (shape : SeedShape 0 u v normal) :
     ∃ b, s = u+b ∧ t = v+b := by
   have use := probeTyping typed
-  exact reductBalance red shape
-    (Q015Reduction.goodConsFull (seedKind s) (Q015Reduction.goodConsFull dKind (by simp [Q015Reduction.Good]))) rfl use
+  exact reductBalance red shape (probeGood s) rfl use
 
 private theorem raiseScheme (typed : HasType d g m (scheme e)) (n : Nat) :
     HasType d g m (scheme ⟨e.take+n,e.give+n⟩) := by

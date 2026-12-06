@@ -72,4 +72,15 @@ theorem reductBound (typed : HasType d g start t) (good : Q015Reduction.Good d g
     | next r _ ih => exact ih (Q015Reduction.subjectReduction typed good r)
   exact bound ht part loc budget
 
+/-- Even a seed occurrence inside an operand that is subsequently discarded
+    forces at least u input layers on the original program. -/
+theorem probeBound (typed : HasType [] [] m (.arr Q055PushPeel.D (Q055PushPeel.scheme ⟨s,t⟩)))
+    (red : Q001Basis.Steps (probe m) n) (part : Contains 0 u n) : u ≤ s := by
+  have spine : Spine false (fun _ => True) (Q055PushPeel.stack s (.var 0)) s := by
+    clear typed red part
+    induction s with
+    | zero => exact .head (.var trivial)
+    | succ _ ih => exact .arr ih
+  exact reductBound (probeTyping typed) (probeGood s) red part rfl spine
+
 end Problem5.Work.Q104SeedSubterms
