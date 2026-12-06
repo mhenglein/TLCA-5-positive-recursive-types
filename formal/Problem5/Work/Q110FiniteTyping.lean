@@ -281,7 +281,13 @@ private theorem listed (m : Term) (scope : InScope depth m) (fit : nodes m ≤ f
       rw [sub]
       exact hu su (by omega)
 
-private def covered (m : Term) : Bool := selfCall m || (infer (nodes m) [] m).isSome
+/-- All raw terms of an exact size, with the given number of available variables. -/
+def termsAt (depth size : Nat) : List Term := terms size size depth
+
+theorem memTermsAt (scope : InScope d m) : m ∈ termsAt d (nodes m) :=
+  listed m scope (Nat.le_refl _)
+
+def covered (m : Term) : Bool := selfCall m || (infer (nodes m) [] m).isSome
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 16000000 in
@@ -293,7 +299,7 @@ set_option maxHeartbeats 20000000 in
 private theorem coveredAtTen : (terms 10 10 0).all covered = true := by
   decide
 
-private theorem coveredSound (ok : covered m = true) (positive : Positive.Typable m) : Omega.Typable m := by
+theorem coveredSound (ok : covered m = true) (positive : Positive.Typable m) : Omega.Typable m := by
   obtain ⟨_, _, _, source⟩ := positive
   have clear := selfClear (Q038SourceSemantics.sourceEquations source (fun _ _ => False))
   simp only [covered, clear, Bool.false_or] at ok

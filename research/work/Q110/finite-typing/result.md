@@ -1,6 +1,6 @@
 # Finite typing and global lower bounds
 
-The checked global floor is twelve nodes. At exact size eleven the partial type assigner leaves 41 terms. A second verifier finds Fω typings for 26. The remaining 15 force odd cycles in their source equations. Lean checks the complete disjunction over the original exact-size list. Together with the 24-node witness, `minimumBounds` proves that the actual least size exists and lies between twelve and twenty-four. [Combined theorem](../../../../formal/Problem5/Work/Q110SizeEleven.lean) · [Fifteen exclusions](../lower-bound/negative-eleven.md)
+The checked global floor is twelve nodes. At exact size eleven the partial type assigner leaves 41 terms. A second verifier finds Fω typings for 26. The remaining 15 force odd cycles in their source equations. Lean checks the complete disjunction in small batches. It counts the leading lambdas and fixes the first application’s left size. The right size follows from the total. A separate batch covers the ten possible variables under ten leading lambdas. The syntax induction proves every closed size-eleven term belongs to a checked batch. The largest application batch has 2,522 terms. Together with the 24-node witness, `minimumBounds` proves that the actual least size exists and lies between twelve and twenty-four. [Combined theorem](../../../../formal/Problem5/Work/Q110SizeEleven.lean) · [Fifteen exclusions](../lower-bound/negative-eleven.md)
 
 ## The first ten sizes
 
