@@ -488,7 +488,7 @@ No records yet.
 
 - [Q007: Check correspondence of the Lean positive judgment with the TLCA rules](../research/questions/Q007.md) (open)
   - Owner: unassigned
-  - Next: Relate the finite positive syntax and published context conventions. Use beta preservation and the signed-path model.
+  - Next: Prove named substitution and unfolding agree under alpha-renaming, then decode arbitrary scoped source proofs.
 
 - [Q008: Reduce open-term separation to closed-term separation](../research/questions/Q008.md) (resolved)
   - Owner: unassigned
@@ -800,7 +800,7 @@ No records yet.
 
 - [Q085: Can every selected closed operand be shared in an arbitrary two-head client?](../research/questions/Q085.md) (open)
   - Owner: unassigned
-  - Next: Type the original closed operand at its computed delay. The graph route is checked.
+  - Next: Extract the full indexed path with its open side arguments from the actual closed operand and apply the checked scheme replay.
 
 - [Q086: Which fold and unfold slot types admit I under the fixed arrow erasure?](../research/questions/Q086.md) (resolved)
   - Owner: unassigned

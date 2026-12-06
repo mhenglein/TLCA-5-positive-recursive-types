@@ -31,3 +31,7 @@ C107 keeps one shape and one universally chosen input tag per binder. The arrow 
 ## Asking for a different positive certificate
 
 The C108 impossibility proof forgets indices in *any* passing certificate before inspecting the raw term. Variable inversion uses the same declaration at both calls. Real lambda arguments exclude empty, and a called variable excludes store. Two applications require reverse flow, forcing finite-tree equality at a proper subtree. The small controls supply explicit positive certificates. The target construction separately checks both projections at a binary constructor kind. A capture-avoiding normalizer agrees with the precise n+2 prefix used for the uniform target bound. [C108](../research/claims/C108.md)
+
+## Source correspondence and open supplier arguments
+
+Q007 uses explicit fresh named types and a finite context lookup. Its established source-to-de-Bruijn result covers the fold-free fragment. Its fold theorem explicitly assumes the unresolved named substitution equation. Q085 separates the finite-index typing replay from graph extraction. For an open side argument, transfer selection from the operand graph to its original term, use its actual declaration and apply finite-argument synthesis at zero pending arguments. Requiring every side argument to be closed would drop cases. [Named interface](../research/work/Q007/source-correspondence/result.md) · [Open-argument theorem](../research/work/Q085/open-arguments/attempt.md)

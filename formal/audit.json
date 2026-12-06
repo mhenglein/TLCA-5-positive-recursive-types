@@ -10150,6 +10150,121 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.namingScoped",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.namingValid",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.namingValidTrue",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.namingFreshScoped",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.namingCanonical",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.encodeValid",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.freshCoreTypingToCore",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.freshCoreToPositive",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.positiveFoldRule",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q007.Named.namedFoldToPositive",
+      "module": "Problem5.Work.Q007",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q085MixedScheme.finiteSide",
+      "module": "Problem5.Work.Q085MixedScheme",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q085MixedScheme.afterType",
+      "module": "Problem5.Work.Q085MixedScheme",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q085MixedScheme.beforeType",
+      "module": "Problem5.Work.Q085MixedScheme",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q085MixedScheme.mixedSchemeOfPath",
+      "module": "Problem5.Work.Q085MixedScheme",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q085SideArguments.side",
+      "module": "Problem5.Work.Q085SideArguments",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

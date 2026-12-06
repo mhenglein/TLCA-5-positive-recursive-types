@@ -186,14 +186,16 @@
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "Relate the finite positive syntax and published context conventions. Use beta preservation and the signed-path model.",
+      "next_step": "Prove named substitution and unfolding agree under alpha-renaming, then decode arbitrary scoped source proofs.",
       "depends_on": [],
       "evidence": [
         "formal/Problem5/Work/Q036MarkerRemoval.lean",
         "research/work/Q036/attempt.md",
         "research/work/Q036/check_rows.py",
         "formal/Problem5/Work/Q038SourceSemantics.lean",
-        "research/work/Q038/attempt.md"
+        "research/work/Q038/attempt.md",
+        "formal/Problem5/Work/Q007.lean",
+        "research/work/Q007/source-correspondence/result.md"
       ],
       "reviews": [
         "reviews/fifth-parallel-pass.md"
@@ -3980,7 +3982,7 @@
       "status": "open",
       "path": "research/questions/Q085.md",
       "owner": "",
-      "next_step": "Type the original closed operand at its computed delay. The graph route is checked.",
+      "next_step": "Extract the full indexed path with its open side arguments from the actual closed operand and apply the checked scheme replay.",
       "depends_on": [
         "C101",
         "C103",
@@ -3990,7 +3992,10 @@
         "formal/Problem5/Work/Q084SupplierSpine.lean",
         "formal/Problem5/Work/Q082RebuildErasing.lean",
         "formal/Problem5/Work/Q085MixedRoute.lean",
-        "research/work/Q085/mixed-route/attempt.md"
+        "research/work/Q085/mixed-route/attempt.md",
+        "formal/Problem5/Work/Q085MixedScheme.lean",
+        "formal/Problem5/Work/Q085SideArguments.lean",
+        "research/work/Q085/open-arguments/attempt.md"
       ],
       "reviews": []
     },

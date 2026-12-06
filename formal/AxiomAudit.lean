@@ -1336,3 +1336,21 @@ import Problem5
 #print axioms Problem5.Work.Q089Rechoose.peelOnlyFamily
 
 #print axioms Problem5.Work.Q089Numeral.boundedAtType
+
+#print axioms Problem5.Work.Q007.Named.namingScoped
+#print axioms Problem5.Work.Q007.Named.namingValid
+#print axioms Problem5.Work.Q007.Named.namingValidTrue
+#print axioms Problem5.Work.Q007.Named.namingFreshScoped
+#print axioms Problem5.Work.Q007.Named.namingCanonical
+#print axioms Problem5.Work.Q007.Named.encodeValid
+#print axioms Problem5.Work.Q007.Named.freshCoreTypingToCore
+#print axioms Problem5.Work.Q007.Named.freshCoreToPositive
+#print axioms Problem5.Work.Q007.Named.positiveFoldRule
+#print axioms Problem5.Work.Q007.Named.namedFoldToPositive
+
+#print axioms Problem5.Work.Q085MixedScheme.finiteSide
+#print axioms Problem5.Work.Q085MixedScheme.afterType
+#print axioms Problem5.Work.Q085MixedScheme.beforeType
+#print axioms Problem5.Work.Q085MixedScheme.mixedSchemeOfPath
+
+#print axioms Problem5.Work.Q085SideArguments.side
