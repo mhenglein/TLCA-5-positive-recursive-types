@@ -63,3 +63,41 @@ lake build Problem5.Work.Q085MixedScheme
 
 passed on the isolated branch. The source is intentionally unregistered and
 does not modify shared indexes or ledgers.
+
+## Bridge invariant for the graph worker
+
+The indexed witness is not a phantom application stack. In the exact wrapper,
+the initial state is `BeforePath ... q=j k=0 g=[] W ...`. Here `j` is the
+selected frame index, while `H = F-1-j+(D-P)` is the caller codomain rank.
+
+Before the selected frame, maintain `binding m k = .frame q` at each
+function/body occurrence. An application moves to its function child with
+`k+1` and keeps `q`; a lambda with `k>0` uses `lamMatched` and keeps `q`; at
+`k=0` and `q>0`, `binding` reduces to `.frame (q-1)` in the body, so use
+`lamFrame`. At `q=0`, the current lambda is the selected frame, its body has
+`binding body 0 = .outside 0`, and `special` switches to `AfterPath`. The body
+rank is `F-1-j`, since `H = (F-1-j) + (D-P)`.
+
+After the selected binder, maintain `q = (frames k localLabels).length`.
+Applications and matched lambdas preserve this length; an unmatched lambda
+consumes one `lamFrame`; the terminal variable has `q=0`. `binding` and the
+local `Laws` variable equation provide the final `g[i]? = some v` premise.
+
+This removes an easy indexing mistake: `j` is the initial `q`, not the initial
+`k`. The target `prefixTy j (callerScheme D H)` is exactly the `beforeType`
+invariant `prefixTy (q+k) ...` at the root.
+
+For the graph instantiation, derive selected result labels recursively from
+the supplier `Laws`: an application function is selected by `Need.call`, and a
+lambda body by `Need.result` from its selected result and arrow edge. Use
+`quietInside` for every binder with positive pending count. For unmatched
+frames, `selectedBinder` says the frame input is selected iff its frame index is
+`j`; every `lamFrame` binder before or after the special frame is therefore
+unselected. Side arguments use `finiteSide`; before the special frame use
+`packageTy 0` as the proper tail, and after it use the `r` from `AfterEnv`.
+
+`SideAfter` quantifies over every `D`, including `D=0`. In the linked case,
+`Q081InnerQuiet.closedInside` discharges this with one type proper in every
+kind context and a typing in every term context. The `finiteSide` adapter is
+still useful for the fixed-D C101 proof, but a callback using only the global
+`D` is not strong enough for the current unparameterized `AfterPath`.
