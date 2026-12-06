@@ -6,4 +6,8 @@ To count the remaining arrows, put x:HˢA in a fresh constructor context. Constr
 
 If the original term is a literal lambda, any successful b implies every larger b works for the same syntax. Instantiate the universal in its body at HⁿY, then generalize Y. The complete set of admissible pairs is therefore empty or has the form {(u+b,v+b) | c≤b} for a least reserve c. The original S(W)=λa.W K (λr.r a) always satisfies the lambda premise. Showing that the set is nonempty for every ordinary W is the outstanding obligation. An erased computation can raise the least reserve even when the normal result is x. [Earlier examples](../../../../research/work/Q055/attempt.md) · [Finite reserve question](../../../questions/Q104.md)
 
+The seed also has a bound at every subterm of every reduct. The proof follows the original variable under term binders, applications and constructor generalizations. This detects applications inside erased operands before the erasing step. [Subterm bound](../../../../formal/Problem5/Work/Q104SeedSubterms.lean)
+
 Run `lake build Problem5.Work.Q104RigidReserve` and `lake env leanchecker Problem5.Work.Q104RigidReserve` from `formal/`. The public theorems are `rigidBalance`, `reductBalance`, `necessaryReserve`, `addReserve` and `spectrum`.
+
+For every arbitrary closed ordinary word client, the same two counts work for every pair of actual raw arguments. Substitution in a reduction on two fresh variables proves this stronger quantifier order. The combined word-spectrum theorem gives the dichotomy at those counts. In the erased control the result is the original seed, while the operand uses it once as a function. The exact cutoff is one. [Combined theorem and erased control](../../../../formal/Problem5/Work/Q104WordSpectrum.lean)
