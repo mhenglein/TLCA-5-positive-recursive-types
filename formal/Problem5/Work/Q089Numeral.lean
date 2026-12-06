@@ -121,6 +121,21 @@ private theorem castRight (v : HasType d g m (common n)) :
     · kinds
     · exact .all (.all (.arr (stackKind n (.var rfl)) (.var rfl)))
 
+/-- Instantiating the binary constructor with a constant forgets the count and
+    turns every common numeral declaration into an endomorphism at one fixed type. -/
+abbrev constantMethod := Ty.all .star (.all .star (.arr D D))
+
+theorem forgetCount (v : HasType d g m (common n)) :
+    HasType d g m (.arr constantMethod constantMethod) := by
+  let c := Ty.abs .star (.abs .star D)
+  have base : HasKind d c binary := by kinds
+  have proj (a b : Ty) : Conv (.app (.app c a) b) D :=
+    .trans (.app .beta .refl) .beta
+  apply HasType.conv (v.inst base)
+  · simp only [method,ctor,instantiate,Ty.subst,stackSub,constantMethod]
+    repeat' first | exact Conv.refl | apply Conv.all | apply Conv.arr | apply proj
+  · kinds
+
 private theorem kType : HasType d g Term.kestrel (method fst 1) :=
   .gen (.gen (.lam (.var rfl) (.lam (by kinds) (.var rfl (.var rfl)))))
 

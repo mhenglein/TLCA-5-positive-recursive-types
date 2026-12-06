@@ -10721,6 +10721,53 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q089Numeral.forgetCount",
+      "module": "Problem5.Work.Q089Numeral",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q018SharedInterface.observerFor",
+      "module": "Problem5.Work.Q018SharedInterface",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q093ForceTwo.sourceForces",
+      "module": "Problem5.Work.Q093ForceTwo",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q093ForceTwo.positive",
+      "module": "Problem5.Work.Q093ForceTwo",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q093ForceTwo.target",
+      "module": "Problem5.Work.Q093ForceTwo",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q093ForceTwo.noTargetSharing",
+      "module": "Problem5.Work.Q093ForceTwo",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

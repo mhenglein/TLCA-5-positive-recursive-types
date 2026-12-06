@@ -458,6 +458,10 @@ No records yet.
   - Owner: unassigned
   - Next: Force the three judgments in every typing of one positive term.
 
+- [C113: The shared identity forces the incompatible source values but all its raw programs type in Fω](../research/claims/C113.md) (established)
+  - Owner: unassigned
+  - Next: Force the same interface from every target typing.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -848,4 +852,4 @@ No records yet.
 
 - [Q093: Can a positive term force Church two to be both an observer input and its endomorphism?](../research/questions/Q093.md) (open)
   - Owner: unassigned
-  - Next: Find a positive context that enforces the common domain or certify an escape in a proposed context.
+  - Next: Force sharing in every target typing, including against the constant-constructor escape exhibited by C113.

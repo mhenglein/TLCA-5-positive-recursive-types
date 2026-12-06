@@ -4341,13 +4341,39 @@
       "status": "open",
       "path": "research/questions/Q093.md",
       "owner": "",
-      "next_step": "Find a positive context that enforces the common domain or certify an escape in a proposed context.",
+      "next_step": "Force sharing in every target typing, including against the constant-constructor escape exhibited by C113.",
       "depends_on": [
         "C112"
       ],
       "evidence": [
         "formal/Problem5/Work/Q018SharedInterface.lean",
-        "research/work/Q018/shared-interface/attempt.md"
+        "research/work/Q018/shared-interface/attempt.md",
+        "formal/Problem5/Work/Q093ForceTwo.lean",
+        "formal/Problem5/Work/Q089Numeral.lean",
+        "research/work/Q093/force-two/attempt.md",
+        "research/work/Q093/force-two/proof-outline.md",
+        "research/work/Q093/force-two/check_terms.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C113",
+      "title": "The shared identity forces the incompatible source values but all its raw programs type in F\u03c9",
+      "status": "established",
+      "path": "research/claims/C113.md",
+      "owner": "",
+      "next_step": "Force the same interface from every target typing.",
+      "depends_on": [
+        "C112"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q093ForceTwo.lean",
+        "formal/Problem5/Work/Q089Numeral.lean",
+        "research/work/Q093/force-two/attempt.md",
+        "research/work/Q093/force-two/proof-outline.md",
+        "research/work/Q093/force-two/check_terms.py"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md"

@@ -22,6 +22,8 @@ Every closed β-normal positive client of R→R also accepts (num m num n) K in 
 
 The positive system admits one type Θ for three judgments involving just two closed terms. The observer O consumes Θ, and Church two both inhabits Θ and maps Θ to itself. In Fω every pair of these judgments is possible. All three together are impossible at every finite constructor kind. The Church triple containing these terms still has a typing with independent fields. The open problem is to force the shared Θ in a single term. [Minimal shared-interface obstruction](research/claims/C112.md)
 
+A closed program now forces the incompatible observer, seed and endomorphism values at their actual sites in **every** solution of its positive arrow equations. It binds the identity once to equate the source inputs, and returns all three fields. A constant binary constructor at the target lets the original program retain the fields at independent types for every two numeral counts. [C113](research/claims/C113.md)
+
 A subterm of any reduct can now force a guarded mixed cycle in every positive certificate of the original term. This covers all unreduced Church-numeral application trees of value at least two in the shared push/peel observer. [Hereditary proof](research/claims/C109.md)
 
 A closed family now forces a cycle of recursive types used in both directions in **every possible positive typing**. Binding a Church numeral once and using it with both push and peel admits a cycle-free certificate exactly at counts zero and one. From two onward the cycle is unavoidable, and higher-kinded type projections still give the original term an Fω typing at every count. [Exact cutoff and target construction](research/claims/C108.md)

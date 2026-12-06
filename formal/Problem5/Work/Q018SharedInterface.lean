@@ -28,6 +28,12 @@ theorem positiveInterface :
    .lam rfl (.lam rfl (.lam rfl (.app (.var rfl rfl)
       (.app (.app (.var rfl rfl) (.var rfl rfl)) (.var rfl rfl)))))⟩
 
+/-- The same count-dependent result works with arbitrary older term declarations. -/
+theorem observerFor (n : Nat) :
+    ∃ b, ∀ g, HasType [] g observer (.arr (Q089Numeral.common n) b) := by
+  have proper := Q012.resultKind (Q089Numeral.numeralCommon (d := []) (g := []) n)
+  exact ⟨_,fun _ => .lam proper (Q089Numeral.useAt n (.var rfl proper))⟩
+
 /-- Each numeral separately has a common input with the same observer. -/
 theorem atEveryCount (n : Nat) : ∃ theta out, HasType [] [] observer (.arr theta out) ∧
     HasType [] [] (numeral n) theta := by

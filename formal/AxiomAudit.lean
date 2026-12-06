@@ -1435,3 +1435,12 @@ import Problem5
 #print axioms Problem5.Work.Q018SharedInterface.noSharedBundle
 #print axioms Problem5.Work.Q018SharedInterface.bundlePositive
 #print axioms Problem5.Work.Q018SharedInterface.bundleTarget
+
+#print axioms Problem5.Work.Q089Numeral.forgetCount
+
+#print axioms Problem5.Work.Q018SharedInterface.observerFor
+
+#print axioms Problem5.Work.Q093ForceTwo.sourceForces
+#print axioms Problem5.Work.Q093ForceTwo.positive
+#print axioms Problem5.Work.Q093ForceTwo.target
+#print axioms Problem5.Work.Q093ForceTwo.noTargetSharing
