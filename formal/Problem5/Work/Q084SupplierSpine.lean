@@ -33,7 +33,7 @@ def finish {V : Type} : {m : Term} → Nat → (Site m → V) → V × Nat
   | .app f _, k, l => finish (m := f) (k+1) (fun s => l (.fn s))
   | .lam b, k, l => finish (m := b) k.pred (fun s => l (.body s))
 
-private def quiet {V : Type} (sel : V → Prop) : {m : Term} → Nat → (Site m → V) → Prop
+def quiet {V : Type} (sel : V → Prop) : {m : Term} → Nat → (Site m → V) → Prop
   | .var _, _, _ => True
   | .app f _, k, l => quiet sel (m := f) (k+1) (fun s => l (.fn s))
   | .lam b, k, l => (0 < k → ¬ sel (l .binder)) ∧ quiet sel (m := b) k.pred (fun s => l (.body s))
@@ -96,7 +96,7 @@ private theorem afterArrow {v a b : Value} (eq : v = Q038SourceSemantics.arrow a
   rw [← first,rightAdd,Nat.add_comm 1 k]
 
 /-- The semantic output counter increases precisely at unmatched lambdas. -/
-private theorem positions {m : Term} {l : Site m → V} {sel : V → Prop} (laws : Laws e p u g m l) (real : Realized e vals)
+theorem positions {m : Term} {l : Site m → V} {sel : V → Prop} (laws : Laws e p u g m l) (real : Realized e vals)
     (selected : sel (l .result)) (called : ∀ {h}, u h → sel h)
     (body : ∀ {h a b}, p h → sel h → e h a b → sel b)
     (atRoot : right k (vals (l .result)) = right offset root) :
@@ -129,6 +129,23 @@ private theorem toQuiet {W : Term} (q : Occ W m) (lab : Site W → V)
   | var => trivial
   | app f a ih _ => exact ih (.fn q)
   | lam b ih => exact ⟨ok q,ih (.body q)⟩
+
+/-! A public boundary for clients whose occurrence is open in the surrounding
+    term.  The old `terminal` proof only needs syntactic scope and the local
+    quietness condition; exposing this wrapper avoids forcing callers to make
+    an open operand closed. -/
+
+theorem terminalAt {V : Type} {e : V → V → V → Prop} {p u : V → Prop} {g : List V}
+    {sel : V → Prop} {m : Term} {l : Site m → V} {depth k : Nat}
+    (sc : InScope depth m) (laws : Laws e p u g m l) (selected : sel (l .result))
+    (called : ∀ {h}, u h → sel h)
+    (body : ∀ {h a b}, p h → sel h → e h a b → sel b)
+    (quietAt : quiet sel k l) :
+    sel (finish k l).1 ∧ match binding m k with
+      | .outside i => i < depth ∧ g[i]? = some (finish k l).1
+      | .supplied => False
+      | .frame j => ∃ t, (frames k l)[j]? = some t ∧ t.input = (finish k l).1 := by
+  exact terminal sc laws selected called body quietAt
 
 def labels (c : Context) (b W : Term) : Site W → Q071Principal.Vertex (Literal (c.fill (redex b W))) :=
   fun s => vertex (Literal _) (slot c (.arg s))
