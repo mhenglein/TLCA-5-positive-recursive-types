@@ -1,6 +1,8 @@
-# Preliminary result
+# Exposing pending arguments
 
 For each sequence of contextual moves, Lean transports every positive typing forward and every Curry-style Fω typing back, with the kind and term contexts and result type fixed. A separate theorem gives strict System F transport. All moves allow arbitrary open operands.
+
+The terminating function `expose` recursively moves all pending arguments inside earlier lambdas. Every syntactically supplied lambda in its output is immediately applied. The output gives an equivalent search for global separation and inclusion. For a fixed original term, transporting the actual target derivation back is required to answer its typability question. This argument applies to positive recursive types with head folds and unfolds, strict System F, and Fω at arbitrary finite kinds. The direction needed in each calculus is proved separately.
 
 The unconditional conflict bound fails even starting in the linked two-head case. Set I=λi.i and K=λt s.s I. In the closed context below, compare the displayed expressions at the hole.
 
