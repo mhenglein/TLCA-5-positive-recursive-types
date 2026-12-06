@@ -111,5 +111,29 @@ The next conversion obligation is explicit: define the outer family
 `Q(F) := forall x. P x -> P (F x)`, instantiate the outer numeral at
 `F := (lambda H. H^n)`, and show that the inner numeral's checked type is
 `forall H. Q H -> Q (H^n)`.  Specializing the resulting type at `D` gives the
-Q089 shared declaration.  No pair theorem is claimed until those constructor
-beta conversions are kernel-checked.
+Q089 shared declaration.  No pair theorem was claimed at this first
+checkpoint.
+
+## Checked checkpoint 2
+
+The follow-up is now kernel-checked in the same work file.
+
+- `bidirNumeral` proves the inner two-rail theorem for every `n`, directly on
+  the raw `Q010.numeral n` subject.  Its method binder is one declaration
+  `Bidir(C,F)`, and the result is `Bidir(C,F^n)`.
+- `pairCommon` types the unreduced subject
+  `app (numeral m) (numeral n)` at a single polymorphic declaration.  The
+  outer numeral iterates the inner indexed method at kind `* -> *`; no subject
+  normalization is used.
+- `pairUse` types the original unreduced
+  `Q089Rechoose.use (app (numeral m) (numeral n))`.  The one `n` declaration
+  is instantiated once at the left projection for K and once at the right
+  projection for the peel.  The exact output type is allowed to depend on
+  `(m,n)` through the nested constructor substitution.
+- Explicit kernel-checked controls are named `pair00`, `pair01`, `pair10`, and
+  `pair22`.  The theorem `pairUse` covers all natural pairs.
+
+The finite application-tree generalization remains open.  The checked pair
+proof isolates the needed induction interface: each application node must
+compose the indexed `F -> F^n` declaration and preserve the two projection
+specializations at the final `use` site.
