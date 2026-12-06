@@ -11,6 +11,8 @@ M  = λa x. (λf. (f Lₐ) ((f K) x)) F
 
 With R=μX.o→X, the identical M has type o→R→R. Any Fω typing would have to supply both K and Lₐ to instances of one shared parameter declaration. The body of F calls that parameter across gaps of zero and one lambda. The four possible cases for its polymorphic arrow endpoints all contradict a required call. [Calculus comparison](research/work/Q006/normal-assignment/result.md) · [Reproduction](formal/README.md)
 
+A second witness has **25 nodes**. One call to the shared function occurs inside the argument passed to the other. The least possible size remains open. [Shorter witness](research/claims/C143.md) · [Size question](research/questions/Q110.md)
+
 Start with the [current state](STATE.md), the [source guide and bibliography](sources/README.md), and the [hypothesis index](research/INDEX.md). Each [open research issue](https://github.com/mhenglein/positive-recursive-types/issues) gives an independent first task, its source material, write scope and evidence needed to finish it.
 
 The positive system admits one type Θ for three judgments involving just two closed terms. The observer O consumes Θ, and Church two both inhabits Θ and maps Θ to itself. In Fω every pair of these judgments is possible. All three together are impossible at every finite constructor kind. The Church triple containing these terms still has a typing with independent fields. The open problem is to force the shared Θ in a single term. [Minimal shared-interface obstruction](research/claims/C112.md)

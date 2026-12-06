@@ -1899,3 +1899,15 @@ import Problem5
 #print axioms Problem5.Work.Q109OneFold.oneFoldCounterexample
 
 #print axioms Problem5.Work.Q006NormalAssignment.assignmentAt
+
+#print axioms Problem5.Work.Q109Separation.excludeGaps
+
+#print axioms Problem5.Work.Q109CallbackOrigin.viewLift
+
+#print axioms Problem5.Work.Q110Compact.suppliedInstance
+#print axioms Problem5.Work.Q110Compact.redexImpossible
+#print axioms Problem5.Work.Q110Compact.size
+#print axioms Problem5.Work.Q110Compact.positive
+#print axioms Problem5.Work.Q110Compact.closed
+#print axioms Problem5.Work.Q110Compact.noOmega
+#print axioms Problem5.Work.Q110Compact.shorterThan28

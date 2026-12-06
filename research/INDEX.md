@@ -578,6 +578,10 @@ No records yet.
   - Owner: unassigned
   - Next: Use the expanded witness when comparing restricted positive derivations.
 
+- [C143: A closed separator has 25 pure lambda nodes](../research/claims/C143.md) (established)
+  - Owner: unassigned
+  - Next: Investigate the smallest possible closed separator in Q110.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -1036,4 +1040,4 @@ No records yet.
 
 - [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (open)
   - Owner: unassigned
-  - Next: Produce a smaller verified witness or an exhaustive lower bound in pure lambda syntax.
+  - Next: Beat the checked 25-node upper bound or certify a universal lower bound.

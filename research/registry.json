@@ -5423,13 +5423,15 @@
       "status": "open",
       "path": "research/questions/Q110.md",
       "owner": "",
-      "next_step": "Produce a smaller verified witness or an exhaustive lower bound in pure lambda syntax.",
+      "next_step": "Beat the checked 25-node upper bound or certify a universal lower bound.",
       "depends_on": [
         "C141",
         "C069",
-        "C126"
+        "C126",
+        "C143"
       ],
       "evidence": [
+        "formal/Problem5/Work/Q110Compact.lean",
         "formal/Problem5/Work/Q109Witness.lean",
         "research/questions/Q110.md"
       ],
@@ -5451,6 +5453,26 @@
       ],
       "reviews": [
         "reviews/problem-5-separation.md"
+      ]
+    },
+    {
+      "id": "C143",
+      "title": "A closed separator has 25 pure lambda nodes",
+      "status": "established",
+      "path": "research/claims/C143.md",
+      "owner": "",
+      "next_step": "Investigate the smallest possible closed separator in Q110.",
+      "depends_on": [
+        "C139",
+        "C140",
+        "C141"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110Compact.lean",
+        "research/work/Q110/compact/result.md"
+      ],
+      "reviews": [
+        "reviews/q110-size.md"
       ]
     }
   ]

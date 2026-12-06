@@ -13562,6 +13562,75 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q109Separation.excludeGaps",
+      "module": "Problem5.Work.Q109Separation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109CallbackOrigin.viewLift",
+      "module": "Problem5.Work.Q109CallbackOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Compact.suppliedInstance",
+      "module": "Problem5.Work.Q110Compact",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Compact.redexImpossible",
+      "module": "Problem5.Work.Q110Compact",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Compact.size",
+      "module": "Problem5.Work.Q110Compact",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q110Compact.positive",
+      "module": "Problem5.Work.Q110Compact",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Compact.closed",
+      "module": "Problem5.Work.Q110Compact",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Compact.noOmega",
+      "module": "Problem5.Work.Q110Compact",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Compact.shorterThan28",
+      "module": "Problem5.Work.Q110Compact",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
