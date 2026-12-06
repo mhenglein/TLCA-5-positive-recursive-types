@@ -4,6 +4,8 @@ This repository investigates [TLCA Problem 5](research/problem.md). Can positive
 
 Start with the [current state](STATE.md), the [source guide and bibliography](sources/README.md), and the [hypothesis index](research/INDEX.md). Each [open research issue](https://github.com/mhenglein/positive-recursive-types/issues) gives an independent first task, its source material, write scope and evidence needed to finish it.
 
+Every positive certificate of a separator needs a cycle through an arrow among the types both folded and unfolded below its first application. Without one, the same raw term has a Curry Fω typing, even if the fold-only and unfold-only graphs each contain cycles. [Mixed-cycle theorem and controls](research/claims/C107.md)
+
 Every positive certificate of a separator needs a cycle through an arrow among the recursive types actually folded. Without one, the original term has a strict System F derivation. [Fold-cycle theorem](research/claims/C106.md)
 
 Any separator must have two distinct linked conflicts. A conflict is a selected lambda whose input is itself selected for use as a function. The link runs from the first input to the second head, following outputs of selected lambdas. A variable can accept different argument types at separate calls. When this test finds no link, it gives a strict System F typing of the original term. No alternative graph labeling or choice of the two levels can remove a surviving link. [Proof from the raw term](research/claims/C081.md) · [Exact scope of the test](research/claims/C082.md) · [Literal examples](research/claims/C080.md)

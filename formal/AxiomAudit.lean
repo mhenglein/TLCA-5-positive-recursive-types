@@ -1297,3 +1297,23 @@ import Problem5
 #print axioms Problem5.Work.Q087FoldCycles.mutualControl
 #print axioms Problem5.Work.Q087FoldCycles.acyclicArrowFold
 #print axioms Problem5.Work.Q087FoldCycles.cyclicTypableControl
+
+#print axioms Problem5.Work.Q012RoleGraph.familyKind
+#print axioms Problem5.Work.Q012RoleGraph.openStore
+#print axioms Problem5.Work.Q012RoleGraph.useArrow
+#print axioms Problem5.Work.Q012RoleGraph.closeArrow
+#print axioms Problem5.Work.Q012RoleGraph.extendAssignment
+#print axioms Problem5.Work.Q012RoleGraph.seedKind
+
+#print axioms Problem5.Work.Q087FoldCycles.stratification
+
+#print axioms Problem5.Work.Q088MixedCycles.typeWithoutMixedCycle
+#print axioms Problem5.Work.Q088MixedCycles.everyCertificate
+#print axioms Problem5.Work.Q088MixedCycles.separationNeedsMixedCycles
+#print axioms Problem5.Work.Q088MixedCycles.shapeIff
+#print axioms Problem5.Work.Q088MixedCycles.differentStreams
+#print axioms Problem5.Work.Q088MixedCycles.sameStream
+#print axioms Problem5.Work.Q088MixedCycles.aliasBoundary
+
+#print axioms Problem5.Work.Q088MixedCycles.firstApplication
+#print axioms Problem5.Work.Q088MixedCycles.everyCore

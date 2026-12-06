@@ -434,6 +434,10 @@ No records yet.
   - Owner: unassigned
   - Next: Test whether a term forces all target typings to share the types on a guarded fold cycle.
 
+- [C107: Every source certificate of a separator needs a guarded cycle on types both folded and unfolded](../research/claims/C107.md) (established)
+  - Owner: unassigned
+  - Next: Determine whether every positive term admits another source certificate without a guarded mixed cycle.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -801,3 +805,7 @@ No records yet.
 - [Q087: Must the folded types of a separator contain a cycle through an arrow?](../research/questions/Q087.md) (resolved)
   - Owner: unassigned
   - Next: Test whether a term forces all target typings to share the types on a guarded fold cycle.
+
+- [Q088: Must a separator contain a guarded cycle among types used in both directions?](../research/questions/Q088.md) (resolved)
+  - Owner: unassigned
+  - Next: Determine whether every positive term admits another source certificate without a guarded mixed cycle.

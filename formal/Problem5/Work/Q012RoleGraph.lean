@@ -53,7 +53,7 @@ def family : Shape → Omega.Ty
 
 abbrev atIndex (a : Shape) (i : Omega.Ty) := Omega.Ty.app (family a) i
 
-private theorem familyKind (a : Shape) : Omega.HasKind d (family a) (.arr (indexKind a) .star) := by
+theorem familyKind (a : Shape) : Omega.HasKind d (family a) (.arr (indexKind a) .star) := by
   induction a generalizing d with
   | store => exact .abs (.var rfl)
   | neverLam => exact .abs bottomKind
@@ -90,7 +90,7 @@ private theorem liftKind (k : Omega.HasKind d t j) : Omega.HasKind (l :: d) (t.r
 private def view (a b : Shape) (f : Omega.Ty) : Omega.Ty :=
   .all (indexKind a) (.arr (atIndex a (.var 0)) (atIndex b (.app (f.rename Nat.succ) (.var 0))))
 
-private theorem openStore (tag : Omega.Ty) : Omega.Conv (atIndex .store tag) tag :=
+theorem openStore (tag : Omega.Ty) : Omega.Conv (atIndex .store tag) tag :=
   Omega.Conv.beta (k := .star) (b := .var 0) (a := tag)
 
 private theorem openArrow (a b : Shape) (f : Omega.Ty) :
@@ -103,7 +103,7 @@ private theorem viewKind (hf : Omega.HasKind d f (.arr (indexKind a) (indexKind 
     Omega.HasKind d (view a b f) .star :=
   .all (.arr (.app (familyKind a) (.var rfl)) (.app (familyKind b) (.app (liftKind hf) (.var rfl))))
 
-private theorem useArrow (hf : Omega.HasType d g m (atIndex (.arr a b) f))
+theorem useArrow (hf : Omega.HasType d g m (atIndex (.arr a b) f))
     (kf : Omega.HasKind d f (.arr (indexKind a) (indexKind b)))
     (hu : Omega.HasType d g u (atIndex a i)) (ki : Omega.HasKind d i (indexKind a)) :
     Omega.HasType d g (.app m u) (atIndex b (.app f i)) := by
@@ -115,7 +115,7 @@ private theorem useArrow (hf : Omega.HasType d g m (atIndex (.arr a b) f))
   simp only [Omega.instantiate, Omega.Ty.subst, familySub, back] at applied
   exact .app applied hu
 
-private theorem closeArrow {j : Omega.Ty}
+theorem closeArrow {j : Omega.Ty}
     (kj : Omega.HasKind (indexKind a :: d) j (indexKind b))
     (bodyProof : Omega.HasType (indexKind a :: d)
       (atIndex a (.var 0) :: g.map (Omega.Ty.rename Nat.succ)) m (atIndex b j)) :
@@ -133,7 +133,7 @@ private theorem closeArrow {j : Omega.Ty}
 def IndexAssignment (d : List Omega.Kind) (g : List Shape) (e : List Omega.Ty) : Prop :=
   ∀ (n : Nat) a, g[n]? = some a → ∃ i, Omega.HasKind d i (indexKind a) ∧ e[n]? = some (atIndex a i)
 
-private theorem extendAssignment (hs : IndexAssignment d g e) :
+theorem extendAssignment (hs : IndexAssignment d g e) :
     IndexAssignment (indexKind a :: d) (a :: g) (atIndex a (.var 0) :: e.map (Omega.Ty.rename Nat.succ)) := by
   intro n b eq
   cases n with
@@ -145,11 +145,11 @@ private theorem extendAssignment (hs : IndexAssignment d g e) :
     obtain ⟨i, ki, atI⟩ := hs n b eq
     exact ⟨_, liftKind ki, by simp [atI, atIndex, Omega.Ty.rename, familyRen]⟩
 
-private def seed : Omega.Kind → Omega.Ty
+def seed : Omega.Kind → Omega.Ty
   | .star => bottom
   | .arr k j => .abs k (seed j)
 
-private theorem seedKind (k : Omega.Kind) : Omega.HasKind d (seed k) k := by
+theorem seedKind (k : Omega.Kind) : Omega.HasKind d (seed k) k := by
   induction k generalizing d with
   | star => exact bottomKind
   | arr _ _ _ ih => exact .abs ih

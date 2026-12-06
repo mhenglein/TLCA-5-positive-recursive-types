@@ -9897,6 +9897,136 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q012RoleGraph.familyKind",
+      "module": "Problem5.Work.Q012RoleGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012RoleGraph.openStore",
+      "module": "Problem5.Work.Q012RoleGraph",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q012RoleGraph.useArrow",
+      "module": "Problem5.Work.Q012RoleGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012RoleGraph.closeArrow",
+      "module": "Problem5.Work.Q012RoleGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012RoleGraph.extendAssignment",
+      "module": "Problem5.Work.Q012RoleGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q012RoleGraph.seedKind",
+      "module": "Problem5.Work.Q012RoleGraph",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q087FoldCycles.stratification",
+      "module": "Problem5.Work.Q087FoldCycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q088MixedCycles.typeWithoutMixedCycle",
+      "module": "Problem5.Work.Q088MixedCycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q088MixedCycles.everyCertificate",
+      "module": "Problem5.Work.Q088MixedCycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q088MixedCycles.separationNeedsMixedCycles",
+      "module": "Problem5.Work.Q088MixedCycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q088MixedCycles.shapeIff",
+      "module": "Problem5.Work.Q088MixedCycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q088MixedCycles.differentStreams",
+      "module": "Problem5.Work.Q088MixedCycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q088MixedCycles.sameStream",
+      "module": "Problem5.Work.Q088MixedCycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q088MixedCycles.aliasBoundary",
+      "module": "Problem5.Work.Q088MixedCycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q088MixedCycles.firstApplication",
+      "module": "Problem5.Work.Q088MixedCycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q088MixedCycles.everyCore",
+      "module": "Problem5.Work.Q088MixedCycles",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

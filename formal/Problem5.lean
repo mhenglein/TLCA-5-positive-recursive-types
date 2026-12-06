@@ -158,3 +158,4 @@ import Problem5.Work.Q085MixedRoute
 import Problem5.Work.Q005CanonicalForcing
 import Problem5.Work.Q086DirectionalSlots
 import Problem5.Work.Q087FoldCycles
+import Problem5.Work.Q088MixedCycles

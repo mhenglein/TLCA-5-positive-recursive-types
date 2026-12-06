@@ -4077,6 +4077,46 @@
       "reviews": [
         "reviews/ninth-parallel-pass.md"
       ]
+    },
+    {
+      "id": "Q088",
+      "title": "Must a separator contain a guarded cycle among types used in both directions?",
+      "status": "resolved",
+      "path": "research/questions/Q088.md",
+      "owner": "",
+      "next_step": "Determine whether every positive term admits another source certificate without a guarded mixed cycle.",
+      "depends_on": [
+        "C003",
+        "C106"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q088MixedCycles.lean",
+        "research/work/Q088/mixed-cycles/attempt.md",
+        "research/work/Q088/mixed-cycles/controls.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C107",
+      "title": "Every source certificate of a separator needs a guarded cycle on types both folded and unfolded",
+      "status": "established",
+      "path": "research/claims/C107.md",
+      "owner": "",
+      "next_step": "Determine whether every positive term admits another source certificate without a guarded mixed cycle.",
+      "depends_on": [
+        "C003",
+        "C106"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q088MixedCycles.lean",
+        "research/work/Q088/mixed-cycles/attempt.md",
+        "research/work/Q088/mixed-cycles/controls.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
     }
   ]
 }

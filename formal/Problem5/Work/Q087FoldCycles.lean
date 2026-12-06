@@ -130,6 +130,22 @@ private theorem rankDrop {keys : List Src} (safe : ∀ b, ¬ Path (Edge keys) b 
     · cases eq; exact .one hit
     · exact .cons hit tail
 
+/-- The finite part needing arrow expansion admits a decreasing rank.
+    The remaining aliases can share the shape of their terminal leaf. -/
+theorem stratification (keys : List Src) (safe : ¬ GuardedCycle keys) :
+    ∃ (live : List Src) (rank : Src → Nat),
+      (∀ b ∈ live, b ∈ keys) ∧ (∀ b ∈ keys, ArrowAt b → b ∈ live) ∧
+      (∀ b ∈ keys, ∀ c, Positive.unfoldBody b = .mu c → c ∈ live → b ∈ live) ∧
+      (∀ b, rank b < live.length + 1) ∧ (∀ {b c}, Edge live b c → rank c < rank b) := by
+  let live := activeKeys keys
+  refine ⟨live, fun b => count (reaches (Edge live) b) live, ?_, ?_, ?_, ?_, ?_⟩
+  · exact fun _ h => (List.mem_filter.mp h).1
+  · exact fun _ mem arr => memActive.mpr (.arrow mem arr)
+  · exact fun _ mem c alias next => memActive.mpr (.alias mem alias (memActive.mp next))
+  · intro b
+    exact Nat.lt_succ_of_le (List.length_filter_le ..)
+  · exact rankDrop (fun _ => activeAcyclic safe)
+
 private def eval (f : Src → Ty) : Src → Ty
   | .var _ => bottom
   | .mu b => f b
