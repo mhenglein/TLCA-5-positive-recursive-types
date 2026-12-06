@@ -230,4 +230,26 @@ theorem freshDichotomy (proper : HasKind [k] t .star) :
     | succ i => simp at loc)
   exact ⟨_, both.imp (fun l => .conv l eq.sym) (fun r => .conv r eq.sym)⟩
 
+/-- In any finite kind context a proper declaration either bounds how many
+    term arguments its generic variable accepts, or bounds the number of
+    leading lambdas at every substitution instance. -/
+theorem declarationDichotomy (proper : HasKind d t .star) :
+    ∃ n, (∀ {g i l m z}, g[i]? = some t → Calls i l m → HasType d g m z → l ≤ n) ∨
+      (∀ (s : Nat → Ty) {e g m}, HasType e g m (t.subst s) → leadingLambdas m ≤ n) := by
+  obtain ⟨v,norm,eq⟩ := Q023Normalization.normalizeKind proper
+  have kn := Q025UniversalDomains.normalKind proper norm eq
+  have parts := classify (left := fun _ => True) (right := fun _ => False) norm kn
+    (fun _ _ _ => .inl trivial)
+  refine ⟨arrowSpine v,?_⟩
+  rcases parts with l | r
+  · left
+    intro g i j m z loc apps typed
+    obtain ⟨_,sum,_⟩ := callBound typed apps loc (l.conv eq.sym)
+    omega
+  · right
+    intro s e g m typed
+    have kept := (r.conv eq.sym).sub (s := s) (fixed' := fun _ => False)
+      (fun _ impossible => impossible.elim)
+    exact lambdaBound kept typed
+
 end Problem5.Work.Q103JointFamily
