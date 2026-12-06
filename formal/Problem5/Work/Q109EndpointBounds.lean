@@ -213,6 +213,11 @@ private theorem prefixSeed (ht : HasType d g m t) (shape : Q104RigidReserve.Seed
   | inst _ _ ih => exact (ih shape hit src).inst _
   | conv _ e _ ih => exact .conv (ih shape hit src) e
 
+/-- Returning the argument under extra lambdas preserves its minimum number of arrows. -/
+theorem seedMinimum (ht : HasType d g (.lam body) (.arr a b)) (good : Q015Reduction.Good d g)
+    (shape : Q104RigidReserve.SeedShape 0 0 extra body) (src : Prefix s a) : Prefix (extra+s) b :=
+  prefixSeed (Q027NormalTest.lambdaBody ht good) shape rfl src
+
 theorem pushMinimum (ht : HasType d g Term.kestrel (.arr a b)) (good : Q015Reduction.Good d g)
     (src : Prefix s a) : Prefix (s+1) b := by
   have body := Q027NormalTest.lambdaBody ht good

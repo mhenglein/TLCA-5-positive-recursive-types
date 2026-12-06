@@ -67,15 +67,16 @@ private theorem containsCall (gap : Q109GapSpines.Gap i n m) : Q104SeedSubterms.
   | fn _ ih => exact .fn ih
   | arg _ ih => exact .arg ih
 
-/-- A variable called across two unequal gaps cannot also accept K and a peel
+/-- A variable called across two unequal gaps cannot also accept a projection and a peel
 under two independent substitutions of its generic declaration. -/
-theorem excludeGaps (kg : HasKind d G .star)
+theorem excludeGapsSeed (kg : HasKind d G .star)
     (typed : HasType d ctx m t) (loc : ctx[i]? = some G)
     (zeroGap : Q109GapSpines.Gap i 0 m) (oneGap : Q109GapSpines.Gap i 1 m)
-    (p : HasType dp gp Term.kestrel (G.subst σp)) (wp : Q109SharedDomain.WellSub d dp σp) (gpok : Good dp gp)
+    (shape : Q104RigidReserve.SeedShape 0 0 extra seedBody)
+    (p : HasType dp gp (.lam seedBody) (G.subst σp)) (wp : Q109SharedDomain.WellSub d dp σp) (gpok : Good dp gp)
     (l : HasType dl gl (.lam (.app (.var 0) u)) (G.subst σl)) (wl : Q109SharedDomain.WellSub d dl σl) (glok : Good dl gl) : False := by
   rcases hasKindTelescopeOrZeroSpine kg with ⟨ks,a,b,layout,ka,kb⟩ | ⟨nf,norm,cv,hz⟩
-  · exact Q109TelescopeObstruction.excludeOpened typed zeroGap oneGap loc ks layout ka kb
+  · exact Q109TelescopeObstruction.excludeOpenedSeed typed zeroGap oneGap loc ks layout ka kb shape
       (openAt p wp layout ka kb) (openAt l wl layout ka kb) (telescopeGood ks gpok) (telescopeGood ks glok)
   · obtain ⟨s,head⟩ := partition (left := fun _ => True) (right := fun _ => False) kg (fun _ _ _ => .inl trivial)
     rcases head with h | h
@@ -88,7 +89,16 @@ theorem excludeGaps (kg : HasKind d G .star)
       rw [z'] at h
       have sp : Spine true (fun _ => False) (G.subst σp) 0 := h.sub (fun _ bad => False.elim bad)
       have bad := zeroLambdaSpineBound sp p
-      contradiction
+      simp [Q020Spine.leadingLambdas] at bad
+
+/-- A variable called across two unequal gaps cannot also accept K and a peel
+under two independent substitutions of its generic declaration. -/
+theorem excludeGaps (kg : HasKind d G .star)
+    (typed : HasType d ctx m t) (loc : ctx[i]? = some G)
+    (zeroGap : Q109GapSpines.Gap i 0 m) (oneGap : Q109GapSpines.Gap i 1 m)
+    (p : HasType dp gp Term.kestrel (G.subst σp)) (wp : Q109SharedDomain.WellSub d dp σp) (gpok : Good dp gp)
+    (l : HasType dl gl (.lam (.app (.var 0) u)) (G.subst σl)) (wl : Q109SharedDomain.WellSub d dl σl) (glok : Good dl gl) : False :=
+  excludeGapsSeed kg typed loc zeroGap oneGap (.binder (.seed .start)) p wp gpok l wl glok
 
 /-- Even the intermediate closed term retaining the captured K has no Fω typing. -/
 theorem heldUntypable : ¬ Omega.Typable Q109UnequalGaps.held := by

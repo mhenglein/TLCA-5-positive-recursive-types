@@ -40,14 +40,15 @@ private theorem pack (ks : List Kind) (offset : Nat)
     · simpa [Nat.succ_add,Nat.add_assoc] using right
 
 /-- No declaration with any genuine telescope of universal binders and an
-    arrow body can type both unequal gaps generically and then supply K and
+    arrow body can type both unequal gaps generically and then supply a projection and
     peel under independent substitutions of its ambient kind variables.
     No restriction is imposed on the callback's seed or result type. -/
-theorem excludeOpened
+theorem excludeOpenedSeed
     (typed : HasType d ctx m z) (zeroGap : Gap i 0 m) (oneGap : Gap i 1 m)
     (hit : ctx[i]? = some decl) (ks : List Kind) (layout : Conv decl (telescope ks (.arr a b)))
     (ka : HasKind (ks.reverse ++ d) a .star) (kb : HasKind (ks.reverse ++ d) b .star)
-    (push : HasType dp gp Term.kestrel
+    (shape : Q104RigidReserve.SeedShape 0 0 extra seedBody)
+    (push : HasType dp gp (.lam seedBody)
       (.arr (a.subst (liftN ks.length σp)) (b.subst (liftN ks.length σp))))
     (peel : HasType dl gl (.lam (.app (.var 0) u))
       (.arr (a.subst (liftN ks.length σl)) (b.subst (liftN ks.length σl))))
@@ -67,9 +68,10 @@ theorem excludeOpened
     cases Q012.resultKind push with | arr _ k => exact k
   have kL : HasKind dl (b.subst (liftN ks.length σl)) .star := by
     cases Q012.resultKind peel with | arr _ k => exact k
-  -- K raises the minimum by one whenever the result head survives the ambient substitution.
-  have forward (lower : Prefix s a) (tail : Spine true localIndex b t) : s+1 ≤ t :=
-    compareBounds (pushMinimum push goodP (lower.sub _)) (tail.sub (keepLocal σp)) kP
+  -- The projection preserves the lower bound, including when it is identity.
+  have forward (lower : Prefix s a) (tail : Spine true localIndex b t) : s ≤ t := by
+    have le := compareBounds (seedMinimum push goodP shape (lower.sub _)) (tail.sub (keepLocal σp)) kP
+    omega
   -- Peel consumes precisely one arrow from a locally rigid input at fresh indices.
   have backward (rigid : Spine false localIndex a s) (lower : Prefix t b) : t+1 ≤ s := by
     obtain ⟨v,e,h⟩ := peelHeight peel goodL (rigid.sub (keepLocal σl))
@@ -87,8 +89,24 @@ theorem excludeOpened
     have lo := bounds.2 rfl
     have hi := next.1 rfl
     omega
-  · have le := (atZero (.known src) (.lower (prefixOf dst))).1 rfl
-    have lt := forward (prefixOf src) dst
+  · have next := gapBounds typed oneGap hit (arrange (.known src) (.lower (prefixOf dst)))
+    have strict := next.1 rfl
+    have le := forward (prefixOf src) dst
     omega
+
+/-- No declaration with any genuine telescope of universal binders and an
+    arrow body can type both unequal gaps generically and then supply K and
+    peel under independent substitutions of its ambient kind variables.
+    No restriction is imposed on the callback's seed or result type. -/
+theorem excludeOpened
+    (typed : HasType d ctx m z) (zeroGap : Gap i 0 m) (oneGap : Gap i 1 m)
+    (hit : ctx[i]? = some decl) (ks : List Kind) (layout : Conv decl (telescope ks (.arr a b)))
+    (ka : HasKind (ks.reverse ++ d) a .star) (kb : HasKind (ks.reverse ++ d) b .star)
+    (push : HasType dp gp Term.kestrel
+      (.arr (a.subst (liftN ks.length σp)) (b.subst (liftN ks.length σp))))
+    (peel : HasType dl gl (.lam (.app (.var 0) u))
+      (.arr (a.subst (liftN ks.length σl)) (b.subst (liftN ks.length σl))))
+    (goodP : Q015Reduction.Good dp gp) (goodL : Q015Reduction.Good dl gl) : False :=
+  excludeOpenedSeed typed zeroGap oneGap hit ks layout ka kb (.binder (.seed .start)) push peel goodP goodL
 
 end Problem5.Work.Q109TelescopeObstruction
