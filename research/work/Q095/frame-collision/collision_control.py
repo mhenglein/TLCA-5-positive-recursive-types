@@ -116,7 +116,7 @@ def main():
     while True:
         if site.binder is not None:
             if pending == 0:
-                frames.append((labels[site.label], labels[site.binder]))
+                frames.append((labels[site.label], labels[site.binder], labels[site.children[0].label]))
             pending = max(0, pending - 1)
             site = site.children[0]
         elif site.children:
@@ -128,7 +128,8 @@ def main():
     assert labels[operand.label] in graph["selected"]
     assert len(frames) >= 3
     assert frames[0][0] == frames[1][0] == frames[2][0]
-    assert all(inp in graph["selected"] for _, inp in frames[:3])
+    assert frames[0][2] == frames[1][0] and frames[1][2] == frames[2][0]
+    assert all(inp in graph["selected"] for _, inp, _ in frames[:3])
     assert len(graph["conflicts"]) == 4
     print({
         "source": state["source"],

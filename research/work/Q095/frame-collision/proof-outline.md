@@ -63,3 +63,14 @@ that all unmatched frame heads are distinct would be false: three nested frame
 positions can share one class, but that term has four conflict classes. The
 remaining proof must use the two-head bound to rule out exactly the non-conflict
 input case, or supply a target typing for it.
+
+## Route check for the remaining case
+
+The neighboring Q100 `FrameRoute.Trace` result records a produced edge from
+each frame head to the next frame head, including applications and matched
+lambdas. Thus repeated equal frame heads give an output-side cycle. The replay
+above makes this visible directly: every frame is `(head=1,input=3,body=1)`.
+This is a legal positive recursive shape (`H = A → H`), so the route alone
+cannot exclude the collision. It also explains why the next decisive step is
+the multi-input strict-typing route from Q100, not another head-distinctness
+lemma.
