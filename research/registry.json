@@ -3326,7 +3326,7 @@
       "status": "resolved",
       "path": "research/questions/Q075.md",
       "owner": "",
-      "next_step": "Seek an F\u03c9 typing for the remaining one-way case in Q068.",
+      "next_step": "For n distinct heads on a longer even cycle, determine whether one extra head suffices.",
       "depends_on": [
         "C081",
         "C084"
@@ -3342,7 +3342,8 @@
         "formal/Problem5/Work/Q068Height.lean",
         "formal/Problem5/Work/Q068Shape.lean",
         "research/work/Q075/origin/attempt.md",
-        "research/work/Q075/redex-sites.md"
+        "research/work/Q075/redex-sites.md",
+        "formal/Problem5/Work/Q079ThreeHeads.lean"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md",
@@ -3378,7 +3379,7 @@
       "status": "established",
       "path": "research/claims/C086.md",
       "owner": "",
-      "next_step": "The universal lower bound for the literal reciprocal example is three heads. Determine whether three suffice.",
+      "next_step": "For n distinct heads on a longer even cycle, determine whether one extra head suffices.",
       "depends_on": [
         "C081",
         "C084"
@@ -3386,7 +3387,8 @@
       "evidence": [
         "formal/Problem5/Work/Q075Reciprocal.lean",
         "research/work/Q075/attempt.md",
-        "research/work/Q075/controls.py"
+        "research/work/Q075/controls.py",
+        "formal/Problem5/Work/Q079ThreeHeads.lean"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -3398,7 +3400,7 @@
       "status": "established",
       "path": "research/claims/C087.md",
       "owner": "",
-      "next_step": "Use the unique direction and its three-level grading to type the original term.",
+      "next_step": "For n distinct heads on a longer even cycle, determine whether one extra head suffices.",
       "depends_on": [
         "C081",
         "C082",
@@ -3413,7 +3415,8 @@
         "formal/Problem5/Work/Q068Shape.lean",
         "research/work/Q075/origin/attempt.md",
         "research/work/Q075/redex-sites.md",
-        "research/work/Q075/witness/census.py"
+        "research/work/Q075/witness/census.py",
+        "formal/Problem5/Work/Q079ThreeHeads.lean"
       ],
       "reviews": [
         "reviews/eighth-parallel-pass.md"
@@ -3583,17 +3586,21 @@
     {
       "id": "Q079",
       "title": "Do three conflict heads suffice to realize a reciprocal pair in a closed positive term?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q079.md",
       "owner": "",
-      "next_step": "Construct a three-head literal term or prove another external head is necessary.",
+      "next_step": "For n distinct heads on a longer even cycle, determine whether one extra head suffices.",
       "depends_on": [
         "C086",
         "C087"
       ],
       "evidence": [
         "research/work/Q075/witness/census.py",
-        "research/work/Q075/witness/attempt.md"
+        "research/work/Q075/witness/attempt.md",
+        "formal/Problem5/Work/Q079ThreeHeads.lean",
+        "research/work/Q079/three-heads/check_graph.py",
+        "research/work/Q079/three-heads/attempt.md",
+        "research/work/Q079/three-heads/proof-outline.md"
       ],
       "reviews": []
     },
@@ -4256,6 +4263,46 @@
       "evidence": [
         "formal/Problem5/Work/Q085ClosedOriginal.lean",
         "research/work/Q085/closed-original/attempt.md"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C111",
+      "title": "Three is the minimum number of conflicting heads for reciprocal links",
+      "status": "established",
+      "path": "research/claims/C111.md",
+      "owner": "",
+      "next_step": "Determine whether the outside-head bound is attained on all even cycles.",
+      "depends_on": [
+        "C081",
+        "C087"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q079ThreeHeads.lean",
+        "research/work/Q079/three-heads/check_graph.py",
+        "research/work/Q079/three-heads/attempt.md",
+        "research/work/Q079/three-heads/proof-outline.md"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q092",
+      "title": "Can every even directed cycle attain the minimum of one outside conflict head?",
+      "status": "open",
+      "path": "research/questions/Q092.md",
+      "owner": "",
+      "next_step": "Give a uniform proof for the raw graph and target typing of the cycle family.",
+      "depends_on": [
+        "C087",
+        "C111"
+      ],
+      "evidence": [
+        "research/work/Q092/cycles/check_graphs.py",
+        "formal/Problem5/Work/Q079ThreeHeads.lean"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md"

@@ -1404,3 +1404,10 @@ import Problem5
 
 #print axioms Problem5.Work.Q085ClosedOriginal.original
 #print axioms Problem5.Work.Q085ClosedOriginal.mustCapture
+
+#print axioms Problem5.Work.Q079ThreeHeads.positive
+#print axioms Problem5.Work.Q079ThreeHeads.strict
+#print axioms Problem5.Work.Q079ThreeHeads.reciprocal
+#print axioms Problem5.Work.Q079ThreeHeads.principalCycle
+#print axioms Problem5.Work.Q079ThreeHeads.atMostThree
+#print axioms Problem5.Work.Q079ThreeHeads.notAtMostTwo

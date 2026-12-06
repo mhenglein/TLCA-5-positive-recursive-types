@@ -352,11 +352,11 @@ No records yet.
 
 - [C086: A positive four-conflict control has reciprocal producer links in every admissible annotation](../research/claims/C086.md) (established)
   - Owner: unassigned
-  - Next: The universal lower bound for the literal reciprocal example is three heads. Determine whether three suffice.
+  - Next: For n distinct heads on a longer even cycle, determine whether one extra head suffices.
 
 - [C087: Two positive principal conflict heads cannot link both ways, and no reduct subterm supports successive links](../research/claims/C087.md) (established)
   - Owner: unassigned
-  - Next: Use the unique direction and its three-level grading to type the original term.
+  - Next: For n distinct heads on a longer even cycle, determine whether one extra head suffices.
 
 - [C088: A selected redex removes all links on contraction, and every fixed-observer separator needs at least three heads](../research/claims/C088.md) (established)
   - Owner: unassigned
@@ -449,6 +449,10 @@ No records yet.
 - [C110: Every selected closed operand of an explicit two-head redex types in its original client](../research/claims/C110.md) (established)
   - Owner: unassigned
   - Next: Treat operands referring to binders outside their own occurrence.
+
+- [C111: Three is the minimum number of conflicting heads for reciprocal links](../research/claims/C111.md) (established)
+  - Owner: unassigned
+  - Next: Determine whether the outside-head bound is attained on all even cycles.
 
 ## Experiments
 
@@ -768,7 +772,7 @@ No records yet.
 
 - [Q075: Can two opposite producer links occur with exactly two total conflict classes?](../research/questions/Q075.md) (resolved)
   - Owner: unassigned
-  - Next: Seek an Fω typing for the remaining one-way case in Q068.
+  - Next: For n distinct heads on a longer even cycle, determine whether one extra head suffices.
 
 - [Q076: Does contracting a selected redex make the entire two-conflict term typable in strict System F?](../research/questions/Q076.md) (resolved)
   - Owner: unassigned
@@ -782,9 +786,9 @@ No records yet.
   - Owner: unassigned
   - Next: Extend the same existential reconstruction to other suppliers.
 
-- [Q079: Do three conflict heads suffice to realize a reciprocal pair in a closed positive term?](../research/questions/Q079.md) (open)
+- [Q079: Do three conflict heads suffice to realize a reciprocal pair in a closed positive term?](../research/questions/Q079.md) (resolved)
   - Owner: unassigned
-  - Next: Construct a three-head literal term or prove another external head is necessary.
+  - Next: For n distinct heads on a longer even cycle, determine whether one extra head suffices.
 
 - [Q080: Can every closed normal supplier be shared in an arbitrary positive two-head client?](../research/questions/Q080.md) (resolved)
   - Owner: unassigned
@@ -833,3 +837,7 @@ No records yet.
 - [Q091: Can a selected two-head operand capture an outer parameter?](../research/questions/Q091.md) (open)
   - Owner: unassigned
   - Next: Track the actual declaration of an external variable in the original client.
+
+- [Q092: Can every even directed cycle attain the minimum of one outside conflict head?](../research/questions/Q092.md) (open)
+  - Owner: unassigned
+  - Next: Give a uniform proof for the raw graph and target typing of the cycle family.
