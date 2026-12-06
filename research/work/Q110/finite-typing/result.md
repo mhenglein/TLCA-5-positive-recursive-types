@@ -1,4 +1,8 @@
-# A global lower bound of eleven nodes
+# Finite typing and global lower bounds
+
+The checked global floor is twelve nodes. At exact size eleven the partial type assigner leaves 41 terms. A second verifier finds Fω typings for 26. The remaining 15 force odd cycles in their source equations. Lean checks the complete disjunction over the original exact-size list. Together with the 24-node witness, `minimumBounds` proves that the actual least size exists and lies between twelve and twenty-four. [Combined theorem](../../../../formal/Problem5/Work/Q110SizeEleven.lean) · [Fifteen exclusions](../lower-bound/negative-eleven.md)
+
+## The first ten sizes
 
 Every closed term of size at most ten that has a positive recursive typing also has a Curry Fω typing. Consequently, a closed separator has at least eleven nodes. The theorem permits a positive derivation in any valid context. Closedness is a separate syntactic hypothesis. [Kernel-checked proof](../../../../formal/Problem5/Work/Q110FiniteTyping.lean)
 
