@@ -268,6 +268,14 @@ private theorem convertEdge {op : Op} (typed : HasType [] op.context op.term (ed
   exact .all (.arr (.app (familyKind p) (.var rfl))
     (.app (familyKind q) (.app (familyKind (.tail n)) (.var rfl))))
 
+/-- An admissible assignment chooses the same family at each occurrence of a vertex. -/
+theorem realizableOfProfile (p : V → Profile) (ok : ∀ i op j, edge i op j → Admissible (p i) op (p j)) :
+    Realizable edge := by
+  refine ⟨⟨fun _ => .star, fun i => (p i).family, fun i => familyKind (p i)⟩,?_⟩
+  intro i op j e
+  obtain ⟨n,hit⟩ := realize (ok i op j e)
+  exact ⟨(Profile.tail n).family,familyKind _,convertEdge hit⟩
+
 /-- Bounded future loss or bounded past gain at each vertex suffices for
     the literal Fω judgments over shared families. All constructed kinds are *. -/
 theorem realizableOfBounds (edge : V → Op → V → Prop)
