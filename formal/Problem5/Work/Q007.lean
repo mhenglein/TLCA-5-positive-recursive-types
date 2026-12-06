@@ -285,6 +285,41 @@ theorem namingFreshScoped {env : List Nat} {t : Ty} {a : Positive.Ty}
   | arr _ _ ihA ihB => exact ⟨ihA, ihB⟩
   | mu fresh _ ih => exact ⟨fresh, ih⟩
 
+/-! A concrete alpha-renaming boundary.  The source body is alpha-normal
+under `[0]`, but unfolding it inserts a copy containing an inner binder `1`
+under an already existing binder `1`.  The raw named substitution is still a
+well-scoped syntax tree, but it is no longer in the `FreshScoped` normal form.
+Thus no `Naming` witness exists for that exact syntax; an alpha-conversion
+step is genuinely required before the named/de Bruijn correspondence can be
+stated with `Naming`. -/
+def collisionBody : Ty := .mu 1 (.var 0)
+
+theorem collisionBodyFresh : FreshScoped [0] collisionBody := by
+  simp [collisionBody, FreshScoped]
+
+theorem collisionUnfoldNotFresh :
+    ¬ FreshScoped [] (NamedSubst.unfold 0 collisionBody) := by
+  simp [collisionBody, NamedSubst.unfold, NamedSubst.subst, FreshScoped]
+
+theorem collisionUnfoldNoNaming :
+    ¬ ∃ a, Naming [] (NamedSubst.unfold 0 collisionBody) a := by
+  rintro ⟨a, named⟩
+  exact collisionUnfoldNotFresh (namingFreshScoped named)
+
+theorem collisionDeBruijnSubstitution :
+    encode [] (NamedSubst.unfold 0 collisionBody) =
+      Positive.unfoldBody (encode [0] collisionBody) := by
+  rfl
+
+def collisionRepaired : Ty := .mu 1 (.mu 0 (.mu 2 (.var 0)))
+
+theorem collisionRepairedFresh : FreshScoped [] collisionRepaired := by
+  simp [collisionRepaired, FreshScoped]
+
+theorem collisionRepairSameEncoding :
+    encode [] collisionRepaired = encode [] (NamedSubst.unfold 0 collisionBody) := by
+  rfl
+
 theorem namingCanonical {env : List Nat} {t : Ty}
     (fresh : FreshScoped env t) : Naming env t (encode env t) := by
   induction t generalizing env with
@@ -294,6 +329,10 @@ theorem namingCanonical {env : List Nat} {t : Ty}
       exact .arr (iha fresh.1) (ihb fresh.2)
   | mu name body ih =>
       exact .mu fresh.1 (ih (env := name :: env) fresh.2)
+
+theorem collisionRepairedNaming :
+    Naming [] collisionRepaired (encode [] collisionRepaired) := by
+  exact namingCanonical collisionRepairedFresh
 
 theorem encodeValid {env : List Nat} {t : Ty}
     (nodup : env.Nodup) (fresh : FreshScoped env t)
