@@ -1563,3 +1563,41 @@ import Problem5
 #print axioms Problem5.Work.Q098ExternalSupplier.original
 
 #print axioms Problem5.Work.Q098RepeatedFrames.necessary
+
+#print axioms Problem5.Work.Q095FrameCollision.sameFrameArrow
+#print axioms Problem5.Work.Q095FrameCollision.collisionInputAvoidsHeads
+#print axioms Problem5.Work.Q095FrameCollision.collisionInputAvoidsHeadsOfEqualHead
+#print axioms Problem5.Work.Q095FrameCollision.collisionInputNotConflict
+
+#print axioms Problem5.Work.Q101ThreeHeadMerge.fork
+#print axioms Problem5.Work.Q101ThreeHeadMerge.forced
+#print axioms Problem5.Work.Q101ThreeHeadMerge.mapIdentifies
+#print axioms Problem5.Work.Q101ThreeHeadMerge.inAncestor
+
+#print axioms Problem5.Work.Q101ThreeHeadModel.deterministic
+#print axioms Problem5.Work.Q101ThreeHeadModel.realized
+#print axioms Problem5.Work.Q101ThreeHeadModel.annotation
+#print axioms Problem5.Work.Q101ThreeHeadModel.conflicts
+#print axioms Problem5.Work.Q101ThreeHeadModel.necessary
+
+#print axioms Problem5.Work.Q100Heterogeneous.extend
+#print axioms Problem5.Work.Q100Heterogeneous.lift
+#print axioms Problem5.Work.Q100Heterogeneous.synthesize
+
+#print axioms Problem5.Work.Q100ExternalTerminal.source
+#print axioms Problem5.Work.Q100ExternalTerminal.outsideBody
+#print axioms Problem5.Work.Q100ExternalTerminal.liftLookup
+#print axioms Problem5.Work.Q100ExternalTerminal.outsideLookup
+
+#print axioms Problem5.Work.Q100ExternalSpine.consume
+#print axioms Problem5.Work.Q100ExternalSpine.side
+#print axioms Problem5.Work.Q100ExternalSpine.tail
+
+#print axioms Problem5.Work.Q100FrameRoute.ofLaws
+#print axioms Problem5.Work.Q100FrameRoute.atSupplier
+
+#print axioms Problem5.Work.Q100TwoHead.ofExternal
+
+#print axioms Problem5.Work.Q098ExternalSupplier.prune
+
+#print axioms Problem5.Work.Q100RepeatedInput.away

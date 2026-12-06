@@ -4769,6 +4769,68 @@
       "reviews": [
         "reviews/tenth-parallel-pass.md"
       ]
+    },
+    {
+      "id": "C123",
+      "title": "Every selected unmatched input in a two-head supplier avoids both conflict heads",
+      "status": "established",
+      "path": "research/claims/C123.md",
+      "owner": "",
+      "next_step": "Determine whether a repeated selected frame is realizable on two actual heads.",
+      "depends_on": [
+        "C087",
+        "C122"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q100RepeatedInput.lean",
+        "formal/Problem5/Work/Q100FrameRoute.lean",
+        "formal/Problem5/Work/Q095FrameCollision.lean",
+        "research/work/Q095/frame-collision/collision_control.py",
+        "research/work/Q095/frame-collision/proof-outline.md"
+      ],
+      "reviews": [
+        "reviews/tenth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C124",
+      "title": "A three-head ancestor of the double numeral must merge the prefix result and its right numeral",
+      "status": "established",
+      "path": "research/claims/C124.md",
+      "owner": "",
+      "next_step": "Construct a positive three-head ancestor or prove a stronger constraint from syntax.",
+      "depends_on": [
+        "C081",
+        "C083"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q101ThreeHeadMerge.lean",
+        "formal/Problem5/Work/Q101ThreeHeadModel.lean",
+        "research/work/Q101/three-head/result.md",
+        "research/work/Q101/three-head/proof-outline.md"
+      ],
+      "reviews": [
+        "reviews/tenth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q101",
+      "title": "Can a positive term with three conflicting heads require higher kinds?",
+      "status": "open",
+      "path": "research/questions/Q101.md",
+      "owner": "",
+      "next_step": "Construct a three-head strict F exclusion or prove strict F inclusion for the whole fragment.",
+      "depends_on": [
+        "C111",
+        "C124"
+      ],
+      "evidence": [
+        "research/work/Q101/three-head/result.md",
+        "formal/Problem5/Work/Q101ThreeHeadMerge.lean"
+      ],
+      "reviews": [
+        "reviews/tenth-parallel-pass.md"
+      ]
     }
   ]
 }

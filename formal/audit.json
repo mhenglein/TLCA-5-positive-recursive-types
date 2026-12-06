@@ -11485,6 +11485,226 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q095FrameCollision.sameFrameArrow",
+      "module": "Problem5.Work.Q095FrameCollision",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q095FrameCollision.collisionInputAvoidsHeads",
+      "module": "Problem5.Work.Q095FrameCollision",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q095FrameCollision.collisionInputAvoidsHeadsOfEqualHead",
+      "module": "Problem5.Work.Q095FrameCollision",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q095FrameCollision.collisionInputNotConflict",
+      "module": "Problem5.Work.Q095FrameCollision",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q101ThreeHeadMerge.fork",
+      "module": "Problem5.Work.Q101ThreeHeadMerge",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q101ThreeHeadMerge.forced",
+      "module": "Problem5.Work.Q101ThreeHeadMerge",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q101ThreeHeadMerge.mapIdentifies",
+      "module": "Problem5.Work.Q101ThreeHeadMerge",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q101ThreeHeadMerge.inAncestor",
+      "module": "Problem5.Work.Q101ThreeHeadMerge",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q101ThreeHeadModel.deterministic",
+      "module": "Problem5.Work.Q101ThreeHeadModel",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q101ThreeHeadModel.realized",
+      "module": "Problem5.Work.Q101ThreeHeadModel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q101ThreeHeadModel.annotation",
+      "module": "Problem5.Work.Q101ThreeHeadModel",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q101ThreeHeadModel.conflicts",
+      "module": "Problem5.Work.Q101ThreeHeadModel",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q101ThreeHeadModel.necessary",
+      "module": "Problem5.Work.Q101ThreeHeadModel",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100Heterogeneous.extend",
+      "module": "Problem5.Work.Q100Heterogeneous",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100Heterogeneous.lift",
+      "module": "Problem5.Work.Q100Heterogeneous",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100Heterogeneous.synthesize",
+      "module": "Problem5.Work.Q100Heterogeneous",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100ExternalTerminal.source",
+      "module": "Problem5.Work.Q100ExternalTerminal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100ExternalTerminal.outsideBody",
+      "module": "Problem5.Work.Q100ExternalTerminal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q100ExternalTerminal.liftLookup",
+      "module": "Problem5.Work.Q100ExternalTerminal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100ExternalTerminal.outsideLookup",
+      "module": "Problem5.Work.Q100ExternalTerminal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100ExternalSpine.consume",
+      "module": "Problem5.Work.Q100ExternalSpine",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100ExternalSpine.side",
+      "module": "Problem5.Work.Q100ExternalSpine",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100ExternalSpine.tail",
+      "module": "Problem5.Work.Q100ExternalSpine",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100FrameRoute.ofLaws",
+      "module": "Problem5.Work.Q100FrameRoute",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100FrameRoute.atSupplier",
+      "module": "Problem5.Work.Q100FrameRoute",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100TwoHead.ofExternal",
+      "module": "Problem5.Work.Q100TwoHead",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q098ExternalSupplier.prune",
+      "module": "Problem5.Work.Q098ExternalSupplier",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q100RepeatedInput.away",
+      "module": "Problem5.Work.Q100RepeatedInput",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

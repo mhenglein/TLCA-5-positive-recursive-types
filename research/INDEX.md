@@ -498,6 +498,14 @@ No records yet.
   - Owner: unassigned
   - Next: Rule out the necessary repeated-frame collision or type multiple selected inputs.
 
+- [C123: Every selected unmatched input in a two-head supplier avoids both conflict heads](../research/claims/C123.md) (established)
+  - Owner: unassigned
+  - Next: Determine whether a repeated selected frame is realizable on two actual heads.
+
+- [C124: A three-head ancestor of the double numeral must merge the prefix result and its right numeral](../research/claims/C124.md) (established)
+  - Owner: unassigned
+  - Next: Construct a positive three-head ancestor or prove a stronger constraint from syntax.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -917,3 +925,7 @@ No records yet.
 - [Q100: Does every externally headed supplier inhabit its finite constrained input sequence?](../research/questions/Q100.md) (open)
   - Owner: unassigned
   - Next: Handle several proper residual types in the actual side arguments and terminal.
+
+- [Q101: Can a positive term with three conflicting heads require higher kinds?](../research/questions/Q101.md) (open)
+  - Owner: unassigned
+  - Next: Construct a three-head strict F exclusion or prove strict F inclusion for the whole fragment.

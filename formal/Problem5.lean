@@ -190,3 +190,12 @@ import Problem5.Work.Q096InternalHead
 import Problem5.Work.Q098FramePaths
 import Problem5.Work.Q098ExternalSupplier
 import Problem5.Work.Q098RepeatedFrames
+import Problem5.Work.Q095FrameCollision
+import Problem5.Work.Q101ThreeHeadMerge
+import Problem5.Work.Q101ThreeHeadModel
+import Problem5.Work.Q100Heterogeneous
+import Problem5.Work.Q100ExternalTerminal
+import Problem5.Work.Q100ExternalSpine
+import Problem5.Work.Q100FrameRoute
+import Problem5.Work.Q100TwoHead
+import Problem5.Work.Q100RepeatedInput
