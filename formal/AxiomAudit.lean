@@ -1982,3 +1982,6 @@ import Problem5
 #print axioms Problem5.Work.Q110SizeEleven.targetThroughEleven
 #print axioms Problem5.Work.Q110SizeEleven.twelveNodeLowerBound
 #print axioms Problem5.Work.Q110SizeEleven.minimumBounds
+
+#print axioms Problem5.Work.Q110FiniteTyping.memTermsAt
+#print axioms Problem5.Work.Q110FiniteTyping.coveredSound

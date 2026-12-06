@@ -14060,6 +14060,23 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q110FiniteTyping.memTermsAt",
+      "module": "Problem5.Work.Q110FiniteTyping",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110FiniteTyping.coveredSound",
+      "module": "Problem5.Work.Q110FiniteTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
