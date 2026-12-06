@@ -4,6 +4,8 @@ This repository investigates [TLCA Problem 5](research/problem.md). Can positive
 
 Start with the [current state](STATE.md), the [source guide and bibliography](sources/README.md), and the [hypothesis index](research/INDEX.md). Each [open research issue](https://github.com/mhenglein/positive-recursive-types/issues) gives an independent first task, its source material, write scope and evidence needed to finish it.
 
+A closed family now forces a cycle of recursive types used in both directions in **every possible positive typing**. Binding a Church numeral once and using it with both push and peel admits a cycle-free certificate exactly at counts zero and one. From two onward the cycle is unavoidable, and higher-kinded type projections still give the original term an Fω typing at every count. [Exact cutoff and target construction](research/claims/C108.md)
+
 Every positive certificate of a separator needs a cycle through an arrow among the types both folded and unfolded below its first application. Without one, the same raw term has a Curry Fω typing, even if the fold-only and unfold-only graphs each contain cycles. [Mixed-cycle theorem and controls](research/claims/C107.md)
 
 Every positive certificate of a separator needs a cycle through an arrow among the recursive types actually folded. Without one, the original term has a strict System F derivation. [Fold-cycle theorem](research/claims/C106.md)

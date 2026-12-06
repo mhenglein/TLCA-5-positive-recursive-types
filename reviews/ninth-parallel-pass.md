@@ -27,3 +27,7 @@ For the converse, the model quantifies over one proper constructor per source ty
 ## Cycles among types used both ways
 
 C107 keeps one shape and one universally chosen input tag per binder. The arrow case uses the existing finite-kind indexed-arrow rules. The fold-only case stores the actual argument type, including its computed tag. The unfold-only case obtains the target type by impredicative instantiation. Mixed aliases inherit the actual terminal shape, including a store reached outside the mixed set. The independent checker exercises 10,853 tables with two distinct leaf colors. The same raw observer with two different source certificates checks the gap between a blocked finite-shape construction and exclusion of a term. Each statement preserves the raw subject. [C107](../research/claims/C107.md)
+
+## Asking for a different positive certificate
+
+The C108 impossibility proof forgets indices in *any* passing certificate before inspecting the raw term. Variable inversion uses the same declaration at both calls. Real lambda arguments exclude empty, and a called variable excludes store. Two applications require reverse flow, forcing finite-tree equality at a proper subtree. The small controls supply explicit positive certificates. The target construction separately checks both projections at a binary constructor kind. A capture-avoiding normalizer agrees with the precise n+2 prefix used for the uniform target bound. [C108](../research/claims/C108.md)

@@ -10027,6 +10027,129 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q089Rechoose.weakOfSafe",
+      "module": "Problem5.Work.Q089Rechoose",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Rechoose.noWeakDouble",
+      "module": "Problem5.Work.Q089Rechoose",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Rechoose.noWeak",
+      "module": "Problem5.Work.Q089Rechoose",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Rechoose.numeralPositive",
+      "module": "Problem5.Work.Q089Rechoose",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Rechoose.source",
+      "module": "Problem5.Work.Q089Rechoose",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Rechoose.unavoidableDouble",
+      "module": "Problem5.Work.Q089Rechoose",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Rechoose.unavoidable",
+      "module": "Problem5.Work.Q089Rechoose",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Numeral.numeralCommon",
+      "module": "Problem5.Work.Q089Numeral",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Numeral.twoUses",
+      "module": "Problem5.Work.Q089Numeral",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Numeral.control",
+      "module": "Problem5.Work.Q089Numeral",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Numeral.wholeFamily",
+      "module": "Problem5.Work.Q089Numeral",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Rechoose.smallControls",
+      "module": "Problem5.Work.Q089Rechoose",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Rechoose.safeIff",
+      "module": "Problem5.Work.Q089Rechoose",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Rechoose.peelOnlyFamily",
+      "module": "Problem5.Work.Q089Rechoose",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q089Numeral.boundedAtType",
+      "module": "Problem5.Work.Q089Numeral",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

@@ -4117,6 +4117,48 @@
       "reviews": [
         "reviews/ninth-parallel-pass.md"
       ]
+    },
+    {
+      "id": "Q089",
+      "title": "Can every positive term be retyped without a guarded mixed cycle?",
+      "status": "resolved",
+      "path": "research/questions/Q089.md",
+      "owner": "",
+      "next_step": "Characterize when higher-kinded projections can combine opposing uses of a shared step.",
+      "depends_on": [
+        "C025",
+        "C107"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q089Rechoose.lean",
+        "formal/Problem5/Work/Q089Numeral.lean",
+        "research/work/Q089/rechoose/attempt.md",
+        "research/work/Q089/rechoose/controls.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C108",
+      "title": "A shared numeral forces a guarded mixed cycle in every positive certificate exactly from count two, but types in F\u03c9",
+      "status": "established",
+      "path": "research/claims/C108.md",
+      "owner": "",
+      "next_step": "Characterize when higher-kinded projections can combine opposing uses of a shared step.",
+      "depends_on": [
+        "C025",
+        "C107"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q089Rechoose.lean",
+        "formal/Problem5/Work/Q089Numeral.lean",
+        "research/work/Q089/rechoose/attempt.md",
+        "research/work/Q089/rechoose/controls.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
     }
   ]
 }

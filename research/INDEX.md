@@ -438,6 +438,10 @@ No records yet.
   - Owner: unassigned
   - Next: Determine whether every positive term admits another source certificate without a guarded mixed cycle.
 
+- [C108: A shared numeral forces a guarded mixed cycle in every positive certificate exactly from count two, but types in Fω](../research/claims/C108.md) (established)
+  - Owner: unassigned
+  - Next: Characterize when higher-kinded projections can combine opposing uses of a shared step.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -809,3 +813,7 @@ No records yet.
 - [Q088: Must a separator contain a guarded cycle among types used in both directions?](../research/questions/Q088.md) (resolved)
   - Owner: unassigned
   - Next: Determine whether every positive term admits another source certificate without a guarded mixed cycle.
+
+- [Q089: Can every positive term be retyped without a guarded mixed cycle?](../research/questions/Q089.md) (resolved)
+  - Owner: unassigned
+  - Next: Characterize when higher-kinded projections can combine opposing uses of a shared step.

@@ -1317,3 +1317,22 @@ import Problem5
 
 #print axioms Problem5.Work.Q088MixedCycles.firstApplication
 #print axioms Problem5.Work.Q088MixedCycles.everyCore
+
+#print axioms Problem5.Work.Q089Rechoose.weakOfSafe
+#print axioms Problem5.Work.Q089Rechoose.noWeakDouble
+#print axioms Problem5.Work.Q089Rechoose.noWeak
+#print axioms Problem5.Work.Q089Rechoose.numeralPositive
+#print axioms Problem5.Work.Q089Rechoose.source
+#print axioms Problem5.Work.Q089Rechoose.unavoidableDouble
+#print axioms Problem5.Work.Q089Rechoose.unavoidable
+
+#print axioms Problem5.Work.Q089Numeral.numeralCommon
+#print axioms Problem5.Work.Q089Numeral.twoUses
+#print axioms Problem5.Work.Q089Numeral.control
+#print axioms Problem5.Work.Q089Numeral.wholeFamily
+
+#print axioms Problem5.Work.Q089Rechoose.smallControls
+#print axioms Problem5.Work.Q089Rechoose.safeIff
+#print axioms Problem5.Work.Q089Rechoose.peelOnlyFamily
+
+#print axioms Problem5.Work.Q089Numeral.boundedAtType
