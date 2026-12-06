@@ -240,3 +240,5 @@ import Problem5.Work.Q109OneFold
 import Problem5.Work.Q110Compact
 import Problem5.Work.Q110Identity
 import Problem5.Work.Q110Shorter
+import Problem5.Work.Q110FiniteTyping
+import Problem5.Work.Q110LowerBound

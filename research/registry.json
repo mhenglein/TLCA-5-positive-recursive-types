@@ -5423,19 +5423,22 @@
       "status": "open",
       "path": "research/questions/Q110.md",
       "owner": "",
-      "next_step": "Seek a witness below 24 nodes or improve the universal lower bound.",
+      "next_step": "Improve the closed interval 11 to 24. Q111 isolates the literal construction.",
       "depends_on": [
         "C141",
         "C069",
         "C126",
         "C143",
-        "C144"
+        "C144",
+        "C145"
       ],
       "evidence": [
         "formal/Problem5/Work/Q110Identity.lean",
         "formal/Problem5/Work/Q110Compact.lean",
         "formal/Problem5/Work/Q109Witness.lean",
-        "research/questions/Q110.md"
+        "research/questions/Q110.md",
+        "formal/Problem5/Work/Q110FiniteTyping.lean",
+        "research/work/Q110/compact/census.md"
       ],
       "reviews": []
     },
@@ -5496,6 +5499,41 @@
       "reviews": [
         "reviews/q110-size.md"
       ]
+    },
+    {
+      "id": "C145",
+      "title": "Every closed separator has at least eleven nodes",
+      "status": "established",
+      "path": "research/claims/C145.md",
+      "owner": "",
+      "next_step": "Extend the finite classification past ten nodes.",
+      "depends_on": [
+        "C141"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110FiniteTyping.lean",
+        "research/work/Q110/finite-typing/result.md"
+      ],
+      "reviews": [
+        "reviews/q110-size.md"
+      ]
+    },
+    {
+      "id": "Q111",
+      "title": "Is 24 minimal for the literal identity and peel construction?",
+      "status": "open",
+      "path": "research/questions/Q111.md",
+      "owner": "",
+      "next_step": "Check the family enumeration and each source exclusion in Lean.",
+      "depends_on": [
+        "C144"
+      ],
+      "evidence": [
+        "research/work/Q110/compact/census.md",
+        "research/work/Q110/compact/literal_census.py",
+        "formal/Problem5/Work/Q110Identity.lean"
+      ],
+      "reviews": []
     }
   ]
 }

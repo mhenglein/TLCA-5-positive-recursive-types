@@ -15,3 +15,11 @@ Replacing the three-node K by the two-node identity removes one variable binder.
 The independent seed-free proposal keeps K and drops the old seed binder. Its generic callback forces its seed value Z to satisfy Z = Z → E. The negative-input loop excludes every positive recursive typing for that distinct term. [Checked negative control](../formal/Problem5/Work/Q110Shorter.lean)
 
 Lean returned 24 on the new witness and kernel-replayed its combined existential proof. The axiom readback again gave only `propext`, `Classical.choice` and `Quot.sound`.
+
+## The global lower bound
+
+The enumerator’s membership lemma recurses on a scoped subject. A variable appears in the range of legal indices. A lambda increments the scope. An application picks the split at its actual left size. Positive typing in any context rules out a literal self-call by the arrow input equation. The partial type assigner has a soundness proof for every fuel, every successful answer and every kind context. The finite check uses kernel `decide`. It covers every closed raw term through ten nodes, including the 7,558 terms of size ten. Scope is independent of the context used in the positive derivation. [Lean proof and theorems](../formal/Problem5/Work/Q110FiniteTyping.lean)
+
+An independent structural argument uses three distinct conflicting heads to force at least three literal lambdas. This proof gives a necessary shape condition for searching above the numeric floor. [Conflict heads and literal lambdas](../formal/Problem5/Work/Q110LowerBound.lean)
+
+The separate literal identity/peel census uses an independently implemented grammar count. Its odd directed walks are checked against the merged graph. The 1,068 failures concern only the stated family. Q111 asks for the full syntax-to-graph coverage to be checked in Lean. [Exact family](../research/work/Q110/compact/census.md)

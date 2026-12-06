@@ -13730,6 +13730,198 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q110FiniteTyping.targetThroughNine",
+      "module": "Problem5.Work.Q110FiniteTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110FiniteTyping.tenNodeLowerBound",
+      "module": "Problem5.Work.Q110FiniteTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110FiniteTyping.targetThroughTen",
+      "module": "Problem5.Work.Q110FiniteTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110FiniteTyping.elevenNodeLowerBound",
+      "module": "Problem5.Work.Q110FiniteTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110LowerBound.nodesAtLeastOne",
+      "module": "Problem5.Work.Q110LowerBound",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110LowerBound.closedNodesAtLeastTwo",
+      "module": "Problem5.Work.Q110LowerBound",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110LowerBound.duplicateNodesAtLeastThree",
+      "module": "Problem5.Work.Q110LowerBound",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110LowerBound.betaNodesAtLeastFour",
+      "module": "Problem5.Work.Q110LowerBound",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110LowerBound.betaClosedNodesAtLeastFive",
+      "module": "Problem5.Work.Q110LowerBound",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110LowerBound.separatorNodesAtLeastFive",
+      "module": "Problem5.Work.Q110LowerBound",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110LowerBound.closedSeparatorNodesAtLeastFive",
+      "module": "Problem5.Work.Q110LowerBound",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110LowerBound.threeConflictHeadsGiveLambdaNodes",
+      "module": "Problem5.Work.Q110LowerBound",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110LowerBound.separatorNodesAtLeastSix",
+      "module": "Problem5.Work.Q110LowerBound",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110LowerBound.closedSeparatorNodesAtLeastSix",
+      "module": "Problem5.Work.Q110LowerBound",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110LowerBound.closedSeparatorHasThreeConflictHeads",
+      "module": "Problem5.Work.Q110LowerBound",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110LowerBound.closedSeparatorHasThreeConflictHeadsQ110",
+      "module": "Problem5.Work.Q110LowerBound",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110LowerBound.closedSeparatorHasThreeLambdaNodes",
+      "module": "Problem5.Work.Q110LowerBound",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Shorter.shortGap",
+      "module": "Problem5.Work.Q110Shorter",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q110Shorter.shortNoZeroGap",
+      "module": "Problem5.Work.Q110Shorter",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q110Shorter.shortCallbackPositive",
+      "module": "Problem5.Work.Q110Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Shorter.shortPositive",
+      "module": "Problem5.Work.Q110Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Shorter.shortSize",
+      "module": "Problem5.Work.Q110Shorter",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q110Shorter.shortPositiveTypable",
+      "module": "Problem5.Work.Q110Shorter",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Shorter.shortClosed",
+      "module": "Problem5.Work.Q110Shorter",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
     }
   ]
 }

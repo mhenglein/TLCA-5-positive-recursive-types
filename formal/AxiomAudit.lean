@@ -1930,3 +1930,31 @@ import Problem5
 #print axioms Problem5.Work.Q110Shorter.callbackNotPositive
 #print axioms Problem5.Work.Q110Shorter.size
 #print axioms Problem5.Work.Q110Shorter.noPositive
+
+#print axioms Problem5.Work.Q110FiniteTyping.targetThroughNine
+#print axioms Problem5.Work.Q110FiniteTyping.tenNodeLowerBound
+
+#print axioms Problem5.Work.Q110FiniteTyping.targetThroughTen
+#print axioms Problem5.Work.Q110FiniteTyping.elevenNodeLowerBound
+
+#print axioms Problem5.Work.Q110LowerBound.nodesAtLeastOne
+#print axioms Problem5.Work.Q110LowerBound.closedNodesAtLeastTwo
+#print axioms Problem5.Work.Q110LowerBound.duplicateNodesAtLeastThree
+#print axioms Problem5.Work.Q110LowerBound.betaNodesAtLeastFour
+#print axioms Problem5.Work.Q110LowerBound.betaClosedNodesAtLeastFive
+#print axioms Problem5.Work.Q110LowerBound.separatorNodesAtLeastFive
+#print axioms Problem5.Work.Q110LowerBound.closedSeparatorNodesAtLeastFive
+#print axioms Problem5.Work.Q110LowerBound.threeConflictHeadsGiveLambdaNodes
+#print axioms Problem5.Work.Q110LowerBound.separatorNodesAtLeastSix
+#print axioms Problem5.Work.Q110LowerBound.closedSeparatorNodesAtLeastSix
+#print axioms Problem5.Work.Q110LowerBound.closedSeparatorHasThreeConflictHeads
+#print axioms Problem5.Work.Q110LowerBound.closedSeparatorHasThreeConflictHeadsQ110
+#print axioms Problem5.Work.Q110LowerBound.closedSeparatorHasThreeLambdaNodes
+
+#print axioms Problem5.Work.Q110Shorter.shortGap
+#print axioms Problem5.Work.Q110Shorter.shortNoZeroGap
+#print axioms Problem5.Work.Q110Shorter.shortCallbackPositive
+#print axioms Problem5.Work.Q110Shorter.shortPositive
+#print axioms Problem5.Work.Q110Shorter.shortSize
+#print axioms Problem5.Work.Q110Shorter.shortPositiveTypable
+#print axioms Problem5.Work.Q110Shorter.shortClosed

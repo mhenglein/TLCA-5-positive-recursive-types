@@ -586,6 +586,10 @@ No records yet.
   - Owner: unassigned
   - Next: Test smaller client shapes or prove lower bounds under the same node grammar.
 
+- [C145: Every closed separator has at least eleven nodes](../research/claims/C145.md) (established)
+  - Owner: unassigned
+  - Next: Extend the finite classification past ten nodes.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -1044,4 +1048,8 @@ No records yet.
 
 - [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (open)
   - Owner: unassigned
-  - Next: Seek a witness below 24 nodes or improve the universal lower bound.
+  - Next: Improve the closed interval 11 to 24. Q111 isolates the literal construction.
+
+- [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (open)
+  - Owner: unassigned
+  - Next: Check the family enumeration and each source exclusion in Lean.
