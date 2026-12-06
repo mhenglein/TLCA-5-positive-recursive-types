@@ -23,7 +23,7 @@ private theorem shapeRename (h : SeedShape i u v m) (r : Nat → Nat) :
   | seed c => exact .seed (Q104SeedSubterms.callsRen c r)
   | binder _ ih => exact .binder (ih (upRen r))
 
-private theorem actionShape (i u v : Nat) (a : Term) : SeedShape i u v (action a (.var i) u v) := by
+theorem actionShape (i u v : Nat) (a : Term) : SeedShape i u v (action a (.var i) u v) := by
   induction v with
   | zero => exact .seed (seedMany i a u)
   | succ _ ih => exact .binder (shapeRename ih Nat.succ)
