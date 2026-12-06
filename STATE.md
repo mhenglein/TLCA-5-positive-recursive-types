@@ -2,7 +2,7 @@
 
 **Yes. A closed lambda term has a positive recursive type and no Curry-style Fω typing. The original proof uses a 28-node witness.** The source uses just R=μX.o→X. The target argument covers arbitrary result types, contexts and finite kind orders. [Proof and witness](research/work/Q109/unequal-gaps/separation.md) · [Lean theorem](formal/Problem5/Solution.lean) · [Canonical claim](research/claims/C141.md)
 
-The smallest closed separator has between 11 and 24 nodes. Lean checks both bounds. The 24-node term supplies identity inside the argument passed at the other call. [Universal lower bound](research/claims/C145.md) [C144](research/claims/C144.md) · [Smallest closed separator](research/questions/Q110.md)
+The smallest closed separator has between 12 and 24 nodes. Lean checks both bounds. The 24-node term supplies identity inside the argument passed at the other call. [Universal lower bound](research/claims/C147.md) · [24-node witness](research/claims/C144.md) · [Smallest closed separator](research/questions/Q110.md)
 
 One positive fold suffices even when its conclusion must be the immediate argument of an application. The checked expanded term reduces in five steps to the separator. [C142](research/claims/C142.md) · [Verification receipt](results/problem-5-separation.json)
 
@@ -95,7 +95,7 @@ On the separate closed S/K basis, a smallest witness must start with S applied t
 
 | Issue | First obligation |
 |---|---|
-| [#112 · Smallest closed separator](https://github.com/mhenglein/positive-recursive-types/issues/112) | Search sizes 11 through 23 or raise the universal lower bound. [Scope and node count](research/questions/Q110.md) |
+| [#112 · Smallest closed separator](https://github.com/mhenglein/positive-recursive-types/issues/112) | Search sizes 12 through 23 or raise the universal lower bound. [Scope and node count](research/questions/Q110.md) |
 | [#113 · Literal identity and peel](https://github.com/mhenglein/positive-recursive-types/issues/113) | Certify the family census below 24 in Lean. [Grammar and counts](research/questions/Q111.md) |
 | [#114 · Check sizes 12 and 13](https://github.com/mhenglein/positive-recursive-types/issues/114) | Certify the signed cycles in the remaining raw terms. [Exact residuals](research/questions/Q112.md) |
 | [#52 · Force a type cycle](https://github.com/mhenglein/positive-recursive-types/issues/52) | Construct a nonnormal positive operator whose every target input fails the exact K test. Pure variable aliases, single-use expansions and safe erasures along a path to normal form preserve an explicit K input. [Lean criterion](research/claims/C057.md) |

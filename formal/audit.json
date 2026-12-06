@@ -14015,6 +14015,51 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q110NegativeEleven.noOddCycleTwo",
+      "module": "Problem5.Work.Q110NegativeEleven",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110NegativeEleven.excluded",
+      "module": "Problem5.Work.Q110NegativeEleven",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110SizeEleven.targetThroughEleven",
+      "module": "Problem5.Work.Q110SizeEleven",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110SizeEleven.twelveNodeLowerBound",
+      "module": "Problem5.Work.Q110SizeEleven",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110SizeEleven.minimumBounds",
+      "module": "Problem5.Work.Q110SizeEleven",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

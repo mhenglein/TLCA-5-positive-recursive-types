@@ -5423,16 +5423,18 @@
       "status": "open",
       "path": "research/questions/Q110.md",
       "owner": "",
-      "next_step": "Improve the closed interval 11 to 24. Q111 isolates the literal construction.",
+      "next_step": "Improve the closed interval 12 to 24. Q111 isolates the literal family and Q112 tracks the next two global sizes.",
       "depends_on": [
         "C141",
         "C069",
         "C126",
         "C143",
         "C144",
-        "C145"
+        "C145",
+        "C147"
       ],
       "evidence": [
+        "formal/Problem5/Work/Q110SizeEleven.lean",
         "formal/Problem5/Work/Q110Identity.lean",
         "formal/Problem5/Work/Q110Compact.lean",
         "formal/Problem5/Work/Q109Witness.lean",
@@ -5506,7 +5508,7 @@
       "status": "established",
       "path": "research/claims/C145.md",
       "owner": "",
-      "next_step": "Extend the finite classification past ten nodes.",
+      "next_step": "Use the strengthened size-eleven classification in C147.",
       "depends_on": [
         "C141"
       ],
@@ -5563,7 +5565,8 @@
       "owner": "",
       "next_step": "Certify the negative source cycles for all residual terms at sizes twelve and thirteen.",
       "depends_on": [
-        "C145"
+        "C145",
+        "C147"
       ],
       "evidence": [
         "formal/Problem5/Work/Q110FiniteTyping.lean",
@@ -5587,6 +5590,28 @@
         "research/work/Q110/compact/literal_census.py",
         "research/work/Q110/compact/census.md",
         "research/work/Q110/compact/beta_predecessors.py"
+      ],
+      "reviews": [
+        "reviews/q110-size.md"
+      ]
+    },
+    {
+      "id": "C147",
+      "title": "Every closed separator has at least twelve nodes",
+      "status": "established",
+      "path": "research/claims/C147.md",
+      "owner": "",
+      "next_step": "Certify the next size-twelve and size-thirteen residuals in Q112.",
+      "depends_on": [
+        "C144",
+        "C145"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110SizeEleven.lean",
+        "formal/Problem5/Work/Q110NegativeEleven.lean",
+        "formal/Problem5/Work/Q110OrdinaryEleven.lean",
+        "formal/Problem5/Work/Q110FiniteTyping.lean",
+        "research/work/Q110/lower-bound/negative-eleven.md"
       ],
       "reviews": [
         "reviews/q110-size.md"

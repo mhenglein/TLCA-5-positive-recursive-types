@@ -588,11 +588,15 @@ No records yet.
 
 - [C145: Every closed separator has at least eleven nodes](../research/claims/C145.md) (established)
   - Owner: unassigned
-  - Next: Extend the finite classification past ten nodes.
+  - Next: Use the strengthened size-eleven classification in C147.
 
 - [C146: The 22-node one-gap term has an Fω typing](../research/claims/C146.md) (established)
   - Owner: unassigned
   - Next: Use the two constructor instances as controls for smaller candidates.
+
+- [C147: Every closed separator has at least twelve nodes](../research/claims/C147.md) (established)
+  - Owner: unassigned
+  - Next: Certify the next size-twelve and size-thirteen residuals in Q112.
 
 ## Experiments
 
@@ -1056,7 +1060,7 @@ No records yet.
 
 - [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (open)
   - Owner: unassigned
-  - Next: Improve the closed interval 11 to 24. Q111 isolates the literal construction.
+  - Next: Improve the closed interval 12 to 24. Q111 isolates the literal family and Q112 tracks the next two global sizes.
 
 - [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (open)
   - Owner: unassigned

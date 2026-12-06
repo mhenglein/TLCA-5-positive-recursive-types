@@ -1,7 +1,7 @@
 # Negative residuals at eleven nodes
 
 `Q110NegativeEleven.negativeCases` is the signed-graph negative-cycle filter of
-the 41 exact-size-11 closed residuals exported in `/tmp/q110-export11.txt`.
+the 41 exact-size-11 closed terms in `Q110FiniteTyping.unresolvedAt 11`. To reproduce the negative subset, run `python3.12 -B research/work/Q110/finite-typing/residual_graphs.py 11 --show-terms`.
 It preserves the export order and contains 15 terms, at export positions
 `2, 3, 5, 9, 15, 17, 22, 25, 26, 27, 28, 29, 30, 31, 36` (zero-based).
 

@@ -1975,3 +1975,10 @@ import Problem5
 
 #print axioms Problem5.Work.Q110OneGapTarget.shortWitnessOmega
 #print axioms Problem5.Work.Q110OneGapTarget.bothAt22
+
+#print axioms Problem5.Work.Q110NegativeEleven.noOddCycleTwo
+#print axioms Problem5.Work.Q110NegativeEleven.excluded
+
+#print axioms Problem5.Work.Q110SizeEleven.targetThroughEleven
+#print axioms Problem5.Work.Q110SizeEleven.twelveNodeLowerBound
+#print axioms Problem5.Work.Q110SizeEleven.minimumBounds

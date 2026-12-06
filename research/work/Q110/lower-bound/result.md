@@ -38,10 +38,7 @@ supplies a redex for every separator because every beta-normal term has an Fω
 typing. The six-node strengthening first restricts an arbitrary positive
 typing of an `InScope 0` term to the empty context, then applies C126.
 
-This is a proved floor, not a proof that 28 is minimal. If the upper track's
-25-node candidate verifies, the numeric interval from 6 through 24 remains
-open. The next numeric step should classify small closed redexes and prove
-that their target typings survive linear and erasing expansion.
+The finite classification subsequently strengthened the lower bound. The three-lambda condition remains available as a size-independent restriction on the syntax of a separator. [Current bounds](../../../questions/Q110.md)
 
 The same module also replays C126's structural obstruction:
 
@@ -81,7 +78,4 @@ three distinct heads supplied by C126.
 The direct module builds against Lean 4.33.1. It does not alter shared imports,
 the registry or the axiom ledger until an integrator reviews the result.
 
-Integrator status: the master track has since checked a stronger ten-node
-global floor (`36e019f`) and a 24-node witness (`cba3dd1`). This scoped branch
-contributes the independently replayable C126-to-lambda bridge and the
-six-node fallback; it does not replace that stronger master result.
+The 24-node witness and the global numeric lower bound are in the [size question](../../../questions/Q110.md).

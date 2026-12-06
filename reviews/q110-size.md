@@ -27,3 +27,7 @@ The separate literal identity/peel census uses an independently implemented gram
 ## The 22-node one-gap control
 
 The positive derivation still uses the recursive stream type. The independent Fω derivation gives the shared function one universally quantified unary constructor, specialized at identity and at a constant at the two call sites. Read back the combined statement to check the same syntax, exact size, closure and both typings. [Source and callback proofs](../formal/Problem5/Work/Q110Shorter.lean) · [Combined target certificate](../formal/Problem5/Work/Q110OneGapTarget.lean)
+
+## Exact size eleven and the global minimum
+
+Of 31,092 closed terms at this size, the first sound filter leaves 41. The second checker constructs ordinary Fω typings for 26 and the positive source equations exclude the remaining 15. Each exclusion derives a two-edge input/output cycle from the original raw term in an arbitrary valid context. The final coverage test runs inside Lean using `decide`. The public `minimumBounds` statement exhibits an attained least size and proves both inequalities for it. [Global lower bound](../formal/Problem5/Work/Q110SizeEleven.lean) · [Raw source exclusions](../formal/Problem5/Work/Q110NegativeEleven.lean)
