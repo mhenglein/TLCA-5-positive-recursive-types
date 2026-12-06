@@ -303,7 +303,7 @@ does not depend on Q089's private helper declarations. -/
 private abbrev binary := Kind.arr .star (.arr .star .star)
 private abbrev unary := Kind.arr .star .star
 
-private def bidirTy (c h : Ty) : Ty :=
+def bidirTy (c h : Ty) : Ty :=
   .all .star (.all .star
     (.arr
       (.app (.app (c.rename (fun i => i + 2)) (.var 1))
@@ -311,7 +311,7 @@ private def bidirTy (c h : Ty) : Ty :=
       (.app (.app (c.rename (fun i => i + 2))
           (.app (h.rename (fun i => i + 2)) (.var 1))) (.var 0))))
 
-private theorem bidirTyRename (c h : Ty) (r : Nat → Nat) :
+theorem bidirTyRename (c h : Ty) (r : Nat → Nat) :
     (bidirTy c h).rename r = bidirTy (c.rename r) (h.rename r) := by
   simp [bidirTy, Ty.rename, upRen, Q006Confluence.tyRR, Nat.add_assoc]
 
@@ -324,7 +324,7 @@ private def methodLocal (n : Nat) : Ty :=
 private def commonLocal (n : Nat) : Ty :=
   .all binary (.arr (methodLocal 1) (methodLocal n))
 
-private def pFamily : Ty := .abs unary (bidirTy (.var 1) (.var 0))
+def pFamily : Ty := .abs unary (bidirTy (.var 1) (.var 0))
 
 local macro "kind_check" : tactic =>
   `(tactic| repeat' first | exact HasKind.var rfl | apply HasKind.all | apply HasKind.arr
@@ -340,7 +340,7 @@ private theorem bidirKind (hc : HasKind d c binary) (hh : HasKind d h unary) :
   · exact .app (.app (kindRen hc (by intro i l e; simp; omega))
       (.app (kindRen hh (by intro i l e; simp; omega)) (.var rfl))) (.var rfl)
 
-private theorem pFamilyKind :
+theorem pFamilyKind :
     HasKind [binary] pFamily (.arr unary .star) := by
   apply HasKind.abs
   apply bidirKind
@@ -422,10 +422,10 @@ private theorem pairIntermediate (m n : Nat) :
     (.arr (unaryKind pFamilyKind n) resultInst)
   exact .app dom inner
 
-private def valuePower (n : Nat) : Ty :=
+def valuePower (n : Nat) : Ty :=
   .abs .star (iterTy (.var 1) (.var 0) n)
 
-private def valuePowerAt (f : Ty) (n : Nat) : Ty :=
+def valuePowerAt (f : Ty) (n : Nat) : Ty :=
   .abs .star (iterTy (f.rename Nat.succ) (.var 0) n)
 
 private theorem iterSubst (f x : Ty) (n : Nat) :
@@ -440,7 +440,7 @@ private theorem iterSubst (f x : Ty) (n : Nat) :
     simp only [iterTy, Ty.subst]
     rw [fsub, ih]
 
-private theorem valuePowerApply (f x : Ty) (n : Nat) :
+theorem valuePowerApply (f x : Ty) (n : Nat) :
     Conv (Ty.app (valuePowerAt f n) x) (iterTy f x n) := by
   have beta := Conv.beta (k := .star)
     (b := iterTy (f.rename Nat.succ) (.var 0) n) (a := x)
@@ -451,7 +451,7 @@ private theorem valuePowerApply (f x : Ty) (n : Nat) :
   rw [rhs] at beta
   simpa [valuePowerAt] using beta
 
-private def bidirNumeralTy (c : Ty) (n : Nat) : Ty :=
+def bidirNumeralTy (c : Ty) (n : Nat) : Ty :=
   .all unary
     (.arr (bidirTy (c.rename Nat.succ) (.var 0))
       (bidirTy (c.rename Nat.succ) (valuePower n)))
@@ -461,7 +461,7 @@ private theorem valuePowerKind (n : Nat) :
   apply HasKind.abs
   exact iterKind (.var rfl) (.var rfl)
 
-private theorem bidirNumeralKind (hc : HasKind d c binary) (n : Nat) :
+theorem bidirNumeralKind (hc : HasKind d c binary) (n : Nat) :
     HasKind d (bidirNumeralTy c n) .star := by
   apply HasKind.all
   apply HasKind.arr
@@ -506,7 +506,7 @@ private theorem bidirRepeat
         Q023Normalization.substVarRename] using op2
     exact .app step prev
 
-private theorem bidirNumeral (hc : HasKind d c binary) (n : Nat) :
+theorem bidirNumeral (hc : HasKind d c binary) (n : Nat) :
     HasType d [] (numeral n) (bidirNumeralTy c n) := by
   apply HasType.gen
   apply HasType.lam
@@ -611,9 +611,9 @@ The inner numeral is the one-step map for the outer numeral: both quantify
 over the constructor `F`, and the outer result is then specialized to the
 fixed prepend constructor used by the K/peel client. -/
 
-private def prepend : Ty := .abs .star (.arr D (.var 0))
+def prepend : Ty := .abs .star (.arr D (.var 0))
 
-private theorem prependKind : HasKind [binary] prepend unary := by
+theorem prependKind : HasKind [binary] prepend unary := by
   apply HasKind.abs
   exact .arr (by kind_check) (.var rfl)
 
@@ -649,7 +649,7 @@ def pairOutputTy (m n : Nat) : Ty :=
 def pairCommonTy (m n : Nat) : Ty :=
   .all binary (.arr (pairInputTy m n) (pairOutputTy m n))
 
-private theorem innerBeta (n : Nat) :
+theorem innerBeta (n : Nat) :
     Conv
       (instantiate (methodTy unary (pFamily.rename Nat.succ)) (power .star n))
       (bidirNumeralTy (.var 0) n) := by
@@ -770,7 +770,7 @@ private theorem lookupAppend {xs ys : List Ty} {i : Nat} {a : Ty}
       simp only [List.getElem?_cons_succ] at h ⊢
       exact ih h
 
-private theorem appendWeak (h : HasType d g m a) (extra : List Ty) :
+theorem appendWeak (h : HasType d g m a) (extra : List Ty) :
     HasType d (g ++ extra) m a := by
   induction h generalizing extra with
   | var loc ka => exact .var (lookupAppend loc) ka
