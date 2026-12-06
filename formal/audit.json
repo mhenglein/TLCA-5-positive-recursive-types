@@ -12821,6 +12821,71 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q105GraphObstruction.realizableBounds",
+      "module": "Problem5.Work.Q105GraphObstruction",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q105FiniteClassification.realizableIffBounds",
+      "module": "Problem5.Work.Q105FiniteClassification",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q105FiniteClassification.finiteRealizableIff",
+      "module": "Problem5.Work.Q105FiniteClassification",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q105FiniteClassification.pushCannotReachPeel",
+      "module": "Problem5.Work.Q105FiniteClassification",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q106ForcedClient.forcedRoles",
+      "module": "Problem5.Work.Q106ForcedClient",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q106ForcedClient.forcedOrdinary",
+      "module": "Problem5.Work.Q106ForcedClient",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q106ForcedClient.forcedOmega",
+      "module": "Problem5.Work.Q106ForcedClient",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q106ForcedClient.forcedPositive",
+      "module": "Problem5.Work.Q106ForcedClient",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

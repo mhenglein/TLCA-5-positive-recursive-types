@@ -5080,21 +5080,25 @@
     {
       "id": "Q105",
       "title": "Which finite graphs admit uniform push and peel transitions?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q105.md",
       "owner": "",
-      "next_step": "Prove or refute the positive-cycle to negative-cycle criterion.",
+      "next_step": "Use the complete classification in C137 when testing actual client interfaces.",
       "depends_on": [
         "C130",
         "C132",
-        "C133"
+        "C133",
+        "C137"
       ],
       "evidence": [
         "formal/Problem5/Work/Q103JointFamilyObstruction.lean",
         "formal/Problem5/Work/Q105GraphFamilies.lean",
         "research/work/Q105/graph-families/result.md",
         "formal/Problem5/Work/Q105FiniteWalks.lean",
-        "research/work/Q105/finite-walks/result.md"
+        "research/work/Q105/finite-walks/result.md",
+        "formal/Problem5/Work/Q105FiniteClassification.lean",
+        "formal/Problem5/Work/Q105GraphObstruction.lean",
+        "research/work/Q105/graph-obstruction/result.md"
       ],
       "reviews": [
         "reviews/eleventh-parallel-pass.md"
@@ -5106,7 +5110,7 @@
       "status": "established",
       "path": "research/claims/C132.md",
       "owner": "",
-      "next_step": "Prove necessity for arbitrary kinds and relate finite schedules to the actual raw client.",
+      "next_step": "Use the complete classification in C137 when testing actual client interfaces.",
       "depends_on": [
         "C130"
       ],
@@ -5124,7 +5128,7 @@
       "status": "established",
       "path": "research/claims/C133.md",
       "owner": "",
-      "next_step": "Test the necessity of the same condition for arbitrary F\u03c9 families.",
+      "next_step": "Use the complete classification in C137 when testing actual client interfaces.",
       "depends_on": [
         "C132"
       ],
@@ -5190,7 +5194,9 @@
       ],
       "evidence": [
         "formal/Problem5/Work/Q106ColoredClient.lean",
-        "research/work/Q106/colored-client/result.md"
+        "research/work/Q106/colored-client/result.md",
+        "formal/Problem5/Work/Q106ForcedClient.lean",
+        "research/work/Q106/forced-client/result.md"
       ],
       "reviews": [
         "reviews/eleventh-parallel-pass.md"
@@ -5209,7 +5215,34 @@
       ],
       "evidence": [
         "formal/Problem5/Work/Q106ColoredClient.lean",
-        "research/work/Q106/colored-client/result.md"
+        "research/work/Q106/colored-client/result.md",
+        "formal/Problem5/Work/Q106ForcedClient.lean",
+        "research/work/Q106/forced-client/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C137",
+      "title": "Uniform push and peel families exist exactly when the signed walk bounds hold",
+      "status": "established",
+      "path": "research/claims/C137.md",
+      "owner": "",
+      "next_step": "Apply the classification only after linking a graph to the declarations required by the actual raw term.",
+      "depends_on": [
+        "C130",
+        "C131",
+        "C132",
+        "C133",
+        "C134"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q105FiniteClassification.lean",
+        "formal/Problem5/Work/Q105GraphObstruction.lean",
+        "research/work/Q105/graph-obstruction/result.md",
+        "formal/Problem5/Work/Q105FiniteWalks.lean",
+        "formal/Problem5/Work/Q105GraphFamilies.lean"
       ],
       "reviews": [
         "reviews/eleventh-parallel-pass.md"

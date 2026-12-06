@@ -1782,3 +1782,14 @@ import Problem5
 #print axioms Problem5.Work.Q106ColoredClient.twoEdgeCriterion
 #print axioms Problem5.Work.Q106ColoredClient.bothSystems
 #print axioms Problem5.Work.Q106ColoredClient.forcesCoincidence
+
+#print axioms Problem5.Work.Q105GraphObstruction.realizableBounds
+
+#print axioms Problem5.Work.Q105FiniteClassification.realizableIffBounds
+#print axioms Problem5.Work.Q105FiniteClassification.finiteRealizableIff
+#print axioms Problem5.Work.Q105FiniteClassification.pushCannotReachPeel
+
+#print axioms Problem5.Work.Q106ForcedClient.forcedRoles
+#print axioms Problem5.Work.Q106ForcedClient.forcedOrdinary
+#print axioms Problem5.Work.Q106ForcedClient.forcedOmega
+#print axioms Problem5.Work.Q106ForcedClient.forcedPositive

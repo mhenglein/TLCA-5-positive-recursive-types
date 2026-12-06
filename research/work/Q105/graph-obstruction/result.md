@@ -14,7 +14,7 @@ theorem realizableBounds {V : Type}
 Together with `Q105GraphFamilies.realizableOfBounds`, this gives the
 walk-bound iff for arbitrary vertex types, arbitrary finite kinds, and
 independent edge index maps.  The finite graph cycle criterion is recorded
-separately in `Q105GraphFamilies` and its research note.
+in [`Q105FiniteClassification.finiteRealizableIff`](../../../../formal/Problem5/Work/Q105FiniteClassification.lean).
 
 ## Proof shape
 

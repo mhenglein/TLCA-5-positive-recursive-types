@@ -7,3 +7,5 @@ If a walk repeats a vertex, cut at its next occurrence. When every reachable clo
 The finite graph construction now applies using the signed-cycle condition directly, with all steps checked in Lean. The necessity of the same condition for arbitrary proposed Fω families still needs a typing argument. [Shared families](../graph-families/result.md) · [Question](../../../questions/Q105.md)
 
 From `formal/` run `lake build Problem5.Work.Q105FiniteWalks` and `lake env leanchecker Problem5.Work.Q105FiniteWalks`.
+
+The arbitrary-family necessity was subsequently proved. [Final equivalences](../../../../formal/Problem5/Work/Q105FiniteClassification.lean)

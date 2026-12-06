@@ -536,11 +536,11 @@ No records yet.
 
 - [C132: Uniform graph families exist when each vertex bounds future loss or past gain](../research/claims/C132.md) (established)
   - Owner: unassigned
-  - Next: Prove necessity for arbitrary kinds and relate finite schedules to the actual raw client.
+  - Next: Use the complete classification in C137 when testing actual client interfaces.
 
 - [C133: The finite walk bounds hold exactly when a positive closed walk cannot reach a negative one](../research/claims/C133.md) (established)
   - Owner: unassigned
-  - Next: Test the necessity of the same condition for arbitrary Fω families.
+  - Next: Use the complete classification in C137 when testing actual client interfaces.
 
 - [C134: Every ordinary word client has uniform operational counts and an empty or exact upper ray of rigid stack types](../research/claims/C134.md) (established)
   - Owner: unassigned
@@ -553,6 +553,10 @@ No records yet.
 - [C136: Any ordinary joint client that distinguishes two endpoint types has both same-term typings](../research/claims/C136.md) (established)
   - Owner: unassigned
   - Next: Investigate shared binders whose every ordinary typing equates the four endpoints.
+
+- [C137: Uniform push and peel families exist exactly when the signed walk bounds hold](../research/claims/C137.md) (established)
+  - Owner: unassigned
+  - Next: Apply the classification only after linking a graph to the declarations required by the actual raw term.
 
 ## Experiments
 
@@ -990,9 +994,9 @@ No records yet.
   - Owner: unassigned
   - Next: Decide whether any closed ordinary word can have an empty rigid stack spectrum.
 
-- [Q105: Which finite graphs admit uniform push and peel transitions?](../research/questions/Q105.md) (open)
+- [Q105: Which finite graphs admit uniform push and peel transitions?](../research/questions/Q105.md) (resolved)
   - Owner: unassigned
-  - Next: Prove or refute the positive-cycle to negative-cycle criterion.
+  - Next: Use the complete classification in C137 when testing actual client interfaces.
 
 - [Q106: Do distinct ordinary base types suffice for a joint push and peel client?](../research/questions/Q106.md) (resolved)
   - Owner: unassigned
