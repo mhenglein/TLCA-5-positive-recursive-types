@@ -3977,7 +3977,7 @@
       "status": "open",
       "path": "research/questions/Q085.md",
       "owner": "",
-      "next_step": "Build the graph route and the strict scheme at the one selected binder.",
+      "next_step": "Type the original closed operand at its computed delay. The graph route is checked.",
       "depends_on": [
         "C101",
         "C103",
@@ -3985,7 +3985,9 @@
       ],
       "evidence": [
         "formal/Problem5/Work/Q084SupplierSpine.lean",
-        "formal/Problem5/Work/Q082RebuildErasing.lean"
+        "formal/Problem5/Work/Q082RebuildErasing.lean",
+        "formal/Problem5/Work/Q085MixedRoute.lean",
+        "research/work/Q085/mixed-route/attempt.md"
       ],
       "reviews": []
     }

@@ -9715,6 +9715,24 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q085MixedRoute.atFrame",
+      "module": "Problem5.Work.Q085MixedRoute",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q085MixedRoute.originalOfScheme",
+      "module": "Problem5.Work.Q085MixedRoute",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

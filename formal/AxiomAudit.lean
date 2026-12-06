@@ -1271,3 +1271,6 @@ import Problem5
 #print axioms Problem5.Work.Q082RebuildErasing.erasingOriginal
 
 #print axioms Problem5.Work.Q084SupplierSpine.selectedBinder
+
+#print axioms Problem5.Work.Q085MixedRoute.atFrame
+#print axioms Problem5.Work.Q085MixedRoute.originalOfScheme

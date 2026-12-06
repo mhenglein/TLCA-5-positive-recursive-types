@@ -784,4 +784,4 @@ No records yet.
 
 - [Q085: Can every selected closed operand be shared in an arbitrary two-head client?](../research/questions/Q085.md) (open)
   - Owner: unassigned
-  - Next: Build the graph route and the strict scheme at the one selected binder.
+  - Next: Type the original closed operand at its computed delay. The graph route is checked.
