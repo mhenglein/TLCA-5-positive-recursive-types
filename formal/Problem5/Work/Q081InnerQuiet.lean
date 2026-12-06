@@ -10,7 +10,7 @@ open Q075Origin (pending)
 open Q076Contraction (follow atFollow)
 open Q043ConsumerSets (SystemF Proper)
 
-private theorem embedInj (p : Occ M m) : Function.Injective (embedSite p) := by
+theorem embedInj (p : Occ M m) : Function.Injective (embedSite p) := by
   induction p with
   | here => exact fun _ _ h => h
   | body _ ih => exact fun _ _ h => Site.body.inj (ih h)
