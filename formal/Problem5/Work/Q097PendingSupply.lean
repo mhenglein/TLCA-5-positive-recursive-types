@@ -90,6 +90,12 @@ private theorem lambdaView (h : SystemF d g v t) (eq : v = .lam m) : View d g m 
         simp [same]
       exact context ▸ subView view ok
 
+/-- An arrow-typed lambda has a body derivation at that actual domain
+    and codomain, including when the last step was an instantiation. -/
+theorem strictLambdaBody (h : SystemF d g (.lam b) (.arr a t)) : SystemF d (a :: g) b t := by
+  cases lambdaView h rfl with
+  | arr _ typed => exact typed
+
 private theorem back (typed : SystemF d g n t) (step : Move m n) : SystemF d g m t := by
   induction typed generalizing m with
   | var => cases step

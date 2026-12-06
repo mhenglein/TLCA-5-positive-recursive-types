@@ -1639,3 +1639,47 @@ import Problem5
 #print axioms Problem5.Work.Q100TwoHeadTyping.omegaTyping
 #print axioms Problem5.Work.Q100TwoHeadTyping.three
 #print axioms Problem5.Work.Q100TwoHeadTyping.separationIffThree
+
+#print axioms Problem5.Work.Q091OpenMarked.envTermRen
+
+#print axioms Problem5.Work.Q097PendingSupply.strictLambdaBody
+
+#print axioms Problem5.Work.Q101ThreeHeadReduction.step
+#print axioms Problem5.Work.Q101ThreeHeadReduction.steps
+#print axioms Problem5.Work.Q101ThreeHeadReduction.excludedAncestor
+
+#print axioms Problem5.Work.Q090NumeralTrees.iterRename
+#print axioms Problem5.Work.Q090NumeralTrees.iterTySubst
+#print axioms Problem5.Work.Q090NumeralTrees.unaryKind
+#print axioms Problem5.Work.Q090NumeralTrees.unaryNumeral
+#print axioms Problem5.Work.Q090NumeralTrees.methodFamilyKind
+#print axioms Problem5.Work.Q090NumeralTrees.powerKind
+#print axioms Problem5.Work.Q090NumeralTrees.powerApply
+#print axioms Problem5.Work.Q090NumeralTrees.iterAdd
+#print axioms Problem5.Work.Q090NumeralTrees.iterPower
+#print axioms Problem5.Work.Q090NumeralTrees.powerRename
+#print axioms Problem5.Work.Q090NumeralTrees.powerCompose
+#print axioms Problem5.Work.Q090NumeralTrees.methodFamilyBeta
+
+#print axioms Problem5.Work.Q090IteratedMethod.powerTower
+#print axioms Problem5.Work.Q090IteratedMethod.unary
+
+#print axioms Problem5.Work.Q101WitnessAlias.selfAliasReduces
+#print axioms Problem5.Work.Q101WitnessAlias.selfApplicationRedexExcluded
+#print axioms Problem5.Work.Q101WitnessAlias.selfAliasExcluded
+
+#print axioms Problem5.Work.Q102PureIterator.pureIndex
+#print axioms Problem5.Work.Q102PureIterator.numeralAction
+#print axioms Problem5.Work.Q102PureIterator.supplierScheme
+#print axioms Problem5.Work.Q102PureIterator.normalClient
+#print axioms Problem5.Work.Q102PureIterator.hiddenOrdinary
+#print axioms Problem5.Work.Q102PureIterator.shortIdentityOrdinary
+
+#print axioms Problem5.Work.Q102PureIterator.closedSource
+
+#print axioms Problem5.Work.Q102PureIteratorFamily.sharedIn
+#print axioms Problem5.Work.Q102PureIteratorFamily.twoCalls
+#print axioms Problem5.Work.Q102PureIteratorFamily.bothSystems
+
+#print axioms Problem5.Work.Q102PureIteratorFamily.treeOrdinary
+#print axioms Problem5.Work.Q102PureIteratorFamily.treeObserver

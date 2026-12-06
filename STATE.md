@@ -14,7 +14,7 @@ The two-head proof moves pending arguments until the selected operand is explici
 
 In the explicit canonical K application, one link goes from the outer lambda to K. A separator needs another link on two further vertices. If every link touches the outer lambda or K, the original term and its retained identity feed share a strict System F type. Searching with exactly one retained identity still covers the full problem. [Proof and graph controls](research/claims/C102.md)
 
-The input at every selected frame in such a supplier is distinct from both conflicting heads and is itself unconflicted. In a separate search for three-head terms beyond strict System F, any ancestor of the published 22K must identify two named sites of its numeral pair. A realized three-head annotation exists. [Frame input](research/claims/C123.md) · [Required merger](research/claims/C124.md)
+The input at every selected frame in such a supplier is distinct from both conflicting heads and is itself unconflicted. In a separate search for three-head terms beyond strict System F, any ancestor of the published 22K must identify two named sites of its numeral pair. A realized three-head annotation exists. The direct self-alias fails positive typing, and a three-layer inverse-β search found no positive three-head ancestor. [Exact search scope](research/work/Q101/three-head-candidates/attempt.md) · [Frame input](research/claims/C123.md) · [Required merger](research/claims/C124.md)
 
 The closed-operand proof finds one selected binder on the unreduced path through functions and lambda bodies. It builds a single polymorphic type for W and uses it throughout its client, including repeated occurrences of the supplied variable. [Spine theorem](research/claims/C104.md) · [Reconstruction](research/work/Q085/closed-original/attempt.md)
 
@@ -28,7 +28,9 @@ A closed program now forces the incompatible observer, seed and endomorphism val
 
 One closed polymorphic Fω declaration of the push/peel observer supplies a usable arrow for every numeral count. Binding the observer once works for every finite list of counts, although each individual arrow accepts bounded values. [C114](research/claims/C114.md)
 
-The push/peel observer now has an Fω typing when it binds any unreduced application of two literal Church numerals. Both uses share one declaration. Larger application trees remain open. [C118](research/claims/C118.md)
+The shared push/peel observer has an Fω typing for every closed ordinary W:(o→o)→τ, including all unreduced numeral trees. The same declaration serves both calls. Separately, every ordinary Church program W gives W K one depth independent of the simple stream element and can feed every normal positive stream client. [C128](research/claims/C128.md) · [Arbitrary constructor kinds for numeral trees](research/claims/C127.md)
+
+The broader ordinary client taking push and peel in the same call remains open. A direct test is whether both operations can act on all indices of one common family. [Q103](research/questions/Q103.md)
 
 A subterm of any reduct can now force a guarded mixed cycle in every positive certificate of the original term. This covers all unreduced Church-numeral application trees of value at least two in the shared push/peel observer. [Hereditary proof](research/claims/C109.md)
 

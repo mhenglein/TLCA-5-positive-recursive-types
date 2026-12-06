@@ -480,7 +480,7 @@ No records yet.
 
 - [C118: Every unreduced pair of Church numerals has a shared push/peel declaration in Fω](../research/claims/C118.md) (established)
   - Owner: unassigned
-  - Next: Compose the shared method for trees of three or more numeral leaves.
+  - Next: Use C127 for arbitrary iterator kinds and C128 for the entire raw observer.
 
 - [C119: Exposing pending arguments preserves positive typings forward and Fomega typings backward](../research/claims/C119.md) (established)
   - Owner: unassigned
@@ -513,6 +513,14 @@ No records yet.
 - [C126: Every closed positive term with at most two conflicting heads has a strict System F typing](../research/claims/C126.md) (established)
   - Owner: unassigned
   - Next: Decide the first unresolved case of three raw conflict heads; restrict global searches to three or more.
+
+- [C127: Every raw numeral tree realizes an iterator at every constructor kind](../research/claims/C127.md) (established)
+  - Owner: unassigned
+  - Next: Use the uniform method in tree composition and separate projection tests.
+
+- [C128: Ordinary endomorphism clients can be bound once and supplied both push and peel](../research/claims/C128.md) (established)
+  - Owner: unassigned
+  - Next: Test a joint family for the ordinary two-argument client in Q103.
 
 ## Experiments
 
@@ -892,7 +900,7 @@ No records yet.
 
 - [Q090: Can the shared push and peel observer use an unreduced numeral application tree?](../research/questions/Q090.md) (open)
   - Owner: unassigned
-  - Next: Extend the checked two-leaf target interface to a compositional theorem for arbitrary finite trees.
+  - Next: Existential Fω typing is proved for all trees; check the stronger joint stack declaration at the exact tree value.
 
 - [Q091: Can a selected two-head operand capture an outer parameter?](../research/questions/Q091.md) (resolved)
   - Owner: unassigned
@@ -937,3 +945,11 @@ No records yet.
 - [Q101: Can a positive term with three conflicting heads require higher kinds?](../research/questions/Q101.md) (open)
   - Owner: unassigned
   - Next: Test positive three-head ancestors for C124's merger; C126 proves the lower bound for strict F exclusion.
+
+- [Q102: Can ordinary Church programs serve the original stream clients?](../research/questions/Q102.md) (resolved)
+  - Owner: unassigned
+  - Next: Both obligations are proved; use the joint family question for a single live call.
+
+- [Q103: Can push and peel act on every index of the same constructor family?](../research/questions/Q103.md) (open)
+  - Owner: unassigned
+  - Next: Prove or refute a total joint action for arbitrary finite constructor kind.
