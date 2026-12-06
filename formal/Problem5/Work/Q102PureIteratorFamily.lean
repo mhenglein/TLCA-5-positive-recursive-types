@@ -176,4 +176,23 @@ theorem bothSystems (h : SimplyTyped [] m (.arr (endo i) a)) :
   obtain ⟨z,target⟩ := twoCalls h
   exact ⟨⟨[],_,by simp,src⟩,⟨[],[],_,by simp,target⟩⟩
 
+/-- Literal application trees are ordinary iterators at every simple base. -/
+theorem treeOrdinary (t : Q012.NumeralTree) (a : SimpleTy) :
+    SimplyTyped [] t.term (.arr (.arr a a) (.arr a a)) := by
+  induction t generalizing a with
+  | numeral n =>
+    rw [Q090ShapeReduction.leafTerm]
+    apply SimplyTyped.lam
+    apply SimplyTyped.lam
+    change SimplyTyped [a,.arr a a] (Q010.iterTerm (.var 1) (.var 0) n) a
+    induction n with
+    | zero => exact .var rfl
+    | succ n ih => exact .app (.var rfl) ih
+  | app f u ihf ihu => exact .app (ihf (.arr a a)) (ihu a)
+
+/-- This independent proof of numeral-tree typability does not calculate a stack depth. -/
+theorem treeObserver (t : Q012.NumeralTree) :
+    Positive.Typable (Q089Rechoose.use t.term) ∧ Omega.Typable (Q089Rechoose.use t.term) :=
+  bothSystems (i := 0) (treeOrdinary t (.atom 0))
+
 end Problem5.Work.Q102PureIteratorFamily
