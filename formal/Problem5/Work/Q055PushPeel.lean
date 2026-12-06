@@ -343,11 +343,15 @@ private theorem replace (h : SimplyTyped g m t) (env : ∀ (i : Nat) a, g[i]? = 
     | zero => cases loc; rfl
     | succ i => exact env _ _ loc
 
+/-- Interpret the first ordinary base as the positive stream without changing the client. -/
+theorem ordinarySource (h : SimplyTyped [] m t) : HasType g m (sourceTy t) :=
+  replace h (fun _ _ loc => by simp at loc)
+
 /-- The positive typing covers every ordinary client and every simple result, without a syntax filter. -/
 theorem positive (h : SimplyTyped [] m (.arr endo (.arr endo t))) :
     HasType [] (supplied m) (.arr atom (sourceTy t)) := by
   have hm : HasType [atom] m (.arr step (.arr step (sourceTy t))) :=
-    replace h (fun i a impossible => by simp at impossible)
+    ordinarySource h
   have push : HasType [atom] Term.kestrel step :=
     .lam rfl (.fold rfl (.lam rfl (.var rfl rfl)))
   have pop : HasType [atom] peel step :=
