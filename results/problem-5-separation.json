@@ -1,0 +1,64 @@
+{
+  "revision": "55fa3d61ce62e64aee808d738212f4a0bb5561e7",
+  "created_utc": "2026-12-06T18:50:50.503287+00:00",
+  "scope": "Fresh source checkout with existing installed runtimes; not an OS or toolchain installation test.",
+  "status": "PASS",
+  "target": "Problem5.Target.Separation",
+  "theorem": "Problem5.Solution.separation",
+  "lean": "4.33.1",
+  "python": "3.12.5",
+  "platform": "macOS-15.7.9-arm64-arm-64bit",
+  "kernel_replay": "PASS",
+  "audited_declarations": 1758,
+  "theorem_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "repository_tests": 36,
+  "experiments": {
+    "E001": "PASS",
+    "E002": "PASS",
+    "E003": "PASS",
+    "E004": "PASS"
+  },
+  "commands": [
+    {
+      "command": [
+        "{python}",
+        "scripts/check.py",
+        "--receipt",
+        "checks.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/experiments.py",
+        "--output",
+        "experiments"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/check_formal.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "hosted_checks": [
+    {
+      "conclusion": "success",
+      "name": "Research checks",
+      "url": "https://github.com/mhenglein/positive-recursive-types/actions/runs/47687750134"
+    },
+    {
+      "conclusion": "success",
+      "name": "Lean proof checks",
+      "url": "https://github.com/mhenglein/positive-recursive-types/actions/runs/47687750190"
+    }
+  ]
+}

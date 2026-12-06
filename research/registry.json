@@ -303,12 +303,13 @@
     {
       "id": "Q012",
       "title": "Type a derivation with one positive fold at an application argument",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q012.md",
       "owner": "",
-      "next_step": "Prove or refute the common declaration for one conflicting input class.",
+      "next_step": "Use the exactly-one-fold certificate in C142.",
       "depends_on": [
-        "C001"
+        "C001",
+        "C142"
       ],
       "evidence": [
         "research/work/Q012/indexed-folds.md",
@@ -324,12 +325,14 @@
         "formal/Problem5/Work/Q012Nine.lean",
         "formal/Problem5/Work/Q043ConsumerSets.lean",
         "formal/Problem5/Work/Q043LeastSet.lean",
-        "research/work/Q043/proof/attempt.md"
+        "research/work/Q043/proof/attempt.md",
+        "formal/Problem5/Work/Q109OneFold.lean"
       ],
       "reviews": [
         "reviews/second-parallel-pass.md",
         "reviews/third-parallel-pass.md",
-        "reviews/fifth-parallel-pass.md"
+        "reviews/fifth-parallel-pass.md",
+        "reviews/problem-5-separation.md"
       ]
     },
     {
@@ -5407,7 +5410,8 @@
         "formal/Problem5/Work/Q109SharedDomain.lean",
         "formal/Problem5/Work/Q109TelescopeViews.lean",
         "research/work/Q109/unequal-gaps/separation.md",
-        "research/work/Q109/unequal-gaps/check_graph.py"
+        "research/work/Q109/unequal-gaps/check_graph.py",
+        "results/problem-5-separation.json"
       ],
       "reviews": [
         "reviews/problem-5-separation.md"
@@ -5430,6 +5434,24 @@
         "research/questions/Q110.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "C142",
+      "title": "One positive fold at an application argument already separates the systems",
+      "status": "established",
+      "path": "research/claims/C142.md",
+      "owner": "",
+      "next_step": "Use the expanded witness when comparing restricted positive derivations.",
+      "depends_on": [
+        "C141",
+        "C012"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q109OneFold.lean"
+      ],
+      "reviews": [
+        "reviews/problem-5-separation.md"
+      ]
     }
   ]
 }

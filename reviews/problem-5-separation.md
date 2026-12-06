@@ -17,3 +17,13 @@ KRTU99 §3.1 and ASFP13 §4, Figs. 1–3, specify the relevant Curry calculus. T
 ## Reproduction
 
 Direct readback at the proof commit `c3ead0376f37ca9aebbf213e669d174867258b5d` gave `Problem5.Solution.separation : Problem5.Target.Separation`. Lean 4.33.1 checked the module, and `leanchecker` replayed it. `#print axioms` for the existential theorem and the named negative theorem reported exactly `propext`, `Classical.choice`, and `Quot.sound`. The graph check separately compared its input to the Lean term by reflexivity and checked every vertex. [Commands](../research/work/Q109/unequal-gaps/separation.md) · [CI](https://github.com/mhenglein/positive-recursive-types/actions)
+
+## Integrated replay and review
+
+The [verification receipt](../results/problem-5-separation.json) records a clean clone of the first integrated solution, revision `55fa3d61ce62e64aee808d738212f4a0bb5561e7`. All four registered experiments, 36 repository tests and 1,758 theorem axiom audits passed. Lean's kernel replayed the modules, and both hosted checks passed on that revision. [Hosted Lean job](https://github.com/mhenglein/positive-recursive-types/actions/runs/47687750190) · [Hosted research job](https://github.com/mhenglein/positive-recursive-types/actions/runs/47687750134)
+
+A separate reviewer read the shared-origin proof, all four endpoint cases, the zero-spine dichotomy, the linear expansion and the named bridge. They independently built and kernel-replayed the solution and its ingredients and ran the graph script. Their first check of the scoped proof branch predated the integrator’s audit and claim records. The public integrated revision above includes all three. The reviewer also asked for an explicit structural-weakening rule in the named presentation. The final named assignment includes fresh term and kind weakening and translates both by the generalized lookup theorem `assignmentAt`.
+
+A second reviewer checked the zero-spine argument and the four cases for a genuine arrow. Their separately built version of the shared-declaration theorem passed a clean reproduction and kernel replay. The maintained proof and the review agree on the two suppliers’ ability to choose independent substitutions. [Reviewer’s proof and handoff](https://github.com/mhenglein/positive-recursive-types/blob/ca5eeee7b4a209a84cd13d249acff228f2004e67/research/work/Q109/telescope-views/result.md)
+
+The one-fold corollary uses the pre-existing `Q012.OneFold` relation, which counts the single eligible fold by construction. The explicit reduction is for the actual expanded subject. Fω subject reduction is used only towards the untypable 28-node witness. [One-fold certificate](../formal/Problem5/Work/Q109OneFold.lean)

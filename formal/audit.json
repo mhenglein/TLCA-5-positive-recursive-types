@@ -13524,6 +13524,44 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q109OneFold.singleFold",
+      "module": "Problem5.Work.Q109OneFold",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109OneFold.reaches",
+      "module": "Problem5.Work.Q109OneFold",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q109OneFold.untypable",
+      "module": "Problem5.Work.Q109OneFold",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q109OneFold.oneFoldCounterexample",
+      "module": "Problem5.Work.Q109OneFold",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q006NormalAssignment.assignmentAt",
+      "module": "Problem5.Work.Q006NormalAssignment",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

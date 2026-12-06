@@ -1892,3 +1892,10 @@ import Problem5
 #print axioms Problem5.Solution.noNamedAssignment
 #print axioms Problem5.Solution.separation
 #print axioms Problem5.Solution.noInclusion
+
+#print axioms Problem5.Work.Q109OneFold.singleFold
+#print axioms Problem5.Work.Q109OneFold.reaches
+#print axioms Problem5.Work.Q109OneFold.untypable
+#print axioms Problem5.Work.Q109OneFold.oneFoldCounterexample
+
+#print axioms Problem5.Work.Q006NormalAssignment.assignmentAt

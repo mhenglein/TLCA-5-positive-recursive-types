@@ -574,6 +574,10 @@ No records yet.
   - Owner: unassigned
   - Next: Investigate the minimum number of nodes in a closed separating term.
 
+- [C142: One positive fold at an application argument already separates the systems](../research/claims/C142.md) (established)
+  - Owner: unassigned
+  - Next: Use the expanded witness when comparing restricted positive derivations.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -638,9 +642,9 @@ No records yet.
   - Owner: unassigned
   - Next: Select a literal candidate from ACP93 or STUMP14.
 
-- [Q012: Type a derivation with one positive fold at an application argument](../research/questions/Q012.md) (open)
+- [Q012: Type a derivation with one positive fold at an application argument](../research/questions/Q012.md) (resolved)
   - Owner: unassigned
-  - Next: Prove or refute the common declaration for one conflicting input class.
+  - Next: Use the exactly-one-fold certificate in C142.
 
 - [Q013: Find or exclude a looping probe at the second shared operand type](../research/questions/Q013.md) (resolved)
   - Owner: unassigned

@@ -2,6 +2,8 @@
 
 **Yes. There is a closed, 28-node lambda term with a positive recursive type and no Curry-style Fω typing.** The source uses just R=μX.o→X. The target argument covers arbitrary result types, contexts and finite kind orders. [Proof and witness](research/work/Q109/unequal-gaps/separation.md) · [Lean theorem](formal/Problem5/Solution.lean) · [Canonical claim](research/claims/C141.md)
 
+One positive fold suffices even when its conclusion must be the immediate argument of an application. The checked expanded term reduces in five steps to the separator. [C142](research/claims/C142.md) · [Verification receipt](results/problem-5-separation.json)
+
 ## Earlier bounds and related results
 
 Every possible separator has a representative H K with H closed, β-normal, simply typable and using its argument once. Its positive selector input is s→(o→o)→s. On this representation one fixed Fω input ∀A.A→P→A, P=∀X.X→X, preserves every result type of the recovered identity feed. The fixed-stream question is different: if R=μX.D→X for any simple D, **every** β-normal positive H:(R→R)→a accepts K in strict System F. The proof allows arbitrary other recursive types. [Representation and selector](research/claims/C062.md) · [Normal stream and two-cast theorem](research/claims/C065.md)
@@ -102,7 +104,6 @@ On the separate closed S/K basis, a smallest witness must start with S applied t
 | [#95 · Force the observer input](https://github.com/mhenglein/positive-recursive-types/issues/95) | Force Church two to be both a value and an endomorphism of the same usable observer input in every target derivation, or exclude a proposed way to force this. [Three-judgment obstruction](research/claims/C112.md) |
 | [#20 · A successor-closed input](https://github.com/mhenglein/positive-recursive-types/issues/20) | Force a single input of the two-call consumer to admit zero and be closed under successor. Packaging all successor states is consistent, and the first-field exporter accepts each finite collection. Force both demands together. [Precise obstruction](research/claims/C017.md) |
 | [#2 · A closed separating application](https://github.com/mhenglein/positive-recursive-types/issues/2) | Use the source checker and the common-domain reduction on an S-headed tree above the ten-leaf bound. Prove what forces its children to have incompatible target types. |
-| [#14 · Same-term translation](https://github.com/mhenglein/positive-recursive-types/issues/14) | Handle a closed cast client beyond the shared iterator fragment. All such tests use the single assumption z : ∀X.X → X. [Client equivalence](research/claims/C012.md) |
 | [#6 · Fω obstruction](https://github.com/mhenglein/positive-recursive-types/issues/6) | Force a target input and output restriction together while preserving a positive source typing. The variable-call graph and direct-replacement proofs delimit the route. [Domain classification](research/claims/C013.md) |
 | [#7 · Fω rules](https://github.com/mhenglein/positive-recursive-types/issues/7) and [#8 · positive rules](https://github.com/mhenglein/positive-recursive-types/issues/8) | Check correspondence with the published calculi, including constructor syntax, contexts and the exact fold/unfold rules. [Checked constructor normalization](research/claims/C025.md) |
 
