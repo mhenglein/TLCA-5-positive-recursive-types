@@ -1,8 +1,10 @@
 """Census of closed literal identity/peel clients with generic gaps zero and one."""
 
+import argparse
 from collections import Counter
 from functools import cache
 from itertools import product
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -139,15 +141,16 @@ def lean_term(m):
     return "(." + m[0] + " " + " ".join(lean_term(a) for a in m[1:]) + ")"
 
 
-def main():
+def main(check_lean=True):
     identity = ("lam", 0)
     nested = ("app", 0, ("lam", ("app", 0, ("app", 2, ("app", 1, identity)))))
     callback = ("lam", ("app", 1, ("lam", ("app", 2, ("app", 2, 1)))))
     witness = ("lam", ("app", ("lam", nested), ("lam", callback)))
-    formal = ROOT / "formal"
-    subprocess.run(["lake", "build", "Problem5.Work.Q110Identity"], cwd=formal, check=True)
-    query = f"import Problem5.Work.Q110Identity\nexample : Problem5.Work.Q110Identity.witness = {lean_term(witness)} := rfl\n"
-    subprocess.run(["lake", "env", "lean", "--stdin"], cwd=formal, input=query, text=True, check=True)
+    if check_lean:
+        formal = ROOT / "formal"
+        subprocess.run(["lake", "build", "Problem5.Work.Q110Identity"], cwd=formal, check=True)
+        query = f"import Problem5.Work.Q110Identity\nexample : Problem5.Work.Q110Identity.witness = {lean_term(witness)} := rfl\n"
+        subprocess.run(["lake", "env", "lean", "--stdin"], cwd=formal, input=query, text=True, check=True)
     expected = {20: (4, 0), 21: (26, 0), 22: (150, 0), 23: (888, 0), 24: (4828, 18)}
     for size, (total, positive) in expected.items():
         admitted = set()
@@ -176,5 +179,15 @@ def main():
         print(f"{size} nodes: {total} terms, {failed} negative cycles, {len(admitted)} positive graphs")
 
 
+    print(json.dumps({
+        "status": "PASS",
+        "summary": "All 1,068 literal-family terms below 24 have negative cycles; 18 graphs pass at size 24.",
+        "lean_subject_comparison": check_lean,
+    }))
+
+
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--graphs-only", action="store_true",
+                        help="run the independent grammar counts and graphs without the Lean comparison")
+    main(check_lean=not parser.parse_args().graphs_only)
