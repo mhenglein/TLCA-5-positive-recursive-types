@@ -23,3 +23,7 @@ The enumerator’s membership lemma recurses on a scoped subject. A variable app
 An independent structural argument uses three distinct conflicting heads to force at least three literal lambdas. This proof gives a necessary shape condition for searching above the numeric floor. [Conflict heads and literal lambdas](../formal/Problem5/Work/Q110LowerBound.lean)
 
 The separate literal identity/peel census uses an independently implemented grammar count. Its odd directed walks are checked against the merged graph. The 1,068 failures concern only the stated family. Q111 asks for the full syntax-to-graph coverage to be checked in Lean. [Exact family](../research/work/Q110/compact/census.md)
+
+## The 22-node one-gap control
+
+The positive derivation still uses the recursive stream type. The independent Fω derivation gives the shared function one universally quantified unary constructor, specialized at identity and at a constant at the two call sites. Read back the combined statement to check the same syntax, exact size, closure and both typings. [Source and callback proofs](../formal/Problem5/Work/Q110Shorter.lean) · [Combined target certificate](../formal/Problem5/Work/Q110OneGapTarget.lean)

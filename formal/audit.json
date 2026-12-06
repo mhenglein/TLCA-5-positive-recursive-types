@@ -13922,6 +13922,99 @@
         "propext",
         "Classical.choice"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q110FiniteTyping.separatorListed",
+      "module": "Problem5.Work.Q110FiniteTyping",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110OrdinaryEleven.ordinarySound",
+      "module": "Problem5.Work.Q110OrdinaryEleven",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Thirteen.projectionBoth",
+      "module": "Problem5.Work.Q110Thirteen",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Thirteen.continuationBoth",
+      "module": "Problem5.Work.Q110Thirteen",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Thirteen.fourTypable",
+      "module": "Problem5.Work.Q110Thirteen",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Shorter.omegaGKind",
+      "module": "Problem5.Work.Q110Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Shorter.omegaHKind",
+      "module": "Problem5.Work.Q110Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Shorter.omegaOKind",
+      "module": "Problem5.Work.Q110Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Shorter.omegaFKind",
+      "module": "Problem5.Work.Q110Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Shorter.shortCallbackOmega",
+      "module": "Problem5.Work.Q110Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110OneGapTarget.shortWitnessOmega",
+      "module": "Problem5.Work.Q110OneGapTarget",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110OneGapTarget.bothAt22",
+      "module": "Problem5.Work.Q110OneGapTarget",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

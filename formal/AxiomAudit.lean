@@ -1958,3 +1958,20 @@ import Problem5
 #print axioms Problem5.Work.Q110Shorter.shortSize
 #print axioms Problem5.Work.Q110Shorter.shortPositiveTypable
 #print axioms Problem5.Work.Q110Shorter.shortClosed
+
+#print axioms Problem5.Work.Q110FiniteTyping.separatorListed
+
+#print axioms Problem5.Work.Q110OrdinaryEleven.ordinarySound
+
+#print axioms Problem5.Work.Q110Thirteen.projectionBoth
+#print axioms Problem5.Work.Q110Thirteen.continuationBoth
+#print axioms Problem5.Work.Q110Thirteen.fourTypable
+
+#print axioms Problem5.Work.Q110Shorter.omegaGKind
+#print axioms Problem5.Work.Q110Shorter.omegaHKind
+#print axioms Problem5.Work.Q110Shorter.omegaOKind
+#print axioms Problem5.Work.Q110Shorter.omegaFKind
+#print axioms Problem5.Work.Q110Shorter.shortCallbackOmega
+
+#print axioms Problem5.Work.Q110OneGapTarget.shortWitnessOmega
+#print axioms Problem5.Work.Q110OneGapTarget.bothAt22

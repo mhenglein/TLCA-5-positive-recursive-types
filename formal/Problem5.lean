@@ -242,3 +242,6 @@ import Problem5.Work.Q110Identity
 import Problem5.Work.Q110Shorter
 import Problem5.Work.Q110FiniteTyping
 import Problem5.Work.Q110LowerBound
+import Problem5.Work.Q110OrdinaryEleven
+import Problem5.Work.Q110Thirteen
+import Problem5.Work.Q110OneGapTarget

@@ -590,6 +590,10 @@ No records yet.
   - Owner: unassigned
   - Next: Extend the finite classification past ten nodes.
 
+- [C146: The 22-node one-gap term has an Fω typing](../research/claims/C146.md) (established)
+  - Owner: unassigned
+  - Next: Use the two constructor instances as controls for smaller candidates.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -607,6 +611,10 @@ No records yet.
 - [E004: Test actual consumer output rings and excluded coloring controls](../experiments/records/E004.md) (completed)
   - Owner: unassigned
   - Next: Use the one-input controls on either side of the output-component boundary.
+
+- [E005: Census of the literal identity and peel construction](../experiments/records/E005.md) (completed)
+  - Owner: unassigned
+  - Next: Certify the family lower bound in Q111.
 
 ## Questions
 
@@ -1053,3 +1061,7 @@ No records yet.
 - [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (open)
   - Owner: unassigned
   - Next: Check the family enumeration and each source exclusion in Lean.
+
+- [Q112: Can the global separator lower bound reach fourteen nodes?](../research/questions/Q112.md) (open)
+  - Owner: unassigned
+  - Next: Certify the negative source cycles for all residual terms at sizes twelve and thirteen.

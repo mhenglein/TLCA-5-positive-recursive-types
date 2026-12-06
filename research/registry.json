@@ -5526,7 +5526,8 @@
       "owner": "",
       "next_step": "Check the family enumeration and each source exclusion in Lean.",
       "depends_on": [
-        "C144"
+        "C144",
+        "E005"
       ],
       "evidence": [
         "research/work/Q110/compact/census.md",
@@ -5534,6 +5535,62 @@
         "formal/Problem5/Work/Q110Identity.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "C146",
+      "title": "The 22-node one-gap term has an F\u03c9 typing",
+      "status": "established",
+      "path": "research/claims/C146.md",
+      "owner": "",
+      "next_step": "Use the two constructor instances as controls for smaller candidates.",
+      "depends_on": [
+        "C144"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110OneGapTarget.lean",
+        "formal/Problem5/Work/Q110Shorter.lean",
+        "research/work/Q110/finite-typing/one-gap.md"
+      ],
+      "reviews": [
+        "reviews/q110-size.md"
+      ]
+    },
+    {
+      "id": "Q112",
+      "title": "Can the global separator lower bound reach fourteen nodes?",
+      "status": "open",
+      "path": "research/questions/Q112.md",
+      "owner": "",
+      "next_step": "Certify the negative source cycles for all residual terms at sizes twelve and thirteen.",
+      "depends_on": [
+        "C145"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110FiniteTyping.lean",
+        "formal/Problem5/Work/Q110OrdinaryEleven.lean",
+        "formal/Problem5/Work/Q110Thirteen.lean",
+        "research/work/Q110/finite-typing/residual_graphs.py"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "E005",
+      "title": "Census of the literal identity and peel construction",
+      "status": "completed",
+      "path": "experiments/records/E005.md",
+      "owner": "",
+      "next_step": "Certify the family lower bound in Q111.",
+      "depends_on": [
+        "C144"
+      ],
+      "evidence": [
+        "research/work/Q110/compact/literal_census.py",
+        "research/work/Q110/compact/census.md",
+        "research/work/Q110/compact/beta_predecessors.py"
+      ],
+      "reviews": [
+        "reviews/q110-size.md"
+      ]
     }
   ]
 }

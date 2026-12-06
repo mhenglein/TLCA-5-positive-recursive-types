@@ -38,6 +38,18 @@
       ],
       "timeout_seconds": 60,
       "mode": "acceptance"
+    },
+    {
+      "id": "E005",
+      "command": [
+        "{python}",
+        "-E",
+        "-B",
+        "research/work/Q110/compact/literal_census.py",
+        "--graphs-only"
+      ],
+      "timeout_seconds": 120,
+      "mode": "acceptance"
     }
   ]
 }
