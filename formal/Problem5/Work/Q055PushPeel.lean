@@ -78,12 +78,12 @@ private theorem stackProper (n : Nat) (p : Proper d t) : Proper d (stack n t) :=
 theorem schemeProper (e : Effect) : Proper d (scheme e) :=
   .all (.arr (stackProper _ (.var rfl)) (stackProper _ (.var rfl)))
 
-private theorem stackAdd (n k : Nat) : stack n (stack k t) = stack (n+k) t := by
+theorem stackAdd (n k : Nat) : stack n (stack k t) = stack (n+k) t := by
   induction n with
   | zero => simp [stack]
   | succ n ih => simp [Nat.succ_add,stack,ih]
 
-private theorem stackSub (n : Nat) (s : Nat → Ty) : (stack n t).subst s = stack n (t.subst s) := by
+theorem stackSub (n : Nat) (s : Nat → Ty) : (stack n t).subst s = stack n (t.subst s) := by
   induction n with
   | zero => rfl
   | succ n ih => simp only [stack,Ty.subst,ih]; rfl
@@ -93,7 +93,7 @@ private theorem stackRen (n : Nat) (r : Nat → Nat) : (stack n t).rename r = st
   | zero => rfl
   | succ n ih => simp only [stack,Ty.rename,ih]; rfl
 
-private theorem schemeRen (e : Effect) (r : Nat → Nat) : (scheme e).rename r = scheme e := by
+theorem schemeRen (e : Effect) (r : Nat → Nat) : (scheme e).rename r = scheme e := by
   simp only [scheme,Ty.rename,stackRen]; rfl
 
 private theorem openAt (h : SystemF d g m (scheme e)) (p : Proper d t) :

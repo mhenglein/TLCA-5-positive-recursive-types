@@ -1,0 +1,9 @@
+# The exact shape of the admissible stack reserves
+
+Let H(X)=D→X with D=∀A.A→A. Probe a raw term by applying it to the free variable a and then the free seed x. Suppose a β-reduct has v initial lambdas and its body is x applied to u arbitrary arguments. If the original term has type D→∀X.HˢX→HᵗX, Lean proves that s=u+b and t=v+b for a common natural b. The proof covers all Fω kinds and intermediate types. The arguments of x need no typing restriction beyond the original derivation. [`necessaryReserve`](../../../../formal/Problem5/Work/Q104RigidReserve.lean)
+
+To count the remaining arrows, put x:HˢA in a fresh constructor context. Constructor conversion and universal instantiation preserve the free terminal A. Invert the v typed lambdas. Each application of x uses one arrow, and the final rigid-tail height is exactly the number of arrows left. Full β subject reduction transfers this count back to the original term. [Generic variable-application bound](../../../../formal/Problem5/Work/Q103JointFamily.lean)
+
+If the original term is a literal lambda, any successful b implies every larger b works for the same syntax. Instantiate the universal in its body at HⁿY, then generalize Y. The complete set of admissible pairs is therefore empty or has the form {(u+b,v+b) | c≤b} for a least reserve c. The original S(W)=λa.W K (λr.r a) always satisfies the lambda premise. Showing that the set is nonempty for every ordinary W is the outstanding obligation. An erased computation can raise the least reserve even when the normal result is x. [Earlier examples](../../../../research/work/Q055/attempt.md) · [Finite reserve question](../../../questions/Q104.md)
+
+Run `lake build Problem5.Work.Q104RigidReserve` and `lake env leanchecker Problem5.Work.Q104RigidReserve` from `formal/`. The public theorems are `rigidBalance`, `reductBalance`, `necessaryReserve`, `addReserve` and `spectrum`.

@@ -140,7 +140,7 @@ private theorem Head.normalArrowSpine (h : Head fixed t) (cv : Conv t v) : arrow
   | arr => exact (h.noArr cv).elim
   | var | app | abs => rfl
 
-private theorem Spine.normalCount (h : Spine bound fixed t n) (norm : BetaNormal v) (cv : Conv t v) :
+theorem Spine.normalCount (h : Spine bound fixed t n) (norm : BetaNormal v) (cv : Conv t v) :
     arrowSpine v = n := by
   induction h generalizing v with
   | head h => exact h.normalArrowSpine cv
