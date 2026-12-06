@@ -12,19 +12,21 @@ private theorem stem (n : Nat) : Calls 0 n (peelSpine n) := by
   | zero => exact .start
   | succ n ih => exact .arg ih
 
-/-- Two different transitions still cannot give push and peel total actions
-    on a single closed proper-type family at every index of any finite kind. -/
-theorem noJoint (hp : HasKind [] p (.arr k .star))
-    (hf : HasKind [] f (.arr k k)) (hg : HasKind [] g (.arr k k)) :
-    ¬ (HasType [] [] Term.kestrel (step k p f) ∧ HasType [] [D] peel (step k p g)) := by
+/-- An arbitrary finite kind environment and different ambient term contexts
+    for the two actions still exclude a common total family. -/
+theorem noJointIn (hp : HasKind d p (.arr k .star))
+    (hf : HasKind d f (.arr k k)) (hg : HasKind d g (.arr k k))
+    (goodPush : Q015Reduction.Good d gp) (goodPeel : Q015Reduction.Good d (a :: gl)) :
+    ¬ (HasType d gp Term.kestrel (step k p f) ∧ HasType d (a :: gl) peel (step k p g)) := by
   rintro ⟨push,pop⟩
   let t := Ty.app (p.rename Nat.succ) (.var 0)
-  have kt : HasKind [k] t .star :=
-    .app (Q001Basis.kindRen (r := Nat.succ) hp (fun _ _ h => by simp at h)) (.var rfl)
+  have kt : HasKind (k :: d) t .star :=
+    .app (Q001Basis.kindRen (r := Nat.succ) hp (fun _ _ h => by simpa using h)) (.var rfl)
   obtain ⟨n,limits⟩ := declarationDichotomy kt
   rcases limits with call | lambdas
-  · have hit := peelSpineFresh hp hg pop (n+1)
-    have impossible := call (g := [t,D]) (i := 0) rfl (stem (n+1)) hit
+  · have hit := peelSpineIn hp hg pop goodPeel (n+1)
+    have impossible := call (g := t :: (a :: gl).map (Ty.rename Nat.succ))
+      (i := 0) rfl (stem (n+1)) hit
     omega
   · let x := iterTy (f.rename Nat.succ) (.var 0) (n+1)
     let s : Nat → Ty
@@ -32,10 +34,18 @@ theorem noJoint (hp : HasKind [] p (.arr k .star))
       | i+1 => .var (i+1)
     have eq : t.subst s = .app (p.rename Nat.succ) x := by
       simp only [t,Ty.subst,Q006Confluence.tySR,s,Q023Normalization.substVarRename]
-    have hit := pushTowerFresh hp hf push (n+1)
-    have impossible := lambdas s (eq ▸ hit : HasType [k] [t] (pushTower (n+1)) (t.subst s))
+    have hit := pushTowerIn hp hf push goodPush (n+1)
+    have impossible := lambdas s (eq ▸ hit :
+      HasType (k :: d) (t :: gp.map (Ty.rename Nat.succ)) (pushTower (n+1)) (t.subst s))
     rw [pushTowerLeading] at impossible
     omega
+
+/-- The original observer uses the fixed, closed element type D. -/
+theorem noJoint (hp : HasKind [] p (.arr k .star))
+    (hf : HasKind [] f (.arr k k)) (hg : HasKind [] g (.arr k k)) :
+    ¬ (HasType [] [] Term.kestrel (step k p f) ∧ HasType [] [D] peel (step k p g)) :=
+  noJointIn hp hf hg (by simp [Q015Reduction.Good])
+    (Q015Reduction.goodConsFull (.all (.arr (.var rfl) (.var rfl))) (by simp [Q015Reduction.Good]))
 
 private abbrev idF := Ty.abs .star (.var 0)
 private abbrev pushF := Q053IndexedClients.push D
