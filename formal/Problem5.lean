@@ -220,3 +220,4 @@ import Problem5.Work.Q104SeedSubterms
 import Problem5.Work.Q104WordNormal
 import Problem5.Work.Q104WordSpectrum
 import Problem5.Work.Q104LiteralReserve
+import Problem5.Work.Q106ColoredClient

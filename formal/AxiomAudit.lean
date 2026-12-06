@@ -1774,3 +1774,11 @@ import Problem5
 #print axioms Problem5.Work.Q104LiteralReserve.literalSpectrum
 #print axioms Problem5.Work.Q104LiteralReserve.discardedSpectrum
 #print axioms Problem5.Work.Q104LiteralReserve.everyLeastReserve
+
+#print axioms Problem5.Work.Q105GraphFamilies.realizableOfProfile
+
+#print axioms Problem5.Work.Q106ColoredClient.indexedClosed
+#print axioms Problem5.Work.Q106ColoredClient.targetOfGraph
+#print axioms Problem5.Work.Q106ColoredClient.twoEdgeCriterion
+#print axioms Problem5.Work.Q106ColoredClient.bothSystems
+#print axioms Problem5.Work.Q106ColoredClient.forcesCoincidence

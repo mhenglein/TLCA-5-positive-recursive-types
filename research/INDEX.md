@@ -550,6 +550,10 @@ No records yet.
   - Owner: unassigned
   - Next: Use the erased-word equivalence to test any proposed bound for arbitrary clients.
 
+- [C136: Any ordinary joint client that distinguishes two endpoint types has both same-term typings](../research/claims/C136.md) (established)
+  - Owner: unassigned
+  - Next: Investigate shared binders whose every ordinary typing equates the four endpoints.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -989,3 +993,7 @@ No records yet.
 - [Q105: Which finite graphs admit uniform push and peel transitions?](../research/questions/Q105.md) (open)
   - Owner: unassigned
   - Next: Prove or refute the positive-cycle to negative-cycle criterion.
+
+- [Q106: Do distinct ordinary base types suffice for a joint push and peel client?](../research/questions/Q106.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the all-equal necessary condition on proposed separating clients.

@@ -2500,7 +2500,8 @@
       "owner": "",
       "next_step": "Treat an arbitrary ordinary higher-order client or rule out every target input of one example.",
       "depends_on": [
-        "C063"
+        "C063",
+        "C136"
       ],
       "evidence": [
         "formal/Problem5/Work/Q055PushPeel.lean",
@@ -5170,6 +5171,45 @@
       "evidence": [
         "formal/Problem5/Work/Q104LiteralReserve.lean",
         "research/work/Q104/rigid-reserve/literal-words.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "Q106",
+      "title": "Do distinct ordinary base types suffice for a joint push and peel client?",
+      "status": "resolved",
+      "path": "research/questions/Q106.md",
+      "owner": "",
+      "next_step": "Use the all-equal necessary condition on proposed separating clients.",
+      "depends_on": [
+        "C130",
+        "C132",
+        "C136"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q106ColoredClient.lean",
+        "research/work/Q106/colored-client/result.md"
+      ],
+      "reviews": [
+        "reviews/eleventh-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C136",
+      "title": "Any ordinary joint client that distinguishes two endpoint types has both same-term typings",
+      "status": "established",
+      "path": "research/claims/C136.md",
+      "owner": "",
+      "next_step": "Investigate shared binders whose every ordinary typing equates the four endpoints.",
+      "depends_on": [
+        "C130",
+        "C132"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q106ColoredClient.lean",
+        "research/work/Q106/colored-client/result.md"
       ],
       "reviews": [
         "reviews/eleventh-parallel-pass.md"

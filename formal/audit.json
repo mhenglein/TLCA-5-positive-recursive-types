@@ -12772,6 +12772,55 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q105GraphFamilies.realizableOfProfile",
+      "module": "Problem5.Work.Q105GraphFamilies",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q106ColoredClient.indexedClosed",
+      "module": "Problem5.Work.Q106ColoredClient",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q106ColoredClient.targetOfGraph",
+      "module": "Problem5.Work.Q106ColoredClient",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q106ColoredClient.twoEdgeCriterion",
+      "module": "Problem5.Work.Q106ColoredClient",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q106ColoredClient.bothSystems",
+      "module": "Problem5.Work.Q106ColoredClient",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q106ColoredClient.forcesCoincidence",
+      "module": "Problem5.Work.Q106ColoredClient",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
