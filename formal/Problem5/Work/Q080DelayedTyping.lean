@@ -232,4 +232,18 @@ theorem typing (source : Marked edges prod use g m v) (determ : FunctionalOn edg
     exact ⟨_,by simp [found],properPackage 0,fun _ => Or.inl ⟨0,rfl⟩⟩
   exact (synth rules determ source env .nil).1
 
+/-- Type a client in an actual context. Its shared binder has either a package
+    rank or a caller scheme at the specified graph route. The other parameters
+    retain the same declarations at every use. -/
+theorem typingWithBinder (source : Marked edges prod use (q :: g) m v)
+    (determ : FunctionalOn edges prod) (rules : Split edges prod use S L)
+    (pt : Proper [] t)
+    (accept : (∃ n, t = packageTy n) ∨
+      ∃ k base, t = prefixTy k base ∧ PackageCaller base ∧ Route edges prod use k q) :
+    ∃ out, Proper [] out ∧ SystemF [] (t :: g.map (fun _ => packageTy 0)) m out := by
+  have env : Env edges prod use S [] g (g.map (fun _ => packageTy 0)) := by
+    intro i v found
+    exact ⟨_,by simp [found],properPackage 0,fun _ => Or.inl ⟨0,rfl⟩⟩
+  exact (synth rules determ source (envExtend env pt (fun _ => accept)) .nil).1
+
 end Problem5.Work.Q080DelayedTyping
