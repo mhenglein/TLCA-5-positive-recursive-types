@@ -2,6 +2,7 @@ import Problem5.Work.Q024OrderedInstances
 import Problem5.Work.Q026Telescope
 import Problem5.Work.Q055PushPeel
 import Problem5.Work.Q015Reduction
+import Problem5.Work.Q027NormalTest
 
 namespace Problem5.Work.Q109CallbackOrigin
 
@@ -248,5 +249,32 @@ theorem callbackBodyCalls
   obtain ⟨left, right⟩ :=
     sharedCallsAt d' a (viewId (d := d') (a := a)) hb rfl gok
   exact ⟨v, ks, a, b, d', g', cv, hd, gok, ka, hb, shape, left, right⟩
+
+/-- The final syntax connection for Q109.  Any typing of the held term gives
+    the same operand declaration to the captured callback and to both calls in
+    its body.  The two outer lambdas and all constructor rules are removed by
+    `lambdaOrigin`; the remaining redex is inverted at one exact arrow. -/
+theorem heldTypableOrigin (typed : Omega.Typable held) :
+    ∃ d g t, Good d g ∧
+      HasType d g (.lam (.lam capturedBody)) t ∧
+      CallOrigin d t (.lam (.app (.var 0) (.var 3))) ∧
+      CallOrigin d t Term.kestrel := by
+  obtain ⟨d, g, z, wf, h⟩ := typed
+  have good : Good d g := by
+    intro i a loc
+    exact wf a (List.mem_of_getElem? loc)
+  obtain ⟨v₁, ks₁, a₁, b₁, d₁, g₁, cv₁, shape₁, good₁, ka₁, h₁, tail₁⟩ :=
+    lambdaOrigin h good
+  obtain ⟨v₂, ks₂, a₂, b₂, d₂, g₂, cv₂, shape₂, good₂, ka₂, h₂, tail₂⟩ :=
+    lambdaOrigin h₁ good₁
+  obtain ⟨d₃, g₃, a, b, good₃, hop, harg⟩ := appInputs h₂ good₂ rfl
+  cases Q012.resultKind hop with
+  | arr ka kb =>
+    have body := Q027NormalTest.lambdaBody hop good₃
+    have bodyGood : Good d₃ (a :: g₃) :=
+      Q015Reduction.goodConsFull ka good₃
+    obtain ⟨left, right⟩ :=
+      sharedCallsAt d₃ a (viewId (d := d₃) (a := a)) body rfl bodyGood
+    exact ⟨d₃, g₃, a, good₃, harg, left, right⟩
 
 end Problem5.Work.Q109CallbackOrigin

@@ -37,6 +37,10 @@ The actual shifted argument is retained as
   same `(seedKinds, seed)`.
 - `callbackBodyCalls` specializes `lambdaOrigin` and `sharedCallsAt`: a typed
   callback lambda yields one declaration and both independent call origins.
+- `heldTypableOrigin` performs the complete syntax connection from
+  `Omega.Typable held`.  It descends both outer lambdas, inverts the remaining
+  application at one exact arrow, and returns the captured operand typing plus
+  both `CallOrigin d t …` witnesses for the same operand declaration `t`.
 
 The remaining bridge from the callback's captured-lambda type to explicit
 `A.subst σ+` and `A.subst σ−` endpoint types is intentionally left to the
@@ -59,6 +63,6 @@ does not alter registries, generated indexes, or the axiom audit.
 ## Scope and next use
 
 The theorem is an inversion result, not yet the complete Problem 5 proof.  The
-receiving Q109 proof should use `callbackBodyCalls` to obtain the same source
+receiving Q109 proof should use `heldTypableOrigin` to obtain the same source
 declaration for K and the shifted peel, then specialize each `CallOrigin`
 through its independent `View` witness before applying the arity contradiction.
