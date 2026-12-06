@@ -486,6 +486,10 @@ No records yet.
   - Owner: unassigned
   - Next: Transport the two-head bound under the moves that expose a selected supply.
 
+- [C120: Every two-head failure has an explicitly supplied selected open operand](../research/claims/C120.md) (established)
+  - Owner: unassigned
+  - Next: Prove the explicit open-operand theorem or find a separating operand.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -776,7 +780,7 @@ No records yet.
 
 - [Q068: Can every positive term with exactly two linked conflicting classes be typed in Fω?](../research/questions/Q068.md) (open)
   - Owner: unassigned
-  - Next: Treat an operand capturing an outer variable in its actual client context, or a selected binder supplied across intervening syntax.
+  - Next: Type explicit selected open operands in Q091. C120 covers indirect supplies.
 
 - [Q069: Do conflicts ending only at immediately applied lambdas extend the graph criterion?](../research/questions/Q069.md) (resolved)
   - Owner: unassigned
@@ -890,6 +894,6 @@ No records yet.
   - Owner: unassigned
   - Next: Extend frame extraction and open side typing to the actual enclosing scope.
 
-- [Q097: Do pending-argument moves preserve the two-head fragment when the called head exposes a lambda?](../research/questions/Q097.md) (open)
+- [Q097: Do pending-argument moves preserve the two-head fragment when the called head exposes a lambda?](../research/questions/Q097.md) (resolved)
   - Owner: unassigned
-  - Next: Prove a producer guard on the conflict graph and use it to expose the unique selected supply.
+  - Next: Apply the guarded reduction to construct an explicit open-operand typing in Q091.

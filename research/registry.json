@@ -2958,7 +2958,7 @@
       "status": "open",
       "path": "research/questions/Q068.md",
       "owner": "",
-      "next_step": "Treat an operand capturing an outer variable in its actual client context, or a selected binder supplied across intervening syntax.",
+      "next_step": "Type explicit selected open operands in Q091. C120 covers indirect supplies.",
       "depends_on": [
         "C070"
       ],
@@ -2997,7 +2997,8 @@
         "formal/Problem5/Work/Q091CapturedClient.lean",
         "research/work/Q091/arbitrary-client/check_graphs.py",
         "formal/Problem5/Work/Q094CapturedContext.lean",
-        "research/work/Q094/captured-context/check_graphs.py"
+        "research/work/Q094/captured-context/check_graphs.py",
+        "formal/Problem5/Work/Q097GuardedForm.lean"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -4587,10 +4588,10 @@
     {
       "id": "Q097",
       "title": "Do pending-argument moves preserve the two-head fragment when the called head exposes a lambda?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q097.md",
       "owner": "",
-      "next_step": "Prove a producer guard on the conflict graph and use it to expose the unique selected supply.",
+      "next_step": "Apply the guarded reduction to construct an explicit open-operand typing in Q091.",
       "depends_on": [
         "C090",
         "C117"
@@ -4602,7 +4603,12 @@
         "formal/Problem5/Work/Q097ExposedForm.lean",
         "research/work/Q097/pending-supply/proof-outline.md",
         "research/work/Q097/pending-supply/attempt.md",
-        "research/work/Q097/pending-supply/check_moves.py"
+        "research/work/Q097/pending-supply/check_moves.py",
+        "formal/Problem5/Work/Q097GuardedForm.lean",
+        "formal/Problem5/Work/Q097GuardedMove.lean",
+        "formal/Problem5/Work/Q097PermutationLaws.lean",
+        "formal/Problem5/Work/Q097PermutationSites.lean",
+        "research/work/Q097/pending-supply/check_guard.py"
       ],
       "reviews": [
         "reviews/tenth-parallel-pass.md"
@@ -4627,6 +4633,30 @@
         "research/work/Q097/pending-supply/proof-outline.md",
         "research/work/Q097/pending-supply/attempt.md",
         "research/work/Q097/pending-supply/check_moves.py"
+      ],
+      "reviews": [
+        "reviews/tenth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C120",
+      "title": "Every two-head failure has an explicitly supplied selected open operand",
+      "status": "established",
+      "path": "research/claims/C120.md",
+      "owner": "",
+      "next_step": "Prove the explicit open-operand theorem or find a separating operand.",
+      "depends_on": [
+        "C090",
+        "C110",
+        "C119"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q097GuardedForm.lean",
+        "formal/Problem5/Work/Q097GuardedMove.lean",
+        "formal/Problem5/Work/Q097PermutationLaws.lean",
+        "formal/Problem5/Work/Q097PermutationSites.lean",
+        "research/work/Q097/pending-supply/attempt.md",
+        "research/work/Q097/pending-supply/check_guard.py"
       ],
       "reviews": [
         "reviews/tenth-parallel-pass.md"

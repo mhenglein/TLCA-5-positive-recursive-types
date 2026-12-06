@@ -1525,3 +1525,24 @@ import Problem5
 #print axioms Problem5.Work.Q097ExposedForm.literalSupply
 #print axioms Problem5.Work.Q097ExposedForm.separationIffExposed
 #print axioms Problem5.Work.Q097ExposedForm.inclusionIffExposed
+
+#print axioms Problem5.Work.Q097PermutationSites.liftRoot
+#print axioms Problem5.Work.Q097PermutationSites.atSlot
+#print axioms Problem5.Work.Q097PermutationSites.inverseAt
+#print axioms Problem5.Work.Q097PermutationSites.renLaws
+#print axioms Problem5.Work.Q097PermutationSites.unrenLaws
+
+#print axioms Problem5.Work.Q097PermutationLaws.functional
+#print axioms Problem5.Work.Q097PermutationLaws.around
+#print axioms Problem5.Work.Q097PermutationLaws.forward
+#print axioms Problem5.Work.Q097PermutationLaws.backward
+
+#print axioms Problem5.Work.Q097GuardedMove.guardedTwo
+#print axioms Problem5.Work.Q097GuardedMove.retained
+#print axioms Problem5.Work.Q097GuardedMove.guardOfProducer
+
+#print axioms Problem5.Work.Q097GuardedForm.immediate
+#print axioms Problem5.Work.Q097GuardedForm.normalize
+#print axioms Problem5.Work.Q097GuardedForm.explicitOfExclusion
+#print axioms Problem5.Work.Q097GuardedForm.twoHeadIffExplicit
+#print axioms Problem5.Work.Q097GuardedForm.strictOfExplicit

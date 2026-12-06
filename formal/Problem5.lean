@@ -182,3 +182,7 @@ import Problem5.Work.Q097PendingSupply
 import Problem5.Work.Q097PendingSource
 import Problem5.Work.Q097PendingOmega
 import Problem5.Work.Q097ExposedForm
+import Problem5.Work.Q097PermutationSites
+import Problem5.Work.Q097PermutationLaws
+import Problem5.Work.Q097GuardedMove
+import Problem5.Work.Q097GuardedForm

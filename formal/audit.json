@@ -11264,6 +11264,131 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q097PermutationSites.liftRoot",
+      "module": "Problem5.Work.Q097PermutationSites",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q097PermutationSites.atSlot",
+      "module": "Problem5.Work.Q097PermutationSites",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q097PermutationSites.inverseAt",
+      "module": "Problem5.Work.Q097PermutationSites",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097PermutationSites.renLaws",
+      "module": "Problem5.Work.Q097PermutationSites",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097PermutationSites.unrenLaws",
+      "module": "Problem5.Work.Q097PermutationSites",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097PermutationLaws.functional",
+      "module": "Problem5.Work.Q097PermutationLaws",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q097PermutationLaws.around",
+      "module": "Problem5.Work.Q097PermutationLaws",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097PermutationLaws.forward",
+      "module": "Problem5.Work.Q097PermutationLaws",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097PermutationLaws.backward",
+      "module": "Problem5.Work.Q097PermutationLaws",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097GuardedMove.guardedTwo",
+      "module": "Problem5.Work.Q097GuardedMove",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097GuardedMove.retained",
+      "module": "Problem5.Work.Q097GuardedMove",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097GuardedMove.guardOfProducer",
+      "module": "Problem5.Work.Q097GuardedMove",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097GuardedForm.immediate",
+      "module": "Problem5.Work.Q097GuardedForm",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097GuardedForm.normalize",
+      "module": "Problem5.Work.Q097GuardedForm",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097GuardedForm.explicitOfExclusion",
+      "module": "Problem5.Work.Q097GuardedForm",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097GuardedForm.twoHeadIffExplicit",
+      "module": "Problem5.Work.Q097GuardedForm",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q097GuardedForm.strictOfExplicit",
+      "module": "Problem5.Work.Q097GuardedForm",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
