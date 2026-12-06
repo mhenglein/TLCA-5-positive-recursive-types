@@ -1,4 +1,4 @@
-# Q109 telescope views
+# Q109 telescope views and the generic-declaration decision
 
 ## Checked result
 
@@ -75,28 +75,56 @@ the negation of `Spine false (fun _ => True) G 0`. `zeroLambdaSpineBound`
 applies the other Q103 branch to any typed term and records the resulting
 leading-lambda bound at zero.
 
-## Proof boundary
+## Generic-declaration decision
 
-The module proves the opening and proper-declaration shape once the typing
-premise is at the declaration being opened. It does not silently identify an
-ambient substitution with the original declaration. For a premise of the form
-`HasType d g K (G.subst σ)`, the assembly still needs the separate head-normal
-argument that rules out a locally bound neutral head (`∀X.X`-style) and an
-ambient neutral head. Q026 already supplies the relevant checked controls:
-`Q026Telescope.boundHeadArrow` for a locally bound head and
-`Q026Telescope.ambientSpecializationRigid` for an ambient-neutral head after
-bottom specialization. This distinction is intentional: substitution-aware
-nonemptiness is the remaining theorem, while the telescope opening operation
-and unrestricted normal-form split are fully kernel checked here.
+The substitution-aware assembly is checked in
+`Q109TelescopeViewsDecision.lean`. Its public theorem is:
+
+```lean
+excludeGeneric
+  (kg : HasKind d G .star)
+  (good : Good d (G :: g))
+  (typed : HasType d (G :: g) (.lam capturedBody) t)
+  (p : HasType dp gp Term.kestrel (G.subst σp))
+  (wp : Q109SharedDomain.WellSub d dp σp)
+  (gpok : Good dp gp)
+  (l : HasType dl gl (.lam (.app (.var 0) u)) (G.subst σl))
+  (wl : Q109SharedDomain.WellSub d dl σl)
+  (glok : Good dl gl) : False
+```
+
+The proof has two checked paths:
+
+* If `G` has a genuine universal telescope ending in an arrow, `openAt`
+  transports both actual operator typings through the same fresh prefix. The
+  resulting declarations are passed to `Q109TelescopeObstruction.excludeOpened`
+  with the two actual `Q109UnequalGaps.twoGaps`.
+* Otherwise, normalize `G` and partition its head with `left = True` and
+  `right = False`. `Spine.normalCount` turns the normal-form arrow-spine
+  equation into a zero count. The left branch contradicts the one-argument
+  occurrence of `G` in `capturedBody` using `Q104SeedSubterms.bound`. The right
+  branch survives every substitution and contradicts K's two leading lambdas
+  using `zeroLambdaSpineBound`.
+
+`Q109SharedDomain.WellSub` is the explicit well-kinded-substitution interface;
+`liftWell` transports it under the fresh telescope prefix. This avoids
+assuming that a target typing at `G.subst σ` is already an opened arrow.
 
 ## Verification
 
 From `formal/`:
 
 ```text
-lake build Problem5.Work.Q109TelescopeViews
+lake build Problem5.Work.Q109TelescopeViewsDecision
 ```
 
-The build completed successfully. The module contains no `sorry`, and all
-proofs are ordinary Lean terms checked by the kernel. A leanchecker and axiom
-audit are still required on the final pushed commit.
+The decision module and all dependencies build successfully. The new module
+contains no `sorry`; all proofs are ordinary Lean terms checked by the kernel.
+`lake env leanchecker Problem5.Work.Q109TelescopeViewsDecision` and
+`lake env leanchecker Problem5.Work.Q109SharedDomain` both pass. A direct
+`#print axioms` audit of `excludeGeneric` reports only `propext` and
+`Quot.sound`. The repository check also passes:
+
+```text
+formal checks: PASS (v4.33.1; 1684 audited declaration(s); kernel replay)
+```
