@@ -31,4 +31,15 @@ theorem side {e : List Ty} (pos : Positive.HasType [] M ty) (two : Q073Reduction
     (Q081InnerQuiet.quietInside pos two link root need .here) enough pr (.arg p) (.arg scope) assign [] rfl (by simp)
   exact ⟨t,pt,h⟩
 
+/-- For a closed operand, a variable on its path reads its real local binder.
+    The initial outer declarations supplied by the graph may be arbitrary. -/
+theorem lookup {V : Type} {edge : V → V → V → Prop} {made called : V → Prop}
+    {ambient : List V} {lab : Q038SourceSemantics.Site W → V}
+    (laws : Q072CanonicalCut.Laws edge made called ambient W lab) (closed : RawBounded 0 W)
+    (p : Occ W (.var i)) (scope : RawScope W p ss) : (ss.map lab)[i]? = some (lab (embedSite p .result)) := by
+  obtain ⟨s,loc⟩ := Q062PrincipalGraph.rawScopeVarLookup closed scope
+  have eq := Q072CanonicalCut.bindLabel laws (show Q062PrincipalGraph.LiteralLink W (embedSite p .result) s
+    from ⟨i,p,ss,scope,loc,rfl⟩)
+  simp [loc,eq]
+
 end Problem5.Work.Q085SideArguments

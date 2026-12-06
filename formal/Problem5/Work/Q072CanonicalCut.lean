@@ -66,7 +66,7 @@ private theorem occurrenceLaws {V : Type u} {e : V → V → V → Prop} {prod u
   | fn _ ih => exact ih.2.2.1
   | arg _ ih => exact ih.2.2.2
 
-private theorem bindLabel (h : Laws e prod use g M l) (bind : LiteralLink M x y) : l x = l y := by
+theorem bindLabel (h : Laws e prod use g M l) (bind : LiteralLink M x y) : l x = l y := by
   obtain ⟨i,p,ss,stack,loc,rfl⟩ := bind
   have read : (ss.map l ++ g)[i]? = some (l (embedSite p .result)) := occurrenceLaws h stack
   obtain ⟨within,atIndex⟩ := List.getElem?_eq_some_iff.mp loc
