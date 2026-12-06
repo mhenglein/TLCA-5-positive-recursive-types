@@ -109,6 +109,18 @@ def TowerAction (d : SimpleTy) (y : Ty) : Prop :=
   ∀ {g m}, SystemF [] g m y → ∀ j, ∃ k, j ≤ k ∧
     SystemF [] g m (.arr (tower d j) (tower d k))
 
+/-- For every requested output height, all sufficiently tall inputs have an
+    instance reaching that height. The output may be shorter than the input. -/
+def CofinalAction (d : SimpleTy) (y : Ty) : Prop :=
+  ∀ {g m}, SystemF [] g m y → ∀ n, ∃ threshold : Nat, ∀ j, threshold ≤ j →
+    ∃ k, n ≤ k ∧ SystemF [] g m (.arr (tower d j) (tower d k))
+
+theorem cofinalOfTower (h : TowerAction d y) : CofinalAction d y := by
+  intro g m op n
+  refine ⟨n,fun j enough => ?_⟩
+  obtain ⟨k,le,typed⟩ := h op j
+  exact ⟨k,Nat.le_trans enough le,typed⟩
+
 private theorem selectorAction (d : SimpleTy) : TowerAction d (selector d) := by
   intro g m h j
   refine ⟨j+1, Nat.le_succ j, ?_⟩
@@ -124,7 +136,7 @@ private abbrev Typed (g : List Ty) (m : Term) := ∃ t, Proper [] t ∧ SystemF 
 private inductive Info (d : SimpleTy) (g : List Ty) (m : Term) (t : Positive.Ty) : Prop where
   | flex : Flexible g m → Info d g m t
   | simple (a : SimpleTy) : View t (src a) → SystemF [] g m (element a) → Info d g m t
-  | marker : View t (endR d) → Proper [] y → SystemF [] g m y → TowerAction d y → Info d g m t
+  | marker : View t (endR d) → Proper [] y → SystemF [] g m y → CofinalAction d y → Info d g m t
   | cast : View t (.arr x y) → View x (outR d) → View y (outR d) →
       SystemF [] g m Q027NormalTest.P → Info d g m t
   | tail : View t (outR d) → Cofinal d g m → Info d g m t
@@ -174,7 +186,7 @@ private theorem atStream (h : Info d g m t) (view : View t (outR d)) : Cofinal d
 private inductive Entry (d : SimpleTy) : Positive.Ty → Ty → Prop where
   | flex : Entry d a B
   | simple (a : SimpleTy) : Entry d (src a) (element a)
-  | marker : Proper [] y → TowerAction d y → Entry d (endR d) y
+  | marker : Proper [] y → CofinalAction d y → Entry d (endR d) y
   | cast : View x (outR d) → View y (outR d) → Entry d (.arr x y) Q027NormalTest.P
 
 private def Env (d : SimpleTy) (s : List Positive.Ty) (g : List Ty) :=
@@ -227,9 +239,10 @@ private theorem interpret (ht : Positive.HasType s m t) (hn : Q029NormalSpine.No
       cases v
       refine .tail (streamView d) ?_
       intro n
-      obtain ⟨j,lower,arg⟩ := atStream hu (streamView d) n
-      obtain ⟨l,le,op⟩ := action k j
-      exact ⟨l,Nat.le_trans lower le,.app op arg⟩
+      obtain ⟨threshold,run⟩ := action k n
+      obtain ⟨j,enough,arg⟩ := atStream hu (streamView d) threshold
+      obtain ⟨l,le,op⟩ := run j enough
+      exact ⟨l,le,.app op arg⟩
     | cast v vx vy idAt =>
       cases v
       refine .tail vy (fun n => ?_)
@@ -272,9 +285,68 @@ theorem normalClientAt (d : SimpleTy) (hn : Q029NormalSpine.Normal h)
     (hp : Positive.HasType [] h (.arr (endR d) a)) (p : Proper [] y) (action : TowerAction d y) :
     ∃ t, Proper [] t ∧ SystemF [] [] h (.arr y t) := by
   obtain ⟨b,rfl⟩ := closedLam h (Q001Basis.scopeOfPositive hp) hn
-  have env := more (emptyEnv d) (Entry.marker p action)
+  have env := more (emptyEnv d) (Entry.marker p (cofinalOfTower action))
   obtain ⟨t,pt,body⟩ := someType (interpret (bodyAt hp rfl .arr) hn d env)
   exact ⟨t,pt,.lam p body⟩
+
+/-- A finite list of stream endomorphism inputs in the positive calculus. -/
+def sourceInputs (d : SimpleTy) : List Ty → Positive.Ty → Positive.Ty
+  | [], t => t
+  | _ :: ys, t => .arr (endR d) (sourceInputs d ys t)
+
+def targetInputs : List Ty → Ty → Ty
+  | [], t => t
+  | y :: ys, t => .arr y (targetInputs ys t)
+
+private theorem inputsProper (ok : ∀ y ∈ ys, Proper [] y) (pt : Proper [] t) :
+    Proper [] (targetInputs ys t) := by
+  induction ys with
+  | nil => exact pt
+  | cons y ys ih => exact .arr (ok y (by simp)) (ih (fun z mem => ok z (by simp [mem])))
+
+private theorem neutralInput (h : Info d g m (.arr (endR d) t)) (neutral : ∀ b, m ≠ .lam b) :
+    Flexible g m := by
+  cases h with
+  | flex use => exact use
+  | simple a v _ =>
+    cases a with
+    | atom => cases v
+    | arr a b =>
+      have e := (Positive.Ty.arr.inj (unique View.arr v)).1
+      exact False.elim (notStreamArrow a d _ e.symm)
+  | marker v _ _ _ => cases v
+  | cast v vx _ _ =>
+    cases v
+    have e := (Positive.Ty.arr.inj (unique View.arr vx)).1
+    exact False.elim (notMu d d e.symm)
+  | tail v _ =>
+    have e := (Positive.Ty.arr.inj (unique View.arr v)).1
+    exact False.elim (notStreamArrow d d _ e.symm)
+  | lam eq _ _ _ => obtain ⟨b,bad⟩ := eq; exact False.elim (neutral b bad)
+
+private theorem inputList {d : SimpleTy} (ys : List Ty) (hn : Q029NormalSpine.Normal h)
+    (hp : Positive.HasType s h (sourceInputs d ys a)) (env : Env d s g)
+    (actions : ∀ y ∈ ys, Proper [] y ∧ CofinalAction d y) :
+    ∃ t, Proper [] t ∧ SystemF [] g h (targetInputs ys t) := by
+  induction ys generalizing s g h with
+  | nil => exact someType (interpret hp hn d env)
+  | cons y ys ih =>
+    obtain ⟨py,action⟩ := actions y (by simp)
+    have rest : ∀ z ∈ ys, Proper [] z ∧ CofinalAction d z := fun z mem => actions z (by simp [mem])
+    by_cases isLam : ∃ b, h = .lam b
+    · obtain ⟨b,rfl⟩ := isLam
+      obtain ⟨t,pt,body⟩ := ih (h := b) hn (bodyAt hp rfl .arr) (more env (.marker py action)) rest
+      exact ⟨t,pt,.lam py body⟩
+    · have free := neutralInput (interpret hp hn d env) (fun b e => isLam ⟨b,e⟩)
+      exact ⟨B,pb,free _ (.arr py (inputsProper (fun z mem => (rest z mem).1) pb))⟩
+
+/-- A normal positive client supports every given finite list of cofinal
+    stream operations. Each operation has one shared declaration in the raw client. -/
+theorem normalInputsAt (d : SimpleTy) (ys : List Ty) (hn : Q029NormalSpine.Normal h)
+    (hp : Positive.HasType [] h (sourceInputs d ys a))
+    (actions : ∀ y ∈ ys, Proper [] y ∧ CofinalAction d y) (g : List Ty) :
+    ∃ t, Proper [] t ∧ SystemF [] g h (targetInputs ys t) :=
+  inputList ys hn hp (fun _ _ loc => by simp at loc) actions
 
 /-- One actual input in System F suffices for all closed normal H at this
     positive stream endomorphism. The number of uses of k is unrestricted. -/
