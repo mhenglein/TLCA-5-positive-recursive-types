@@ -139,7 +139,8 @@ theorem viewId : View d a d a := by
     exact .var loc
   · simpa [Q006Confluence.tyIdentity] using (Elim.base (d := d) (u := a))
 
-private theorem viewLift (h : View d a d' u) :
+/-- Generalizing over a constructor variable preserves an instance of the original declaration. -/
+theorem viewLift (h : View d a d' u) :
     View d a (k :: d') (u.rename Nat.succ) := by
   obtain ⟨s, hs, path⟩ := h
   let shift : Nat → Ty := fun i => (s i).rename Nat.succ

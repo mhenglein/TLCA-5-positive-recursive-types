@@ -60,20 +60,29 @@ private theorem openAt
     simpa only [List.length_reverse] using liftWell ks.reverse ws
   exact opened.conv (.arr ea.sym eb.sym) (.arr (Q001Basis.kindSub ka l) (Q001Basis.kindSub kb l))
 
-private theorem exclude (kg : HasKind d G .star) (good : Good d (G::g))
-    (typed : HasType d (G::g) (.lam capturedBody) t)
+private theorem containsCall (gap : Q109GapSpines.Gap i n m) : Q104SeedSubterms.Contains i 1 m := by
+  induction gap with
+  | use _ => exact .here (.arg .start)
+  | binder _ ih => exact .binder ih
+  | fn _ ih => exact .fn ih
+  | arg _ ih => exact .arg ih
+
+/-- A variable called across two unequal gaps cannot also accept K and a peel
+under two independent substitutions of its generic declaration. -/
+theorem excludeGaps (kg : HasKind d G .star)
+    (typed : HasType d ctx m t) (loc : ctx[i]? = some G)
+    (zeroGap : Q109GapSpines.Gap i 0 m) (oneGap : Q109GapSpines.Gap i 1 m)
     (p : HasType dp gp Term.kestrel (G.subst σp)) (wp : Q109SharedDomain.WellSub d dp σp) (gpok : Good dp gp)
     (l : HasType dl gl (.lam (.app (.var 0) u)) (G.subst σl)) (wl : Q109SharedDomain.WellSub d dl σl) (glok : Good dl gl) : False := by
   rcases hasKindTelescopeOrZeroSpine kg with ⟨ks,a,b,layout,ka,kb⟩ | ⟨nf,norm,cv,hz⟩
-  · have bt := subjectReduction typed good (Q013.Beta.lam exposeGaps)
-    exact Q109TelescopeObstruction.excludeOpened bt (.binder twoGaps.1) (.binder twoGaps.2) rfl ks layout ka kb
+  · exact Q109TelescopeObstruction.excludeOpened typed zeroGap oneGap loc ks layout ka kb
       (openAt p wp layout ka kb) (openAt l wl layout ka kb) (telescopeGood ks gpok) (telescopeGood ks glok)
   · obtain ⟨s,head⟩ := partition (left := fun _ => True) (right := fun _ => False) kg (fun _ _ _ => .inl trivial)
     rcases head with h | h
     · have z := h.normalCount norm cv
       have z' : s=0 := z.symm.trans hz
       rw [z'] at h
-      exact oneCallNotZeroSpine typed (.binder (.here (.arg .start))) rfl h
+      exact oneCallNotZeroSpine typed (containsCall zeroGap) loc h
     · have z := h.normalCount norm cv
       have z' : s=0 := z.symm.trans hz
       rw [z'] at h
@@ -85,7 +94,8 @@ private theorem exclude (kg : HasKind d G .star) (good : Good d (G::g))
 theorem heldUntypable : ¬ Omega.Typable Q109UnequalGaps.held := by
   intro assumed
   obtain ⟨d,a,g,b,ka,ga,hb,⟨_,_,_,gp,wp,p⟩,⟨_,_,_,gl,wl,l⟩⟩ := shared assumed
-  exact exclude ka ga hb p wp gp l wl gl
+  have gaps := subjectReduction hb ga (Q013.Beta.lam exposeGaps)
+  exact excludeGaps ka gaps rfl (.binder twoGaps.1) (.binder twoGaps.2) p wp gp l wl gl
 
 /-- The original simply typed word client, when supplied with push and peel,
 has no Fω typing at any result type. This also excludes every finite reserve. -/
