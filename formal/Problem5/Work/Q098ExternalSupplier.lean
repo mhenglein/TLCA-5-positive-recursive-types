@@ -21,7 +21,7 @@ def AtMostOne (q : Occ M (redex b W)) : Prop :=
   let fs := frames 0 (lab (.arg q) (.here : Occ W W))
   ∀ (i j : Nat) (x y : Frame (Vertex (Literal M))), fs[i]? = some x → fs[j]? = some y → Selected M x.input → Selected M y.input → i = j
 
-private inductive Queued (e : V → V → V → Prop) : V → List V → V → Prop where
+inductive Queued (e : V → V → V → Prop) : V → List V → V → Prop where
   | nil : Queued e v [] v
   | cons : e h a b → Queued e b xs r → Queued e h (a :: xs) r
 
@@ -46,7 +46,7 @@ private theorem route {l : Site m → V} (ls : Laws e p k g m l) (det : Function
         exact .last (Q078IdentityTyping.firstInputOfSelected ls.1 ls.2.1 det (fun rules _ => rules.called sel))
       | succ j => exact .prior ls.1 ls.2.1 (ih ls.2.2 .nil atJ)
 
-private theorem prune {l : Site m → V} (ls : Laws e p k g m l)
+theorem prune {l : Site m → V} (ls : Laws e p k g m l)
     (away : ∀ s, l s ≠ h) (selected : ∀ v, k v → S v) :
     Laws e (fun v => p v ∧ v ≠ h) S g m l := by
   induction m generalizing g with
