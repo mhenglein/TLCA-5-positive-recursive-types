@@ -133,7 +133,20 @@ The follow-up is now kernel-checked in the same work file.
 - Explicit kernel-checked controls are named `pair00`, `pair01`, `pair10`, and
   `pair22`.  The theorem `pairUse` covers all natural pairs.
 
-The finite application-tree generalization remains open.  The checked pair
-proof isolates the needed induction interface: each application node must
+## Checked checkpoint 3
+
+The pair interface is now public at the module boundary:
+
+- `pairCommon (m n)` exposes the exact common-declaration judgment for the raw
+  pair `app (numeral m) (numeral n)` at `pairCommonTy m n`.
+- `allPairs (m n)` exposes the existential target judgment for the exact
+  unreduced `Q089Rechoose.use (app (numeral m) (numeral n))`.
+
+The type-family definitions `pairInputTy`, `pairOutputTy`, and `pairCommonTy`
+are public so downstream work can inspect or instantiate the declaration.
+The finite application-tree generalization remains open.
+
+The checked pair proof isolates the needed induction interface: each
+application node must
 compose the indexed `F -> F^n` declaration and preserve the two projection
 specializations at the final `use` site.

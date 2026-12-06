@@ -635,18 +635,18 @@ private def pairAt : Nat → Ty
   | 0 => prepend
   | i + 1 => .var i
 
-private def pairInputTy (_m n : Nat) : Ty :=
+def pairInputTy (_m n : Nat) : Ty :=
   Ty.subst pairAt
     (Ty.subst (liftSub (pairSub n))
       (.app ((pFamily.rename Nat.succ).rename Nat.succ) (.var 0)))
 
-private def pairOutputTy (m n : Nat) : Ty :=
+def pairOutputTy (m n : Nat) : Ty :=
   Ty.subst pairAt
     (Ty.subst (liftSub (pairSub n))
       (.app ((pFamily.rename Nat.succ).rename Nat.succ)
         (iterTy (.var 1) (.var 0) m)))
 
-private def pairCommonTy (m n : Nat) : Ty :=
+def pairCommonTy (m n : Nat) : Ty :=
   .all binary (.arr (pairInputTy m n) (pairOutputTy m n))
 
 private theorem innerBeta (n : Nat) :
@@ -692,7 +692,7 @@ private theorem innerDomainKind (n : Nat) :
       (methodTy unary (pFamily.rename Nat.succ))) .star
   exact sub
 
-private theorem pairCommon (m n : Nat) :
+theorem pairCommon (m n : Nat) :
     HasType [] [] (.app (numeral m) (numeral n)) (pairCommonTy m n) := by
   have inner : HasType [binary] [] (numeral n) (unaryTy unary pFamily n) :=
     unaryNumeral pFamilyKind n
@@ -1010,5 +1010,15 @@ theorem pair22 :
     ∃ t, HasType [] []
       (Q089Rechoose.use (.app (numeral 2) (numeral 2))) t :=
   ⟨_, pairUse 2 2⟩
+
+/-- Every numeral pair is accepted by the original unreduced `use` term.
+
+The existential keeps the result type abstract at the public boundary while
+`pairCommon` above exposes the single declaration used for both projections.
+-/
+theorem allPairs (m n : Nat) :
+    ∃ t, HasType [] []
+      (Q089Rechoose.use (.app (numeral m) (numeral n))) t :=
+  ⟨_, pairUse m n⟩
 
 end Problem5.Work.Q090NumeralTrees
