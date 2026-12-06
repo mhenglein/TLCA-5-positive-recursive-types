@@ -1452,3 +1452,38 @@ import Problem5
 #print axioms Problem5.Work.Q093SharedObserver.everyInstance
 #print axioms Problem5.Work.Q093SharedObserver.target
 #print axioms Problem5.Work.Q093SharedObserver.positive
+
+#print axioms Problem5.Work.Q081FiniteArguments.synthesizeIn
+
+#print axioms Problem5.Work.Q091CapturedHead.capturedSupplierScope
+#print axioms Problem5.Work.Q091CapturedHead.capturedSupplierOpen
+#print axioms Problem5.Work.Q091CapturedHead.capturedClientScope
+#print axioms Problem5.Work.Q091CapturedHead.systemFScope
+#print axioms Problem5.Work.Q091CapturedHead.capturedSupplierNeedsCapture
+#print axioms Problem5.Work.Q091CapturedHead.capturedTerminalIsExternal
+#print axioms Problem5.Work.Q091CapturedHead.capturedTerminalInClientIsExternal
+#print axioms Problem5.Work.Q091CapturedHead.capturedSupplierType
+#print axioms Problem5.Work.Q091CapturedHead.capturedClientType
+#print axioms Problem5.Work.Q091CapturedHead.selectedSupplierScope
+#print axioms Problem5.Work.Q091CapturedHead.selectedSupplierOpen
+#print axioms Problem5.Work.Q091CapturedHead.selectedTerminalIsExternal
+#print axioms Problem5.Work.Q091CapturedHead.selectedSupplierNeedsCapture
+#print axioms Problem5.Work.Q091CapturedHead.selectedPositive
+#print axioms Problem5.Work.Q091CapturedHead.selectedOperand
+#print axioms Problem5.Work.Q091CapturedHead.selectedOperandSite
+#print axioms Problem5.Work.Q091CapturedHead.selectedLink
+
+#print axioms Problem5.Work.Q091CapturedTwoHead.supplierScope
+#print axioms Problem5.Work.Q091CapturedTwoHead.supplierOpen
+#print axioms Problem5.Work.Q091CapturedTwoHead.terminalExternal
+#print axioms Problem5.Work.Q091CapturedTwoHead.supplierNeedsCapture
+#print axioms Problem5.Work.Q091CapturedTwoHead.positive
+#print axioms Problem5.Work.Q091CapturedTwoHead.operandSelected
+#print axioms Problem5.Work.Q091CapturedTwoHead.operandSite
+#print axioms Problem5.Work.Q091CapturedTwoHead.link
+#print axioms Problem5.Work.Q091CapturedTwoHead.atMostTwo
+#print axioms Problem5.Work.Q091CapturedTwoHead.strictTarget
+#print axioms Problem5.Work.Q091CapturedTwoHead.strict
+
+#print axioms Problem5.Work.Q091CapturedIteration.original
+#print axioms Problem5.Work.Q091CapturedIteration.firstControl

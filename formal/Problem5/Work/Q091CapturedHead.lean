@@ -97,8 +97,8 @@ theorem capturedClientType
 /-! A second control keeps the captured parameter but also makes the operand
     genuinely selected.  The outer redex calls `x` on `a`; the supplier calls
     its own parameter `p`, so the literal graph has the outer conflict and the
-    supplier-head conflict.  The selected terminal `y` remains external and
-    has zero pending arguments. -/
+    supplier-head conflict.  The external `y` has zero pending arguments inside
+    a side subterm. The head path of the supplier itself ends at `p`. -/
 
 def selectedSupplier : Term :=
   .lam (.app (.var 0) (.app (.lam (.var 3)) (.var 0)))

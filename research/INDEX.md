@@ -466,6 +466,10 @@ No records yet.
   - Owner: unassigned
   - Next: Force equality of the actual input at multiple calls despite constructor polymorphism.
 
+- [C115: An iterated captured supplier with arbitrary open computation has a strict System F typing](../research/claims/C115.md) (established)
+  - Owner: unassigned
+  - Next: Extend the captured-operand translation to clients that constrain the actual enclosing declaration.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -848,7 +852,7 @@ No records yet.
 
 - [Q091: Can a selected two-head operand capture an outer parameter?](../research/questions/Q091.md) (open)
   - Owner: unassigned
-  - Next: Track the actual declaration of an external variable in the original client.
+  - Next: Extend C115 to arbitrary clients by tracking the actual types of captured declarations.
 
 - [Q092: Can every even directed cycle attain the minimum of one outside conflict head?](../research/questions/Q092.md) (open)
   - Owner: unassigned

@@ -11,4 +11,4 @@ python3 -E -B research/work/Q093/shared-observer/check_terms.py
 python3 scripts/check_formal.py
 ```
 
-C112 bounds each actual arrow and therefore any finite list of actual arrows. A single type with constructor quantification provides an infinite family of such arrows. To force the obstruction one must constrain the actual arrow at each call. Binding O once alone admits the construction above. [Remaining question](../../../questions/Q093.md)
+C112 bounds each actual arrow and any finite list of actual arrows in a well-formed context. A single type with constructor quantification provides a usable instance at every count. To force the obstruction one must constrain the actual arrow at each call. Binding O once alone admits the construction above. [Remaining question](../../../questions/Q093.md)

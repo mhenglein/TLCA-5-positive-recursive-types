@@ -54,13 +54,16 @@ private theorem extend (env : Env M ss d g D r) (pa : Proper d a)
   | zero => cases loc; exact ⟨_,rfl,pa,cap⟩
   | succ i => exact env i w loc
 
-/-- Type an arbitrary subterm in a quiet closed graph. Each supplied binder may take
-    its actual argument type, while selected variables can accept their whole pending stack. -/
-theorem synthesize (bound : RawBounded 0 M)
-    (quiet : ∀ {b} (q : Occ M (.lam b)), 0 < pending q → ¬ Selected M (vertex (Literal M) (embedSite q .binder)))
+open Q076Contraction (follow)
+
+/-- Synthesis only needs unselected supplied binders below the chosen occurrence.
+    Free variables use their actual declarations in the whole closed graph. -/
+theorem synthesizeIn (bound : RawBounded 0 M) (root : Occ M W)
+    (quiet : ∀ {b} (q : Occ W (.lam b)), 0 < pending (follow root q) →
+      ¬ Selected M (vertex (Literal M) (embedSite (follow root q) .binder)))
     (budget : ∀ {u} (q : Occ M u), pending q ≤ D)
-    (pr : Proper d r) (p : Occ M m) (sc : RawScope M p ss) (env : Env M ss d g D r)
-    (xs : List Ty) (count : xs.length = pending p) (good : ∀ a ∈ xs, Proper d a) :
+    (pr : Proper d r) (p : Occ W m) (sc : RawScope M (follow root p) ss) (env : Env M ss d g D r)
+    (xs : List Ty) (count : xs.length = pending (follow root p)) (good : ∀ a ∈ xs, Proper d a) :
     ∃ t, Proper d t ∧ SystemF d g m t ∧ Accepts r t xs := by
   induction m generalizing ss g xs with
   | var i =>
@@ -70,15 +73,15 @@ theorem synthesize (bound : RawBounded 0 M)
     cases xs with
     | nil => exact .nil
     | cons a rest =>
-      have selected := Q075Origin.pendingSelected p (by rw [←count]; simp)
-      have eq : vertex (Literal M) (embedSite p .result) = vertex (Literal M) s :=
-        Quotient.sound (Q071Principal.Same.binder ⟨i,p,ss,sc,loc,rfl⟩)
+      have selected := Q075Origin.pendingSelected (follow root p) (by rw [←count]; simp)
+      have eq : vertex (Literal M) (embedSite (follow root p) .result) = vertex (Literal M) s :=
+        Quotient.sound (Q071Principal.Same.binder ⟨i,follow root p,ss,sc,loc,rfl⟩)
       rcases can (eq ▸ selected) with h|h
       · exact h ▸ bottomAccepts _ _
-      · exact h ▸ prefixAccepts _ _ _ (count ▸ budget p)
+      · exact h ▸ prefixAccepts _ _ _ (count ▸ budget (follow root p))
   | app f u ihf ihu =>
     obtain ⟨a,pa,ha,_⟩ := ihu (.arg p) (.arg sc) env [] rfl (by simp)
-    obtain ⟨t,pt,hf,steps⟩ := ihf (.fn p) (.fn sc) env (a::xs) (by simp [pending,count])
+    obtain ⟨t,pt,hf,steps⟩ := ihf (.fn p) (.fn sc) env (a::xs) (by simp [follow,pending,count])
       (fun v hv => (List.mem_cons.mp hv).elim (fun eq => eq ▸ pa) (good v))
     cases steps with
     | more step tail =>
@@ -88,13 +91,29 @@ theorem synthesize (bound : RawBounded 0 M)
     cases xs with
     | nil =>
       obtain ⟨a,pa,body,_⟩ := ih (.body p) (.body sc)
-        (extend env (properPackage 0) (fun _ => Or.inl rfl)) [] (by simp [pending,←count]) (by simp)
+        (extend env (properPackage 0) (fun _ => Or.inl rfl)) [] (by simp [follow,pending,←count]) (by simp)
       exact ⟨_,.arr (properPackage 0) pa,.lam (properPackage 0) body,.nil⟩
     | cons a xs =>
       have pa := good a (by simp)
       have no := quiet p (by rw [←count];simp)
       obtain ⟨z,pz,body,tail⟩ := ih (.body p) (.body sc) (extend env pa (fun h => (no h).elim)) xs
-        (by simp [pending,←count]) (fun v mem => good _ (by simp [mem]))
+        (by simp [follow,pending,←count]) (fun v mem => good _ (by simp [mem]))
       exact ⟨_,.arr pa pz,.lam pa body,.more .arr tail⟩
+
+private theorem fromHere {m : Term} (p : Occ M m) : follow .here p = p := by
+  induction p <;> simp [follow, *]
+
+/-- Type an arbitrary subterm in a quiet closed graph. Each supplied binder may take
+    its actual argument type, while selected variables can accept their whole pending stack. -/
+theorem synthesize (bound : RawBounded 0 M)
+    (quiet : ∀ {b} (q : Occ M (.lam b)), 0 < pending q → ¬ Selected M (vertex (Literal M) (embedSite q .binder)))
+    (budget : ∀ {u} (q : Occ M u), pending q ≤ D)
+    (pr : Proper d r) (p : Occ M m) (sc : RawScope M p ss) (env : Env M ss d g D r)
+    (xs : List Ty) (count : xs.length = pending p) (good : ∀ a ∈ xs, Proper d a) :
+    ∃ t, Proper d t ∧ SystemF d g m t ∧ Accepts r t xs := by
+  have h := synthesizeIn bound (.here : Occ M M)
+    (fun q => by simpa only [fromHere] using quiet q) budget pr p
+    (by simpa only [fromHere] using sc) env xs (by simpa only [fromHere] using count) good
+  exact h
 
 end Problem5.Work.Q081FiniteArguments

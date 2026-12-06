@@ -50,8 +50,7 @@ the positive selected set before and after producer pruning.
 
 ## Validation
 
-The Lean module will live under `formal/Problem5/Work/Q091Captured*.lean` and
-remain unregistered until integration. Run its direct Lean check, the relevant
+The Lean module will live under `formal/Problem5/Work/Q091Captured*.lean` and the integrator will add public results to the axiom audit. Run its direct Lean check, the relevant
 formal build/checker, `git diff --check`, and the repository research checks.
 Record the exact theorem judgment, context, source term, and remaining limits in
 `attempt.md` after the first checked result.

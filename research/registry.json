@@ -2991,7 +2991,9 @@
         "formal/Problem5/Work/Q068NormalPair.lean",
         "formal/Problem5/Work/Q081HeadNormal.lean",
         "formal/Problem5/Work/Q085ClosedOriginal.lean",
-        "research/work/Q085/closed-original/attempt.md"
+        "research/work/Q085/closed-original/attempt.md",
+        "formal/Problem5/Work/Q091CapturedIteration.lean",
+        "research/work/Q091/captured/check_graphs.py"
       ],
       "reviews": [
         "reviews/seventh-parallel-pass.md"
@@ -4259,14 +4261,21 @@
       "status": "open",
       "path": "research/questions/Q091.md",
       "owner": "",
-      "next_step": "Track the actual declaration of an external variable in the original client.",
+      "next_step": "Extend C115 to arbitrary clients by tracking the actual types of captured declarations.",
       "depends_on": [
         "C090",
         "C110"
       ],
       "evidence": [
         "formal/Problem5/Work/Q085ClosedOriginal.lean",
-        "research/work/Q085/closed-original/attempt.md"
+        "research/work/Q085/closed-original/attempt.md",
+        "formal/Problem5/Work/Q081FiniteArguments.lean",
+        "formal/Problem5/Work/Q091CapturedHead.lean",
+        "formal/Problem5/Work/Q091CapturedTwoHead.lean",
+        "formal/Problem5/Work/Q091CapturedIteration.lean",
+        "research/work/Q091/captured/attempt.md",
+        "research/work/Q091/captured/proof-outline.md",
+        "research/work/Q091/captured/check_graphs.py"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md"
@@ -4400,6 +4409,30 @@
         "research/work/Q093/shared-observer/attempt.md",
         "research/work/Q093/shared-observer/proof-outline.md",
         "research/work/Q093/shared-observer/check_terms.py"
+      ],
+      "reviews": [
+        "reviews/ninth-parallel-pass.md"
+      ]
+    },
+    {
+      "id": "C115",
+      "title": "An iterated captured supplier with arbitrary open computation has a strict System F typing",
+      "status": "established",
+      "path": "research/claims/C115.md",
+      "owner": "",
+      "next_step": "Extend the captured-operand translation to clients that constrain the actual enclosing declaration.",
+      "depends_on": [
+        "C081",
+        "C090"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q081FiniteArguments.lean",
+        "formal/Problem5/Work/Q091CapturedHead.lean",
+        "formal/Problem5/Work/Q091CapturedTwoHead.lean",
+        "formal/Problem5/Work/Q091CapturedIteration.lean",
+        "research/work/Q091/captured/attempt.md",
+        "research/work/Q091/captured/proof-outline.md",
+        "research/work/Q091/captured/check_graphs.py"
       ],
       "reviews": [
         "reviews/ninth-parallel-pass.md"

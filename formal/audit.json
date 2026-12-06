@@ -10814,6 +10814,236 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q081FiniteArguments.synthesizeIn",
+      "module": "Problem5.Work.Q081FiniteArguments",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.capturedSupplierScope",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.capturedSupplierOpen",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.capturedClientScope",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.systemFScope",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.capturedSupplierNeedsCapture",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.capturedTerminalIsExternal",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.capturedTerminalInClientIsExternal",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.capturedSupplierType",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.capturedClientType",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.selectedSupplierScope",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.selectedSupplierOpen",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.selectedTerminalIsExternal",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.selectedSupplierNeedsCapture",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.selectedPositive",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.selectedOperand",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.selectedOperandSite",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedHead.selectedLink",
+      "module": "Problem5.Work.Q091CapturedHead",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedTwoHead.supplierScope",
+      "module": "Problem5.Work.Q091CapturedTwoHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedTwoHead.supplierOpen",
+      "module": "Problem5.Work.Q091CapturedTwoHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedTwoHead.terminalExternal",
+      "module": "Problem5.Work.Q091CapturedTwoHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedTwoHead.supplierNeedsCapture",
+      "module": "Problem5.Work.Q091CapturedTwoHead",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedTwoHead.positive",
+      "module": "Problem5.Work.Q091CapturedTwoHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedTwoHead.operandSelected",
+      "module": "Problem5.Work.Q091CapturedTwoHead",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedTwoHead.operandSite",
+      "module": "Problem5.Work.Q091CapturedTwoHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedTwoHead.link",
+      "module": "Problem5.Work.Q091CapturedTwoHead",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedTwoHead.atMostTwo",
+      "module": "Problem5.Work.Q091CapturedTwoHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedTwoHead.strictTarget",
+      "module": "Problem5.Work.Q091CapturedTwoHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedTwoHead.strict",
+      "module": "Problem5.Work.Q091CapturedTwoHead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedIteration.original",
+      "module": "Problem5.Work.Q091CapturedIteration",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q091CapturedIteration.firstControl",
+      "module": "Problem5.Work.Q091CapturedIteration",
+      "allowed_axioms": []
     }
   ]
 }
