@@ -45,9 +45,9 @@ def SideBefore {V : Type} (S : V → Prop) (g : List V) (u : Term) : Prop :=
   ∀ {d : List Kind} {e : List Ty}, BeforeEnv S d g e →
     ∃ a, Proper d a ∧ SystemF d e u a
 
-def SideAfter {V : Type} (S : V → Prop) (g : List V) (u : Term) : Prop :=
-  ∀ {D : Nat} {r : Ty} {special : Nat} {d : List Kind} {e : List Ty},
-    AfterEnv S D r special d g e →
+def SideAfter {V : Type} (D : Nat) (S : V → Prop) (g : List V) (u : Term) : Prop :=
+  ∀ {r : Ty} {special : Nat} {d : List Kind} {e : List Ty},
+    AfterEnv S D r special d g e → Proper d r →
     ∃ a, Proper d a ∧ SystemF d e u a
 
 /-! A small public adapter for C101.  The path relations only ask for an
@@ -70,25 +70,126 @@ theorem finiteSide
     proper p scope env [] (by simp [zero]) (by simp)
   exact ⟨a,pa,typed⟩
 
-inductive AfterPath {V : Type} (S : V → Prop) (P : Nat) :
+/-! Raw binding transitions used when turning `selectedBinder` into a path.
+    These are kept public so the graph-side worker need not unfold the private
+    helper in Q084. -/
+
+theorem bindingApp (f u : Term) (k : Nat) :
+    Q084SupplierSpine.binding (.app f u) k = Q084SupplierSpine.binding f (k+1) := rfl
+
+theorem bindingLamSuccFrame {b : Term} {k q : Nat}
+    (h : Q084SupplierSpine.binding b k = .frame q) :
+    Q084SupplierSpine.binding (.lam b) (k+1) = .frame q := by
+  simp only [Q084SupplierSpine.binding, Nat.pred_succ]
+  rw [h]
+  rfl
+
+theorem bindingLamSuccFrameInv {b : Term} {k q : Nat}
+    (h : Q084SupplierSpine.binding (.lam b) (k+1) = .frame q) :
+    Q084SupplierSpine.binding b k = .frame q := by
+  cases body : Q084SupplierSpine.binding b k with
+  | outside i =>
+      cases i with
+      | zero =>
+          rw [Q084SupplierSpine.binding, Nat.pred_succ, body] at h
+          change Binding.supplied = Binding.frame q at h
+          contradiction
+      | succ i =>
+          rw [Q084SupplierSpine.binding, Nat.pred_succ, body] at h
+          change Binding.outside i = Binding.frame q at h
+          contradiction
+  | supplied =>
+      rw [Q084SupplierSpine.binding, Nat.pred_succ, body] at h
+      change Binding.supplied = Binding.frame q at h
+      contradiction
+  | frame r =>
+      rw [Q084SupplierSpine.binding, Nat.pred_succ, body] at h
+      change Binding.frame r = Binding.frame q at h
+      cases h
+      exact rfl
+
+theorem bindingLamSuccOutside {b : Term} {k i : Nat}
+    (h : Q084SupplierSpine.binding b k = .outside (i+1)) :
+    Q084SupplierSpine.binding (.lam b) (k+1) = .outside i := by
+  simp only [Q084SupplierSpine.binding, Nat.pred_succ]
+  rw [h]
+  rfl
+
+theorem bindingLamSuccSupplied {b : Term} {k : Nat}
+    (h : Q084SupplierSpine.binding b k = .outside 0) :
+    Q084SupplierSpine.binding (.lam b) (k+1) = .supplied := by
+  simp only [Q084SupplierSpine.binding, Nat.pred_succ]
+  rw [h]
+  rfl
+
+theorem bindingLamZeroFrame {b : Term} {q : Nat}
+    (h : Q084SupplierSpine.binding b 0 = .frame q) :
+    Q084SupplierSpine.binding (.lam b) 0 = .frame (q+1) := by
+  simp only [Q084SupplierSpine.binding, Nat.pred_zero]
+  rw [h]
+  rfl
+
+theorem bindingLamZeroSelected {b : Term}
+    (h : Q084SupplierSpine.binding b 0 = .outside 0) :
+    Q084SupplierSpine.binding (.lam b) 0 = .frame 0 := by
+  simp only [Q084SupplierSpine.binding, Nat.pred_zero]
+  rw [h]
+  rfl
+
+theorem bindingLamZeroOutside {b : Term} {i : Nat}
+    (h : Q084SupplierSpine.binding b 0 = .outside (i+1)) :
+    Q084SupplierSpine.binding (.lam b) 0 = .outside i := by
+  simp only [Q084SupplierSpine.binding, Nat.pred_zero]
+  rw [h]
+  rfl
+
+theorem bindingLamZeroFrameInv {b : Term} {q : Nat}
+    (h : Q084SupplierSpine.binding (.lam b) 0 = .frame q) :
+    (q = 0 ∧ Q084SupplierSpine.binding b 0 = .outside 0) ∨
+      (∃ r, q = r+1 ∧ Q084SupplierSpine.binding b 0 = .frame r) := by
+  cases body : Q084SupplierSpine.binding b 0 with
+  | outside i =>
+      cases i with
+      | zero =>
+          rw [Q084SupplierSpine.binding, Nat.pred_zero, body] at h
+          change Binding.frame 0 = Binding.frame q at h
+          cases h
+          left
+          exact ⟨rfl,rfl⟩
+      | succ i =>
+          rw [Q084SupplierSpine.binding, Nat.pred_zero, body] at h
+          change Binding.outside i = Binding.frame q at h
+          contradiction
+  | supplied =>
+      rw [Q084SupplierSpine.binding, Nat.pred_zero, body] at h
+      change Binding.supplied = Binding.frame q at h
+      contradiction
+  | frame r =>
+      rw [Q084SupplierSpine.binding, Nat.pred_zero, body] at h
+      change Binding.frame (r+1) = Binding.frame q at h
+      have eq : q = r+1 := by cases h; rfl
+      right
+      exact ⟨r,eq,rfl⟩
+
+inductive AfterPath {V : Type} (S : V → Prop) (P D : Nat) :
     Nat → Nat → List V → Term → V → Prop where
   | var {i g v} (selected : S v) (atI : g[i]? = some v) :
-      AfterPath S P 0 P g (.var i) v
+      AfterPath S P D 0 P g (.var i) v
   | app {q k g f u v b}
-      (side : SideAfter S g u)
+      (side : SideAfter D S g u)
       (selected : S v)
-      (fn : AfterPath S P q (k+1) g f v) :
-      AfterPath S P q k g (.app f u) b
+      (fn : AfterPath S P D q (k+1) g f v) :
+      AfterPath S P D q k g (.app f u) b
   | lamMatched {q k g a b c}
       (waiting : 0 < k)
       (selected : S c) (unselected : ¬ S a) (bodySelected : S b)
-      (body : AfterPath S P q (k-1) (a :: g) bTerm b) :
-      AfterPath S P q k g (.lam bTerm) c
+      (body : AfterPath S P D q (k-1) (a :: g) bTerm b) :
+      AfterPath S P D q k g (.lam bTerm) c
   | lamFrame {q g a b c}
       (remaining : 0 < q)
       (selected : S c) (unselected : ¬ S a) (bodySelected : S b)
-      (body : AfterPath S P (q-1) 0 (a :: g) bTerm b) :
-      AfterPath S P q 0 g (.lam bTerm) c
+      (body : AfterPath S P D (q-1) 0 (a :: g) bTerm b) :
+      AfterPath S P D q 0 g (.lam bTerm) c
 
 inductive BeforePath {V : Type} (S : V → Prop) (P D H : Nat) :
     Nat → Nat → List V → Term → V → Prop where
@@ -110,7 +211,7 @@ inductive BeforePath {V : Type} (S : V → Prop) (P D H : Nat) :
   | special {q g a b c}
       (selected : S c) (bodySelected : S b)
       (same : H = q + (D-P))
-      (body : AfterPath S P q 0 (a :: g) bTerm b) :
+      (body : AfterPath S P D q 0 (a :: g) bTerm b) :
       BeforePath S P D H 0 0 g (.lam bTerm) c
 
 /-! Context operations used by the two inductions. -/
@@ -203,7 +304,7 @@ private theorem callerStable (D H : Nat) :
 theorem afterType {V : Type} {S : V → Prop} {P D q k special : Nat}
     {r : Ty} {d : List Kind} {g : List V} {e : List Ty}
     {m : Term} {v : V}
-    (path : AfterPath S P q k g m v)
+    (path : AfterPath S P D q k g m v)
     (env : AfterEnv S D r special d g e)
     (tail : Proper d r)
     (bound : P ≤ D) :
@@ -220,7 +321,7 @@ theorem afterType {V : Type} {S : V → Prop} {P D q k special : Nat}
           .var loc (properPackage 0)
         simpa [target,prefixTy] using Q048OpenTails.openPackage hvar (properPrefix D tail)
   | @app q k g f u v b side selected fn ih =>
-      obtain ⟨a,proper,typed⟩ := side env
+      obtain ⟨a,proper,typed⟩ := side env tail
       have head := ih (env := env) (r := r) tail
       have head' : SystemF d e f
           (prefixTy ((D-P+k+q)+1) r) := by
