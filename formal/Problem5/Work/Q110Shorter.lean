@@ -59,4 +59,67 @@ theorem noPositive : ¬ Positive.Typable witness := by
   obtain ⟨_, _, callbackTyping⟩ := callbackAt h rfl
   exact callbackNotPositive callbackTyping
 
+/-! A shorter callback has the two syntactic gaps, but changes the result
+    interface from `step` to `R`.  Check its positive side before attempting
+    to transport the unrestricted obstruction. -/
+
+def shortGapBody : Term :=
+  .app (.var 1) (.lam (.app (.var 2) (.var 1)))
+
+def shortCallback : Term := .lam (.lam shortGapBody)
+
+def shortClientBody : Term :=
+  .app (.var 0) (.lam (.app (.var 0)
+    (.app (.var 2) (.app (.var 1) Term.identity))))
+
+def shortWitness : Term := .lam (.app (.lam shortClientBody) shortCallback)
+
+theorem shortGap :
+    Q109GapSpines.Gap 1 1 shortGapBody :=
+  .use (.binder .call)
+
+theorem shortNoZeroGap :
+    ¬ Q109GapSpines.Gap 1 0 shortGapBody := by
+  intro h
+  cases h with
+  | use out => cases out
+  | fn inner => cases inner
+  | arg inner =>
+    cases inner with
+    | binder inner =>
+      cases inner with
+      | use out => cases out
+      | fn inner => cases inner
+      | arg inner => cases inner
+
+theorem shortCallbackPositive :
+    Positive.HasType ctx shortCallback (.arr step step) := by
+  apply Positive.HasType.lam rfl
+  apply Positive.HasType.lam rfl
+  apply Positive.HasType.app (a := R) (.var rfl rfl)
+  apply Positive.HasType.fold (b := .arr (.var 1) (.var 0)) rfl
+  apply Positive.HasType.lam rfl
+  exact Positive.HasType.app (.var rfl rfl) (.var rfl rfl)
+
+theorem shortPositive :
+    Positive.HasType [] shortWitness (.arr (.arr step atom) step) := by
+  apply Positive.HasType.lam rfl
+  apply Positive.HasType.app (a := .arr step step)
+  · apply Positive.HasType.lam rfl
+    apply Positive.HasType.app (a := step) (.var rfl rfl)
+    apply Positive.HasType.lam rfl
+    apply Positive.HasType.app (a := atom)
+      (.unfold (b := .arr (.var 1) (.var 0)) (.var rfl rfl))
+    apply Positive.HasType.app (a := step) (.var rfl rfl)
+    exact .app (.var rfl rfl) (.lam rfl (.var rfl rfl))
+  · exact shortCallbackPositive
+
+theorem shortSize : Q039LinearExpansion.nodes shortWitness = 22 := rfl
+
+theorem shortPositiveTypable : Positive.Typable shortWitness :=
+  ⟨[], _, by simp, shortPositive⟩
+
+theorem shortClosed : Q001Basis.InScope 0 shortWitness :=
+  Q001Basis.scopeOfPositive shortPositive
+
 end Problem5.Work.Q110Shorter
