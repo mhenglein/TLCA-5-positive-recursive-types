@@ -70,6 +70,83 @@ theorem finiteSide
     proper p scope env [] (by simp [zero]) (by simp)
   exact ⟨a,pa,typed⟩
 
+/-! Raw binding transitions used when turning `selectedBinder` into a path.
+    These are kept public so the graph-side worker need not unfold the private
+    helper in Q084. -/
+
+theorem bindingApp (f u : Term) (k : Nat) :
+    Q084SupplierSpine.binding (.app f u) k = Q084SupplierSpine.binding f (k+1) := rfl
+
+theorem bindingLamSuccFrame {b : Term} {k q : Nat}
+    (h : Q084SupplierSpine.binding b k = .frame q) :
+    Q084SupplierSpine.binding (.lam b) (k+1) = .frame q := by
+  simp only [Q084SupplierSpine.binding, Nat.pred_succ]
+  rw [h]
+  rfl
+
+theorem bindingLamSuccOutside {b : Term} {k i : Nat}
+    (h : Q084SupplierSpine.binding b k = .outside (i+1)) :
+    Q084SupplierSpine.binding (.lam b) (k+1) = .outside i := by
+  simp only [Q084SupplierSpine.binding, Nat.pred_succ]
+  rw [h]
+  rfl
+
+theorem bindingLamSuccSupplied {b : Term} {k : Nat}
+    (h : Q084SupplierSpine.binding b k = .outside 0) :
+    Q084SupplierSpine.binding (.lam b) (k+1) = .supplied := by
+  simp only [Q084SupplierSpine.binding, Nat.pred_succ]
+  rw [h]
+  rfl
+
+theorem bindingLamZeroFrame {b : Term} {q : Nat}
+    (h : Q084SupplierSpine.binding b 0 = .frame q) :
+    Q084SupplierSpine.binding (.lam b) 0 = .frame (q+1) := by
+  simp only [Q084SupplierSpine.binding, Nat.pred_zero]
+  rw [h]
+  rfl
+
+theorem bindingLamZeroSelected {b : Term}
+    (h : Q084SupplierSpine.binding b 0 = .outside 0) :
+    Q084SupplierSpine.binding (.lam b) 0 = .frame 0 := by
+  simp only [Q084SupplierSpine.binding, Nat.pred_zero]
+  rw [h]
+  rfl
+
+theorem bindingLamZeroOutside {b : Term} {i : Nat}
+    (h : Q084SupplierSpine.binding b 0 = .outside (i+1)) :
+    Q084SupplierSpine.binding (.lam b) 0 = .outside i := by
+  simp only [Q084SupplierSpine.binding, Nat.pred_zero]
+  rw [h]
+  rfl
+
+theorem bindingLamZeroFrameInv {b : Term} {q : Nat}
+    (h : Q084SupplierSpine.binding (.lam b) 0 = .frame q) :
+    (q = 0 ∧ Q084SupplierSpine.binding b 0 = .outside 0) ∨
+      (∃ r, q = r+1 ∧ Q084SupplierSpine.binding b 0 = .frame r) := by
+  cases body : Q084SupplierSpine.binding b 0 with
+  | outside i =>
+      cases i with
+      | zero =>
+          rw [Q084SupplierSpine.binding, Nat.pred_zero, body] at h
+          change Binding.frame 0 = Binding.frame q at h
+          cases h
+          left
+          exact ⟨rfl,rfl⟩
+      | succ i =>
+          rw [Q084SupplierSpine.binding, Nat.pred_zero, body] at h
+          change Binding.outside i = Binding.frame q at h
+          contradiction
+  | supplied =>
+      rw [Q084SupplierSpine.binding, Nat.pred_zero, body] at h
+      change Binding.supplied = Binding.frame q at h
+      contradiction
+  | frame r =>
+      rw [Q084SupplierSpine.binding, Nat.pred_zero, body] at h
+      change Binding.frame (r+1) = Binding.frame q at h
+      have eq : q = r+1 := by cases h; rfl
+      right
+      exact ⟨r,eq,rfl⟩
+
 inductive AfterPath {V : Type} (S : V → Prop) (P : Nat) :
     Nat → Nat → List V → Term → V → Prop where
   | var {i g v} (selected : S v) (atI : g[i]? = some v) :
