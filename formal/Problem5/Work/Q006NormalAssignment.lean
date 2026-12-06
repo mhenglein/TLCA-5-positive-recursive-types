@@ -235,13 +235,6 @@ inductive ContextAlpha : List (Nat × Expr) → List (Nat × Expr) → Prop wher
   | nil : ContextAlpha [] []
   | cons : Alpha [] a b → ContextAlpha g h → ContextAlpha ((x,a)::g) ((x,b)::h)
 
-private theorem contextCode (h : ContextAlpha g h') (ρ : Nat → Ty) :
-    g.map Prod.fst = h'.map Prod.fst ∧
-    g.map (fun p => p.2.code ρ) = h'.map (fun p => p.2.code ρ) := by
-  induction h with
-  | nil => exact ⟨rfl,rfl⟩
-  | cons same _ ih => simp [ih.1,ih.2,alphaCode same]
-
 /-- Curry assignment with explicit α, constructor β, and capture-free substitution.
 The published normal-form instantiation rule is inst followed by conv. -/
 inductive Assign : List (Nat × Kind) → List (Nat × Expr) → Subject → Expr → Prop where
@@ -253,32 +246,71 @@ inductive Assign : List (Nat × Kind) → List (Nat × Expr) → Subject → Exp
   | conv : Assign Δ g m a → Equal a b → Kinding Δ b .star → Assign Δ g m b
   | alpha : Assign Δ g m a → ContextAlpha g h → Alpha [] a b → Assign Δ h m b
 
-theorem assignmentCode (h : Assign Δ g m a) (v : Reads Δ d ρ) :
-    HasType d (g.map (fun p => p.2.code ρ)) (m.code (g.map Prod.fst)) (a.code ρ) := by
-  induction h generalizing d ρ with
-  | var entry ka => exact .var (indexEntry entry (fun a => a.code ρ)) (kindingCode ka v)
-  | lam ka _ ih => exact .lam (kindingCode ka v) (ih v)
-  | app _ _ l r => exact .app (l v) (r v)
+  | weakTerm : x ∉ g.map Prod.fst → Kinding Δ b .star → Assign Δ g m a →
+      Assign Δ ((x,b)::g) m a
+  | weakKind : x ∉ Δ.map Prod.fst → Assign Δ g m a → Assign ((x,k)::Δ) g m a
+
+private theorem entryMember {g : List (Nat × α)} (h : Entry x g a) : (x,a) ∈ g := by
+  induction h with
+  | here => exact .head _
+  | there _ _ ih => exact .tail _ ih
+
+private theorem unequalFresh {g : List (Nat × α)} (h : Entry y g a) (fresh : x ∉ g.map Prod.fst) : y ≠ x := by
+  intro eq
+  apply fresh
+  exact List.mem_map.mpr ⟨_,entryMember h,eq⟩
+
+private theorem entryAlpha (h : ContextAlpha g g') (found : Entry x g a) :
+    ∃ b, Entry x g' b ∧ Alpha [] a b := by
+  induction h generalizing x a with
+  | nil => cases found
+  | cons same _ ih =>
+    cases found with
+    | here => exact ⟨_,.here,same⟩
+    | there ne old =>
+      obtain ⟨b,hit,eq⟩ := ih old
+      exact ⟨b,.there ne hit,eq⟩
+
+/-- The target may contain additional assumptions or use a different order.
+Every named declaration needs only a matching target lookup at its own index. -/
+theorem assignmentAt (h : Assign Δ g m a) (v : Reads Δ d ρ)
+    (lookup : ∀ x t, Entry x g t → ctx[index x names]? = some (t.code ρ)) :
+    HasType d ctx (m.code names) (a.code ρ) := by
+  induction h generalizing d ρ ctx names with
+  | var entry ka => exact .var (lookup _ _ entry) (kindingCode ka v)
+  | @lam Δ a x g m b ka _ ih =>
+    apply HasType.lam (kindingCode ka v)
+    apply ih v (ctx := (a.code ρ)::ctx) (names := x::names)
+    intro y t entry
+    cases entry with
+    | here => simp [index]
+    | there ne before => simp [index,ne,lookup _ _ before]
+  | app _ _ l r => exact .app (l v lookup) (r v lookup)
   | @gen g x k Δ m b fresh _ ih =>
     apply HasType.gen
-    have body := ih (readsBind v x k)
-    have contexts : g.map (fun p => p.2.code (bind ρ x)) =
-        (g.map (fun p => p.2.code ρ)).map (Ty.rename Nat.succ) := by
-      simp only [List.map_map]
-      apply List.map_congr_left
-      intro p mem
-      exact freshCode (fresh p mem) ρ
-    rw [contexts] at body
-    exact body
+    apply ih (readsBind v x k)
+    intro y t entry
+    simp only [List.getElem?_map,lookup y t entry,Option.map_some]
+    rw [freshCode (fresh (y,t) (entryMember entry)) ρ]
   | inst _ ks sub ih =>
     rw [replaceCode sub]
-    exact .inst (ih v) (kindingCode ks v)
-  | conv _ eq kb ih => exact .conv (ih v) (equalCode eq _) (kindingCode kb v)
-  | alpha _ same eq ih =>
-    obtain ⟨names,types⟩ := contextCode same ρ
-    rw [←names,←types,←alphaCode eq]
-    exact ih v
+    exact .inst (ih v lookup) (kindingCode ks v)
+  | conv _ eq kb ih => exact .conv (ih v lookup) (equalCode eq _) (kindingCode kb v)
+  | alpha _ matching eq ih =>
+    rw [←alphaCode eq]
+    apply ih v
+    intro y t entry
+    obtain ⟨b,new,same⟩ := entryAlpha matching entry
+    rw [alphaCode same]
+    exact lookup y b new
+  | weakTerm fresh _ _ ih =>
+    exact ih v (fun y t h => lookup y t (.there (unequalFresh h fresh) h))
+  | weakKind fresh _ ih =>
+    exact ih (fun y j h => v y j (.there (unequalFresh h fresh) h)) lookup
 
+theorem assignmentCode (h : Assign Δ g m a) (v : Reads Δ d ρ) :
+    HasType d (g.map (fun p => p.2.code ρ)) (m.code (g.map Prod.fst)) (a.code ρ) :=
+  assignmentAt h v (fun _ _ entry => indexEntry entry (fun t => t.code ρ))
 /-- Every finite named typing with a well-formed environment gives an Omega
 typing of the same pure lambda term, represented by binder distances. -/
 theorem typableCode (h : Assign Δ g m a) (good : ∀ p ∈ g, Kinding Δ p.2 .star) :
