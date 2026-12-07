@@ -66,11 +66,19 @@ theorem sharedDeclaration (typed : Omega.Typable witness) :
     ∃ Δ G Γ B, Omega.HasKind Δ G .star ∧ Good Δ (G :: Γ) ∧
       Omega.HasType Δ (G :: Γ) (.lam Q109UnequalGaps.gapBody) B ∧
       AtInstance Δ G Term.kestrel ∧ AtInstance Δ G (.lam (.app (.var 0) (.var 3))) := by
-  have held := Q109Witness.sameTypability.mp typed
-  obtain ⟨_, _, _, good, callback, peel, push⟩ := Q109CallbackOrigin.heldTypableOrigin held
-  obtain ⟨Δ, G, Γ, B, kindG, goodG, body, origin⟩ := Q109SharedDomain.generic callback good
-  have exposed := Q015Reduction.subjectReduction body goodG (Q013.Beta.lam Q109UnequalGaps.exposeGaps)
-  exact ⟨Δ, G, Γ, B, kindG, goodG, exposed, instanceAtCall origin kindG push,
+  obtain ⟨_, _, _, wellContext, term⟩ := typed
+  have good : Good _ _ := fun _ A lookup => wellContext A (List.mem_of_getElem? lookup)
+  -- Expose the two outer lambdas, then the application of the client to F.
+  obtain ⟨_, _, _, _, _, goodA, atA, _⟩ := Q109SharedDomain.generic term good
+  obtain ⟨_, _, _, _, _, goodX, atX, _⟩ := Q109SharedDomain.generic atA goodA
+  obtain ⟨d, _, D, _, goodApp, client, callback⟩ := Q109CallbackOrigin.appInputs atX goodX rfl
+  -- The argument F and the two occurrences of f share the type D.
+  have clientBody := Q027NormalTest.lambdaBody client goodApp
+  have clientGood := Q015Reduction.goodConsFull (Q012.resultKind callback) goodApp
+  obtain ⟨peel, push⟩ :=
+    Q109CallbackOrigin.sharedCallsAt d D Q109CallbackOrigin.viewId clientBody rfl clientGood
+  obtain ⟨Δ, G, Γ, B, kindG, goodG, body, origin⟩ := Q109SharedDomain.generic callback goodApp
+  exact ⟨Δ, G, Γ, B, kindG, goodG, body, instanceAtCall origin kindG push,
     instanceAtCall origin kindG peel⟩
 
 /-- In any typed term, a variable used across gaps zero and one cannot accept
