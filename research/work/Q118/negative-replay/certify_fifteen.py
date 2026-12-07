@@ -73,7 +73,8 @@ end Problem5.Work.{namespace}
 
 def read_export(path: Path) -> tuple[list[dict], str]:
     raw = path.read_bytes()
-    rows = [json.loads(line) for line in raw.splitlines() if line.startswith(b"{")]
+    record_lines = [line for line in raw.splitlines() if line.startswith(b"{")]
+    rows = [json.loads(line) for line in record_lines]
     negatives = [row for row in rows if row["verdict"] == "negative_cycle"]
     keys = [json.dumps(row["term"], separators=(",", ":")) for row in negatives]
     if len(negatives) != EXPECTED:
@@ -82,7 +83,11 @@ def read_export(path: Path) -> tuple[list[dict], str]:
         raise ValueError("The negative export contains duplicate raw subjects")
     if any(row.get("verdict") != "negative_cycle" for row in negatives):
         raise ValueError("Unexpected non-negative row in selected subjects")
-    return negatives, hashlib.sha256(raw).hexdigest()
+    # The scout appends human-readable census lines after the JSON records.
+    # Hash exactly the newline-delimited records so equivalent exports with
+    # different terminal summaries have the same canonical digest.
+    records = b"\n".join(record_lines) + b"\n"
+    return negatives, hashlib.sha256(records).hexdigest()
 
 
 def ensure_export(path: Path) -> None:
