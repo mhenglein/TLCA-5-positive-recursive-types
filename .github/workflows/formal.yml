@@ -36,6 +36,9 @@ jobs:
           "$ELAN_HOME/bin/elan" --version
       - name: Run formal checks
         run: python3 scripts/check_formal.py
+      - name: Check the paper's proof against the original research library
+        working-directory: formal
+        run: lake env lean ../standalone/Problem5/Paper.lean
       - name: Replay the independent ten-leaf census and explicit System F proofs
         run: python3 experiments/sk_frontier.py --independent --lean
       - name: Replay the fixed-observer source and target certificates
@@ -90,6 +93,23 @@ jobs:
           python3 -E -B research/work/Q118/check_positive.py
           python3 -E -B research/work/Q119/check_iteration.py
           python3 -E -B research/work/Q119/check_mixed.py
+
+  paper-proof:
+    name: Standalone separation proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - *install-lean
+      - name: Compare the calculus definitions with the research proof
+        run: |
+          for module in Syntax Positive Omega Target; do
+            cmp "formal/Problem5/$module.lean" "standalone/Problem5/$module.lean"
+          done
+      - name: Build and kernel-check the paper proof outside the repository
+        run: |
+          cp -R standalone "$RUNNER_TEMP/problem5-paper"
+          "$RUNNER_TEMP/problem5-paper/check.sh"
 
   size15-negative:
     name: Size-15 source exclusions
