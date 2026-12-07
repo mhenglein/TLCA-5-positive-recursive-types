@@ -260,3 +260,9 @@ import Problem5.Work.Q112SizeThirteen
 import Problem5.Work.Q115SystemFCert
 import Problem5.Work.Q115Positive
 import Problem5.Work.Q115NegativeFourteen
+import Problem5.Work.Q115Four
+import Problem5.Work.Q115ShapeTyping
+import Problem5.Work.Q115ShapeCover
+import Problem5.Work.Q115BucketProof
+import Problem5.Work.Q115NegativeFast
+import Problem5.Work.Q115FourteenTest

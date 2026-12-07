@@ -14739,6 +14739,179 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q115Four.twoApplied",
+      "module": "Problem5.Work.Q115Four",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115Four.c69Family",
+      "module": "Problem5.Work.Q115Four",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115Four.c69Two",
+      "module": "Problem5.Work.Q115Four",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115Four.candidate66Typing",
+      "module": "Problem5.Work.Q115Four",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115Four.candidate67Typing",
+      "module": "Problem5.Work.Q115Four",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115Four.candidate96Typing",
+      "module": "Problem5.Work.Q115Four",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115Four.candidate97Typing",
+      "module": "Problem5.Work.Q115Four",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115Four.hardCandidatesLength",
+      "module": "Problem5.Work.Q115Four",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q115Four.fourHeadIndicesLength",
+      "module": "Problem5.Work.Q115Four",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q115Four.hardCandidatesTypable",
+      "module": "Problem5.Work.Q115Four",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115ShapeTyping.easySound",
+      "module": "Problem5.Work.Q115ShapeTyping",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115ShapeTyping.directSound",
+      "module": "Problem5.Work.Q115ShapeTyping",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115ShapeCover.sizeShape",
+      "module": "Problem5.Work.Q115ShapeCover",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115ShapeCover.verifiedSound",
+      "module": "Problem5.Work.Q115ShapeCover",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115ShapeCover.joinChunks",
+      "module": "Problem5.Work.Q115ShapeCover",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115ShapeCover.bucketOfChunk",
+      "module": "Problem5.Work.Q115ShapeCover",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115ShapeCover.allFourteen",
+      "module": "Problem5.Work.Q115ShapeCover",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115BucketProof.entry",
+      "module": "Problem5.Work.Q115BucketProof",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFast.inorder_exact",
+      "module": "Problem5.Work.Q115NegativeFast",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFast.hitSound",
+      "module": "Problem5.Work.Q115NegativeFast",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFast.hitPivot",
+      "module": "Problem5.Work.Q115NegativeFast",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115FourteenTest.fallbackSound",
+      "module": "Problem5.Work.Q115FourteenTest",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

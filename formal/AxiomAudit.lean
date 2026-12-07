@@ -2076,3 +2076,31 @@ import Problem5
 #print axioms Problem5.Work.Q115NegativeFourteenPart13.certificates
 #print axioms Problem5.Work.Q115NegativeFourteenPart14.certificates
 #print axioms Problem5.Work.Q115NegativeFourteenPart15.certificates
+
+#print axioms Problem5.Work.Q115Four.twoApplied
+#print axioms Problem5.Work.Q115Four.c69Family
+#print axioms Problem5.Work.Q115Four.c69Two
+#print axioms Problem5.Work.Q115Four.candidate66Typing
+#print axioms Problem5.Work.Q115Four.candidate67Typing
+#print axioms Problem5.Work.Q115Four.candidate96Typing
+#print axioms Problem5.Work.Q115Four.candidate97Typing
+#print axioms Problem5.Work.Q115Four.hardCandidatesLength
+#print axioms Problem5.Work.Q115Four.fourHeadIndicesLength
+#print axioms Problem5.Work.Q115Four.hardCandidatesTypable
+
+#print axioms Problem5.Work.Q115ShapeTyping.easySound
+#print axioms Problem5.Work.Q115ShapeTyping.directSound
+
+#print axioms Problem5.Work.Q115ShapeCover.sizeShape
+#print axioms Problem5.Work.Q115ShapeCover.verifiedSound
+#print axioms Problem5.Work.Q115ShapeCover.joinChunks
+#print axioms Problem5.Work.Q115ShapeCover.bucketOfChunk
+#print axioms Problem5.Work.Q115ShapeCover.allFourteen
+
+#print axioms Problem5.Work.Q115BucketProof.entry
+
+#print axioms Problem5.Work.Q115NegativeFast.inorder_exact
+#print axioms Problem5.Work.Q115NegativeFast.hitSound
+#print axioms Problem5.Work.Q115NegativeFast.hitPivot
+
+#print axioms Problem5.Work.Q115FourteenTest.fallbackSound
