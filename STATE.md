@@ -2,7 +2,7 @@
 
 **Yes. A closed lambda term has a positive recursive type and no Curry-style Fω typing. The original proof uses a 28-node witness.** The source uses just R=μX.o→X. The target argument covers arbitrary result types, contexts and finite kind orders. [Proof and witness](research/work/Q109/unequal-gaps/separation.md) · [Lean theorem](formal/Problem5/Solution.lean) · [Canonical claim](research/claims/C141.md)
 
-The smallest closed separator has between 14 and 24 nodes. Lean checks both bounds. The 24-node term supplies identity inside the argument passed at the other call. [Universal lower bound](research/claims/C152.md) · [24-node witness](research/claims/C144.md) · [Smallest closed separator](research/questions/Q110.md)
+The smallest closed separator has between 15 and 24 nodes. Lean checks both bounds. The 24-node term supplies identity inside the argument passed at the other call. [Universal lower bound](research/claims/C155.md) · [24-node witness](research/claims/C144.md) · [Smallest closed separator](research/questions/Q110.md)
 
 One positive fold suffices even when its conclusion must be the immediate argument of an application. The checked expanded term reduces in five steps to the separator. [C142](research/claims/C142.md) · [Verification receipt](results/problem-5-separation.json)
 
@@ -95,9 +95,9 @@ On the separate closed S/K basis, a smallest witness must start with S applied t
 
 | Issue | First obligation |
 |---|---|
-| [#112 · Smallest closed separator](https://github.com/mhenglein/positive-recursive-types/issues/112) | Search sizes 14 through 23 or raise the universal lower bound. [Scope and node count](research/questions/Q110.md) |
+| [#112 · Smallest closed separator](https://github.com/mhenglein/positive-recursive-types/issues/112) | Search sizes 15 through 23 or raise the universal lower bound. [Scope and node count](research/questions/Q110.md) |
 | [#113 · Literal identity and peel](https://github.com/mhenglein/positive-recursive-types/issues/113) | Certify the family census below 24 in Lean. [Grammar and counts](research/questions/Q111.md) |
-| [#117 · Fourteen-node terms](https://github.com/mhenglein/positive-recursive-types/issues/117) | All 98 target typings and 4,897 source exclusions are checked. Complete the universal syntax partition. [Counts and scopes](research/questions/Q115.md) |
+| [#118 · Application deletions](https://github.com/mhenglein/positive-recursive-types/issues/118) | Classify all 381 ways to shorten the 24-node witness by deleting applications. [Scope](research/questions/Q116.md) |
 | [#115 · Shorter beta ancestors](https://github.com/mhenglein/positive-recursive-types/issues/115) | Check longer paths into the literal construction. [Two-step exclusion](research/questions/Q113.md) |
 | [#52 · Force a type cycle](https://github.com/mhenglein/positive-recursive-types/issues/52) | Construct a nonnormal positive operator whose every target input fails the exact K test. Pure variable aliases, single-use expansions and safe erasures along a path to normal form preserve an explicit K input. [Lean criterion](research/claims/C057.md) |
 | [#35 · Fixed-observer search](https://github.com/mhenglein/positive-recursive-types/issues/35) | Start beyond size 17. Prefer positive applications outside the let-polymorphic cases. The 22K control shows where System F proofs reach their limit. |

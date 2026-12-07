@@ -266,3 +266,7 @@ import Problem5.Work.Q115ShapeCover
 import Problem5.Work.Q115BucketProof
 import Problem5.Work.Q115NegativeFast
 import Problem5.Work.Q115FourteenTest
+import Problem5.Work.Q115CoverageA
+import Problem5.Work.Q115CoverageB
+import Problem5.Work.Q115CoverageC
+import Problem5.Work.Q115SizeFourteen

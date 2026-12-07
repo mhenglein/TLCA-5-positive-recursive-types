@@ -2104,3 +2104,22 @@ import Problem5
 #print axioms Problem5.Work.Q115NegativeFast.hitPivot
 
 #print axioms Problem5.Work.Q115FourteenTest.fallbackSound
+
+#print axioms Problem5.Work.Q115SizeFourteen.targetAtFourteen
+#print axioms Problem5.Work.Q115SizeFourteen.noSeparatorAtFourteen
+#print axioms Problem5.Work.Q115SizeFourteen.targetThroughFourteen
+#print axioms Problem5.Work.Q115SizeFourteen.fifteenNodeLowerBound
+#print axioms Problem5.Work.Q115SizeFourteen.minimumBounds
+
+#print axioms Problem5.Work.Q115CoverageA.row1
+#print axioms Problem5.Work.Q115CoverageA.row5
+#print axioms Problem5.Work.Q115CoverageA.row6
+#print axioms Problem5.Work.Q115CoverageB.row2
+#print axioms Problem5.Work.Q115CoverageB.row4
+#print axioms Problem5.Work.Q115CoverageC.row0
+#print axioms Problem5.Work.Q115CoverageC.row3
+#print axioms Problem5.Work.Q115CoverageC.row7
+#print axioms Problem5.Work.Q115CoverageC.row8
+#print axioms Problem5.Work.Q115CoverageC.row9
+#print axioms Problem5.Work.Q115CoverageC.row10
+#print axioms Problem5.Work.Q115CoverageC.row11

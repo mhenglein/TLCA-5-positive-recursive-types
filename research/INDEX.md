@@ -616,15 +616,19 @@ No records yet.
 
 - [C152: Every closed separator has at least fourteen nodes](../research/claims/C152.md) (established)
   - Owner: unassigned
-  - Next: Check the fourteen-node residuals in Q115 and seek shorter witnesses in Q110.
+  - Next: The complete size-fourteen proof is C155. Continue the size search in Q110.
 
 - [C153: All 98 graph-positive fourteen-node residuals have strict System F typings](../research/claims/C153.md) (established)
   - Owner: unassigned
-  - Next: Connect the source exclusions and exact-size cover in Q115.
+  - Next: The complete size-fourteen proof is C155. Continue the size search in Q110.
 
 - [C154: All 4,897 negative fourteen-node residuals fail positive typing](../research/claims/C154.md) (established)
   - Owner: unassigned
-  - Next: Connect the complete raw tables to all closed fourteen-node terms in Q115.
+  - Next: The complete size-fourteen proof is C155. Continue the size search in Q110.
+
+- [C155: Every closed separator has at least fifteen nodes](../research/claims/C155.md) (established)
+  - Owner: unassigned
+  - Next: Search sizes 15 through 23 or improve either bound in Q110.
 
 ## Experiments
 
@@ -1092,7 +1096,7 @@ No records yet.
 
 - [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (open)
   - Owner: unassigned
-  - Next: Improve the interval 14 to 24. Q115 tracks size fourteen and Q113 tracks shorter beta ancestors.
+  - Next: Improve the interval 15 to 24. Q116 tracks application deletions and Q113 tracks shorter beta ancestors.
 
 - [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (open)
   - Owner: unassigned
@@ -1110,6 +1114,10 @@ No records yet.
   - Owner: unassigned
   - Next: Use C151 to prune attempts with this pattern.
 
-- [Q115: Does any closed fourteen-node term separate the systems?](../research/questions/Q115.md) (open)
+- [Q115: Does any closed fourteen-node term separate the systems?](../research/questions/Q115.md) (resolved)
   - Owner: unassigned
-  - Next: Connect the 4,897 source exclusions and 98 target typings to the complete size-fourteen syntax.
+  - Next: Use C155 for the size-fourteen theorem.
+
+- [Q116: Can deleting applications from the 24-node witness preserve separation?](../research/questions/Q116.md) (open)
+  - Owner: unassigned
+  - Next: Check all 381 proper prunings of the 24-node witness in Lean.

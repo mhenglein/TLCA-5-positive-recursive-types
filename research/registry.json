@@ -5423,7 +5423,7 @@
       "status": "open",
       "path": "research/questions/Q110.md",
       "owner": "",
-      "next_step": "Improve the interval 14 to 24. Q115 tracks size fourteen and Q113 tracks shorter beta ancestors.",
+      "next_step": "Improve the interval 15 to 24. Q116 tracks application deletions and Q113 tracks shorter beta ancestors.",
       "depends_on": [
         "C141",
         "C069",
@@ -5445,7 +5445,9 @@
         "research/claims/C150.md",
         "research/claims/C151.md",
         "research/questions/Q113.md",
-        "research/claims/C152.md"
+        "research/claims/C152.md",
+        "research/claims/C155.md",
+        "research/questions/Q116.md"
       ],
       "reviews": []
     },
@@ -5772,10 +5774,10 @@
     {
       "id": "Q115",
       "title": "Does any closed fourteen-node term separate the systems?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q115.md",
       "owner": "",
-      "next_step": "Connect the 4,897 source exclusions and 98 target typings to the complete size-fourteen syntax.",
+      "next_step": "Use C155 for the size-fourteen theorem.",
       "depends_on": [
         "C144",
         "C149",
@@ -5784,9 +5786,12 @@
       "evidence": [
         "research/work/Q110/finite-typing/residual_graphs.py",
         "research/claims/C153.md",
-        "research/claims/C154.md"
+        "research/claims/C154.md",
+        "research/claims/C155.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/q115-fourteen.md"
+      ]
     },
     {
       "id": "C152",
@@ -5794,7 +5799,7 @@
       "status": "established",
       "path": "research/claims/C152.md",
       "owner": "",
-      "next_step": "Check the fourteen-node residuals in Q115 and seek shorter witnesses in Q110.",
+      "next_step": "The complete size-fourteen proof is C155. Continue the size search in Q110.",
       "depends_on": [
         "C144",
         "C149"
@@ -5820,7 +5825,7 @@
       "status": "established",
       "path": "research/claims/C153.md",
       "owner": "",
-      "next_step": "Connect the source exclusions and exact-size cover in Q115.",
+      "next_step": "The complete size-fourteen proof is C155. Continue the size search in Q110.",
       "depends_on": [
         "C152"
       ],
@@ -5839,7 +5844,7 @@
       "status": "established",
       "path": "research/claims/C154.md",
       "owner": "",
-      "next_step": "Connect the complete raw tables to all closed fourteen-node terms in Q115.",
+      "next_step": "The complete size-fourteen proof is C155. Continue the size search in Q110.",
       "depends_on": [
         "C148",
         "C152"
@@ -5852,6 +5857,48 @@
       "reviews": [
         "reviews/q115-fourteen.md"
       ]
+    },
+    {
+      "id": "C155",
+      "title": "Every closed separator has at least fifteen nodes",
+      "status": "established",
+      "path": "research/claims/C155.md",
+      "owner": "",
+      "next_step": "Search sizes 15 through 23 or improve either bound in Q110.",
+      "depends_on": [
+        "C144",
+        "C152",
+        "C153",
+        "C154"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q115SizeFourteen.lean",
+        "formal/Problem5/Work/Q115ShapeTyping.lean",
+        "formal/Problem5/Work/Q115ShapeCover.lean",
+        "formal/Problem5/Work/Q115BucketProof.lean",
+        "formal/Problem5/Work/Q115FourteenTest.lean",
+        "formal/Problem5/Work/Q115CoverageA.lean",
+        "formal/Problem5/Work/Q115CoverageB.lean",
+        "formal/Problem5/Work/Q115CoverageC.lean"
+      ],
+      "reviews": [
+        "reviews/q115-fourteen.md"
+      ]
+    },
+    {
+      "id": "Q116",
+      "title": "Can deleting applications from the 24-node witness preserve separation?",
+      "status": "open",
+      "path": "research/questions/Q116.md",
+      "owner": "",
+      "next_step": "Check all 381 proper prunings of the 24-node witness in Lean.",
+      "depends_on": [
+        "C144"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110Identity.lean"
+      ],
+      "reviews": []
     }
   ]
 }

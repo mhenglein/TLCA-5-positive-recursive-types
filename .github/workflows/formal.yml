@@ -12,7 +12,7 @@ permissions:
 jobs:
   lean:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -79,3 +79,7 @@ jobs:
           python3 -E -B research/work/Q110/compact/literal_census.py
           python3 -E -B research/work/Q112/coverage/certify_thirteen.py
           (cd formal && lake env lean ../research/work/Q112/thirteen/row574.lean)
+          python3 -E -B research/work/Q110/finite-typing/residual_graphs.py 14 --show-terms > "$RUNNER_TEMP/size14.jsonl"
+          python3 -E -B research/work/Q115/negative/certify_fourteen.py --export "$RUNNER_TEMP/size14.jsonl"
+          python3 -E -B research/work/Q115/negative/certify_fast.py --export "$RUNNER_TEMP/size14.jsonl"
+          python3 -E -B research/work/Q115/coverage/check_tables.py --export "$RUNNER_TEMP/size14.jsonl"

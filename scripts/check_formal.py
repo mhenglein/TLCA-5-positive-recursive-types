@@ -54,8 +54,6 @@ def main() -> int:
             f"got {runtime.strip()!r}"
         )
 
-    run(["lake", "build"], cwd=FORMAL)
-
     try:
         inventory = json.loads(AUDIT.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
@@ -93,7 +91,14 @@ def main() -> int:
         names.append(name)
         modules.add(module)
 
-    for module in sorted(modules):
+    # A single size-14 coverage module can use 4 GB. Build its large dependencies
+    # first and serialize the three covers so a clean build fits the hosted runner.
+    large = sorted(m for m in modules if m.startswith("Problem5.Work.Q115NegativeFourteenPart"))
+    large += sorted(m for m in modules if m.startswith("Problem5.Work.Q115Coverage"))
+    for module in large:
+        run(["lake", "build", f"+{module}"], cwd=FORMAL)
+    run(["lake", "build"], cwd=FORMAL)
+    for module in sorted(modules.difference(large)):
         run(["lake", "build", f"+{module}"], cwd=FORMAL)
 
     audit = run(["lake", "env", "lean", "AxiomAudit.lean"], cwd=FORMAL)

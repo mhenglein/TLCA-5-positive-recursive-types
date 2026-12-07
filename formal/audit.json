@@ -14912,6 +14912,159 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q115SizeFourteen.targetAtFourteen",
+      "module": "Problem5.Work.Q115SizeFourteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115SizeFourteen.noSeparatorAtFourteen",
+      "module": "Problem5.Work.Q115SizeFourteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115SizeFourteen.targetThroughFourteen",
+      "module": "Problem5.Work.Q115SizeFourteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115SizeFourteen.fifteenNodeLowerBound",
+      "module": "Problem5.Work.Q115SizeFourteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115SizeFourteen.minimumBounds",
+      "module": "Problem5.Work.Q115SizeFourteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115CoverageA.row1",
+      "module": "Problem5.Work.Q115CoverageA",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115CoverageA.row5",
+      "module": "Problem5.Work.Q115CoverageA",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115CoverageA.row6",
+      "module": "Problem5.Work.Q115CoverageA",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115CoverageB.row2",
+      "module": "Problem5.Work.Q115CoverageB",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115CoverageB.row4",
+      "module": "Problem5.Work.Q115CoverageB",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115CoverageC.row0",
+      "module": "Problem5.Work.Q115CoverageC",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115CoverageC.row3",
+      "module": "Problem5.Work.Q115CoverageC",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115CoverageC.row7",
+      "module": "Problem5.Work.Q115CoverageC",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115CoverageC.row8",
+      "module": "Problem5.Work.Q115CoverageC",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115CoverageC.row9",
+      "module": "Problem5.Work.Q115CoverageC",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115CoverageC.row10",
+      "module": "Problem5.Work.Q115CoverageC",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115CoverageC.row11",
+      "module": "Problem5.Work.Q115CoverageC",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
