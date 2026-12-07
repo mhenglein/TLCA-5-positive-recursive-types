@@ -104,9 +104,9 @@ jobs:
     steps:
       - *checkout
       - *install-lean
-      - name: Compare the calculus definitions with the research proof
+      - name: Compare the calculus definitions and original theorem with the research proof
         run: |
-          for module in Syntax Positive Omega Target; do
+          for module in Syntax Positive Omega Target Solution; do
             cmp "formal/Problem5/$module.lean" "standalone/Problem5/$module.lean"
           done
       - name: Build and kernel-check the paper proof outside the repository

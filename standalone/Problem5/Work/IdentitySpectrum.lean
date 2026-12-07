@@ -1,15 +1,11 @@
 import Problem5.Work.Q025UniversalDomains
 import Problem5.Work.Q024OrderedInstances
 import Problem5.Work.Q023Normalization
-import Problem5.Omega
-import Problem5.Work.Q001Basis
-import Problem5.Work.Q006Confluence
-import Problem5.Work.Q020Spine
-import Problem5.Syntax
-import Problem5.Positive
-import Problem5.Target
+
 namespace Problem5.Work.IdentitySpectrum
+
 open Omega Q006Confluence Q020Spine Q024OrderedInstances
+
 /-- Open a universal typing with a fresh constructor variable, including in open term contexts. -/
 theorem freshUniversal (h : HasType d g m (.all k b)) :
     HasType (k :: d) (g.map (Ty.rename Nat.succ)) m b := by
@@ -34,4 +30,5 @@ theorem freshUniversal (h : HasType d g m (.all k b)) :
     funext i
     cases i <;> rfl
   simpa only [Ty.rename,opened] using res
+
 end Problem5.Work.IdentitySpectrum

@@ -24,11 +24,15 @@ example :
 open Lean Elab Command in
 run_cmd
   let standard := [``propext, ``Classical.choice, ``Quot.sound]
+  let spineAxioms := [``propext, ``Quot.sound]
   let checks : List (Name × List Name) := [
     (``Paper.displayedCode, []), (``Paper.size, []),
     (``Paper.closed, [``propext, ``Classical.choice]),
     (``Paper.positiveTyping, [``propext]), (``Paper.namedPositive, [``propext]),
-    (``Paper.sharedDeclaration, standard), (``Paper.unequalGaps, [``propext, ``Quot.sound]),
+    (``Paper.sharedDeclaration, standard), (``Paper.unequalGaps, spineAxioms),
+    (``Work.Q109EndpointBounds.pushMinimum, spineAxioms),
+    (``Work.Q109EndpointBounds.peelHeight, spineAxioms),
+    (``Work.Q109TelescopeObstruction.excludeOpened, spineAxioms),
     (``Paper.noOmega, standard), (``Paper.noNamedAssignment, standard),
     (``Paper.separation, standard), (``Solution.separation, standard)]
   for (decl, expected) in checks do

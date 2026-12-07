@@ -1,14 +1,9 @@
-import Problem5.Omega
-import Problem5.Work.Q001Basis
-import Problem5.Work.Q006Confluence
-import Problem5.Work.Q012
-import Problem5.Work.Q015Reduction
 import Problem5.Work.Q023Normalization
-import Problem5.Syntax
-import Problem5.Positive
-import Problem5.Target
+
 namespace Problem5.Work.Q027NormalTest
+
 open Omega Q001Basis Q006Confluence
+
 /-- Constructor-convertible context entries allow the identical term derivation. -/
 private theorem changeContext {g' : List Ty} (h : HasType d g m t)
     (keep : ∀ (i : Nat) b, g[i]? = some b → ∃ c, g'[i]? = some c ∧ HasKind d c .star ∧ Conv c b) :
@@ -35,6 +30,7 @@ private theorem changeContext {g' : List Ty} (h : HasType d g m t)
     exact ⟨_, by simp [atC], kindRen kc (fun _ _ e => e), Q023Normalization.convRename eq _⟩
   | inst _ k ih => exact .inst (ih keep) k
   | conv _ eq k ih => exact .conv (ih keep) eq k
+
 /-- Exact arrow elimination for a syntactic lambda in a well-kinded context. -/
 theorem lambdaBody (h : HasType d g (.lam m) (.arr a b)) (wf : Q015Reduction.Good d g) :
     HasType d (a :: g) m b := by
@@ -51,4 +47,5 @@ theorem lambdaBody (h : HasType d g (.lam m) (.arr a b)) (wf : Q015Reduction.Goo
       cases i with
       | zero => exact ⟨_, rfl, ka, (Option.some.inj entry) ▸ dom⟩
       | succ i => exact ⟨_, entry, wf i t entry, .refl⟩
+
 end Problem5.Work.Q027NormalTest

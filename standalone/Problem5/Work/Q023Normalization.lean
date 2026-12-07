@@ -1,27 +1,29 @@
 import Problem5.Work.Q020Spine
-import Problem5.Omega
-import Problem5.Work.Q006Confluence
-import Problem5.Syntax
-import Problem5.Positive
-import Problem5.Target
+
 namespace Problem5.Work.Q023Normalization
+
 open Problem5
 open Problem5.Omega
 open Problem5.Work.Q006Confluence
 open Problem5.Work.Q020Spine
+
 def Weak (t : Ty) : Prop :=
   ∃ n, BetaNormal n ∧ Conv t n
+
 def Red : Kind → Ty → Prop
   | .star => Weak
   | .arr k j => fun t =>
       Weak t ∧ ∀ (r : Nat → Nat) (a : Ty), Red k a →
         Red j (.app (t.rename r) a)
+
 inductive Neutral : Ty → Prop where
   | var : Neutral (.var n)
   | app : Neutral f → Weak a → Neutral (.app f a)
+
 inductive HeadNeutral : Ty → Prop where
   | var : HeadNeutral (.var n)
   | app : HeadNeutral f → BetaNormal a → HeadNeutral (.app f a)
+
 theorem normalRename {t : Ty} (h : BetaNormal t) (r : Nat → Nat) :
     BetaNormal (t.rename r) := by
   induction h generalizing r with
@@ -38,6 +40,7 @@ theorem normalRename {t : Ty} (h : BetaNormal t) (r : Nat → Nat) :
       | all b => simp [Ty.rename] at e
       | abs b => exact False.elim (noAbs _ _ rfl)
       | app f a => simp [Ty.rename] at e
+
 theorem convRename {t u : Ty} (h : Conv t u) (r : Nat → Nat) :
     Conv (t.rename r) (u.rename r) := by
   induction h generalizing r with
@@ -51,33 +54,40 @@ theorem convRename {t u : Ty} (h : Conv t u) (r : Nat → Nat) :
   | all _ ih => exact .all (ih (upRen r))
   | abs _ ih => exact .abs (ih (upRen r))
   | app _ _ ih₁ ih₂ => exact .app (ih₁ r) (ih₂ r)
+
 theorem weakRename {t : Ty} (h : Weak t) (r : Nat → Nat) :
     Weak (t.rename r) := by
   obtain ⟨n, hn, ht⟩ := h
   exact ⟨n.rename r, normalRename hn r, convRename ht r⟩
+
 theorem weakArr {a b : Ty} (ha : Weak a) (hb : Weak b) :
     Weak (.arr a b) := by
   obtain ⟨a', hna, haa⟩ := ha
   obtain ⟨b', hnb, hbb⟩ := hb
   exact ⟨.arr a' b', .arr hna hnb, .arr haa hbb⟩
+
 theorem weakAll {k : Kind} {a : Ty} (ha : Weak a) :
     Weak (.all k a) := by
   obtain ⟨a', hna, haa⟩ := ha
   exact ⟨.all k a', .all hna, .all haa⟩
+
 theorem weakAbs {k : Kind} {a : Ty} (ha : Weak a) :
     Weak (.abs k a) := by
   obtain ⟨a', hna, haa⟩ := ha
   exact ⟨.abs k a', .abs hna, Conv.abs haa⟩
+
 theorem neutralRename {t : Ty} (h : Neutral t) (r : Nat → Nat) :
     Neutral (t.rename r) := by
   induction h generalizing r with
   | var => exact .var
   | app h ha ih => exact .app (ih r) (weakRename ha r)
+
 theorem headNeutralNotAbs {t : Ty} (h : HeadNeutral t) :
     ∀ k b, t ≠ .abs k b := by
   induction h with
   | var => intro k b e; cases e
   | app _ _ ih => intro k b e; cases e
+
 theorem neutralNormalize {t : Ty} (h : Neutral t) :
     ∃ n, BetaNormal n ∧ Conv t n ∧ HeadNeutral n := by
   induction h with
@@ -87,13 +97,16 @@ theorem neutralNormalize {t : Ty} (h : Neutral t) :
     obtain ⟨a, hna, hta⟩ := ha
     exact ⟨.app f a, .app hnf hna (headNeutralNotAbs hhead),
       .app htf hta, .app hhead hna⟩
+
 theorem neutralWeak {t : Ty} (h : Neutral t) : Weak t := by
   obtain ⟨n, hn, ht, _⟩ := neutralNormalize h
   exact ⟨n, hn, ht⟩
+
 theorem redWeak {k : Kind} {t : Ty} (h : Red k t) : Weak t := by
   cases k with
   | star => exact h
   | arr k j => exact h.1
+
 theorem redRename : ∀ {k t}, Red k t → ∀ r, Red k (t.rename r) := by
   intro k
   induction k with
@@ -106,6 +119,7 @@ theorem redRename : ∀ {k t}, Red k t → ∀ r, Red k (t.rename r) := by
     intro s a ha
     rw [tyRR]
     exact h.2 (fun i => s (r i)) a ha
+
 theorem neutralRed : ∀ (k : Kind) {t : Ty}, Neutral t → Red k t := by
   intro k
   induction k with
@@ -118,8 +132,10 @@ theorem neutralRed : ∀ (k : Kind) {t : Ty}, Neutral t → Red k t := by
     intro r a ha
     apply ihj
     exact .app (neutralRename ht r) (redWeak ha)
+
 def Realizes (s : Nat → Ty) (d : List Kind) : Prop :=
   ∀ i k, d[i]? = some k → Red k (s i)
+
 theorem realizesLift {d : List Kind} {s : Nat → Ty} (l : Kind)
     (rs : Realizes s d) : Realizes (liftSub s) (l :: d) := by
   intro i k entry
@@ -127,9 +143,11 @@ theorem realizesLift {d : List Kind} {s : Nat → Ty} (l : Kind)
   | zero => exact neutralRed k .var
   | succ i =>
     apply redRename (rs i k (by simpa using entry)) Nat.succ
+
 def pushSub (s : Nat → Ty) (r : Nat → Nat) (a : Ty) : Nat → Ty
   | 0 => a
   | n+1 => (s n).rename r
+
 theorem substVarRename (t : Ty) (r : Nat → Nat) :
     t.subst (fun i => .var (r i)) = t.rename r := by
   induction t generalizing r with
@@ -143,6 +161,7 @@ theorem substVarRename (t : Ty) (r : Nat → Nat) :
       funext i
       cases i <;> rfl
     rw [e, ih]
+
 theorem instantiateAbsSub (t : Ty) (s : Nat → Ty) (r : Nat → Nat) (a : Ty) :
     instantiate ((t.subst (liftSub s)).rename (upRen r)) a =
       t.subst (pushSub s r a) := by
@@ -154,10 +173,12 @@ theorem instantiateAbsSub (t : Ty) (s : Nat → Ty) (r : Nat → Nat) (a : Ty) :
   | zero => rfl
   | succ i =>
     simp [liftSub, tyRR, tySR, substVarRename, upRen]
+
 theorem renameId (t : Ty) : t.rename id = t := by
   calc
     t.rename id = t.subst (fun i => .var (id i)) := (substVarRename t id).symm
     _ = t := by simpa using tyIdentity t
+
 theorem redConv : ∀ (k : Kind) {t u : Ty}, Red k t → Conv t u → Red k u := by
   intro k
   induction k with
@@ -173,6 +194,7 @@ theorem redConv : ∀ (k : Kind) {t u : Ty}, Red k t → Conv t u → Red k u :=
     · intro r a ha
       apply ihj (ht.2 r a ha)
       exact Conv.app (convRename htu r) .refl
+
 theorem fundamental {d : List Kind} {t : Ty} {k : Kind}
     (h : HasKind d t k) {s : Nat → Ty} (rs : Realizes s d) :
     Red k (t.subst s) := by
@@ -203,6 +225,7 @@ theorem fundamental {d : List Kind} {t : Ty} {k : Kind}
     rename_i d0 f0 k0 j0 a0 hf0 ha0
     have applied := ihf rs |>.2 id (a0.subst s) (iha rs)
     simpa [Ty.subst, renameId] using applied
+
 theorem normalizeKind {d : List Kind} {t : Ty} {k : Kind}
     (h : HasKind d t k) :
     ∃ n, BetaNormal n ∧ Conv t n := by
@@ -215,4 +238,5 @@ theorem normalizeKind {d : List Kind} {t : Ty} {k : Kind}
   obtain ⟨n, hn, hconv⟩ := redWeak red
   refine ⟨n, hn, ?_⟩
   simpa [s, tyIdentity] using hconv
+
 end Problem5.Work.Q023Normalization

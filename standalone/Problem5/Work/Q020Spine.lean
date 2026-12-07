@@ -1,14 +1,12 @@
 import Problem5.Work.Q015Reduction
-import Problem5.Omega
-import Problem5.Work.Q006Confluence
-import Problem5.Syntax
-import Problem5.Positive
-import Problem5.Target
+
 namespace Problem5.Work.Q020Spine
+
 open Problem5
 open Problem5.Omega
 open Problem5.Work.Q006Confluence
 open Problem5.Work.Q015Reduction
+
 inductive BetaNormal : Ty → Prop where
   | var : BetaNormal (.var n)
   | arr : BetaNormal a → BetaNormal b → BetaNormal (.arr a b)
@@ -16,15 +14,18 @@ inductive BetaNormal : Ty → Prop where
   | abs : BetaNormal b → BetaNormal (.abs k b)
   | app : BetaNormal f → BetaNormal a →
       (∀ k b, f ≠ .abs k b) → BetaNormal (.app f a)
+
 def leadingLambdas : Term → Nat
   | .var _ => 0
   | .lam m => leadingLambdas m + 1
   | .app _ _ => 0
+
 /-- Number of arrows on the right spine, skipping universal binders. -/
 def arrowSpine : Ty → Nat
   | .arr _ b => arrowSpine b + 1
   | .all _ b => arrowSpine b
   | _ => 0
+
 theorem normalParEq {t u : Ty} (hn : BetaNormal t) (h : Par t u) : u = t := by
   induction hn generalizing u with
   | var =>
@@ -54,12 +55,14 @@ theorem normalParEq {t u : Ty} (hn : BetaNormal t) (h : Par t u) : u = t := by
       rfl
     | beta hb ha =>
       exact False.elim (noAbs _ _ rfl)
+
 theorem normalStarEq {t u : Ty} (hn : BetaNormal t) (h : Star t u) : u = t := by
   induction h with
   | refl => rfl
   | tail h step ih =>
     cases ih
     exact normalParEq hn step
+
 theorem normalArrView {n a b : Ty} (hn : BetaNormal n)
     (h : Conv n (.arr a b)) :
     ∃ c d, n = .arr c d ∧ Conv a c ∧ Conv b d := by
@@ -68,6 +71,7 @@ theorem normalArrView {n a b : Ty} (hn : BetaNormal n)
   cases ew
   obtain ⟨c, d, rfl, hac, hbd⟩ := starArrInv hav
   exact ⟨c, d, rfl, starToConv hac, starToConv hbd⟩
+
 theorem normalAllView {n : Ty} {k : Kind} {b : Ty} (hn : BetaNormal n)
     (h : Conv n (.all k b)) :
     ∃ c, n = .all k c ∧ Conv b c := by
@@ -76,6 +80,7 @@ theorem normalAllView {n : Ty} {k : Kind} {b : Ty} (hn : BetaNormal n)
   cases ew
   obtain ⟨c, rfl, hbc⟩ := starAllInv hav
   exact ⟨c, rfl, starToConv hbc⟩
+
 theorem viewBound
     (body : Term)
     (termBound : ∀ {d g a}, HasType d g body a →
@@ -97,6 +102,7 @@ theorem viewBound
     cases hn with
     | all hnc =>
       exact ih termBound (n := c) hnc hbc.sym
+
 theorem leadingLambdaBound
     {d g m a} (h : HasType d g m a)
     {n} (hn : BetaNormal n) (ha : Conv a n) :
@@ -109,4 +115,5 @@ theorem leadingLambdaBound
     exact viewBound body
       (fun {d g a} hbody {n} hn hconv => ih hbody hn hconv)
       hn (ha.sym.trans hav) view
+
 end Problem5.Work.Q020Spine

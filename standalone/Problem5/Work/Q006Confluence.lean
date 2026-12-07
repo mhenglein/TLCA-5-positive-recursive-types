@@ -1,9 +1,9 @@
-import Problem5.Omega
-import Problem5.Syntax
-import Problem5.Positive
 import Problem5.Target
+
 namespace Problem5.Work.Q006Confluence
+
 open Problem5.Omega
+
 inductive Par : Ty → Ty → Prop where
   | var : Par (.var n) (.var n)
   | arr : Par a c → Par b d → Par (.arr a b) (.arr c d)
@@ -12,6 +12,7 @@ inductive Par : Ty → Ty → Prop where
   | app : Par f g → Par a b → Par (.app f a) (.app g b)
   | beta : Par b b' → Par a a' →
       Par (.app (.abs k b) a) (instantiate b' a')
+
 theorem parRefl : ∀ t : Ty, Par t t := by
   intro t
   induction t with
@@ -20,6 +21,7 @@ theorem parRefl : ∀ t : Ty, Par t t := by
   | all _ _ ih => exact .all ih
   | abs _ _ ih => exact .abs ih
   | app _ _ ih₁ ih₂ => exact .app ih₁ ih₂
+
 theorem tyRR (t : Ty) (r s : Nat → Nat) :
     (t.rename r).rename s = t.rename (fun i => s (r i)) := by
   induction t generalizing r s with
@@ -30,6 +32,7 @@ theorem tyRR (t : Ty) (r s : Nat → Nat) :
     congr 2
     funext i
     cases i <;> rfl
+
 theorem tySR (t : Ty) (r : Nat → Nat) (s : Nat → Ty) :
     (t.rename r).subst s = t.subst (fun i => s (r i)) := by
   induction t generalizing r s with
@@ -40,6 +43,7 @@ theorem tySR (t : Ty) (r : Nat → Nat) (s : Nat → Ty) :
     congr 2
     funext i
     cases i <;> rfl
+
 theorem tyRS (t : Ty) (s : Nat → Ty) (r : Nat → Nat) :
     (t.subst s).rename r = t.subst (fun i => (s i).rename r) := by
   induction t generalizing r s with
@@ -52,6 +56,7 @@ theorem tyRS (t : Ty) (s : Nat → Ty) (r : Nat → Nat) :
     cases i with
     | zero => rfl
     | succ i => simp [liftSub, tyRR, upRen]
+
 theorem tySS (t : Ty) (r s : Nat → Ty) :
     (t.subst r).subst s = t.subst (fun i => (r i).subst s) := by
   induction t generalizing r s with
@@ -64,6 +69,7 @@ theorem tySS (t : Ty) (r s : Nat → Ty) :
     cases i with
     | zero => rfl
     | succ i => simp [liftSub, tySR, tyRS]
+
 theorem tyIdentity (t : Ty) : t.subst Ty.var = t := by
   induction t with
   | var => rfl
@@ -73,6 +79,7 @@ theorem tyIdentity (t : Ty) : t.subst Ty.var = t := by
       funext i
       cases i <;> rfl
     simp [Ty.subst, e, ih]
+
 theorem instSub (a b : Ty) (s : Nat → Ty) :
     (instantiate b a).subst s = instantiate (b.subst (liftSub s)) (a.subst s) := by
   simp only [instantiate, tySS]
@@ -81,6 +88,7 @@ theorem instSub (a b : Ty) (s : Nat → Ty) :
   cases i with
   | zero => rfl
   | succ i => simp [liftSub, tySR, tyIdentity, Ty.subst]
+
 theorem instRename (b a : Ty) (r : Nat → Nat) :
     (instantiate b a).rename r = instantiate (b.rename (upRen r)) (a.rename r) := by
   unfold instantiate
@@ -93,6 +101,7 @@ theorem instRename (b a : Ty) (r : Nat → Nat) :
       congr 2
       funext i
       cases i <;> rfl
+
 mutual
   theorem parRename {t u : Ty} (h : Par t u) (r : Nat → Nat) :
       Par (t.rename r) (u.rename r) := by
@@ -128,7 +137,9 @@ mutual
         cases i with
         | zero => exact .var
         | succ i => exact parRename (hs i) Nat.succ)) (iha hs)
+
 end
+
 theorem parInst {b b' a a' : Ty} (hb : Par b b') (ha : Par a a') :
     Par (instantiate b a) (instantiate b' a') := by
   unfold instantiate
@@ -136,6 +147,7 @@ theorem parInst {b b' a a' : Ty} (hb : Par b b') (ha : Par a a') :
     cases i with
     | zero => exact ha
     | succ i => exact .var)
+
 theorem parDiamond {t u v : Ty} (h₁ : Par t u) (h₂ : Par t v) :
     ∃ w, Par u w ∧ Par v w := by
   induction h₁ generalizing v with
@@ -193,13 +205,16 @@ theorem parDiamond {t u v : Ty} (h₁ : Par t u) (h₂ : Par t v) :
       exact ⟨instantiate w₁ w₂,
         parInst hu₁ hu₂,
         parInst hv₁ hv₂⟩
+
 inductive Star : Ty → Ty → Prop where
   | refl : Star a a
   | tail : Star a b → Par b c → Star a c
+
 theorem starTrans {a b c : Ty} (h₁ : Star a b) (h₂ : Star b c) : Star a c := by
   induction h₂ with
   | refl => exact h₁
   | tail _ h ih => exact .tail ih h
+
 theorem strip {a b c : Ty} (hd : ∀ {x y z : Ty}, Par x y → Par x z →
     ∃ w, Par y w ∧ Par z w) (hab : Par a b) (hac : Star a c) :
     ∃ d, Star b d ∧ Par c d := by
@@ -209,6 +224,7 @@ theorem strip {a b c : Ty} (hd : ∀ {x y z : Ty}, Par x y → Par x z →
     obtain ⟨d, hbd, hcd⟩ := ih
     obtain ⟨e, hde, hc'e⟩ := hd hcd hcc'
     exact ⟨e, .tail hbd hde, hc'e⟩
+
 theorem starConfluent {a b c : Ty} (hd : ∀ {x y z : Ty}, Par x y → Par x z →
     ∃ w, Par y w ∧ Par z w) (hab : Star a b) (hac : Star a c) :
     ∃ d, Star b d ∧ Star c d := by
@@ -218,40 +234,49 @@ theorem starConfluent {a b c : Ty} (hd : ∀ {x y z : Ty}, Par x y → Par x z �
     obtain ⟨d, hbd, hcd⟩ := ih hac
     obtain ⟨e, hb'e, hde⟩ := strip hd hbb' hbd
     exact ⟨e, hb'e, .tail hcd hde⟩
+
 theorem starArrL {a b c : Ty} (h : Star a b) : Star (.arr a c) (.arr b c) := by
   induction h with
   | refl => exact .refl
   | tail h step ih => exact .tail ih (.arr step (parRefl _))
+
 theorem starArrR {a b c : Ty} (h : Star a b) : Star (.arr c a) (.arr c b) := by
   induction h with
   | refl => exact .refl
   | tail h step ih => exact .tail ih (.arr (parRefl _) step)
+
 theorem starArr {a b c d : Ty} (h₁ : Star a c) (h₂ : Star b d) :
     Star (.arr a b) (.arr c d) :=
   starTrans (starArrL h₁) (starArrR h₂)
+
 theorem starAll {k : Kind} {a b : Ty} (h : Star a b) :
     Star (.all k a) (.all k b) := by
   induction h with
   | refl => exact .refl
   | tail h step ih => exact .tail ih (.all step)
+
 theorem starAbs {k : Kind} {a b : Ty} (h : Star a b) :
     Star (.abs k a) (.abs k b) := by
   induction h with
   | refl => exact .refl
   | tail h step ih => exact .tail ih (.abs step)
+
 theorem starAppL {a b c : Ty} (h : Star a b) :
     Star (.app a c) (.app b c) := by
   induction h with
   | refl => exact .refl
   | tail h step ih => exact .tail ih (.app step (parRefl _))
+
 theorem starAppR {a b c : Ty} (h : Star a b) :
     Star (.app c a) (.app c b) := by
   induction h with
   | refl => exact .refl
   | tail h step ih => exact .tail ih (.app (parRefl _) step)
+
 theorem starApp {a b c d : Ty} (h₁ : Star a c) (h₂ : Star b d) :
     Star (.app a b) (.app c d) :=
   starTrans (starAppL h₁) (starAppR h₂)
+
 theorem convJoin {a b : Ty} (h : Conv a b) :
     ∃ w, Star a w ∧ Star b w := by
   induction h with
@@ -279,6 +304,7 @@ theorem convJoin {a b : Ty} (h : Conv a b) :
     obtain ⟨w₁, ha, hc⟩ := ih₁
     obtain ⟨w₂, hb, hd⟩ := ih₂
     exact ⟨.app w₁ w₂, starApp ha hb, starApp hc hd⟩
+
 theorem starArrInv {a b t : Ty} (h : Star (.arr a b) t) :
     ∃ c d, t = .arr c d ∧ Star a c ∧ Star b d := by
   induction h with
@@ -287,6 +313,7 @@ theorem starArrInv {a b t : Ty} (h : Star (.arr a b) t) :
     obtain ⟨c, d, rfl, hac, hbd⟩ := ih
     cases step with
     | arr hc hd => exact ⟨_, _, rfl, .tail hac hc, .tail hbd hd⟩
+
 theorem starAllInv {k : Kind} {a t : Ty} (h : Star (.all k a) t) :
     ∃ b, t = .all k b ∧ Star a b := by
   induction h with
@@ -295,6 +322,7 @@ theorem starAllInv {k : Kind} {a t : Ty} (h : Star (.all k a) t) :
     obtain ⟨b, rfl, hab⟩ := ih
     cases step with
     | all hb => exact ⟨_, rfl, .tail hab hb⟩
+
 theorem parToConv {a b : Ty} (h : Par a b) : Conv a b := by
   induction h with
   | var => exact .refl
@@ -303,10 +331,12 @@ theorem parToConv {a b : Ty} (h : Par a b) : Conv a b := by
   | abs _ ih => exact .abs ih
   | app _ _ ih₁ ih₂ => exact .app ih₁ ih₂
   | beta _ _ ih₁ ih₂ => exact .trans (.app (.abs ih₁) ih₂) .beta
+
 theorem starToConv {a b : Ty} (h : Star a b) : Conv a b := by
   induction h with
   | refl => exact .refl
   | tail _ step ih => exact .trans ih (parToConv step)
+
 theorem arrInjective {a b c d : Ty} (h : Conv (.arr a b) (.arr c d)) :
     Conv a c ∧ Conv b d := by
   obtain ⟨w, haw, hcw⟩ := convJoin h
@@ -324,6 +354,7 @@ theorem arrInjective {a b c d : Ty} (h : Conv (.arr a b) (.arr c d)) :
   subst y'
   exact ⟨.trans (starToConv hax) (starToConv hcx).sym,
     .trans (starToConv hby) (starToConv hdy).sym⟩
+
 theorem allInjective {k : Kind} {a b : Ty} (h : Conv (.all k a) (.all k b)) :
     Conv a b := by
   obtain ⟨w, haw, hbw⟩ := convJoin h
@@ -335,6 +366,7 @@ theorem allInjective {k : Kind} {a b : Ty} (h : Conv (.all k a) (.all k b)) :
     rfl
   subst y
   exact .trans (starToConv hax) (starToConv hby).sym
+
 theorem allBinderKind {k j : Kind} {a b : Ty}
     (h : Conv (.all k a) (.all j b)) : k = j ∧ Conv a b := by
   obtain ⟨w, haw, hbw⟩ := convJoin h
@@ -343,6 +375,7 @@ theorem allBinderKind {k j : Kind} {a b : Ty}
   have e : Ty.all k x = Ty.all j y := hwk.symm.trans hwj
   cases e
   exact ⟨rfl, .trans (starToConv hax) (starToConv hby).sym⟩
+
 theorem allNotArr {k : Kind} {a b c : Ty} :
     ¬ Conv (.all k a) (.arr b c) := by
   intro h
@@ -351,8 +384,10 @@ theorem allNotArr {k : Kind} {a b c : Ty} :
   obtain ⟨y, z, hw', _, _⟩ := starArrInv hbw
   cases hw
   cases hw'
+
 theorem arrNotAll {a b : Ty} {k : Kind} {c : Ty} :
     ¬ Conv (.arr a b) (.all k c) := by
   intro h
   exact allNotArr h.sym
+
 end Problem5.Work.Q006Confluence

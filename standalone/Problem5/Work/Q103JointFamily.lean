@@ -1,20 +1,16 @@
-import Problem5.Omega
-import Problem5.Work.Q001Basis
-import Problem5.Work.Q006Confluence
-import Problem5.Work.Q012
-import Problem5.Work.Q020Spine
 import Problem5.Work.Q023Normalization
 import Problem5.Work.Q025UniversalDomains
-import Problem5.Syntax
-import Problem5.Positive
-import Problem5.Target
+
 namespace Problem5.Work.Q103JointFamily
+
 open Omega Q006Confluence
 open Q020Spine (BetaNormal arrowSpine leadingLambdas)
+
 /-- A neutral constructor whose leftmost variable is in the specified set. -/
 inductive Head (fixed : Nat → Prop) : Ty → Prop where
   | var : fixed i → Head fixed (.var i)
   | app : Head fixed f → Head fixed (.app f u)
+
 private theorem Head.par (h : Head fixed t) (red : Par t v) : Head fixed v := by
   induction h generalizing v with
   | var ok => cases red; exact .var ok
@@ -22,21 +18,26 @@ private theorem Head.par (h : Head fixed t) (red : Par t v) : Head fixed v := by
     cases red with
     | app rf _ => exact .app (ih rf)
     | beta => cases h
+
 private theorem Head.star (h : Head fixed t) (red : Star t v) : Head fixed v := by
   induction red with
   | refl => exact h
   | tail _ step ih => exact ih.par step
+
 private theorem Head.noArr (h : Head fixed t) (eq : Conv t (.arr a b)) : False := by
   obtain ⟨u,l,r⟩ := convJoin eq
   obtain ⟨_,_,rfl,_,_⟩ := starArrInv r
   cases h.star l
+
 private theorem Head.noAll (h : Head fixed t) (eq : Conv t (.all k b)) : False := by
   obtain ⟨u,l,r⟩ := convJoin eq
   obtain ⟨_,rfl,_⟩ := starAllInv r
   cases h.star l
+
 def extend (bound : Bool) (fixed : Nat → Prop) : Nat → Prop
   | 0 => bound = true
   | i+1 => fixed i
+
 /-- Count right-hand arrows ending at a protected variable. Universals
     protect their bound variable precisely when `bound` is true. -/
 inductive Spine (bound : Bool) : (Nat → Prop) → Ty → Nat → Prop where
@@ -44,15 +45,18 @@ inductive Spine (bound : Bool) : (Nat → Prop) → Ty → Nat → Prop where
   | arr : Spine bound fixed b n → Spine bound fixed (.arr a b) (n+1)
   | all : Spine bound (extend bound fixed) b n → Spine bound fixed (.all k b) n
   | conv : Spine bound fixed t n → Conv t u → Spine bound fixed u n
+
 private theorem Head.sub (h : Head fixed t)
     (keep : ∀ i, fixed i → Head fixed' (s i)) : Head fixed' (t.subst s) := by
   induction h with
   | var ok => exact keep _ ok
   | app _ ih => exact .app ih
+
 private theorem Head.ren (h : Head fixed t)
     (keep : ∀ i, fixed i → fixed' (r i)) : Head fixed' (t.rename r) := by
   simpa only [Q023Normalization.substVarRename] using h.sub (s := fun i => .var (r i))
     (fun i ok => Head.var (keep i ok))
+
 theorem Spine.sub (h : Spine bound fixed t n)
     (keep : ∀ i, fixed i → Head fixed' (s i)) : Spine bound fixed' (t.subst s) n := by
   induction h generalizing fixed' s with
@@ -66,10 +70,12 @@ theorem Spine.sub (h : Spine bound fixed t n)
     | zero => exact .var ok
     | succ i => exact (keep i ok).ren (r := Nat.succ) (fun _ hi => hi)
   | conv _ cv ih => exact .conv (ih keep) (Q001Basis.convSub cv s)
+
 theorem Spine.lift (h : Spine bound fixed t n) :
     Spine bound (extend bound fixed) (t.rename Nat.succ) n := by
   simpa only [Q023Normalization.substVarRename] using
     h.sub (s := fun i => .var (Nat.succ i)) (fun i ok => Head.var (show extend bound fixed (i+1) from ok))
+
 private theorem Spine.arrow (h : Spine bound fixed t n) (eq : Conv t (.arr a b)) :
     ∃ r, n = r+1 ∧ Spine bound fixed b r := by
   induction h with
@@ -77,6 +83,7 @@ private theorem Spine.arrow (h : Spine bound fixed t n) (eq : Conv t (.arr a b))
   | arr h _ => exact ⟨_,rfl,.conv h (arrInjective eq).2⟩
   | all => exact (allNotArr eq).elim
   | conv _ prev ih => exact ih (prev.trans eq)
+
 private theorem Spine.body (h : Spine bound fixed t n) (eq : Conv t (.all k b)) :
     Spine bound (extend bound fixed) b n := by
   induction h with
@@ -84,6 +91,7 @@ private theorem Spine.body (h : Spine bound fixed t n) (eq : Conv t (.all k b)) 
   | arr => exact (arrNotAll eq).elim
   | all h _ => exact .conv h (allBinderKind eq).2
   | conv _ prev ih => exact ih (prev.trans eq)
+
 theorem Spine.inst (h : Spine false fixed (.all k t) n) (a : Ty) :
     Spine false fixed (instantiate t a) n := by
   apply (h.body Conv.refl).sub
@@ -91,10 +99,12 @@ theorem Spine.inst (h : Spine false fixed (.all k t) n) (a : Ty) :
   cases i with
   | zero => contradiction
   | succ i => exact .var ok
+
 /-- An application spine beginning with one particular term variable. -/
 inductive Calls (i : Nat) : Nat → Term → Prop where
   | start : Calls i 0 (.var i)
   | arg : Calls i n t → Calls i (n+1) (.app t u)
+
 /-- Instantiating a term variable may remove universal quantifiers. Every
     ordinary argument consumes an arrow when its eventual result head is rigid. -/
 theorem callBound (typed : HasType d g m t) (calls : Calls i l m)
@@ -124,11 +134,13 @@ theorem callBound (typed : HasType d g m t) (calls : Calls i l m)
   | conv _ eq _ ih =>
     obtain ⟨r,len,p⟩ := ih calls loc count
     exact ⟨r,len,.conv p eq⟩
+
 private theorem Head.normalArrowSpine (h : Head fixed t) (cv : Conv t v) : arrowSpine v = 0 := by
   cases v with
   | all => exact (h.noAll cv).elim
   | arr => exact (h.noArr cv).elim
   | var | app | abs => rfl
+
 theorem Spine.normalCount (h : Spine bound fixed t n) (norm : BetaNormal v) (cv : Conv t v) :
     arrowSpine v = n := by
   induction h generalizing v with
@@ -142,6 +154,7 @@ theorem Spine.normalCount (h : Spine bound fixed t n) (norm : BetaNormal v) (cv 
     cases norm with
     | all nb => exact ih (v := b) nb e
   | conv _ prev ih => exact ih norm (prev.trans cv)
+
 /-- The other interpretation of protection bounds leading term lambdas,
     including after arbitrary substitution for unprotected constructor variables. -/
 theorem lambdaBound (count : Spine true fixed t n) (typed : HasType d g m t) :
@@ -149,6 +162,7 @@ theorem lambdaBound (count : Spine true fixed t n) (typed : HasType d g m t) :
   obtain ⟨v,norm,eq⟩ := Q023Normalization.normalizeKind (Q012.resultKind typed)
   rw [← count.normalCount norm eq]
   exact Q020Spine.leadingLambdaBound typed norm eq
+
 private theorem coloredFunction (hn : BetaNormal f) (hk : HasKind d f (.arr k j))
     (no : ∀ l b, f ≠ .abs l b) (cover : ∀ i l, d[i]? = some l → left i ∨ right i) :
     Head left f ∨ Head right f := by
@@ -167,6 +181,7 @@ private theorem coloredFunction (hn : BetaNormal f) (hk : HasKind d f (.arr k j)
       rcases ih kf nof cover with l | r
       · exact .inl (.app l)
       · exact .inr (.app r)
+
 private theorem classify (norm : BetaNormal t) (proper : HasKind d t .star)
     (cover : ∀ i k, d[i]? = some k → left i ∨ right i) :
     Spine false left t (arrowSpine t) ∨ Spine true right t (arrowSpine t) := by
@@ -201,6 +216,7 @@ private theorem classify (norm : BetaNormal t) (proper : HasKind d t .star)
       rcases both with l | r
       · exact .inl (.all l)
       · exact .inr (.all r)
+
 /-- Partition the possible terminal heads by any covering pair of groups
     of ambient variables. A head bound inside the type falls in the second group. -/
 theorem partition (proper : HasKind d t .star)
@@ -209,4 +225,5 @@ theorem partition (proper : HasKind d t .star)
   obtain ⟨v,norm,eq⟩ := Q023Normalization.normalizeKind proper
   have kn := Q025UniversalDomains.normalKind proper norm eq
   exact ⟨_,(classify norm kn cover).imp (fun h => h.conv eq.sym) (fun h => h.conv eq.sym)⟩
+
 end Problem5.Work.Q103JointFamily
