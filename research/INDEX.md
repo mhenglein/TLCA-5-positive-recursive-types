@@ -644,7 +644,23 @@ No records yet.
 
 - [C159: All 642 graph-positive fifteen-node residuals have strict System F typings](../research/claims/C159.md) (established)
   - Owner: unassigned
-  - Next: Certify the 27,724 negative terms and prove exhaustive coverage in Q118.
+  - Next: Connect the two initial tests and all certified residual subjects to every closed fifteen-node term.
+
+- [C160: All 27,724 negative fifteen-node residuals fail positive typing](../research/claims/C160.md) (established)
+  - Owner: unassigned
+  - Next: Prove that the size-fifteen partition covers every closed raw term.
+
+- [C161: Three shared callbacks accept their own outputs any finite number of times](../research/claims/C161.md) (established)
+  - Owner: unassigned
+  - Next: Prove the mixed-edit closure and the remaining simple and negative classes in Lean.
+
+- [C162: Three captured callbacks admit the same two specializations](../research/claims/C162.md) (established)
+  - Owner: unassigned
+  - Next: Prove the mixed-edit closure and the remaining simple and negative classes in Lean.
+
+- [C163: All 342 graph-positive mixed-edit candidates have Fω typings](../research/claims/C163.md) (established)
+  - Owner: unassigned
+  - Next: Certify the other mixed-edit classes and the completeness of the reachable-term list.
 
 ## Experiments
 
@@ -1112,7 +1128,7 @@ No records yet.
 
 - [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (open)
   - Owner: unassigned
-  - Next: Improve the interval 15 to 24. Q118 has 27,724 negative subjects and a universal size-15 coverage obligation.
+  - Next: Improve the interval 15 to 24. In Q118 only the universal size-fifteen coverage theorem remains.
 
 - [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (open)
   - Owner: unassigned
@@ -1144,4 +1160,8 @@ No records yet.
 
 - [Q118: Does any closed fifteen-node term separate the systems?](../research/questions/Q118.md) (open)
   - Owner: unassigned
-  - Next: Prove the 27,724 negative source exclusions and connect all cases to the complete syntax.
+  - Next: Connect the two initial tests and all certified residual subjects to every closed fifteen-node term.
+
+- [Q119: Can mixed application and binder deletions yield a smaller separator?](../research/questions/Q119.md) (open)
+  - Owner: unassigned
+  - Next: Prove the mixed-edit closure and the remaining simple and negative classes in Lean.

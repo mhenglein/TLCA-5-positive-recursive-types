@@ -98,7 +98,8 @@ On the separate closed S/K basis, a smallest witness must start with S applied t
 | Issue | First obligation |
 |---|---|
 | [#112 · Smallest closed separator](https://github.com/mhenglein/positive-recursive-types/issues/112) | Search sizes 15 through 23 or raise the universal lower bound. [Scope and node count](research/questions/Q110.md) |
-| [#120 · Fifteen-node terms](https://github.com/mhenglein/positive-recursive-types/issues/120) | All 642 graph-positive terms have strict F typings. Prove source exclusions and universal coverage. [Census](research/questions/Q118.md) |
+| [#120 · Fifteen-node terms](https://github.com/mhenglein/positive-recursive-types/issues/120) | All 642 target typings and 27,724 source exclusions are checked. Prove coverage of every raw term. [Census](research/questions/Q118.md) |
+| [#121 · Mixed deletions](https://github.com/mhenglein/positive-recursive-types/issues/121) | Check the full edit closure of the 24-node witness. [Question and census](research/questions/Q119.md) |
 | [#113 · Literal identity and peel](https://github.com/mhenglein/positive-recursive-types/issues/113) | Certify the family census below 24 in Lean. [Grammar and counts](research/questions/Q111.md) |
 | [#115 · Shorter beta ancestors](https://github.com/mhenglein/positive-recursive-types/issues/115) | Check longer paths into the literal construction. [Two-step exclusion](research/questions/Q113.md) |
 | [#52 · Force a type cycle](https://github.com/mhenglein/positive-recursive-types/issues/52) | Construct a nonnormal positive operator whose every target input fails the exact K test. Pure variable aliases, single-use expansions and safe erasures along a path to normal form preserve an explicit K input. [Lean criterion](research/claims/C057.md) |

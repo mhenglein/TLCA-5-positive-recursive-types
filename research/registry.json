@@ -5423,7 +5423,7 @@
       "status": "open",
       "path": "research/questions/Q110.md",
       "owner": "",
-      "next_step": "Improve the interval 15 to 24. Q118 has 27,724 negative subjects and a universal size-15 coverage obligation.",
+      "next_step": "Improve the interval 15 to 24. In Q118 only the universal size-fifteen coverage theorem remains.",
       "depends_on": [
         "C141",
         "C069",
@@ -5453,7 +5453,9 @@
         "research/questions/Q117.md",
         "research/questions/Q118.md",
         "research/claims/C157.md",
-        "research/claims/C159.md"
+        "research/claims/C159.md",
+        "research/claims/C160.md",
+        "research/claims/C163.md"
       ],
       "reviews": []
     },
@@ -6003,7 +6005,7 @@
       "status": "established",
       "path": "research/claims/C159.md",
       "owner": "",
-      "next_step": "Certify the 27,724 negative terms and prove exhaustive coverage in Q118.",
+      "next_step": "Connect the two initial tests and all certified residual subjects to every closed fifteen-node term.",
       "depends_on": [
         "C153",
         "C155"
@@ -6024,17 +6026,129 @@
       "status": "open",
       "path": "research/questions/Q118.md",
       "owner": "",
-      "next_step": "Prove the 27,724 negative source exclusions and connect all cases to the complete syntax.",
+      "next_step": "Connect the two initial tests and all certified residual subjects to every closed fifteen-node term.",
       "depends_on": [
         "C155",
-        "C159"
+        "C159",
+        "C160"
       ],
       "evidence": [
         "research/work/Q118/census.md",
         "research/work/Q118/scout.py",
-        "research/claims/C159.md"
+        "research/claims/C159.md",
+        "research/claims/C160.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "C160",
+      "title": "All 27,724 negative fifteen-node residuals fail positive typing",
+      "status": "established",
+      "path": "research/claims/C160.md",
+      "owner": "",
+      "next_step": "Prove that the size-fifteen partition covers every closed raw term.",
+      "depends_on": [
+        "C148",
+        "C154",
+        "C159"
+      ],
+      "evidence": [
+        "research/work/Q118/negative-replay/certify_fifteen.py",
+        "research/work/Q118/negative-replay/README.md",
+        "formal/Problem5/Work/Q038SourceSemantics.lean",
+        "research/work/Q118/negative-replay/replay.py"
+      ],
+      "reviews": [
+        "reviews/q118-fifteen.md"
+      ]
+    },
+    {
+      "id": "C161",
+      "title": "Three shared callbacks accept their own outputs any finite number of times",
+      "status": "established",
+      "path": "research/claims/C161.md",
+      "owner": "",
+      "next_step": "Prove the mixed-edit closure and the remaining simple and negative classes in Lean.",
+      "depends_on": [
+        "C144",
+        "C157"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q119Iteration.lean",
+        "research/work/Q119/check_iteration.py",
+        "research/work/Q119/iteration.md"
+      ],
+      "reviews": [
+        "reviews/q119-mixed.md"
+      ]
+    },
+    {
+      "id": "C162",
+      "title": "Three captured callbacks admit the same two specializations",
+      "status": "established",
+      "path": "research/claims/C162.md",
+      "owner": "",
+      "next_step": "Prove the mixed-edit closure and the remaining simple and negative classes in Lean.",
+      "depends_on": [
+        "C144",
+        "C157"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q119Captured.lean",
+        "research/work/Q119/check_iteration.py",
+        "research/work/Q119/captured.md"
+      ],
+      "reviews": [
+        "reviews/q119-mixed.md"
+      ]
+    },
+    {
+      "id": "Q119",
+      "title": "Can mixed application and binder deletions yield a smaller separator?",
+      "status": "open",
+      "path": "research/questions/Q119.md",
+      "owner": "",
+      "next_step": "Prove the mixed-edit closure and the remaining simple and negative classes in Lean.",
+      "depends_on": [
+        "C144",
+        "C155",
+        "C156",
+        "C157",
+        "C161",
+        "C162",
+        "C163"
+      ],
+      "evidence": [
+        "research/work/Q119/check_iteration.py",
+        "research/work/Q119/mixed-edits/attempt.md",
+        "formal/Problem5/Work/Q119MixedCandidates.lean",
+        "research/claims/C163.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C163",
+      "title": "All 342 graph-positive mixed-edit candidates have F\u03c9 typings",
+      "status": "established",
+      "path": "research/claims/C163.md",
+      "owner": "",
+      "next_step": "Certify the other mixed-edit classes and the completeness of the reachable-term list.",
+      "depends_on": [
+        "C146",
+        "C156",
+        "C157",
+        "C161",
+        "C162"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q119MixedResult.lean",
+        "formal/Problem5/Work/Q119MixedCandidates.lean",
+        "research/work/Q119/check_mixed.py",
+        "research/work/Q119/mixed-edits/generate.py"
+      ],
+      "reviews": [
+        "reviews/q119-mixed.md"
+      ]
     }
   ]
 }

@@ -20,12 +20,13 @@ import sys
 import tempfile
 import threading
 
+from certify_fifteen import RECORDS_SHA, ensure_export
+
 
 ROOT = Path(__file__).resolve().parents[4]
 FORMAL = ROOT / "formal"
-SCOUT = ROOT / "research/work/Q118/scout.py"
 GENERATOR = ROOT / "research/work/Q118/negative-replay/certify_fifteen.py"
-EXPECTED_SHA = "c60f7ef5fd68f8787e359b80f6285c7a22dbd273f953cf7ff4c9f681fd6fd094"
+EXPECTED_SHA = RECORDS_SHA
 EXPECTED_NEGATIVE = 27724
 PART_PREFIX = "Q118NegativeFifteenPart"
 AGGREGATE = "Q118NegativeFifteen"
@@ -43,19 +44,6 @@ def export_digest(path: Path) -> tuple[str, int, int]:
     keys = {json.dumps(row["term"], separators=(",", ":")) for row in negatives}
     records = b"\n".join(record_lines) + b"\n"
     return hashlib.sha256(records).hexdigest(), len(negatives), len(keys)
-
-
-def ensure_export(path: Path) -> None:
-    if path.exists():
-        return
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w") as output:
-        subprocess.run(
-            [sys.executable, "-B", str(SCOUT), "15", "--show-terms"],
-            cwd=ROOT,
-            check=True,
-            stdout=output,
-        )
 
 
 def write_receipt(path: Path, receipt: dict, lock: threading.Lock) -> None:

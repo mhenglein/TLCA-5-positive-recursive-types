@@ -281,3 +281,7 @@ import Problem5.Work.Q117RebindingNegative
 import Problem5.Work.Q118Positive
 import Problem5.Work.Q117RebindingOmega
 import Problem5.Work.Q117RebindingResult
+import Problem5.Work.Q119MixedCandidates
+import Problem5.Work.Q119Iteration
+import Problem5.Work.Q119Captured
+import Problem5.Work.Q119MixedResult

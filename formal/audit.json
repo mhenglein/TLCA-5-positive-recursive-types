@@ -15311,6 +15311,162 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q119MixedCandidates.strict",
+      "module": "Problem5.Work.Q119MixedCandidates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119MixedCandidates.typable",
+      "module": "Problem5.Work.Q119MixedCandidates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119MixedCandidates.row88Strict",
+      "module": "Problem5.Work.Q119MixedCandidates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119MixedCandidates.row228Strict",
+      "module": "Problem5.Work.Q119MixedCandidates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119MixedCandidates.row263Strict",
+      "module": "Problem5.Work.Q119MixedCandidates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119MixedCandidates.row269Strict",
+      "module": "Problem5.Work.Q119MixedCandidates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119MixedCandidates.row328Strict",
+      "module": "Problem5.Work.Q119MixedCandidates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119MixedCandidates.specialStrict",
+      "module": "Problem5.Work.Q119MixedCandidates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119MixedCandidates.specialTypable",
+      "module": "Problem5.Work.Q119MixedCandidates",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119Iteration.callbackScheme",
+      "module": "Problem5.Work.Q119Iteration",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119Iteration.iterateTyping",
+      "module": "Problem5.Work.Q119Iteration",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119Iteration.sharedIdentity",
+      "module": "Problem5.Work.Q119Iteration",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119Iteration.sharedParameter",
+      "module": "Problem5.Work.Q119Iteration",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119Iteration.externalParameter",
+      "module": "Problem5.Work.Q119Iteration",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119Iteration.mixedTypable",
+      "module": "Problem5.Work.Q119Iteration",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119Captured.typable",
+      "module": "Problem5.Work.Q119Captured",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119MixedResult.count",
+      "module": "Problem5.Work.Q119MixedResult",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119MixedResult.distinct",
+      "module": "Problem5.Work.Q119MixedResult",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q119MixedResult.everyIndex",
+      "module": "Problem5.Work.Q119MixedResult",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q119MixedResult.typable",
+      "module": "Problem5.Work.Q119MixedResult",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

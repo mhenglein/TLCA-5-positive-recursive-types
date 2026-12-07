@@ -2167,3 +2167,24 @@ import Problem5
 
 #print axioms Problem5.Work.Q117RebindingResult.target
 #print axioms Problem5.Work.Q117RebindingResult.classification
+
+#print axioms Problem5.Work.Q119MixedCandidates.strict
+#print axioms Problem5.Work.Q119MixedCandidates.typable
+#print axioms Problem5.Work.Q119MixedCandidates.row88Strict
+#print axioms Problem5.Work.Q119MixedCandidates.row228Strict
+#print axioms Problem5.Work.Q119MixedCandidates.row263Strict
+#print axioms Problem5.Work.Q119MixedCandidates.row269Strict
+#print axioms Problem5.Work.Q119MixedCandidates.row328Strict
+#print axioms Problem5.Work.Q119MixedCandidates.specialStrict
+#print axioms Problem5.Work.Q119MixedCandidates.specialTypable
+#print axioms Problem5.Work.Q119Iteration.callbackScheme
+#print axioms Problem5.Work.Q119Iteration.iterateTyping
+#print axioms Problem5.Work.Q119Iteration.sharedIdentity
+#print axioms Problem5.Work.Q119Iteration.sharedParameter
+#print axioms Problem5.Work.Q119Iteration.externalParameter
+#print axioms Problem5.Work.Q119Iteration.mixedTypable
+#print axioms Problem5.Work.Q119Captured.typable
+#print axioms Problem5.Work.Q119MixedResult.count
+#print axioms Problem5.Work.Q119MixedResult.distinct
+#print axioms Problem5.Work.Q119MixedResult.everyIndex
+#print axioms Problem5.Work.Q119MixedResult.typable

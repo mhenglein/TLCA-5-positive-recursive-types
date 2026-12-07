@@ -14,9 +14,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - name: Check out source
+      - &checkout
+        name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install Lean 4.33.1
+      - &install-lean
+        name: Install Lean 4.33.1
         shell: bash
         run: |
           set -euo pipefail
@@ -86,3 +88,17 @@ jobs:
           python3 -E -B research/work/Q116/check_prunings.py
           python3 -E -B research/work/Q117/check_rebinding.py
           python3 -E -B research/work/Q118/check_positive.py
+          python3 -E -B research/work/Q119/check_iteration.py
+          python3 -E -B research/work/Q119/check_mixed.py
+
+  size15-negative:
+    name: Size-15 source exclusions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - *checkout
+      - *install-lean
+      - name: Rebuild and replay the 27,724 source exclusions
+        run: >-
+          python3 -E -B research/work/Q118/negative-replay/replay.py
+          --export "$RUNNER_TEMP/size15.jsonl" --out-dir "$RUNNER_TEMP/size15-negative" --jobs 2

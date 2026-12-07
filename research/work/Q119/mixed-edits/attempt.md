@@ -1,5 +1,7 @@
 # Q119 mixed application and binder edits
 
+The integrated proof now gives every one of the 342 graph-positive subjects an Fω typing. The sections below record the search checkpoints that produced the individual derivations. Each of the original 54 unresolved rows has an explicit target theorem in the `integrated_target` field of `status.json`. [Combined theorem](../../../../formal/Problem5/Work/Q119MixedResult.lean) · [Independent readback](../check_mixed.py)
+
 Status: bounded target search; no new separator established.
 
 ## Scope and input
@@ -147,5 +149,3 @@ The first command reproduces the recorded export hash byte-for-byte.  The
 second command regenerates it in memory when no input path is supplied.  An
 archived JSON export may still be passed as the first argument to `census.py`
 for an exact replay.
-
-

@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -22,6 +23,7 @@ HELPER = ROOT / "research/work/Q112/coverage/certify_thirteen.py"
 DEFAULT_EXPORT = Path("/tmp/q120-final15.jsonl")
 DEFAULT_OUT = Path("/tmp/q118-negative-replay")
 EXPECTED = 27724
+RECORDS_SHA = "c60f7ef5fd68f8787e359b80f6285c7a22dbd273f953cf7ff4c9f681fd6fd094"
 PART_COUNT = 64
 PART_PREFIX = "Q118NegativeFifteenPart"
 AGGREGATE = "Q118NegativeFifteen"
@@ -87,20 +89,24 @@ def read_export(path: Path) -> tuple[list[dict], str]:
     # Hash exactly the newline-delimited records so equivalent exports with
     # different terminal summaries have the same canonical digest.
     records = b"\n".join(record_lines) + b"\n"
-    return negatives, hashlib.sha256(records).hexdigest()
+    digest = hashlib.sha256(records).hexdigest()
+    if digest != RECORDS_SHA:
+        raise ValueError(f"Expected canonical size-15 JSON-record hash {RECORDS_SHA}, got {digest}")
+    return negatives, digest
 
 
 def ensure_export(path: Path) -> None:
     if path.exists():
         return
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w") as output:
-        subprocess.run(
-            [sys.executable, "-B", str(SCOUT), "15", "--show-terms"],
-            cwd=ROOT,
-            check=True,
-            stdout=output,
-        )
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".size15-") as directory:
+        pending = Path(directory) / "export.jsonl"
+        with pending.open("w") as output:
+            subprocess.run(
+                [sys.executable, "-B", str(SCOUT), "15", "--show-terms"],
+                cwd=ROOT, check=True, stdout=output,
+            )
+        pending.replace(path)
 
 
 def part_source(part: int, start: int, rows: list[dict]) -> str:

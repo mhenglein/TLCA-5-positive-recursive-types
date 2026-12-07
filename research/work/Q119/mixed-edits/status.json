@@ -40,7 +40,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 47,
@@ -83,7 +84,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 51,
@@ -126,7 +128,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 67,
@@ -169,7 +172,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 88,
@@ -212,7 +216,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "row88Strict"
   },
   {
     "positive_row": 121,
@@ -258,7 +263,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 122,
@@ -304,7 +310,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 135,
@@ -350,7 +357,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 136,
@@ -396,7 +404,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 151,
@@ -442,7 +451,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Captured.typable .single"
   },
   {
     "positive_row": 158,
@@ -488,7 +498,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q116PruningPositive.typable"
   },
   {
     "positive_row": 183,
@@ -535,7 +546,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 184,
@@ -582,7 +594,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 185,
@@ -629,7 +642,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 188,
@@ -676,7 +690,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 194,
@@ -723,7 +738,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 198,
@@ -770,7 +786,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 199,
@@ -817,7 +834,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 228,
@@ -867,7 +885,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "row228Strict"
   },
   {
     "positive_row": 231,
@@ -917,7 +936,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 232,
@@ -967,7 +987,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 234,
@@ -1017,7 +1038,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 239,
@@ -1067,7 +1089,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 240,
@@ -1117,7 +1140,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 243,
@@ -1167,7 +1191,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 244,
@@ -1217,7 +1242,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 263,
@@ -1267,7 +1293,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "row263Strict"
   },
   {
     "positive_row": 265,
@@ -1317,7 +1344,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q116PruningPositive.typable"
   },
   {
     "positive_row": 266,
@@ -1367,7 +1395,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Captured.typable .double"
   },
   {
     "positive_row": 267,
@@ -1417,7 +1446,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Captured.typable .feed"
   },
   {
     "positive_row": 269,
@@ -1467,7 +1497,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "row269Strict"
   },
   {
     "positive_row": 272,
@@ -1517,7 +1548,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q116PruningPositive.typable"
   },
   {
     "positive_row": 287,
@@ -1568,7 +1600,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 288,
@@ -1619,7 +1652,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 289,
@@ -1670,7 +1704,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 292,
@@ -1721,7 +1756,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 293,
@@ -1772,7 +1808,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 299,
@@ -1825,7 +1862,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q116PruningPositive.typable"
   },
   {
     "positive_row": 300,
@@ -1878,7 +1916,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q116PruningPositive.typable"
   },
   {
     "positive_row": 301,
@@ -1931,7 +1970,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q116PruningPositive.typable"
   },
   {
     "positive_row": 308,
@@ -1985,7 +2025,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 311,
@@ -2039,7 +2080,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 312,
@@ -2093,7 +2135,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 313,
@@ -2147,7 +2190,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 314,
@@ -2201,7 +2245,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 316,
@@ -2255,7 +2300,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 328,
@@ -2309,7 +2355,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "row328Strict"
   },
   {
     "positive_row": 329,
@@ -2363,7 +2410,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q116PruningPositive.typable"
   },
   {
     "positive_row": 332,
@@ -2418,7 +2466,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q119Iteration.mixedTypable"
   },
   {
     "positive_row": 334,
@@ -2475,7 +2524,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q110OneGapTarget.shortWitnessOmega"
   },
   {
     "positive_row": 336,
@@ -2532,7 +2582,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q116PruningPositive.typable"
   },
   {
     "positive_row": 337,
@@ -2589,7 +2640,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q116PruningPositive.typable"
   },
   {
     "positive_row": 339,
@@ -2647,7 +2699,8 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q117RebindingOmega.typable"
   },
   {
     "positive_row": 340,
@@ -2705,7 +2758,7 @@
           ]
         ]
       ]
-    ]
+    ],
+    "integrated_target": "Q117RebindingPositive.typable"
   }
 ]
-

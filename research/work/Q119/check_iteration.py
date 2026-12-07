@@ -49,24 +49,29 @@ set_option maxRecDepth 10000
 """
 
 
-def main():
-    subprocess.run(["lake", "build", "+Problem5.Work.Q110Identity", "+Problem5.Work.Q119Iteration",
-                    "+Problem5.Work.Q119Captured"],
-                   cwd=FORMAL, check=True)
+def graph_positive_candidates():
     output = lean(HEADER + r'''
 private def serial : Term → String
   | .var i => toString i
   | .lam b => "[\"lam\"," ++ serial b ++ "]"
   | .app f u => "[\"app\"," ++ serial f ++ "," ++ serial u ++ "]"
 #eval IO.println (serial Q110Identity.witness)
-#eval IO.println (toString Q119Iteration.mixedRows)
 ''')
-    original, indices = map(json.loads, output.splitlines())
+    original = json.loads(output)
     family = mixed_edits(immutable(original))
     included = sorted((t for t in family if 15 <= size(t) < 24), key=lambda t: (size(t), str(t)))
     candidates = [t for t in included if classify(term_graph(t)[0])[0] == "positive_recursive"]
     if (len(family), len(included), len(candidates)) != (18780, 12985, 342):
         raise ValueError("The mixed-edit census differs from the expected family")
+    return candidates
+
+
+def main():
+    subprocess.run(["lake", "build", "+Problem5.Work.Q110Identity", "+Problem5.Work.Q119Iteration",
+                    "+Problem5.Work.Q119Captured"],
+                   cwd=FORMAL, check=True)
+    candidates = graph_positive_candidates()
+    indices = json.loads(lean(HEADER + "#eval IO.println (toString Q119Iteration.mixedRows)\n"))
     if len(indices) != 34 or sorted(set(indices)) != indices or indices[-1] >= len(candidates):
         raise ValueError("The higher-kinded row indices are out of range or duplicated")
     raw = ",\n".join(lean_term(candidates[i]) for i in indices)
