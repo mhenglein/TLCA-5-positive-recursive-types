@@ -2,6 +2,8 @@
 
 **Yes. A closed lambda term has a positive recursive type and no Curry-style Fω typing. The smallest verified witness currently has 24 nodes.** The original 28-node witness below proves the proposition `Problem5.Target.Separation`. [Proof and witness](research/work/Q109/unequal-gaps/separation.md) · [Lean theorem](formal/Problem5/Solution.lean) · [Published question](https://tlca.di.unito.it/opltlca/opltlcasu12.html)
 
+The [four-page paper](paper/separation.pdf) gives the argument and maps each lemma to Lean. Run `./standalone/check.sh` to check both the direct proof and the original theorem. [Lean package](standalone/README.md) · [Paper source](paper/separation.tex)
+
 ```text
 K  = λr z. r
 Lₐ = λr. r a
