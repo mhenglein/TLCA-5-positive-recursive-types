@@ -36,9 +36,12 @@ jobs:
           "$ELAN_HOME/bin/elan" --version
       - name: Run formal checks
         run: python3 scripts/check_formal.py
-      - name: Check the paper's proof against the original research library
-        working-directory: formal
-        run: lake env lean ../standalone/Problem5/Paper.lean
+      - name: Check the paper's argument and named calculus against the research library
+        run: |
+          (cd formal && lake env lean ../standalone/Problem5/Paper.lean)
+          (cd formal && lake env lean ../standalone/Rules.lean) > "$RUNNER_TEMP/research-rules"
+          (cd standalone && lake build Problem5.Solution && lake env lean Rules.lean > "$RUNNER_TEMP/paper-rules")
+          diff -u "$RUNNER_TEMP/research-rules" "$RUNNER_TEMP/paper-rules"
       - name: Replay the independent ten-leaf census and explicit System F proofs
         run: python3 experiments/sk_frontier.py --independent --lean
       - name: Replay the fixed-observer source and target certificates
