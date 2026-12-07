@@ -1088,7 +1088,7 @@ No records yet.
 
 - [Q112: Can the global separator lower bound reach fourteen nodes?](../research/questions/Q112.md) (open)
   - Owner: unassigned
-  - Next: Certify the 731 negative size-thirteen terms and their exhaustive coverage.
+  - Next: The complete syntax partition is proved. Certify the 731 listed thirteen-node terms against raw positive typing.
 
 - [Q113: Can a smaller closed term reduce to a known literal separator in several steps?](../research/questions/Q113.md) (open)
   - Owner: unassigned

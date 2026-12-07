@@ -5567,7 +5567,7 @@
       "status": "open",
       "path": "research/questions/Q112.md",
       "owner": "",
-      "next_step": "Certify the 731 negative size-thirteen terms and their exhaustive coverage.",
+      "next_step": "The complete syntax partition is proved. Certify the 731 listed thirteen-node terms against raw positive typing.",
       "depends_on": [
         "C145",
         "C147"
@@ -5578,7 +5578,9 @@
         "formal/Problem5/Work/Q110Thirteen.lean",
         "research/work/Q110/finite-typing/residual_graphs.py",
         "research/claims/C148.md",
-        "research/claims/C149.md"
+        "research/claims/C149.md",
+        "formal/Problem5/Work/Q112SizeThirteenCover.lean",
+        "formal/Problem5/Work/Q112SizeThirteenList.lean"
       ],
       "reviews": []
     },

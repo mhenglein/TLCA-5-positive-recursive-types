@@ -39,6 +39,7 @@ private def serial : Term → String
                             check=True, capture_output=True, text=True)
     counter = Counter()
     positives = []
+    negatives = []
     for row in result.stdout.splitlines():
         term, typed = json.loads(row)
         if typed:
@@ -47,6 +48,8 @@ private def serial : Term → String
         graph, _, _, _ = term_graph(term)
         verdict, walk = classify(graph)
         if verdict == "negative_cycle":
+            if size == 13:
+                negatives.append(term)
             for i, (start, side, end) in enumerate(walk):
                 assert start == walk[i - 1][2]
                 assert graph[start][0 if side == "input" else 1] == end
@@ -57,11 +60,18 @@ private def serial : Term → String
         if show:
             print(json.dumps(dict(term=term, graph=graph, verdict=verdict, walk=walk)))
     if size == 13:
-        subprocess.run(["lake", "build", "Problem5.Work.Q110Thirteen"],
+        subprocess.run(["lake", "build", "Problem5.Work.Q110Thirteen", "Problem5.Work.Q112SizeThirteenList"],
                        cwd=formal, check=True, stdout=sys.stderr)
-        expressions = ", ".join(lean_term(t) for t in positives)
-        match = ("import Problem5.Work.Q110Thirteen\n"
-                 f"example : Problem5.Work.Q110Thirteen.four = [{expressions}] := rfl\n")
+        positive_terms = ", ".join(lean_term(t) for t in positives)
+        negative_terms = ", ".join(lean_term(t) for t in negatives)
+        assert len(negatives) == len({json.dumps(t) for t in negatives}) == 731
+        match = (
+            "import Problem5.Work.Q110Thirteen\n"
+            "import Problem5.Work.Q112SizeThirteenList\n"
+            "set_option maxRecDepth 30000\n"
+            f"example : Problem5.Work.Q110Thirteen.four = [{positive_terms}] := rfl\n"
+            f"example : Problem5.Work.Q112SizeThirteenList.negativeCases = [{negative_terms}] := rfl\n"
+        )
         subprocess.run(["lake", "env", "lean", "--stdin"], cwd=formal, input=match,
                        text=True, check=True)
     print(f"Size {size}, {sum(counter.values())} residual terms")

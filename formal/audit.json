@@ -14257,6 +14257,23 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q112Enumeration.emptyLeaf",
+      "module": "Problem5.Work.Q112Enumeration",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112SizeThirteenCover.targetOrListed",
+      "module": "Problem5.Work.Q112SizeThirteenCover",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

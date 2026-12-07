@@ -44,6 +44,48 @@ theorem leaf (h : visit d p pass = true) : Safe d pass p := by
     | app t v => exact ihu (ihf h t hm.1) v hm.2
     | var | lam => contradiction
 
+private def impossible (d : Nat) : Pattern → Bool
+  | .hole n => n == 0 || (n == 1 && d == 0)
+  | .under b => impossible (d+1) b
+  | .pair f u => impossible d f || impossible d u
+
+private theorem nodePositive (m : Term) : 0 < nodes m := by cases m <;> simp [nodes]
+
+/-- An impossible operand removes the whole application, even if the other
+    operand has tens of thousands of possible terms. -/
+theorem emptyLeaf (e : impossible d p = true) : Safe d pass p := by
+  intro m hm
+  suffices False by contradiction
+  induction p generalizing m d with
+  | hole n =>
+    obtain ⟨scope, size⟩ := hm
+    have positive := nodePositive m
+    rcases Bool.or_eq_true_iff.mp e with zero | one
+    · have h : n = 0 := beq_iff_eq.mp zero
+      omega
+    · obtain ⟨one, no⟩ := Bool.and_eq_true_iff.mp one
+      have hn : n = 1 := beq_iff_eq.mp one
+      have hd : d = 0 := beq_iff_eq.mp no
+      have oneNode := size.trans hn
+      rw [hd] at scope
+      cases m with
+      | var i => exact Nat.not_lt_zero i scope
+      | lam b => have pos := nodePositive b; simp only [nodes] at oneNode; omega
+      | app f u =>
+        have pos := nodePositive f
+        simp only [nodes] at oneNode; omega
+  | under b ih =>
+    cases m with
+    | lam t => exact ih e t hm
+    | var | app => contradiction
+  | pair f u ihf ihu =>
+    cases m with
+    | app t v =>
+      rcases Bool.or_eq_true_iff.mp e with l | r
+      · exact ihf l t hm.1
+      · exact ihu r v hm.2
+    | var | lam => contradiction
+
 /-- Replace one hole by the possible root constructors and all application size splits. -/
 def expand : List Bool → Pattern → List Pattern
   | [], .hole (n+2) =>
@@ -154,6 +196,8 @@ private def syntaxOf : Pattern → Lean.MacroM (Lean.TSyntax `term)
 private partial def certificate (d limit : Nat) (p : Pattern) : Lean.MacroM (Lean.TSyntax `term) := do
   let e := estimate d p
   let shape ← syntaxOf p
+  if e.subjects == 0 then
+    return ← `(emptyLeaf (p := $shape) (by decide +kernel))
   if e.subjects <= limit || e.largest == 0 then
     return ← `(leaf (p := $shape) (by as_aux_lemma => decide +kernel))
   let mut kids ← `(True.intro)
@@ -165,5 +209,60 @@ private partial def certificate (d limit : Nat) (p : Pattern) : Lean.MacroM (Lea
 /-- Produce a kernel-checked cover of all terms of the given depth and size. -/
 macro "certify_terms " d:num n:num " batch " limit:num : term =>
   certificate d.getNat limit.getNat (.hole n.getNat)
+
+private def patternTokens : Pattern → List Nat
+  | .hole n => [n+2]
+  | .under b => 0 :: patternTokens b
+  | .pair f u => 1 :: (patternTokens f ++ patternTokens u)
+
+private def readTokens : Nat → List Nat → Option (Pattern × List Nat)
+  | 0, _ | _, [] => none
+  | fuel+1, 0::xs => do
+    let (b, more) ← readTokens fuel xs
+    return (.under b, more)
+  | fuel+1, 1::xs => do
+    let (f, tail) ← readTokens fuel xs
+    let (u, more) ← readTokens fuel tail
+    return (.pair f u, more)
+  | _+1, (n+2)::xs => some (.hole n, xs)
+
+/-- Expand one group when Lean starts elaborating its declaration. -/
+macro "certify_pattern " d:num "," limit:num "," "[" xs:num,* "]" : term => do
+  let codes := xs.getElems.toList.map (·.getNat)
+  let some (shape, []) := readTokens codes.length codes
+    | Lean.Macro.throwError "Incomplete pattern"
+  certificate d.getNat limit.getNat shape
+
+/-- Break a large cover into separate theorem declarations. Lean can release a
+    group's elaboration state before building the next group. -/
+private partial def groupCertificate (d limit group : Nat) (p : Pattern)
+    (test : Lean.TSyntax `term) (stem : Lean.Name) :
+    Lean.MacroM (Array (Lean.TSyntax `command) × Lean.TSyntax `term) := do
+  let e := estimate d p
+  let shape ← syntaxOf p
+  if e.subjects <= group || e.largest == 0 then
+    let name := Lean.mkIdent stem
+    let codes := (patternTokens p).toArray.map fun n => Lean.Syntax.mkNumLit (toString n)
+    let literals : Array (Lean.TSyntax `num) := codes.map fun s => ⟨s⟩
+    let depthLit : Lean.TSyntax `num := ⟨Lean.Syntax.mkNumLit (toString d)⟩
+    let limitLit : Lean.TSyntax `num := ⟨Lean.Syntax.mkNumLit (toString limit)⟩
+    let proof ← `(certify_pattern $depthLit:num, $limitLit:num, [$literals:num,*])
+    let decl ← `(private theorem $name : Safe $(Lean.quote d) $test $shape := $proof)
+    return (#[decl], ← `($name))
+  let mut decls := #[]
+  let mut kids ← `(True.intro)
+  let alternatives := expand e.route p
+  for (child, i) in alternatives.zipIdx.reverse do
+    let (groupDecls, proof) ← groupCertificate d limit group child test (stem.appendAfter ("_" ++ toString i))
+    decls := decls ++ groupDecls
+    kids ← `(And.intro $proof $kids)
+  return (decls, ← `(branch (p := $shape) $(Lean.quote e.route) $kids))
+
+/-- Check a large exact-size cover in independent groups of syntax patterns. -/
+macro "certify_groups " name:ident " : " test:ident "[" d:num "," n:num "," limit:num "," group:num "]" : command => do
+  let (decls, proof) ← groupCertificate d.getNat limit.getNat group.getNat (.hole n.getNat)
+    test (name.getId.appendAfter "_part")
+  let main ← `(private theorem $name : Safe $d $test (.hole $n) := $proof)
+  return ⟨Lean.mkNullNode ((decls.push main).map (·.raw))⟩
 
 end Problem5.Work.Q112Enumeration

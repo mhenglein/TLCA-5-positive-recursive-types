@@ -17,3 +17,9 @@ I checked the de Bruijn distances in the callback and both client calls. All fou
 ## Reusing the inner binder
 
 The context lookup in the inner call shifts the indices of both variables at each intervening lambda. Raw arrow injectivity identifies the outer input domain with the type of the inner argument. The resulting single input loop is impossible for the positive semantic values. The concrete term differs from the verified 24-node witness at precisely the inner argument and has 23 nodes. [Proof](../formal/Problem5/Work/Q114ReusedBinder.lean)
+
+## Complete size-thirteen coverage
+
+I read the four alternatives in the terminal predicate. Each of the first three supplies its target typing through an existing soundness theorem. The fourth requires membership in the explicit 731-term list. The root covers all closed thirteen-node terms. A zero-size hole and a size-one hole in an empty context are impossible by the original syntax. This shortcut also excludes an application with such a hole on either side. The other branches use the same exhaustive constructor proof as at size twelve. [Coverage theorem](../formal/Problem5/Work/Q112SizeThirteenCover.lean) · [Syntax proof](../formal/Problem5/Work/Q112Enumeration.lean)
+
+The residual emitter recomputes the four positive-graph subjects and the 731 distinct negative-graph subjects from the existing Lean functions. It compares both lists in order with Lean definitional equality. The full raw syntax count is 580,466. Grouping the cover by syntax pattern reduced the local build's maximum resident memory from 6.2 GB to 2.7 GB. The previous hosted Lean check took 19 minutes out of a 20-minute limit. The expanded check has a 60-minute limit. [Emitter](../research/work/Q110/finite-typing/residual_graphs.py) · [Workflow](../.github/workflows/formal.yml)

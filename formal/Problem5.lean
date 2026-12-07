@@ -252,3 +252,5 @@ import Problem5.Work.Q112Enumeration
 import Problem5.Work.Q112SizeTwelve
 import Problem5.Work.Q112Shorter
 import Problem5.Work.Q114ReusedBinder
+import Problem5.Work.Q112SizeThirteenList
+import Problem5.Work.Q112SizeThirteenCover

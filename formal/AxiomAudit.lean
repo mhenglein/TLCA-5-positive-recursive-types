@@ -2013,3 +2013,7 @@ import Problem5
 
 #print axioms Problem5.Work.Q114ReusedBinder.noPositive
 #print axioms Problem5.Work.Q114ReusedBinder.candidateExcluded
+
+#print axioms Problem5.Work.Q112Enumeration.emptyLeaf
+
+#print axioms Problem5.Work.Q112SizeThirteenCover.targetOrListed
