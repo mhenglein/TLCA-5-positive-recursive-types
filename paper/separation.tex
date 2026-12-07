@@ -1,9 +1,9 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype}
 \usepackage[a4paper,left=25mm,right=25mm,top=23mm,bottom=23mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={A closed term separating positive recursive types from Curry-style System F omega},
   pdfsubject={A solution to TLCA Problem 5},pdflang={en}}
@@ -12,6 +12,9 @@
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\kind}{\mathord{*}}
 \newcommand{\hrefrepo}[2]{\href{https://github.com/mhenglein/positive-recursive-types/blob/main/#1}{#2}}
+% Pin line links to the checked Lean source used for this edition.
+\definecolor{leanblue}{HTML}{204F73}
+\newcommand{\leanref}[3]{\href{https://github.com/mhenglein/positive-recursive-types/blob/85499cba547fd130c16d7f7b7d002e13523605fe/standalone/Problem5/#1.lean\#L#2}{\textcolor{leanblue}{#3}}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \setlength{\emergencystretch}{1.5em}
@@ -97,9 +100,8 @@ Abstract \(f\), apply to \(F\), then abstract \(x\) and \(a\).
 \end{proof}
 
 \section{One declaration with two independent instances}
-The obstacle for \(\Fw\) is the binder \(f\). The domain needed at \(f\,K\)
-can differ from the domain at \(f\,L_a\). What they have in common is the
-typing of the one actual argument \(F\).
+The two calls \(f\,K\) and \(f\,L_a\) can use different instances of \(f\).
+The application that binds \(f\) has just one argument derivation, for \(F\).
 \begin{lemma}[Shared declaration]\label{lem:origin}
 If \(\Fw\) types \(M\), there is a finite kind context \(\Delta\) and a
 proper type \(G_0\) in it with both of the following properties.
@@ -113,51 +115,49 @@ proper type \(G_0\) in it with both of the following properties.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-Invert the two outer lambdas, then the application of
-\(\lambda f.(f\,L_a)((f\,K)x)\) to \(F\). Its argument premise types \(F\)
-at some \(D\). Inverting its operator at the exact arrow \(D\to E\) gives
-a derivation of the client body under \(f:D\). Inversion here strips
-constructor rules above a term rule. A generalization can extend the kind
-context and lift the term context. An instantiation of a generalized
-derivation substitutes throughout its premise. Conversion between two
-arrows preserves equality of their respective domains and codomains.
+Write \(C=(f\,L_a)((f\,K)x)\). Invert the two outer lambdas of \(M\).
+Suppressing kind contexts, the application rule uses the same \(D\) in both
+premises.
+\[
+ \frac{\Gamma\jdg\lambda f.C:D\to E\qquad \Gamma\jdg F:D}
+      {\Gamma\jdg(\lambda f.C)\,F:E}
+\]
+The left premise gives \(C\) a typing under \(f:D\). Both occurrences of
+\(f\) therefore look up \(D\). In the right premise there is one derivation
+of \(F=\lambda g.\lambda y.\cdots\). Exposing its lambda rule for \(g\)
+fixes \(G_0\) and gives the body typing in part 1.
 
-In the single argument premise for \(F=\lambda g.\lambda y.\cdots\), expose
-the lambda rule for \(g\). It determines \(G_0\) and the body typing in
-part 1. Track this \(G_0\) back to \(D\) and along each use of \(f:D\).
-The invariant is a type, up to conversion, consisting of zero or more
-leading universals followed by an arrow whose domain is an instance of
-\(G_0\). At the lambda rule the substitution is the identity.
-Generalization adds a binder and lifts the substitution. Instantiation
-removes a binder and composes substitutions. Conversion preserves the
-invariant because an arrow cannot be constructor-convertible to a universal,
-and convertible arrows have convertible domains. Following a use of \(f\)
-to its application therefore supplies an instance of \(G_0\) for the argument
-at that use. Apply this reasoning once to \(f\,K\) and once to \(f\,L_a\).
-The proof uses the original applications in \(M\) throughout.
+Follow that rule out to \(D\), then from each lookup of \(f:D\) to its
+application. Along either path the type is convertible to an arrow with
+domain \(G_0\sigma\) under zero or more leading universals. At the lambda rule
+\(\sigma\) is the identity. Generalization adds a binder and lifts the
+substitution. Instantiation
+removes one and composes its substitution with \(\sigma\). Conversion
+preserves the shape since arrows and universals are distinct and convertible
+arrows have convertible domains. Thus the
+\leanref{Work/Q109SharedDomain}{94-L103}{domain at each call}
+comes from the \(G_0\) fixed in the right premise. Following the paths
+separately gives \(G_0\sigma_K\) for \(K\) and \(G_0\sigma_L\) for \(L_a\).
 \end{proof}
 
 \section{Counting arrows}
 A well-kinded constructor has a unique \(\beta\)-normal form up to renaming.
 Here constructor reduction is simply typed lambda reduction at finite kinds,
 with the arrow and universal constructors also normalized in their components.
-For a normalized proper type, define its \emph{right-spine length} by
+For a proper type \(T\), count the arrows down the right side of its normal
+form. This \emph{right-spine length} satisfies
 \[
  \ell(X\,\vec C)=0,\qquad
  \ell(A\to B)=1+\ell(B),\qquad
  \ell(\forall X{:}\kappa.B)=\ell(B).
 \]
 The variable \(X\) at the end of this path is its \emph{terminal head}.
-Arguments in \(\vec C\) may have higher kinds. Substitution preserves every
-arrow already on the path, so \(\ell(T)\) gives a lower bound after
-substitution. If the substitution keeps the terminal head variable-headed,
-the length stays exact. To see both facts, follow the displayed recursion.
-At an arrow the same arrow remains. At a universal, lift the substitution
-under its fresh binder. At a neutral \(X\,\vec C\), any additional arrows
-must arise by replacing its head and normalizing. An internally bound head
-is protected while its binder is retained. A later instantiation of that
-binder can expose new arrows. For example, \(\forall X.X\) can be
-instantiated to \(C\to C\).
+Arguments in \(\vec C\) may have higher kinds. Substitution keeps every
+arrow already on the path and passes under each universal. Only replacing
+the terminal head can expose more arrows. If it stays headed by a variable,
+the count stays exact. A binder protects its variable for as long as the
+binder remains. For example, \(\ell(\forall X.X)=0\), but instantiation
+at \(o\to o\) gives length one.
 
 \paragraph{Why there is a first arrow.}
 If \(G_0\) had length zero, its normal form would consist of universals
@@ -165,17 +165,17 @@ followed by a neutral. If the head came from \(\Delta\), instantiating those
 universals could never turn that head into an arrow. Yet \(g:G_0\) is
 applied inside the body in Lemma~\ref{lem:origin}. If the head were bound by
 one of those universals, substituting for \(\Delta\) would leave it bound.
-An instance \(G_0\sigma_K\) would still have length zero. A term beginning
-with a lambda cannot have such a type: expose the lambda rule and open the
-leading universals at fresh variables to obtain an arrow. This contradicts
-the typing of \(K\). Accordingly \(G_0\) has the form
+An instance \(G_0\sigma_K\) would still have length zero. But \(K\) begins
+with a lambda. Exposing its lambda rule and opening those universals at
+fresh variables gives an arrow, a contradiction. Thus \(G_0\) has the form
 \[
  \forall X_1{:}\kappa_1\ldots X_k{:}\kappa_k.\,A\to B,\qquad
  s=\ell(A),\quad t=\ell(B),
 \]
-up to constructor conversion. The prefix may be empty. In the two supplied
-operand typings, open it at fresh variables. This keeps the \(X_i\) distinct
-from constructors introduced by either ambient substitution.
+up to constructor conversion. These \(s,t\) are measured before either
+substitution. The prefix may be empty. In each operand typing, open it at
+fresh variables. The lifted substitution acts on \(\Delta\) and fixes the
+fresh \(X_i\).
 
 \begin{lemma}[The two gaps]\label{lem:gaps}
 Consider an occurrence \(g\,(\lambda z_1\ldots z_n.g\,u)\) using the fixed
@@ -184,14 +184,17 @@ these typing rules, then \(t+n\le s\). If the inner output keeps its exact
 length \(t\) through its use, then \(s\le t+n\).
 \end{lemma}
 \begin{proof}
-The argument at the outer application has one type. Viewed from the receiver,
-its length is at least \(s\). Viewed from the inner call, it has at least \(t\)
-arrows before the \(n\) lambdas, which add \(n\) more. Generalization passes a
-universal, instantiation preserves the lower bound, and conversion preserves
-the normalized count. Thus the common type has lower bounds \(s\) and \(t+n\).
-When either count is exact it bounds the other. In the displayed body of
-\(F\), \(g\,(g\,y)\) has \(n=0\). The outer \(g\,(\lambda z.g\,(g\,y))\)
-has \(n=1\).
+Let \(T\) be the type of the argument required by the outer call and put
+\(h=\ell(T)\). From the receiving input we get \(s\le h\). From the inner
+result we get at least \(t\) arrows, and the \(n\) lambdas add \(n\) more,
+so \(t+n\le h\). Generalization adds only a universal, instantiation
+preserves each lower bound, and conversion preserves the normalized count.
+If the receiving input stays exact, \(h=s\), giving \(t+n\le s\).
+If the inner result stays exact through its use, \(h=t+n\), giving
+\(s\le t+n\). Lean's \leanref{Work/Q109EndpointBounds}{58-L62}{\code{compareBounds}}
+makes each comparison on that same \(T\).
+In \(F\), the call \(g\,(g\,y)\) has \(n=0\), and
+\(g\,(\lambda z.g\,(g\,y))\) has \(n=1\).
 \end{proof}
 
 \begin{lemma}[The two supplied terms]\label{lem:operands}
@@ -200,13 +203,13 @@ then \(s+1\le t\). At the fresh instance for \(L_a\), if its input keeps its
 exact length \(s\) through the use of \(r\), then \(t+1\le s\).
 \end{lemma}
 \begin{proof}
-At an arrow \(A'\to B'\) for \(K=\lambda r.\lambda z.r\), its input has at
-least \(s\) arrows. Returning \(r\) underneath one lambda gives the output
-at least \(s+1\); compare with its exact length \(t\).
-At \(L_a=\lambda r.r\,a\), typing the application consumes one arrow from
-the exact input. Its result still has an exact spine of length \(s-1\)
-when the terminal head stays fixed through instantiation. Since the specified
-output has at least \(t\) arrows, \(t+1\le s\).
+At the arrow required of \(K=\lambda r.\lambda z.r\), \(r\) has at least
+\(s\) arrows. Returning \(r\) under one lambda gives the output at least
+\(s+1\). Comparing with its exact count gives \(s+1\le t\).
+At \(L_a=\lambda r.r\,a\), applying \(r\) consumes one arrow. If its
+terminal head stays fixed, the result has an exact count \(v\) with
+\(v+1=s\). The required output has at least \(t\) arrows, so \(t\le v\)
+and \(t+1\le s\).
 \end{proof}
 
 \section{Why the cases are exhaustive}
@@ -216,25 +219,25 @@ path inside that endpoint (\emph{inside}). The input and output heads select
 their bounds independently.
 
 \begin{itemize}
-\item \emph{Output.} An ambient head of \(B\) stays fixed inside the generic
-      derivation under \(g:G_0\), including through later instantiations of
-      the call result. Apply Lemma~\ref{lem:gaps} with \(n=0\) to get
-      \(s\le t\). For a prefix head or a head inside \(B\), use the supplied
-      \(K\) instead. The fresh opening fixes the prefix, and internal
-      quantifiers in its specified output remain bound while comparing that
-      output with a lower bound. Lemma~\ref{lem:operands} gives \(s+1\le t\).
-\item \emph{Input.} An ambient head of \(A\), or one bound inside \(A\),
-      gives an exact generic input at the receiving application. Its own
-      quantifiers are still present in the input type required there.
-      Lemma~\ref{lem:gaps} with \(n=1\) gives \(t+1\le s\).
-      A prefix head of \(A\) can change in a generic call. At the supplied
-      \(L_a\), fresh opening fixes it even as \(r\) is applied.
-      Lemma~\ref{lem:operands} again gives \(t+1\le s\).
+\item \emph{Output.} A quantifier inside \(B\) can be instantiated after
+      the call. An ambient head survives both that step and instantiation
+      of the prefix.
+      The zero gap therefore has \(h=t\), giving \(s\le t\). For a prefix
+      head or a head inside \(B\), compare at \(K\). The prefix variables
+      are fresh there, and a quantifier inside the specified output remains
+      in that type during the comparison. Its count is exactly \(t\), so
+      Lemma~\ref{lem:operands} gives \(s+1\le t\).
+\item \emph{Input.} At the receiving call an ambient head of \(A\) stays
+      fixed. A head bound inside \(A\) also stays bound because the argument
+      must have the whole required domain, including its quantifiers.
+      In both cases the gap with one lambda has \(h=s\), giving \(t+1\le s\).
+      A prefix head can change at a generic call. At \(L_a\) it is a fresh
+      variable and stays fixed when \(r\) is applied. Lemma~\ref{lem:operands}
+      then gives \(t+1\le s\).
 \end{itemize}
-The two choices produce four cases. Each cell names the sources of the two
-bounds.
 \begin{center}
 \begin{tabular}{@{}lll@{}}
+\multicolumn{3}{@{}l}{Sources of \(s\le t\) (output) and \(t+1\le s\) (input), in that order}\\[3pt]
 \toprule
  & \(B\) ambient & \(B\) prefix or inside\\
 \midrule
@@ -265,20 +268,47 @@ transfers the impossibility result to the named rules \cite{alpha,ahn}.
 \small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.58\linewidth}@{}}
 \toprule
-Mathematical step & Lean declaration\\
+Mathematical step & Lean source\\
 \midrule
-Term, size, and closedness & \code{Paper.displayedCode}, \code{Paper.size}, \code{Paper.closed}\\
-Lemma~\ref{lem:positive} & \code{Paper.positiveTyping}, \code{Paper.namedPositive}\\
-Lemma~\ref{lem:origin} & \code{Paper.sharedDeclaration}\\
-Lemma~\ref{lem:gaps} & \code{Q109EndpointBounds.gapBounds}\\
-Lemma~\ref{lem:operands} & \code{Q109EndpointBounds.pushMinimum}, \code{Q109EndpointBounds.peelHeight}\\
-Four cases and Theorem~\ref{thm:main} & \code{Paper.unequalGaps}, \code{Paper.noOmega}, \code{Paper.separation}\\
-Named formulation & \code{Paper.noNamedAssignment}\\
+Term, size, and closedness &
+  \leanref{Paper}{19-L37}{\code{displayedCode}},
+  \leanref{Paper}{41}{\code{size}}, \leanref{Paper}{39}{\code{closed}}\\
+Lemma~\ref{lem:positive}. Positive typing &
+  \leanref{Paper}{43-L46}{\code{positiveTyping}},
+  \leanref{Paper}{48-L50}{\code{namedPositive}}\\
+Lemma~\ref{lem:origin}. One declaration &
+  \leanref{Paper}{66-L83}{\code{sharedDeclaration}},
+  \leanref{Work/Q109SharedDomain}{83-L87}{\code{generic}}\\
+Lemma~\ref{lem:origin}. Each call's instance &
+  \leanref{Paper}{52-L62}{\code{AtInstance}},
+  \leanref{Work/Q109SharedDomain}{94-L103}{\code{domainAt}}\\
+First arrow and fresh opening &
+  \leanref{Work/Q109Separation}{72-L92}{\code{excludeGapsSeed}},
+  \leanref{Work/Q109Separation}{51-L61}{\code{openAt}}\\
+When a count stays exact &
+  \leanref{Work/Q103JointFamily}{60-L72}{\code{Spine.sub}},
+  \leanref{Work/Q103JointFamily}{95-L101}{\code{Spine.inst}}\\
+Lemma~\ref{lem:gaps}. Two bounds on \(T\) &
+  \leanref{Work/Q109EndpointBounds}{184-L201}{\code{gapBounds}},
+  \leanref{Work/Q109EndpointBounds}{58-L62}{\code{compareBounds}}\\
+Lemma~\ref{lem:operands}. Counts at \(K,L_a\) &
+  \leanref{Work/Q109EndpointBounds}{223-L227}{\code{pushMinimum}},
+  \leanref{Work/Q109EndpointBounds}{229-L233}{\code{peelHeight}},
+  \leanref{Work/Q109EndpointBounds}{58-L62}{\code{compareBounds}}\\
+Four cases and contradiction &
+  \leanref{Work/Q103JointFamily}{220-L227}{\code{partition}},
+  \leanref{Work/Q109TelescopeObstruction}{83-L86}{\code{fromOutput}},
+  \leanref{Work/Q109TelescopeObstruction}{88-L92}{\code{fromInput}}\\
+Theorem~\ref{thm:main} and named formulation &
+  \leanref{Paper}{95-L99}{\code{noOmega}},
+  \leanref{Paper}{110-L112}{\code{separation}},
+  \leanref{Paper}{101-L108}{\code{noNamedAssignment}}\\
 \bottomrule
 \end{tabular}
 \end{center}
-Here \code{Paper} is under \code{Problem5}, and the lower-level lemmas are
-under \code{Problem5.Work}. From the \href{https://github.com/mhenglein/positive-recursive-types}{repository}
+The two bounds \code{fromOutput} and \code{fromInput} are local to
+\leanref{Work/Q109TelescopeObstruction}{46-L92}{\code{excludeOpenedSeed}}.
+From the \href{https://github.com/mhenglein/positive-recursive-types}{repository}
 with Lean 4.33.1 installed, run \code{./standalone/check.sh}. It builds the
 direct proof and the original theorem \code{Problem5.Solution.separation}
 from source, checks the witness and axiom dependencies, and replays both
