@@ -95,9 +95,10 @@ On the separate closed S/K basis, a smallest witness must start with S applied t
 
 | Issue | First obligation |
 |---|---|
-| [#112 · Smallest closed separator](https://github.com/mhenglein/positive-recursive-types/issues/112) | Search sizes 12 through 23 or raise the universal lower bound. [Scope and node count](research/questions/Q110.md) |
+| [#112 · Smallest closed separator](https://github.com/mhenglein/positive-recursive-types/issues/112) | Search sizes 13 through 23 or raise the universal lower bound. [Scope and node count](research/questions/Q110.md) |
 | [#113 · Literal identity and peel](https://github.com/mhenglein/positive-recursive-types/issues/113) | Certify the family census below 24 in Lean. [Grammar and counts](research/questions/Q111.md) |
 | [#114 · Check sizes 12 and 13](https://github.com/mhenglein/positive-recursive-types/issues/114) | Size twelve is fully checked. Certify the 731 negative size-thirteen terms and close the full size-thirteen partition. [Exact residuals](research/questions/Q112.md) |
+| [#117 · Fourteen-node terms](https://github.com/mhenglein/positive-recursive-types/issues/117) | Check the 98 graph-positive terms for Fω typings or separation. The 4,897 negative walks can be certified independently. [Counts and scopes](research/questions/Q115.md) |
 | [#115 · Shorter beta ancestors](https://github.com/mhenglein/positive-recursive-types/issues/115) | Check longer paths into the literal construction. [Two-step exclusion](research/questions/Q113.md) |
 | [#52 · Force a type cycle](https://github.com/mhenglein/positive-recursive-types/issues/52) | Construct a nonnormal positive operator whose every target input fails the exact K test. Pure variable aliases, single-use expansions and safe erasures along a path to normal form preserve an explicit K input. [Lean criterion](research/claims/C057.md) |
 | [#35 · Fixed-observer search](https://github.com/mhenglein/positive-recursive-types/issues/35) | Start beyond size 17. Prefer positive applications outside the let-polymorphic cases. The 22K control shows where System F proofs reach their limit. |

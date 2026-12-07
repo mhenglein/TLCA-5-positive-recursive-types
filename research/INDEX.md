@@ -1097,3 +1097,7 @@ No records yet.
 - [Q114: Can the peel binder replace identity in the 24-node witness?](../research/questions/Q114.md) (resolved)
   - Owner: unassigned
   - Next: Use C151 to prune attempts with this pattern.
+
+- [Q115: Does any closed fourteen-node term separate the systems?](../research/questions/Q115.md) (open)
+  - Owner: unassigned
+  - Next: Derive target typings for the 98 graph-positive terms or prove a separation. Independently certify the 4,897 negative walks and exact-size coverage.

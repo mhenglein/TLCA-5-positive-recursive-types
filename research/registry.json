@@ -5758,6 +5758,22 @@
       "reviews": [
         "reviews/q113-ancestors.md"
       ]
+    },
+    {
+      "id": "Q115",
+      "title": "Does any closed fourteen-node term separate the systems?",
+      "status": "open",
+      "path": "research/questions/Q115.md",
+      "owner": "",
+      "next_step": "Derive target typings for the 98 graph-positive terms or prove a separation. Independently certify the 4,897 negative walks and exact-size coverage.",
+      "depends_on": [
+        "C144",
+        "C149"
+      ],
+      "evidence": [
+        "research/work/Q110/finite-typing/residual_graphs.py"
+      ],
+      "reviews": []
     }
   ]
 }
