@@ -14104,6 +14104,50 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q112Enumeration.leaf",
+      "module": "Problem5.Work.Q112Enumeration",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112Enumeration.branch",
+      "module": "Problem5.Work.Q112Enumeration",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112SizeTwelve.targetThroughTwelve",
+      "module": "Problem5.Work.Q112SizeTwelve",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112SizeTwelve.thirteenNodeLowerBound",
+      "module": "Problem5.Work.Q112SizeTwelve",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112SizeTwelve.minimumBounds",
+      "module": "Problem5.Work.Q112SizeTwelve",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

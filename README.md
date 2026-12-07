@@ -11,7 +11,7 @@ M  = λa x. (λf. (f Lₐ) ((f K) x)) F
 
 With R=μX.o→X, the identical M has type o→R→R. Any Fω typing would have to supply both K and Lₐ to instances of one shared parameter declaration. The body of F calls that parameter across gaps of zero and one lambda. The four possible cases for its polymorphic arrow endpoints all contradict a required call. [Calculus comparison](research/work/Q006/normal-assignment/result.md) · [Reproduction](formal/README.md)
 
-A shorter witness has **24 nodes**. One call to the shared function occurs inside the argument passed to the other. Every closed separator has at least **12 nodes**. The exact minimum remains open. [Lower-bound proof](research/claims/C147.md) · [Shorter witness](research/claims/C144.md) · [Size question](research/questions/Q110.md)
+A shorter witness has **24 nodes**. One call to the shared function occurs inside the argument passed to the other. Every closed separator has at least **13 nodes**. The exact minimum remains open. [Lower-bound proof](research/claims/C149.md) · [Shorter witness](research/claims/C144.md) · [Size question](research/questions/Q110.md)
 
 Start with the [current state](STATE.md), the [source guide and bibliography](sources/README.md), and the [hypothesis index](research/INDEX.md). Each [open research issue](https://github.com/mhenglein/positive-recursive-types/issues) gives an independent first task, its source material, write scope and evidence needed to finish it.
 

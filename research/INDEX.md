@@ -602,6 +602,10 @@ No records yet.
   - Owner: unassigned
   - Next: Combine the exclusions with exhaustive raw size-twelve coverage in Q112.
 
+- [C149: Every closed separator has at least thirteen nodes](../research/claims/C149.md) (established)
+  - Owner: unassigned
+  - Next: Check the 731 negative size-thirteen terms and the complete thirteen-node partition in Q112.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -1064,7 +1068,7 @@ No records yet.
 
 - [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (open)
   - Owner: unassigned
-  - Next: Improve the closed interval 12 to 24. Q111 isolates the literal family and Q112 tracks the next two global sizes.
+  - Next: Improve the closed interval 13 to 24. Q111 isolates the literal family and Q112 tracks size thirteen.
 
 - [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (open)
   - Owner: unassigned
@@ -1072,4 +1076,4 @@ No records yet.
 
 - [Q112: Can the global separator lower bound reach fourteen nodes?](../research/questions/Q112.md) (open)
   - Owner: unassigned
-  - Next: Check exhaustive size-twelve coverage and the 731 negative size-thirteen residuals.
+  - Next: Certify the 731 negative size-thirteen terms and their exhaustive coverage.

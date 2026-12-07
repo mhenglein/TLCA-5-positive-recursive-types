@@ -1989,3 +1989,10 @@ import Problem5
 #print axioms Problem5.Work.Q112NegativeTwelve.noOddCycleTwoOutput
 #print axioms Problem5.Work.Q112NegativeTwelve.noOddCycleThree
 #print axioms Problem5.Work.Q112NegativeTwelve.excluded
+
+#print axioms Problem5.Work.Q112Enumeration.leaf
+#print axioms Problem5.Work.Q112Enumeration.branch
+
+#print axioms Problem5.Work.Q112SizeTwelve.targetThroughTwelve
+#print axioms Problem5.Work.Q112SizeTwelve.thirteenNodeLowerBound
+#print axioms Problem5.Work.Q112SizeTwelve.minimumBounds

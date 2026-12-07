@@ -5423,7 +5423,7 @@
       "status": "open",
       "path": "research/questions/Q110.md",
       "owner": "",
-      "next_step": "Improve the closed interval 12 to 24. Q111 isolates the literal family and Q112 tracks the next two global sizes.",
+      "next_step": "Improve the closed interval 13 to 24. Q111 isolates the literal family and Q112 tracks size thirteen.",
       "depends_on": [
         "C141",
         "C069",
@@ -5440,7 +5440,8 @@
         "formal/Problem5/Work/Q109Witness.lean",
         "research/questions/Q110.md",
         "formal/Problem5/Work/Q110FiniteTyping.lean",
-        "research/work/Q110/compact/census.md"
+        "research/work/Q110/compact/census.md",
+        "research/claims/C149.md"
       ],
       "reviews": []
     },
@@ -5563,7 +5564,7 @@
       "status": "open",
       "path": "research/questions/Q112.md",
       "owner": "",
-      "next_step": "Check exhaustive size-twelve coverage and the 731 negative size-thirteen residuals.",
+      "next_step": "Certify the 731 negative size-thirteen terms and their exhaustive coverage.",
       "depends_on": [
         "C145",
         "C147"
@@ -5573,7 +5574,8 @@
         "formal/Problem5/Work/Q110OrdinaryEleven.lean",
         "formal/Problem5/Work/Q110Thirteen.lean",
         "research/work/Q110/finite-typing/residual_graphs.py",
-        "research/claims/C148.md"
+        "research/claims/C148.md",
+        "research/claims/C149.md"
       ],
       "reviews": []
     },
@@ -5633,6 +5635,28 @@
         "formal/Problem5/Work/Q038SourceSemantics.lean",
         "research/work/Q112/coverage/check_twelve.py",
         "research/work/Q112/negative-twelve/negative.md"
+      ],
+      "reviews": [
+        "reviews/q112-size.md"
+      ]
+    },
+    {
+      "id": "C149",
+      "title": "Every closed separator has at least thirteen nodes",
+      "status": "established",
+      "path": "research/claims/C149.md",
+      "owner": "",
+      "next_step": "Check the 731 negative size-thirteen terms and the complete thirteen-node partition in Q112.",
+      "depends_on": [
+        "C144",
+        "C147",
+        "C148"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q112SizeTwelve.lean",
+        "formal/Problem5/Work/Q112Enumeration.lean",
+        "formal/Problem5/Work/Q112NegativeTwelve.lean",
+        "research/work/Q112/coverage/check_twelve.py"
       ],
       "reviews": [
         "reviews/q112-size.md"

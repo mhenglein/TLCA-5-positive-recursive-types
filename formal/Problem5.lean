@@ -248,3 +248,5 @@ import Problem5.Work.Q110OneGapTarget
 import Problem5.Work.Q110NegativeEleven
 import Problem5.Work.Q110SizeEleven
 import Problem5.Work.Q112NegativeTwelve
+import Problem5.Work.Q112Enumeration
+import Problem5.Work.Q112SizeTwelve
