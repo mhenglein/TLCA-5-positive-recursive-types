@@ -3,41 +3,33 @@ import Problem5.Work.Q026Telescope
 import Problem5.Work.Q055PushPeel
 import Problem5.Work.Q015Reduction
 import Problem5.Work.Q027NormalTest
-
+import Problem5.Omega
+import Problem5.Work.Q001Basis
+import Problem5.Work.Q006Confluence
+import Problem5.Work.Q012
+import Problem5.Work.Q023Normalization
+import Problem5.Syntax
+import Problem5.Positive
+import Problem5.Target
 namespace Problem5.Work.Q109CallbackOrigin
-
 open Omega
 open Q006Confluence
 open Q015Reduction (Good LambdaView lambdaView)
 open Q024OrderedInstances (Elim Ordered)
-open Q055PushPeel (peel)
-
-/-!
-This file isolates the typing information shared by the two calls of the
-callback in the #109 held redex.  The main result is deliberately an
-inversion result: it does not choose a System F type or identify the two
-call-site instantiations.  It records the generic lambda declaration, the
-conversion to its leading universal telescope, and the two independent
-ordered variable paths.  The obstruction module can then specialize those
-paths in its own ambient contexts.
--/
-
+open Q055PushPeel
 /-- The callback body after the captured K has been exposed.  Its immediate
     term context is `[y,g,…]`. -/
 def capturedBody : Term :=
   .app (.var 1)
     (.app Term.kestrel (.app (.var 1) (.app (.var 1) (.var 0))))
-
 /-- The argument supplied to the duplicated callback in the held redex. -/
 def sharingBody : Term :=
   .app (.app (.var 0) (.lam (.app (.var 0) (.var 3))))
     (.app (.app (.var 0) Term.kestrel) (.var 1))
-
 /-- The two outer binders are the surviving seed and the argument of its
     peel.  The callback and its two calls are kept unreduced. -/
 def held : Term :=
   .lam (.lam (.app (.lam sharingBody) (.lam (.lam capturedBody))))
-
 /-- A derivation can expose the application premises even when generalization,
     instantiation, and conversion occur above the application node. -/
 theorem appInputs (h : HasType d g m t) (ok : Good d g)
@@ -51,18 +43,6 @@ theorem appInputs (h : HasType d g m t) (ok : Good d g)
   | @gen k d m b g _ ih => exact ih (Q015Reduction.genGoodFull ok k) eq
   | inst _ _ ih | conv _ _ _ ih => exact ih ok eq
   | var | lam => cases eq
-
-/-- Exact arrow inversion for a lambda.  `lambdaView` is what removes any
-    constructor rules on the unique path to the lambda-introduction rule. -/
-theorem lambdaArrow (h : HasType d g (.lam body) (.arr a b)) :
-    ∃ a' b', Conv (.arr a b) (.arr a' b') ∧ HasKind d a' .star ∧
-      HasType d (a' :: g) body b' := by
-  obtain ⟨v, cv, view⟩ := lambdaView h
-  cases view with
-  | arrow ka hb =>
-    exact ⟨_, _, cv, ka, hb⟩
-  | all inner => exact (arrNotAll cv).elim
-
 /-- Collect all leading universal binders on the lambda's type.  The context
     in which the lambda body is typed is existential here; the equality on its
     kind context is the useful part for telescope obstruction proofs. -/
@@ -82,7 +62,6 @@ theorem originView (view : LambdaView d g body t) (ok : Good d g) :
     refine ⟨k :: ks, a, b, d', g', ?_, gok, ka, hb, ?_⟩
     · simpa [List.reverse_cons, List.append_assoc] using hd
     · exact .all cv
-
 /-- Lambda-origin extraction for an arbitrary typed lambda.  The result keeps
     the whole leading-universal telescope and the exact body derivation. -/
 theorem lambdaOrigin
@@ -97,7 +76,6 @@ theorem lambdaOrigin
   obtain ⟨v, cv, view⟩ := lambdaView h
   obtain ⟨ks, a, b, d', g', hd, gok, ka, hb, shape⟩ := originView view ok
   exact ⟨v, ks, a, b, d', g', cv, hd, gok, ka, hb, shape⟩
-
 /-- A variable's declared type reaches its use type through only the
     constructor rules which preserve the raw term.  `Ordered` is the public
     telescope-aware relation used by Q024. -/
@@ -122,23 +100,15 @@ theorem variableOrderedAt
     exact Q024OrderedInstances.orderedInst (ih subject loc kt) ka
   | conv inner cv kb ih =>
     exact Q024OrderedInstances.orderedConv (ih subject loc kt) cv kb
-
-/-! The next predicate is the common-origin link.  A current declaration is
-    an instance of one fixed source declaration; source and target kind
-    contexts may differ. -/
-
 def WellSub (d d' : List Kind) (s : Nat → Ty) : Prop :=
   ∀ i k, d[i]? = some k → HasKind d' (s i) k
-
 def View (d : List Kind) (a : Ty) (d' : List Kind) (u : Ty) : Prop :=
   ∃ s, WellSub d d' s ∧ Elim d' (a.subst s) u
-
 theorem viewId : View d a d a := by
   refine ⟨Ty.var, ?_, ?_⟩
   · intro i k loc
     exact .var loc
   · simpa [Q006Confluence.tyIdentity] using (Elim.base (d := d) (u := a))
-
 /-- Generalizing over a constructor variable preserves an instance of the original declaration. -/
 theorem viewLift (h : View d a d' u) :
     View d a (k :: d') (u.rename Nat.succ) := by
@@ -154,8 +124,6 @@ theorem viewLift (h : View d a d' u) :
       exact .var loc)
   refine ⟨shift, hs', ?_⟩
   simpa only [Q006Confluence.tySS, Q023Normalization.substVarRename] using lifted
-
-/- Carry one source declaration through application inversion. -/
 theorem appInputsAt
     (seedKinds : List Kind) (seed : Ty)
     (hseed : View seedKinds seed d a)
@@ -178,7 +146,6 @@ theorem appInputsAt
     exact ⟨d', g', x, y, ok', hf, hu, a', loc, view⟩
   | inst _ _ ih | conv _ _ _ ih => exact ih hseed loc ok eq
   | var | lam => cases eq
-
 def CallOrigin (seedKinds : List Kind) (seed : Ty) (term : Term) : Prop :=
   ∃ kinds context declaration input output,
     Good kinds context ∧
@@ -186,7 +153,6 @@ def CallOrigin (seedKinds : List Kind) (seed : Ty) (term : Term) : Prop :=
     View seedKinds seed kinds declaration ∧
     Ordered kinds declaration (.arr input output) ∧
     HasType kinds context term input
-
 private theorem omegaScope (h : HasType d g m t) :
     Q001Basis.InScope g.length m := by
   induction h with
@@ -196,7 +162,6 @@ private theorem omegaScope (h : HasType d g m t) :
   | gen _ ih => simpa using ih
   | inst _ _ ih => exact ih
   | conv _ _ _ ih => exact ih
-
 private theorem callOriginAt
     (seedKinds : List Kind) (seed : Ty)
     (h : HasType d ctx (.app (.var 0) term) result)
@@ -215,7 +180,6 @@ private theorem callOriginAt
     have kdcl : HasKind d' dcl .star := ok' 0 dcl loc'
     exact ⟨d', dcl :: rest, dcl, x, y, ok', loc', view,
       variableOrderedAt hf rfl loc' kdcl, hu⟩
-
 /-- Both callback calls retain one common source declaration.  Their target
     contexts, endpoint types, and constructor substitutions remain separate. -/
 theorem sharedCallsAt
@@ -231,26 +195,6 @@ theorem sharedCallsAt
     appInputsAt seedKinds seed view0 hright loc0 ok0 rfl
   exact ⟨callOriginAt seedKinds seed hleft view0 loc0 ok0,
     callOriginAt seedKinds seed hcall viewr locr okr⟩
-
-/-- The callback lambda itself supplies a single source declaration for both
-    calls.  This is the interface consumed by the Q109 shared-domain proof. -/
-theorem callbackBodyCalls
-    (h : HasType d g (.lam sharingBody) t) (ok : Good d g) :
-    ∃ v ks a b d' g',
-      Conv t v ∧
-      d' = ks.reverse ++ d ∧
-      Good d' (a :: g') ∧
-      HasKind d' a .star ∧
-      HasType d' (a :: g') sharingBody b ∧
-      Conv v (Q026Telescope.telescope ks (.arr a b)) ∧
-      CallOrigin d' a (.lam (.app (.var 0) (.var 3))) ∧
-      CallOrigin d' a Term.kestrel := by
-  obtain ⟨v, ks, a, b, d', g', cv, hd, gok, ka, hb, shape⟩ :=
-    lambdaOrigin h ok
-  obtain ⟨left, right⟩ :=
-    sharedCallsAt d' a (viewId (d := d') (a := a)) hb rfl gok
-  exact ⟨v, ks, a, b, d', g', cv, hd, gok, ka, hb, shape, left, right⟩
-
 /-- The final syntax connection for Q109.  Any typing of the held term gives
     the same operand declaration to the captured callback and to both calls in
     its body.  The two outer lambdas and all constructor rules are removed by
@@ -277,5 +221,4 @@ theorem heldTypableOrigin (typed : Omega.Typable held) :
     obtain ⟨left, right⟩ :=
       sharedCallsAt d₃ a (viewId (d := d₃) (a := a)) body rfl bodyGood
     exact ⟨d₃, g₃, a, good₃, harg, left, right⟩
-
 end Problem5.Work.Q109CallbackOrigin
