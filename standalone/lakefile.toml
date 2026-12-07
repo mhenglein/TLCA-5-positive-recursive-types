@@ -1,0 +1,8 @@
+name = "problem5-standalone"
+version = "0.1.0"
+defaultTargets = ["Problem5"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Problem5"
+globs = ["Problem5", "Problem5.+"]
