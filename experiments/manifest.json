@@ -50,6 +50,18 @@
       ],
       "timeout_seconds": 120,
       "mode": "acceptance"
+    },
+    {
+      "id": "E006",
+      "command": [
+        "{python}",
+        "-E",
+        "-B",
+        "research/work/Q113/ancestors/two_steps.py",
+        "24"
+      ],
+      "timeout_seconds": 120,
+      "mode": "acceptance"
     }
   ]
 }

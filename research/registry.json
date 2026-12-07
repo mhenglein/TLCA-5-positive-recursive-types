@@ -5441,7 +5441,10 @@
         "research/questions/Q110.md",
         "formal/Problem5/Work/Q110FiniteTyping.lean",
         "research/work/Q110/compact/census.md",
-        "research/claims/C149.md"
+        "research/claims/C149.md",
+        "research/claims/C150.md",
+        "research/claims/C151.md",
+        "research/questions/Q113.md"
       ],
       "reviews": []
     },
@@ -5660,6 +5663,100 @@
       ],
       "reviews": [
         "reviews/q112-size.md"
+      ]
+    },
+    {
+      "id": "C150",
+      "title": "A 22-node callback capturing its outer variable admits both typings",
+      "status": "established",
+      "path": "research/claims/C150.md",
+      "owner": "",
+      "next_step": "Use the explicit typing as a control for other captured callbacks.",
+      "depends_on": [
+        "C144"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q112Shorter.lean",
+        "research/work/Q112/shorter/attempt.md"
+      ],
+      "reviews": [
+        "reviews/q112-size.md"
+      ]
+    },
+    {
+      "id": "C151",
+      "title": "Passing a lambda and its parameter to the same function prevents positive typing",
+      "status": "established",
+      "path": "research/claims/C151.md",
+      "owner": "",
+      "next_step": "Apply the exclusion before testing new short candidates.",
+      "depends_on": [
+        "C144"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q114ReusedBinder.lean",
+        "formal/Problem5/Work/Q038SourceSemantics.lean"
+      ],
+      "reviews": [
+        "reviews/q112-size.md"
+      ]
+    },
+    {
+      "id": "Q114",
+      "title": "Can the peel binder replace identity in the 24-node witness?",
+      "status": "resolved",
+      "path": "research/questions/Q114.md",
+      "owner": "",
+      "next_step": "Use C151 to prune attempts with this pattern.",
+      "depends_on": [
+        "C144"
+      ],
+      "evidence": [
+        "research/claims/C151.md",
+        "formal/Problem5/Work/Q114ReusedBinder.lean"
+      ],
+      "reviews": [
+        "reviews/q112-size.md"
+      ]
+    },
+    {
+      "id": "E006",
+      "title": "Two beta contractions into the literal separator construction",
+      "status": "completed",
+      "path": "experiments/records/E006.md",
+      "owner": "",
+      "next_step": "Investigate longer paths and other targets in Q113.",
+      "depends_on": [
+        "E005",
+        "C144"
+      ],
+      "evidence": [
+        "research/work/Q113/ancestors/erasing.py",
+        "research/work/Q113/ancestors/two_steps.py",
+        "research/work/Q113/ancestors/check_forward.py",
+        "research/work/Q113/ancestors/three_steps.py",
+        "research/work/Q113/ancestors/result.md"
+      ],
+      "reviews": [
+        "reviews/q113-ancestors.md"
+      ]
+    },
+    {
+      "id": "Q113",
+      "title": "Can a smaller closed term reduce to a known literal separator in several steps?",
+      "status": "open",
+      "path": "research/questions/Q113.md",
+      "owner": "",
+      "next_step": "Handle three steps with an erasing final contraction, or find a positive smaller ancestor by a different chain.",
+      "depends_on": [
+        "C144",
+        "E006"
+      ],
+      "evidence": [
+        "research/work/Q113/ancestors/result.md"
+      ],
+      "reviews": [
+        "reviews/q113-ancestors.md"
       ]
     }
   ]

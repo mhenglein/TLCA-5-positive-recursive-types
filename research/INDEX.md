@@ -606,6 +606,14 @@ No records yet.
   - Owner: unassigned
   - Next: Check the 731 negative size-thirteen terms and the complete thirteen-node partition in Q112.
 
+- [C150: A 22-node callback capturing its outer variable admits both typings](../research/claims/C150.md) (established)
+  - Owner: unassigned
+  - Next: Use the explicit typing as a control for other captured callbacks.
+
+- [C151: Passing a lambda and its parameter to the same function prevents positive typing](../research/claims/C151.md) (established)
+  - Owner: unassigned
+  - Next: Apply the exclusion before testing new short candidates.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -627,6 +635,10 @@ No records yet.
 - [E005: Census of the literal identity and peel construction](../experiments/records/E005.md) (completed)
   - Owner: unassigned
   - Next: Certify the family lower bound in Q111.
+
+- [E006: Two beta contractions into the literal separator construction](../experiments/records/E006.md) (completed)
+  - Owner: unassigned
+  - Next: Investigate longer paths and other targets in Q113.
 
 ## Questions
 
@@ -1077,3 +1089,11 @@ No records yet.
 - [Q112: Can the global separator lower bound reach fourteen nodes?](../research/questions/Q112.md) (open)
   - Owner: unassigned
   - Next: Certify the 731 negative size-thirteen terms and their exhaustive coverage.
+
+- [Q113: Can a smaller closed term reduce to a known literal separator in several steps?](../research/questions/Q113.md) (open)
+  - Owner: unassigned
+  - Next: Handle three steps with an erasing final contraction, or find a positive smaller ancestor by a different chain.
+
+- [Q114: Can the peel binder replace identity in the 24-node witness?](../research/questions/Q114.md) (resolved)
+  - Owner: unassigned
+  - Next: Use C151 to prune attempts with this pattern.

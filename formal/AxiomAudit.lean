@@ -1996,3 +1996,20 @@ import Problem5
 #print axioms Problem5.Work.Q112SizeTwelve.targetThroughTwelve
 #print axioms Problem5.Work.Q112SizeTwelve.thirteenNodeLowerBound
 #print axioms Problem5.Work.Q112SizeTwelve.minimumBounds
+
+#print axioms Problem5.Work.Q112Shorter.capturedSize
+#print axioms Problem5.Work.Q112Shorter.capturedCallbackPositive
+#print axioms Problem5.Work.Q112Shorter.capturedPositive
+#print axioms Problem5.Work.Q112Shorter.capturedClosed
+#print axioms Problem5.Work.Q112Shorter.omegaOKind
+#print axioms Problem5.Work.Q112Shorter.omegaAKind
+#print axioms Problem5.Work.Q112Shorter.omegaYKind
+#print axioms Problem5.Work.Q112Shorter.omegaQKind
+#print axioms Problem5.Work.Q112Shorter.omegaGKind
+#print axioms Problem5.Work.Q112Shorter.omegaKKind
+#print axioms Problem5.Work.Q112Shorter.capturedCallbackOmega
+#print axioms Problem5.Work.Q112Shorter.capturedClientOmega
+#print axioms Problem5.Work.Q112Shorter.capturedOmega
+
+#print axioms Problem5.Work.Q114ReusedBinder.noPositive
+#print axioms Problem5.Work.Q114ReusedBinder.candidateExcluded

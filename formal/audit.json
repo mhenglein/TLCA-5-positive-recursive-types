@@ -14148,6 +14148,115 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q112Shorter.capturedSize",
+      "module": "Problem5.Work.Q112Shorter",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q112Shorter.capturedCallbackPositive",
+      "module": "Problem5.Work.Q112Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112Shorter.capturedPositive",
+      "module": "Problem5.Work.Q112Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112Shorter.capturedClosed",
+      "module": "Problem5.Work.Q112Shorter",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112Shorter.omegaOKind",
+      "module": "Problem5.Work.Q112Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112Shorter.omegaAKind",
+      "module": "Problem5.Work.Q112Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112Shorter.omegaYKind",
+      "module": "Problem5.Work.Q112Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112Shorter.omegaQKind",
+      "module": "Problem5.Work.Q112Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112Shorter.omegaGKind",
+      "module": "Problem5.Work.Q112Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112Shorter.omegaKKind",
+      "module": "Problem5.Work.Q112Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112Shorter.capturedCallbackOmega",
+      "module": "Problem5.Work.Q112Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112Shorter.capturedClientOmega",
+      "module": "Problem5.Work.Q112Shorter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112Shorter.capturedOmega",
+      "module": "Problem5.Work.Q112Shorter",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q114ReusedBinder.noPositive",
+      "module": "Problem5.Work.Q114ReusedBinder",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q114ReusedBinder.candidateExcluded",
+      "module": "Problem5.Work.Q114ReusedBinder",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

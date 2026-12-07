@@ -9,3 +9,11 @@ I reran the existing residual export from the two Lean functions. A separate Lea
 The root pattern is a single hole of size twelve in an empty binder context. Its predicate requires actual syntactic closure and exact size. A hole of size n+2 either contains a lambda with a body of size n+1, or an application with positive operand sizes i+1 and n−i for 0 ≤ i < n. The scope grows by one only under a lambda. `expandCovers` and `branch` prove that this split preserves every matching term. `leaf` uses `memTermsAt` at each hole. The macro chooses batches using counts. The proof still checks if each split covers the input and if each leaf passes the predicate. [Syntax coverage](../formal/Problem5/Work/Q112Enumeration.lean)
 
 The terminal predicate is exactly the disjunction of the existing certified check, the ordinary-type verifier and membership in the 101 negative cases. Positive typing rules out the third alternative. The least-size theorem reuses the previous attainment theorem and the same 24-node witness. The lower bound quantifies over every valid source context. Local builds and direct kernel replay passed. [Combined theorem](../formal/Problem5/Work/Q112SizeTwelve.lean)
+
+## Capturing the outer variable at size 22
+
+I checked the de Bruijn distances in the callback and both client calls. All four public facts use `capturedWitness`: closure, size, positive typing and the explicit Fω derivation. The quantified target type and empty contexts build through the standard typing judgment. The target conclusion therefore rules out this raw candidate. The dependent module built and passed `leanchecker`. [Candidate proof](../formal/Problem5/Work/Q112Shorter.lean)
+
+## Reusing the inner binder
+
+The context lookup in the inner call shifts the indices of both variables at each intervening lambda. Raw arrow injectivity identifies the outer input domain with the type of the inner argument. The resulting single input loop is impossible for the positive semantic values. The concrete term differs from the verified 24-node witness at precisely the inner argument and has 23 nodes. [Proof](../formal/Problem5/Work/Q114ReusedBinder.lean)
