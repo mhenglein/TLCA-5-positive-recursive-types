@@ -73,11 +73,11 @@ python3.12 -B research/work/Q110/finite-typing/residual_graphs.py 14 --show-term
 
 ## Relation to the remaining 15 rows
 
-The other 15 rows in this 19-row subset are covered by the parent thread's
-uniform scratch certificate (`/tmp/Q117Poly3.lean`). That scratch file is not
-part of this branch; it should be replaced by the coordinator's committed
-`Q115Positive` module. This branch deliberately contributes only the compact,
-independent hard-row derivations and the exact subset index record.
+The other 15 rows in this 19-row subset are covered by the coordinator's
+committed uniform `formal/Problem5/Work/Q115Positive.lean` certificate and its
+checked row-table output. This branch deliberately contributes only the
+compact, independent hard-row derivations and the exact subset index record;
+the coordinator's module is the reproducible source for the remaining rows.
 
 ## Limits and handoff
 
