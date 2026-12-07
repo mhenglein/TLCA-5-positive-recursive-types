@@ -1,10 +1,8 @@
-"""Classify the mixed-edit export and prepare the strict-Fω search input.
+"""Classify the Q119 mixed-edit corpus and prepare strict-Fω search input.
 
-The input is the private pilot export ``/tmp/q112-combined-large.json``.  It
-contains exactly the mixed application-deletion and binder-deletion/rebinding
-terms of sizes 15 through 23.  The script deliberately keeps the export and
-all generated JSONL outside the repository; only counts and checked results
-are recorded in the companion note.
+With no input argument, the corpus is regenerated from the checked Lean
+24-node witness by ``generate.py``.  An explicit JSON input remains supported
+for byte-for-byte replay of an archived export.
 """
 
 import json
@@ -24,9 +22,15 @@ def nodes(term):
 
 
 def main():
-    source = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp/q112-combined-large.json")
+    source = Path(sys.argv[1]) if len(sys.argv) > 1 else None
     output = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("/tmp/q119-positive.jsonl")
-    terms = json.loads(source.read_text())
+    if source is None:
+        from generate import export
+        _, _, terms = export(ROOT, 15, 24)
+        source_label = "Q110Identity.witness"
+    else:
+        terms = json.loads(source.read_text())
+        source_label = str(source)
     rows = []
     counts = Counter()
     by_size = Counter()
@@ -42,6 +46,7 @@ def main():
     }):
         raise AssertionError((len(terms), counts))
     output.write_text("\n".join(json.dumps(row, separators=(",", ":")) for row in rows) + "\n")
+    print("source", source_label)
     print("terms", len(terms))
     print("counts", dict(sorted(counts.items())))
     print("positive sizes", {n: by_size[(n, "positive_recursive")] for n in range(15, 24)})

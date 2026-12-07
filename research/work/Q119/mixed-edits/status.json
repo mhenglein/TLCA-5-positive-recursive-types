@@ -824,7 +824,7 @@
     "nodes": 19,
     "q120": "unresolved",
     "existing_target": null,
-    "direct_target": null,
+    "direct_target": "row228Strict",
     "term": [
       "app",
       [
@@ -1224,7 +1224,7 @@
     "nodes": 19,
     "q120": "unresolved",
     "existing_target": null,
-    "direct_target": null,
+    "direct_target": "row263Strict",
     "term": [
       "lam",
       [
@@ -1424,7 +1424,7 @@
     "nodes": 19,
     "q120": "unresolved",
     "existing_target": null,
-    "direct_target": null,
+    "direct_target": "row269Strict",
     "term": [
       "lam",
       [
@@ -2262,7 +2262,7 @@
     "nodes": 21,
     "q120": "unresolved",
     "existing_target": null,
-    "direct_target": null,
+    "direct_target": "row328Strict",
     "term": [
       "lam",
       [
@@ -2424,7 +2424,7 @@
     "positive_row": 334,
     "nodes": 22,
     "q120": "unresolved",
-    "existing_target": null,
+    "existing_target": "Q110OneGapTarget.shortWitnessOmega",
     "direct_target": null,
     "term": [
       "lam",
