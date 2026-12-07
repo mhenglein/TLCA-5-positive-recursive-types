@@ -15156,6 +15156,161 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q115Sub24Candidate.sizeF",
+      "module": "Problem5.Work.Q115Sub24Candidate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q115Sub24Candidate.sizeA",
+      "module": "Problem5.Work.Q115Sub24Candidate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q115Sub24Candidate.simpleSize",
+      "module": "Problem5.Work.Q115Sub24Candidate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q115Sub24Candidate.simpleCallbackNoPositive",
+      "module": "Problem5.Work.Q115Sub24Candidate",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115Sub24Candidate.simpleNoPositive",
+      "module": "Problem5.Work.Q115Sub24Candidate",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115Sub24Candidate.selfCallImpossible",
+      "module": "Problem5.Work.Q115Sub24Candidate",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115Sub24Candidate.noPositiveF",
+      "module": "Problem5.Work.Q115Sub24Candidate",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115Sub24Candidate.noPositiveA",
+      "module": "Problem5.Work.Q115Sub24Candidate",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q117Rebinding.exactSize",
+      "module": "Problem5.Work.Q117Rebinding",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q117Rebinding.preservesScope",
+      "module": "Problem5.Work.Q117Rebinding",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q117Rebinding.exact",
+      "module": "Problem5.Work.Q117Rebinding",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q117Rebinding.count",
+      "module": "Problem5.Work.Q117Rebinding",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q117Rebinding.distinct",
+      "module": "Problem5.Work.Q117Rebinding",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q117RebindingPositive.typable",
+      "module": "Problem5.Work.Q117RebindingPositive",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q117RebindingNegative.excluded",
+      "module": "Problem5.Work.Q117RebindingNegative",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q118Positive.strict",
+      "module": "Problem5.Work.Q118Positive",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q118Positive.typable",
+      "module": "Problem5.Work.Q118Positive",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q117RebindingOmega.subject_size",
+      "module": "Problem5.Work.Q117RebindingOmega",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q117RebindingOmega.typable",
+      "module": "Problem5.Work.Q117RebindingOmega",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q117RebindingResult.target",
+      "module": "Problem5.Work.Q117RebindingResult",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q117RebindingResult.classification",
+      "module": "Problem5.Work.Q117RebindingResult",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

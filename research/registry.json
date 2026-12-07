@@ -5423,7 +5423,7 @@
       "status": "open",
       "path": "research/questions/Q110.md",
       "owner": "",
-      "next_step": "Improve the interval 15 to 24. A smaller witness must use a different construction from the 381 prunings in C156.",
+      "next_step": "Improve the interval 15 to 24. Q118 has 27,724 negative subjects and a universal size-15 coverage obligation.",
       "depends_on": [
         "C141",
         "C069",
@@ -5448,7 +5448,12 @@
         "research/claims/C152.md",
         "research/claims/C155.md",
         "research/questions/Q116.md",
-        "research/claims/C156.md"
+        "research/claims/C156.md",
+        "research/claims/C158.md",
+        "research/questions/Q117.md",
+        "research/questions/Q118.md",
+        "research/claims/C157.md",
+        "research/claims/C159.md"
       ],
       "reviews": []
     },
@@ -5927,6 +5932,109 @@
       "reviews": [
         "reviews/q116-pruning.md"
       ]
+    },
+    {
+      "id": "Q117",
+      "title": "Does deleting one binder from the 24-node witness preserve separation?",
+      "status": "resolved",
+      "path": "research/questions/Q117.md",
+      "owner": "",
+      "next_step": "Use C157 for the complete single-binder result.",
+      "depends_on": [
+        "C144",
+        "C151"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q117Rebinding.lean",
+        "formal/Problem5/Work/Q117RebindingNegative.lean",
+        "formal/Problem5/Work/Q117RebindingPositive.lean",
+        "research/claims/C157.md"
+      ],
+      "reviews": [
+        "reviews/q117-rebinding.md"
+      ]
+    },
+    {
+      "id": "C157",
+      "title": "No single-binder removal from the 24-node witness separates",
+      "status": "established",
+      "path": "research/claims/C157.md",
+      "owner": "",
+      "next_step": "A shorter witness must change more than one binder or use another operation or starting term.",
+      "depends_on": [
+        "C144",
+        "C148",
+        "C153"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q117RebindingResult.lean",
+        "formal/Problem5/Work/Q117Rebinding.lean",
+        "formal/Problem5/Work/Q117RebindingOmega.lean",
+        "formal/Problem5/Work/Q117RebindingPositive.lean",
+        "formal/Problem5/Work/Q117RebindingNegative.lean",
+        "research/work/Q117/check_rebinding.py"
+      ],
+      "reviews": [
+        "reviews/q117-rebinding.md"
+      ]
+    },
+    {
+      "id": "C158",
+      "title": "Three bare seeds and a shorter callback fail positive typing",
+      "status": "established",
+      "path": "research/claims/C158.md",
+      "owner": "",
+      "next_step": "Try other changes to the callback or client in Q110.",
+      "depends_on": [
+        "C144",
+        "C151"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q115Sub24Candidate.lean",
+        "research/work/Q115/sub24/attempt.md"
+      ],
+      "reviews": [
+        "reviews/q115-fourteen.md"
+      ]
+    },
+    {
+      "id": "C159",
+      "title": "All 642 graph-positive fifteen-node residuals have strict System F typings",
+      "status": "established",
+      "path": "research/claims/C159.md",
+      "owner": "",
+      "next_step": "Certify the 27,724 negative terms and prove exhaustive coverage in Q118.",
+      "depends_on": [
+        "C153",
+        "C155"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q118Positive.lean",
+        "research/work/Q118/check_positive.py",
+        "research/work/Q118/scout.py",
+        "research/work/Q118/scan.lean"
+      ],
+      "reviews": [
+        "reviews/q118-fifteen.md"
+      ]
+    },
+    {
+      "id": "Q118",
+      "title": "Does any closed fifteen-node term separate the systems?",
+      "status": "open",
+      "path": "research/questions/Q118.md",
+      "owner": "",
+      "next_step": "Prove the 27,724 negative source exclusions and connect all cases to the complete syntax.",
+      "depends_on": [
+        "C155",
+        "C159"
+      ],
+      "evidence": [
+        "research/work/Q118/census.md",
+        "research/work/Q118/scout.py",
+        "research/claims/C159.md"
+      ],
+      "reviews": []
     }
   ]
 }

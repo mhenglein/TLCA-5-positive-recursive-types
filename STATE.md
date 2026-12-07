@@ -4,7 +4,7 @@
 
 The smallest closed separator has between 15 and 24 nodes. Lean checks both bounds. The 24-node term supplies identity inside the argument passed at the other call. [Universal lower bound](research/claims/C155.md) · [24-node witness](research/claims/C144.md) · [Smallest closed separator](research/questions/Q110.md)
 
-None of the 381 proper terms obtained by repeatedly deleting applications from the 24-node witness separates the systems. Lean characterizes exactly this family. [Application-deletion proof](research/claims/C156.md)
+Lean rules out all 381 proper application prunings of the 24-node witness. It also rules out all 30 ways to remove one lambda and rebind its uses. [Application deletions](research/claims/C156.md) · [Binder removals](research/claims/C157.md)
 
 One positive fold suffices even when its conclusion must be the immediate argument of an application. The checked expanded term reduces in five steps to the separator. [C142](research/claims/C142.md) · [Verification receipt](results/problem-5-separation.json)
 
@@ -98,6 +98,7 @@ On the separate closed S/K basis, a smallest witness must start with S applied t
 | Issue | First obligation |
 |---|---|
 | [#112 · Smallest closed separator](https://github.com/mhenglein/positive-recursive-types/issues/112) | Search sizes 15 through 23 or raise the universal lower bound. [Scope and node count](research/questions/Q110.md) |
+| [#120 · Fifteen-node terms](https://github.com/mhenglein/positive-recursive-types/issues/120) | All 642 graph-positive terms have strict F typings. Prove source exclusions and universal coverage. [Census](research/questions/Q118.md) |
 | [#113 · Literal identity and peel](https://github.com/mhenglein/positive-recursive-types/issues/113) | Certify the family census below 24 in Lean. [Grammar and counts](research/questions/Q111.md) |
 | [#115 · Shorter beta ancestors](https://github.com/mhenglein/positive-recursive-types/issues/115) | Check longer paths into the literal construction. [Two-step exclusion](research/questions/Q113.md) |
 | [#52 · Force a type cycle](https://github.com/mhenglein/positive-recursive-types/issues/52) | Construct a nonnormal positive operator whose every target input fails the exact K test. Pure variable aliases, single-use expansions and safe erasures along a path to normal form preserve an explicit K input. [Lean criterion](research/claims/C057.md) |

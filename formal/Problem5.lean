@@ -274,3 +274,10 @@ import Problem5.Work.Q116Pruning
 import Problem5.Work.Q116PruningPositive
 import Problem5.Work.Q116PruningNegative
 import Problem5.Work.Q116PruningResult
+import Problem5.Work.Q115Sub24Candidate
+import Problem5.Work.Q117Rebinding
+import Problem5.Work.Q117RebindingPositive
+import Problem5.Work.Q117RebindingNegative
+import Problem5.Work.Q118Positive
+import Problem5.Work.Q117RebindingOmega
+import Problem5.Work.Q117RebindingResult

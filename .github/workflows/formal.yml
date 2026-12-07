@@ -84,3 +84,5 @@ jobs:
           python3 -E -B research/work/Q115/negative/certify_fast.py --export "$RUNNER_TEMP/size14.jsonl"
           python3 -E -B research/work/Q115/coverage/check_tables.py --export "$RUNNER_TEMP/size14.jsonl"
           python3 -E -B research/work/Q116/check_prunings.py
+          python3 -E -B research/work/Q117/check_rebinding.py
+          python3 -E -B research/work/Q118/check_positive.py

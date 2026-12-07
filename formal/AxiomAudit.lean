@@ -2139,3 +2139,31 @@ import Problem5
 
 #print axioms Problem5.Work.Q116PruningResult.properTarget
 #print axioms Problem5.Work.Q116PruningResult.separates_iff_original
+
+#print axioms Problem5.Work.Q115Sub24Candidate.sizeF
+#print axioms Problem5.Work.Q115Sub24Candidate.sizeA
+#print axioms Problem5.Work.Q115Sub24Candidate.simpleSize
+#print axioms Problem5.Work.Q115Sub24Candidate.simpleCallbackNoPositive
+#print axioms Problem5.Work.Q115Sub24Candidate.simpleNoPositive
+#print axioms Problem5.Work.Q115Sub24Candidate.selfCallImpossible
+#print axioms Problem5.Work.Q115Sub24Candidate.noPositiveF
+#print axioms Problem5.Work.Q115Sub24Candidate.noPositiveA
+
+#print axioms Problem5.Work.Q117Rebinding.exactSize
+#print axioms Problem5.Work.Q117Rebinding.preservesScope
+#print axioms Problem5.Work.Q117Rebinding.exact
+#print axioms Problem5.Work.Q117Rebinding.count
+#print axioms Problem5.Work.Q117Rebinding.distinct
+
+#print axioms Problem5.Work.Q117RebindingPositive.typable
+
+#print axioms Problem5.Work.Q117RebindingNegative.excluded
+
+#print axioms Problem5.Work.Q118Positive.strict
+#print axioms Problem5.Work.Q118Positive.typable
+
+#print axioms Problem5.Work.Q117RebindingOmega.subject_size
+#print axioms Problem5.Work.Q117RebindingOmega.typable
+
+#print axioms Problem5.Work.Q117RebindingResult.target
+#print axioms Problem5.Work.Q117RebindingResult.classification

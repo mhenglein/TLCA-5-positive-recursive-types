@@ -634,6 +634,18 @@ No records yet.
   - Owner: unassigned
   - Next: Try other changes to binders or constructions outside the application deletions in Q110.
 
+- [C157: No single-binder removal from the 24-node witness separates](../research/claims/C157.md) (established)
+  - Owner: unassigned
+  - Next: A shorter witness must change more than one binder or use another operation or starting term.
+
+- [C158: Three bare seeds and a shorter callback fail positive typing](../research/claims/C158.md) (established)
+  - Owner: unassigned
+  - Next: Try other changes to the callback or client in Q110.
+
+- [C159: All 642 graph-positive fifteen-node residuals have strict System F typings](../research/claims/C159.md) (established)
+  - Owner: unassigned
+  - Next: Certify the 27,724 negative terms and prove exhaustive coverage in Q118.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -1100,7 +1112,7 @@ No records yet.
 
 - [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (open)
   - Owner: unassigned
-  - Next: Improve the interval 15 to 24. A smaller witness must use a different construction from the 381 prunings in C156.
+  - Next: Improve the interval 15 to 24. Q118 has 27,724 negative subjects and a universal size-15 coverage obligation.
 
 - [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (open)
   - Owner: unassigned
@@ -1125,3 +1137,11 @@ No records yet.
 - [Q116: Can deleting applications from the 24-node witness preserve separation?](../research/questions/Q116.md) (resolved)
   - Owner: unassigned
   - Next: Use C156 for all repeated application deletions of this witness.
+
+- [Q117: Does deleting one binder from the 24-node witness preserve separation?](../research/questions/Q117.md) (resolved)
+  - Owner: unassigned
+  - Next: Use C157 for the complete single-binder result.
+
+- [Q118: Does any closed fifteen-node term separate the systems?](../research/questions/Q118.md) (open)
+  - Owner: unassigned
+  - Next: Prove the 27,724 negative source exclusions and connect all cases to the complete syntax.
