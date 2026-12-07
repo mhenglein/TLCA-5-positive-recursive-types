@@ -39,13 +39,17 @@ def order_key(term):
     return (2, nodes(term[1]), order_key(term[1]), order_key(term[2]))
 
 
-def read_terms():
-    output = subprocess.check_output(
-        [sys.executable, "-B", str(EXPORT), "14", "--show-terms"],
-        cwd=ROOT,
-        text=True,
-    )
-    rows = (json.loads(line) for line in output.splitlines() if line.startswith("{"))
+def read_terms(export_path=None):
+    if export_path is None:
+        output = subprocess.check_output(
+            [sys.executable, "-B", str(EXPORT), "14", "--show-terms"],
+            cwd=ROOT,
+            text=True,
+        )
+        lines = output.splitlines()
+    else:
+        lines = Path(export_path).read_text().splitlines()
+    rows = (json.loads(line) for line in lines if line.startswith("{"))
     terms = [row["term"] for row in rows if row["verdict"] == "negative_cycle"]
     if len(terms) != EXPECTED or len({json.dumps(t, sort_keys=True) for t in terms}) != EXPECTED:
         raise ValueError(f"Expected {EXPECTED} distinct negatives, got {len(terms)}")
@@ -202,8 +206,12 @@ end Problem5.Work.Q115NegativeFast
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="write generated Lean source")
+    parser.add_argument(
+        "--export", type=Path,
+        help="reuse a residual_graphs.py 14 --show-terms JSONL export",
+    )
     args = parser.parse_args()
-    terms = read_terms()
+    terms = read_terms(args.export)
     source = HEADER + tree(list(range(len(terms)))) + FOOTER
     if args.write:
         DESTINATION.write_text(source)
