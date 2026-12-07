@@ -79,11 +79,12 @@ certificate uses the two polymorphic binder schemes
 `∀A.A→A` and `∀A B.A→B→B`; it is a strict F proof, not merely a graph result.
 
 Consequently, the 54 rows left by the initial synthesizer have 12 checked
-target resolutions on this branch (the eleven earlier declarations plus row
-88). All 54 exact rows are recorded in `status.json`; filtering out entries
-with an `existing_target` or `direct_target` leaves the remaining 42 rows.
-Each record has its positive-row index, node count, raw de Bruijn syntax, and
-no claim stronger than `q120 = unresolved`.
+target resolutions before the additional direct certificates below (the eleven
+earlier declarations plus row 88). All 54 exact rows are recorded in
+`status.json`; after the additional four direct certificates and the row-334
+bridge, 37 entries remain without a target declaration on this branch. Each
+record has its positive-row index, node count, raw de Bruijn syntax, and no
+claim stronger than `q120 = unresolved`.
 
 ## Coordinator reduction cross-check
 
@@ -91,7 +92,7 @@ The coordinator also replayed exact capture-avoiding β-reduction from all 342
 graph-positive rows for at most five contractions. It reported 10,251 distinct
 states, with new states by distance `342, 269, 369, 615, 1,642, 7,014`, and
 no checked 24/25/28-node witness occurring as a raw subterm. This is only a
-short reduction-route exclusion; it does not classify the 42 unresolved rows.
+short reduction-route exclusion; it does not classify the residual rows.
 
 ## Additional direct target certificates
 
@@ -123,11 +124,11 @@ find them automatically.
 ## Limits and next question
 
 No term in this branch is promoted as a separator. The 288 generated strict F
-proofs, the eleven earlier target proofs, and `row88Strict` rule out those
-candidate rows as separators regardless of their source status. The remaining
-42 graph-positive rows need either a source-positive derivation plus a target
-obstruction, or a target typing. A bounded failed synthesis is not an Fω
-untypability proof.
+proofs, the eleven earlier target proofs, and the five direct certificates
+rule out those candidate rows as separators regardless of their source status.
+The residual graph-positive rows need either a source-positive derivation plus
+a target obstruction, or a target typing. A bounded failed synthesis is not an
+Fω untypability proof.
 
 The coordinator's separate iteration and captured-callback files are still
 needed to close the other rows from the initial 54-row residual.  This branch
