@@ -2048,3 +2048,8 @@ import Problem5
 #print axioms Problem5.Work.Q112SizeThirteen.fourteenNodeLowerBound
 #print axioms Problem5.Work.Q112SizeThirteen.minimumBounds
 #print axioms Problem5.Work.Q112SizeThirteen.twentyEightNotMinimal
+
+#print axioms Problem5.Work.Q115SystemFCert.inferSound
+
+#print axioms Problem5.Work.Q115Positive.strict
+#print axioms Problem5.Work.Q115Positive.typable

@@ -14526,6 +14526,30 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q115SystemFCert.inferSound",
+      "module": "Problem5.Work.Q115SystemFCert",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115Positive.strict",
+      "module": "Problem5.Work.Q115Positive",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115Positive.typable",
+      "module": "Problem5.Work.Q115Positive",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
