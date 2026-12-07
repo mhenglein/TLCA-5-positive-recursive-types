@@ -32,10 +32,12 @@ The certificate proof is unrestricted: each theorem starts from an arbitrary
 
 ## Export receipt
 
-The replay used `/tmp/q120-final15.jsonl`:
+The replay used `/tmp/q120-final15-canonical.jsonl`. The digest covers the exact
+newline-delimited JSON records and excludes the scout's human-readable census
+summary:
 
 ```text
-SHA-256: 18abab5c567bc7c083d20b09146308d976f77cda51ff58f75304ab79082d8588
+SHA-256: c60f7ef5fd68f8787e359b80f6285c7a22dbd273f953cf7ff4c9f681fd6fd094
 JSON rows: 28,366 (27,724 negative and 642 positive-recursive)
 Negative rows: 27,724
 Distinct negative raw subjects: 27,724
@@ -49,55 +51,56 @@ The scout's reported odd-walk lengths for the negative rows were:
 ```
 
 These are exporter walks, not a shortest-walk claim. The Lean certificates
-reconstruct their own source equalities and use the selected signed walk.
+reconstruct their own source equalities; the independently reconstructed
+cycle may differ from the scout walk. The raw subjects remain exact.
 
 ## Reproduction
 
-From the repository root, regenerate the export and temporary Lean sources:
+From the repository root, run the complete isolated replay with one command:
+
+```sh
+python3.12 -B research/work/Q118/negative-replay/replay.py \
+  --export /tmp/q120-final15-canonical.jsonl
+```
+
+The runner creates a fresh `/tmp/q118-negative-replay-*` directory, builds
+`Q112GraphThirteen`, copies the checked Lean library into that output's import
+root, generates the sources, compiles all 64 parts with four jobs, compiles one
+aggregate, and invokes the pinned Lean 4.33.1 `leanchecker` once for every
+part and once for the aggregate. It preserves `replay-receipt.json` and all
+compile/checker logs in the fresh output. Pass `--out-dir` to choose the
+fresh directory explicitly; it must be empty.
+
+The runner hashes only the newline-delimited JSON records, not the scout's
+human-readable summary. It rejects a same-count export with any other hash.
+The required record hash is
+`c60f7ef5fd68f8787e359b80f6285c7a22dbd273f953cf7ff4c9f681fd6fd094`.
+
+To regenerate only the export and temporary Lean sources, use:
 
 ```sh
 python3.12 -B research/work/Q118/negative-replay/certify_fifteen.py \
-  --export /tmp/q120-final15.jsonl \
+  --export /tmp/q120-final15-canonical.jsonl \
   --out-dir /tmp/q118-negative-replay
 ```
 
-If the export does not exist, the script runs
+If the export does not exist, either script runs
 `research/work/Q118/scout.py 15 --show-terms` to create it. The script fails
 on a changed negative count or duplicate raw subject.
 
-The following replay uses at most four Lean jobs at once. The repository's
-compiled library is read-only; all generated `.lean`, `.olean`, `.ilean`, and
-logs are under `/tmp/q118-negative-replay`.
+The repository's compiled library is read-only. The runner copies it into the
+fresh output's import root, so no manual symlink or path preparation is needed.
+All generated `.lean`, `.olean`, `.ilean`, and logs are under that output.
 
-```sh
-cd formal
-tmp=/tmp/q118-negative-replay
-repo=$PWD
-find "$tmp/formal/Problem5/Work" -maxdepth 1 \
-  -name 'Q118NegativeFifteenPart*.lean' -print0 | sort -z |
-  xargs -0 -n1 -P4 sh -c '
-    repo="$1"; src="$2"; stem="${src%.lean}"
-    LEAN_PATH="$repo/.lake/build/lib/lean:$repo" \
-      lean --root=/tmp/q118-negative-replay/formal "$src" \
-      -o "$stem.olean" -i "$stem.ilean"
-  ' sh "$repo"
-```
-
-For the aggregate, place the checked repository `.olean` files on the search
-path before the temporary part directory. Then run:
-
-```sh
-LEAN_PATH="$tmp/formal:$repo/.lake/build/lib/lean:$repo" \
-  lean --root="$tmp/formal" \
-  "$tmp/formal/Problem5/Work/Q118NegativeFifteen.lean" \
-  -o "$tmp/formal/Problem5/Work/Q118NegativeFifteen.olean" \
-  -i "$tmp/formal/Problem5/Work/Q118NegativeFifteen.ilean"
-```
-
-On the recorded run, all 64 parts and the aggregate exited successfully with
-empty diagnostic logs. The generated source contains no `sorry`,
-`native_decide`, or new axiom. The temporary proof tree occupied about 2.8 GB
-after kernel replay.
+On the recorded run, all 64 parts and the aggregate exited successfully. The
+64 compile logs and 65 checker logs were empty; the prerequisite log contained
+only Lake's normal successful-build line. The generated source contains no
+`sorry`, `native_decide`, or new axiom. The improved one-command replay was
+rerun in `/tmp/q118-negative-replay-fresh-20261207` and finished `PASS` at
+`2026-12-07T14:00:46Z`. Its `replay-receipt.json` records the 64 part
+compilations, 64 part checker passes, one aggregate compilation, and one
+aggregate checker pass. The fresh output occupied about 3.2 GB because it
+copied the checked prerequisite library into its isolated import root.
 
 This is the negative subject certificate only. It does not prove that every
 size-15 term is covered by the residual partition, and it does not classify
