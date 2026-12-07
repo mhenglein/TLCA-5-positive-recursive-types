@@ -1,21 +1,26 @@
 import Problem5.Work.Q109EndpointBounds
-
+import Problem5.Omega
+import Problem5.Work.Q012
+import Problem5.Work.Q015Reduction
+import Problem5.Work.Q026Telescope
+import Problem5.Work.Q103JointFamily
+import Problem5.Work.Q104RigidReserve
+import Problem5.Work.Q109GapSpines
+import Problem5.Syntax
+import Problem5.Positive
+import Problem5.Target
 namespace Problem5.Work.Q109TelescopeObstruction
-
 open Omega Q103JointFamily Q109GapSpines Q109EndpointBounds
 open Q026Telescope (telescope liftN)
-
 private def outside : Nat → Nat → Prop
   | 0 => fun _ => True
   | n+1 => extend false (outside n)
-
 private theorem outsideIff (n i : Nat) : outside n i ↔ n ≤ i := by
   induction n generalizing i with
   | zero => simp [outside]
   | succ n ih => cases i with
     | zero => simp [outside,extend]
     | succ i => simpa only [outside,extend,Nat.succ_le_succ_iff] using ih i
-
 private theorem localFixed {i : Nat} (h : i < n) (σ : Nat → Ty) : liftN n σ i = .var i := by
   induction n generalizing i with
   | zero => omega
@@ -23,10 +28,8 @@ private theorem localFixed {i : Nat} (h : i < n) (σ : Nat → Ty) : liftN n σ 
     cases i with
     | zero => rfl
     | succ i => simp only [liftN,ih (Nat.lt_of_succ_lt_succ h),Ty.rename]
-
 private theorem keepLocal (σ : Nat → Ty) (i : Nat) (h : i<n) :
     Head (fun _ => True) (liftN n σ i) := (localFixed h σ) ▸ Head.var trivial
-
 private theorem pack (ks : List Kind) (offset : Nat)
     (left : Bound true inp (outside (ks.length+offset)) a s)
     (right : Bound false out (outside (ks.length+offset)) b t) :
@@ -38,7 +41,6 @@ private theorem pack (ks : List Kind) (offset : Nat)
     apply ih (offset+1)
     · simpa [Nat.succ_add,Nat.add_assoc] using left
     · simpa [Nat.succ_add,Nat.add_assoc] using right
-
 /-- No declaration with any genuine telescope of universal binders and an
     arrow body can type both unequal gaps generically and then supply a projection and
     peel under independent substitutions of its ambient kind variables.
@@ -93,20 +95,4 @@ theorem excludeOpenedSeed
     have strict := next.1 rfl
     have le := forward (prefixOf src) dst
     omega
-
-/-- No declaration with any genuine telescope of universal binders and an
-    arrow body can type both unequal gaps generically and then supply K and
-    peel under independent substitutions of its ambient kind variables.
-    No restriction is imposed on the callback's seed or result type. -/
-theorem excludeOpened
-    (typed : HasType d ctx m z) (zeroGap : Gap i 0 m) (oneGap : Gap i 1 m)
-    (hit : ctx[i]? = some decl) (ks : List Kind) (layout : Conv decl (telescope ks (.arr a b)))
-    (ka : HasKind (ks.reverse ++ d) a .star) (kb : HasKind (ks.reverse ++ d) b .star)
-    (push : HasType dp gp Term.kestrel
-      (.arr (a.subst (liftN ks.length σp)) (b.subst (liftN ks.length σp))))
-    (peel : HasType dl gl (.lam (.app (.var 0) u))
-      (.arr (a.subst (liftN ks.length σl)) (b.subst (liftN ks.length σl))))
-    (goodP : Q015Reduction.Good dp gp) (goodL : Q015Reduction.Good dl gl) : False :=
-  excludeOpenedSeed typed zeroGap oneGap hit ks layout ka kb (.binder (.seed .start)) push peel goodP goodL
-
 end Problem5.Work.Q109TelescopeObstruction
