@@ -1,4 +1,4 @@
-import Problem5.Work.Q110Compact
+import Problem5.Work.Q110Identity
 
 namespace Problem5.Work.Q115Sub24Candidate
 
@@ -32,6 +32,13 @@ theorem sizeA : Q039LinearExpansion.nodes witnessA = 23 := rfl
 def simpleCallback : Term :=
   .lam (.app (.var 0) (.lam (.app (.var 1) (.var 0))))
 
+/-- The full closed term obtained by substituting the seven-node callback into
+    the 24-node client's callback slot. -/
+def simpleWitness : Term :=
+  .lam (.app (.lam Q110Identity.clientBody) simpleCallback)
+
+theorem simpleSize : Q039LinearExpansion.nodes simpleWitness = 21 := rfl
+
 theorem simpleCallbackNoPositive : ¬ Positive.Typable simpleCallback := by
   rintro ⟨g, a, good, h⟩
   have eqs := Q038SourceSemantics.sourceEquations h (fun _ _ => False)
@@ -47,6 +54,40 @@ theorem simpleCallbackNoPositive : ¬ Positive.Typable simpleCallback := by
   have zUse' : u = w := by simpa [Equations] using zUse
   clear outer gUse argType innerUse zUse
   grind only [→ arrowInj, → noInputLoop]
+
+private theorem appCallbackAt (h : Positive.HasType g m t)
+    (eq : m = .app (.lam Q110Identity.clientBody) simpleCallback) :
+    ∃ a b, Positive.HasType g (.lam Q110Identity.clientBody) (.arr a b) ∧
+      Positive.HasType g simpleCallback a := by
+  induction h with
+  | var | lam => cases eq
+  | app hf hu _ _ => cases eq; exact ⟨_, _, hf, hu⟩
+  | fold _ _ ih => exact ih eq
+  | unfold _ ih => exact ih eq
+
+private theorem callbackAt (h : Positive.HasType g m t) (eq : m = simpleWitness) :
+    ∃ a b, Positive.valid a = true ∧
+      Positive.HasType (a :: g) simpleCallback b := by
+  induction h with
+  | var | app => cases eq
+  | lam ha hb _ =>
+    cases eq
+    obtain ⟨_, _, _, hc⟩ := appCallbackAt hb rfl
+    exact ⟨_, _, ha, hc⟩
+  | fold _ _ ih => exact ih eq
+  | unfold _ ih => exact ih eq
+
+theorem simpleNoPositive : ¬ Positive.Typable simpleWitness := by
+  rintro ⟨g, t, good, h⟩
+  obtain ⟨binderTy, resultTy, binderValid, callback⟩ := callbackAt h rfl
+  apply simpleCallbackNoPositive
+  refine ⟨binderTy :: g, resultTy, ?_, callback⟩
+  intro u hu
+  simp only [List.mem_cons] at hu
+  rcases hu with hhead | htail
+  · subst u
+    exact binderValid
+  · exact good u htail
 
 /-! A self-call `x x` forces the source denotation of `x` to be an arrow
     whose input is itself.  This is the small source-semantic obstruction used
