@@ -2053,3 +2053,26 @@ import Problem5
 
 #print axioms Problem5.Work.Q115Positive.strict
 #print axioms Problem5.Work.Q115Positive.typable
+
+#print axioms Problem5.Work.Q115NegativeFourteen.negativeSound
+#print axioms Problem5.Work.Q115NegativeFourteen.negative_iff_mem
+#print axioms Problem5.Work.Q115NegativeFourteen.excludedAll
+#print axioms Problem5.Work.Q115NegativeFourteen.negativeCases_length
+#print axioms Problem5.Work.Q115NegativeFourteen.negativeFirst
+
+#print axioms Problem5.Work.Q115NegativeFourteenPart00.certificates
+#print axioms Problem5.Work.Q115NegativeFourteenPart01.certificates
+#print axioms Problem5.Work.Q115NegativeFourteenPart02.certificates
+#print axioms Problem5.Work.Q115NegativeFourteenPart03.certificates
+#print axioms Problem5.Work.Q115NegativeFourteenPart04.certificates
+#print axioms Problem5.Work.Q115NegativeFourteenPart05.certificates
+#print axioms Problem5.Work.Q115NegativeFourteenPart06.certificates
+#print axioms Problem5.Work.Q115NegativeFourteenPart07.certificates
+#print axioms Problem5.Work.Q115NegativeFourteenPart08.certificates
+#print axioms Problem5.Work.Q115NegativeFourteenPart09.certificates
+#print axioms Problem5.Work.Q115NegativeFourteenPart10.certificates
+#print axioms Problem5.Work.Q115NegativeFourteenPart11.certificates
+#print axioms Problem5.Work.Q115NegativeFourteenPart12.certificates
+#print axioms Problem5.Work.Q115NegativeFourteenPart13.certificates
+#print axioms Problem5.Work.Q115NegativeFourteenPart14.certificates
+#print axioms Problem5.Work.Q115NegativeFourteenPart15.certificates

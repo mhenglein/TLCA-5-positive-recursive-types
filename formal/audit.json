@@ -14550,6 +14550,195 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteen.negativeSound",
+      "module": "Problem5.Work.Q115NegativeFourteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteen.negative_iff_mem",
+      "module": "Problem5.Work.Q115NegativeFourteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteen.excludedAll",
+      "module": "Problem5.Work.Q115NegativeFourteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteen.negativeCases_length",
+      "module": "Problem5.Work.Q115NegativeFourteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteen.negativeFirst",
+      "module": "Problem5.Work.Q115NegativeFourteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteenPart00.certificates",
+      "module": "Problem5.Work.Q115NegativeFourteenPart00",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteenPart01.certificates",
+      "module": "Problem5.Work.Q115NegativeFourteenPart01",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteenPart02.certificates",
+      "module": "Problem5.Work.Q115NegativeFourteenPart02",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteenPart03.certificates",
+      "module": "Problem5.Work.Q115NegativeFourteenPart03",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteenPart04.certificates",
+      "module": "Problem5.Work.Q115NegativeFourteenPart04",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteenPart05.certificates",
+      "module": "Problem5.Work.Q115NegativeFourteenPart05",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteenPart06.certificates",
+      "module": "Problem5.Work.Q115NegativeFourteenPart06",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteenPart07.certificates",
+      "module": "Problem5.Work.Q115NegativeFourteenPart07",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteenPart08.certificates",
+      "module": "Problem5.Work.Q115NegativeFourteenPart08",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteenPart09.certificates",
+      "module": "Problem5.Work.Q115NegativeFourteenPart09",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteenPart10.certificates",
+      "module": "Problem5.Work.Q115NegativeFourteenPart10",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteenPart11.certificates",
+      "module": "Problem5.Work.Q115NegativeFourteenPart11",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteenPart12.certificates",
+      "module": "Problem5.Work.Q115NegativeFourteenPart12",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteenPart13.certificates",
+      "module": "Problem5.Work.Q115NegativeFourteenPart13",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteenPart14.certificates",
+      "module": "Problem5.Work.Q115NegativeFourteenPart14",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q115NegativeFourteenPart15.certificates",
+      "module": "Problem5.Work.Q115NegativeFourteenPart15",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

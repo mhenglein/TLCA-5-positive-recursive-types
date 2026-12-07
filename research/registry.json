@@ -5775,7 +5775,7 @@
       "status": "open",
       "path": "research/questions/Q115.md",
       "owner": "",
-      "next_step": "Check 4,897 raw source exclusions and the full size-fourteen partition. C153 covers all 98 positive-graph terms.",
+      "next_step": "Connect the 4,897 source exclusions and 98 target typings to the complete size-fourteen syntax.",
       "depends_on": [
         "C144",
         "C149",
@@ -5783,7 +5783,8 @@
       ],
       "evidence": [
         "research/work/Q110/finite-typing/residual_graphs.py",
-        "research/claims/C153.md"
+        "research/claims/C153.md",
+        "research/claims/C154.md"
       ],
       "reviews": []
     },
@@ -5827,6 +5828,26 @@
         "formal/Problem5/Work/Q115Positive.lean",
         "formal/Problem5/Work/Q115SystemFCert.lean",
         "research/work/Q115/positive/check.py"
+      ],
+      "reviews": [
+        "reviews/q115-fourteen.md"
+      ]
+    },
+    {
+      "id": "C154",
+      "title": "All 4,897 negative fourteen-node residuals fail positive typing",
+      "status": "established",
+      "path": "research/claims/C154.md",
+      "owner": "",
+      "next_step": "Connect the complete raw tables to all closed fourteen-node terms in Q115.",
+      "depends_on": [
+        "C148",
+        "C152"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q115NegativeFourteen.lean",
+        "research/work/Q115/negative/certify_fourteen.py",
+        "research/work/Q115/coverage/check_tables.py"
       ],
       "reviews": [
         "reviews/q115-fourteen.md"

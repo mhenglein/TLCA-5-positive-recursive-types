@@ -622,6 +622,10 @@ No records yet.
   - Owner: unassigned
   - Next: Connect the source exclusions and exact-size cover in Q115.
 
+- [C154: All 4,897 negative fourteen-node residuals fail positive typing](../research/claims/C154.md) (established)
+  - Owner: unassigned
+  - Next: Connect the complete raw tables to all closed fourteen-node terms in Q115.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -1108,4 +1112,4 @@ No records yet.
 
 - [Q115: Does any closed fourteen-node term separate the systems?](../research/questions/Q115.md) (open)
   - Owner: unassigned
-  - Next: Check 4,897 raw source exclusions and the full size-fourteen partition. C153 covers all 98 positive-graph terms.
+  - Next: Connect the 4,897 source exclusions and 98 target typings to the complete size-fourteen syntax.
