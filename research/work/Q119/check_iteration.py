@@ -43,13 +43,15 @@ def lean(source):
 
 HEADER = """import Problem5.Work.Q110Identity
 import Problem5.Work.Q119Iteration
+import Problem5.Work.Q119Captured
 open Problem5 Problem5.Work
 set_option maxRecDepth 10000
 """
 
 
 def main():
-    subprocess.run(["lake", "build", "+Problem5.Work.Q110Identity", "+Problem5.Work.Q119Iteration"],
+    subprocess.run(["lake", "build", "+Problem5.Work.Q110Identity", "+Problem5.Work.Q119Iteration",
+                    "+Problem5.Work.Q119Captured"],
                    cwd=FORMAL, check=True)
     output = lean(HEADER + r'''
 private def serial : Term → String
@@ -69,7 +71,10 @@ private def serial : Term → String
         raise ValueError("The higher-kinded row indices are out of range or duplicated")
     raw = ",\n".join(lean_term(candidates[i]) for i in indices)
     lean(HEADER + f"example : Q119Iteration.mixedTerms = [{raw}] := rfl\n")
-    print("34 higher-kinded proofs match the original mixed-edit candidates in order.")
+    captured = ",\n".join(lean_term(candidates[i]) for i in (151, 266, 267))
+    lean(HEADER + "open Q119Captured in\n"
+         + f"example : [subject .single, subject .double, subject .feed] = [{captured}] := rfl\n")
+    print("34 iteration proofs and three captured-callback proofs match their mixed-edit subjects.")
 
 
 if __name__ == "__main__":
