@@ -57,7 +57,10 @@ def logged_run(command: list[str], cwd: Path, env: dict[str, str], log: Path) ->
             command, cwd=cwd, env=env, stdout=stream, stderr=subprocess.STDOUT
         )
     if result.returncode != 0:
-        raise RuntimeError(f"command failed ({result.returncode}): {' '.join(command)}")
+        with log.open("rb") as stream:
+            stream.seek(max(0, log.stat().st_size - 3000))
+            tail = stream.read().decode(errors="replace").strip()
+        raise RuntimeError(f"command failed ({result.returncode}): {' '.join(command)}\n{tail}")
 
 
 def resolve_toolchain() -> tuple[Path, Path, str, Path]:
@@ -204,6 +207,7 @@ def main() -> None:
             if any(word in text for word in banned):
                 raise RuntimeError(f"banned proof escape found in {source}")
 
+        print(f"Compiling {len(parts)} parts with {args.jobs} workers.", flush=True)
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             futures = {
                 pool.submit(compile_one, source, source_root, library_root,
@@ -215,22 +219,30 @@ def main() -> None:
                 receipt["compiled_parts"].append(module)
                 receipt["compiled_parts"].sort()
                 write_receipt(receipt_path, receipt, lock)
+                count = len(receipt["compiled_parts"])
+                if count % 8 == 0:
+                    print(f"Compiled {count}/{len(parts)} parts.", flush=True)
         if len(receipt["compiled_parts"]) != 64:
             raise RuntimeError("not all parts compiled")
         receipt["aggregate_compile"] = "RUNNING"
         write_receipt(receipt_path, receipt, lock)
+        print("Compiling the combined proof.", flush=True)
         compile_one(aggregate, source_root, library_root, lean, logs)
         receipt["aggregate_compile"] = "PASS"
         write_receipt(receipt_path, receipt, lock)
 
         env = os.environ.copy()
         env["LEAN_PATH"] = str(library_root)
-        for source in parts:
+        print("Replaying each part in the Lean kernel.", flush=True)
+        for count, source in enumerate(parts, start=1):
             module = source.relative_to(source_root).with_suffix("").as_posix().replace("/", ".")
             logged_run([str(checker), module], source_root, env,
                        logs / f"{source.stem}.checker.log")
             receipt["checked_parts"].append(module)
             write_receipt(receipt_path, receipt, lock)
+            if count % 8 == 0:
+                print(f"Kernel checked {count}/{len(parts)} parts.", flush=True)
+        print("Replaying the combined proof in the Lean kernel.", flush=True)
         logged_run([str(checker), f"Problem5.Work.{AGGREGATE}"], source_root, env,
                     logs / f"{AGGREGATE}.checker.log")
         receipt["aggregate_checker"] = "PASS"

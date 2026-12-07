@@ -21,9 +21,15 @@ Problem5.Work.Q118NegativeFifteen.excludedAll
 
 Each part has an independently emitted raw-term list and a kernel-checked
 `subjects_exact : certificates.map Subtype.val = exportedSubjects := rfl`.
-The aggregate joins those lists with another `rfl` theorem. Thus the proof
-subjects are in the exact order of the negative rows in the exporter output.
+The aggregate uses these 64 equalities and the list append laws to prove the
+same identity on the combined list. It adds the 64 checked lengths to prove the
+total. The proof subjects occur in the exact order of the negative export rows.
 The Python input check independently verifies 27,724 distinct raw terms.
+
+The first combined proof expanded all 27,724 table entries during replay.
+On the same Mac, `/usr/bin/time -l` recorded 9.74 GB of peak resident memory
+for that kernel check and 0.93 GB for the proof that composes the 64 batches.
+Both runs used Lean 4.33.1 and the same compiled batches.
 
 The certificate proof is unrestricted: each theorem starts from an arbitrary
 `Positive.Typable` context, reconstructs `RawLaws`, derives equalities with
