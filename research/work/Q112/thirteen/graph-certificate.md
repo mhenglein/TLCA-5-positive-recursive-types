@@ -21,7 +21,7 @@ cd formal
 lake env lean Problem5/Work/Q112GraphThirteen.lean
 ```
 
-No axioms, `sorry`, `native_decide`, or executable assumptions are used.
+The axiom audit lists the exact standard Lean dependencies of each public result. [Audit inventory](../../../../formal/audit.json)
 
 ## Size-13 export scope
 
@@ -36,12 +36,17 @@ are classified as negative cycles.  Their walk lengths are:
 The sole six-edge walk has sides
 `output, output, input, output, output, output` and repeats a graph vertex.
 
-This module deliberately does not duplicate the 731-term table.  The table
-and row-specific source-equation certificates live in the integration module.
-To use this bridge for a row, unfold `Q038SourceSemantics.Equations`, derive
-the arrow equalities for the exported walk, then apply the matching `noOdd*`
-lemma (or build a `SignedWalk` and apply `noOddSignedPath`).
+The [canonical table](../../../../formal/Problem5/Work/Q112SizeThirteenList.lean) lists all 731 subjects. For each subject the [proof generator](../coverage/certify_thirteen.py) starts from variable lookups, lambda arrows and application arrows at actual syntax positions. It records type equalities and uses arrow injectivity when two arrows share their parent value. Each edge in the chosen walk has a Lean equality proof. [All source exclusions](../../../../formal/Problem5/Work/Q112RawThirteen.lean)
 
-The bridge is semantic: it rules out every supplied odd source cycle.  It does
-not by itself claim that a raw term has such a cycle; that is the separate
-finite export and coverage obligation.
+The original six-edge walk for row 574 has an [independent direct proof](row574.lean). That term also contains λg.g (λz.g). If g has value G, the two syntax rules force G = (Z→G)→R. Following one input and then one output returns to G with odd input parity. The generated proof uses this shorter contradiction. Both proofs identify the same raw row.
+
+From the repository root run:
+
+```sh
+python3.12 -B research/work/Q112/coverage/certify_thirteen.py
+lake --dir formal build Problem5.Work.Q112SizeThirteen
+(cd formal && lake env leanchecker Problem5.Work.Q112RawThirteen && lake env leanchecker Problem5.Work.Q112SizeThirteen)
+(cd formal && lake env lean ../research/work/Q112/thirteen/row574.lean)
+```
+
+The Python command compares the generated source with the committed file. Add `--write` to regenerate the certificate source. Lean also checks that the list of proved subjects equals the list used in the exhaustive thirteen-node cover. [Universal lower bound](../../../claims/C152.md)

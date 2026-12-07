@@ -600,11 +600,11 @@ No records yet.
 
 - [C148: All 101 negative twelve-node residuals fail positive typing](../research/claims/C148.md) (established)
   - Owner: unassigned
-  - Next: Combine the exclusions with exhaustive raw size-twelve coverage in Q112.
+  - Next: Use the full size-twelve coverage result in C149.
 
 - [C149: Every closed separator has at least thirteen nodes](../research/claims/C149.md) (established)
   - Owner: unassigned
-  - Next: Check the 731 negative size-thirteen terms and the complete thirteen-node partition in Q112.
+  - Next: The next size is discharged in C152.
 
 - [C150: A 22-node callback capturing its outer variable admits both typings](../research/claims/C150.md) (established)
   - Owner: unassigned
@@ -613,6 +613,10 @@ No records yet.
 - [C151: Passing a lambda and its parameter to the same function prevents positive typing](../research/claims/C151.md) (established)
   - Owner: unassigned
   - Next: Apply the exclusion before testing new short candidates.
+
+- [C152: Every closed separator has at least fourteen nodes](../research/claims/C152.md) (established)
+  - Owner: unassigned
+  - Next: Check the fourteen-node residuals in Q115 and seek shorter witnesses in Q110.
 
 ## Experiments
 
@@ -1080,15 +1084,15 @@ No records yet.
 
 - [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (open)
   - Owner: unassigned
-  - Next: Improve the closed interval 13 to 24. Q111 isolates the literal family and Q112 tracks size thirteen.
+  - Next: Improve the interval 14 to 24. Q115 tracks size fourteen and Q113 tracks shorter beta ancestors.
 
 - [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (open)
   - Owner: unassigned
   - Next: Check the family enumeration and each source exclusion in Lean.
 
-- [Q112: Can the global separator lower bound reach fourteen nodes?](../research/questions/Q112.md) (open)
+- [Q112: Can the global separator lower bound reach fourteen nodes?](../research/questions/Q112.md) (resolved)
   - Owner: unassigned
-  - Next: The complete syntax partition is proved. Certify the 731 listed thirteen-node terms against raw positive typing.
+  - Next: Use C152. Size fourteen has separate scopes in Q115.
 
 - [Q113: Can a smaller closed term reduce to a known literal separator in several steps?](../research/questions/Q113.md) (open)
   - Owner: unassigned

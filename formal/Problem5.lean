@@ -254,3 +254,6 @@ import Problem5.Work.Q112Shorter
 import Problem5.Work.Q114ReusedBinder
 import Problem5.Work.Q112SizeThirteenList
 import Problem5.Work.Q112SizeThirteenCover
+import Problem5.Work.Q112GraphThirteen
+import Problem5.Work.Q112RawThirteen
+import Problem5.Work.Q112SizeThirteen

@@ -2017,3 +2017,34 @@ import Problem5
 #print axioms Problem5.Work.Q112Enumeration.emptyLeaf
 
 #print axioms Problem5.Work.Q112SizeThirteenCover.targetOrListed
+
+#print axioms Problem5.Work.Q112GraphThirteen.noOddSignedCycle
+#print axioms Problem5.Work.Q112GraphThirteen.noOddSignedPath
+#print axioms Problem5.Work.Q112GraphThirteen.noOddIO
+#print axioms Problem5.Work.Q112GraphThirteen.noOddEqI
+#print axioms Problem5.Work.Q112GraphThirteen.noOddEqIO
+#print axioms Problem5.Work.Q112GraphThirteen.noOddEqOI
+#print axioms Problem5.Work.Q112GraphThirteen.noOddEqIOO
+#print axioms Problem5.Work.Q112GraphThirteen.noOddEqIII
+#print axioms Problem5.Work.Q112GraphThirteen.noOddEqIOOO
+#print axioms Problem5.Work.Q112GraphThirteen.noOddEqIOII
+#print axioms Problem5.Work.Q112GraphThirteen.noOddEqOIO
+#print axioms Problem5.Work.Q112GraphThirteen.noOddEqOOIOOO
+#print axioms Problem5.Work.Q112GraphThirteen.noOddEqOOI
+#print axioms Problem5.Work.Q112GraphThirteen.noOddEqOIOO
+#print axioms Problem5.Work.Q112GraphThirteen.noOddOI
+#print axioms Problem5.Work.Q112GraphThirteen.noOddIOO
+#print axioms Problem5.Work.Q112GraphThirteen.noOddIII
+#print axioms Problem5.Work.Q112GraphThirteen.noOddIOOO
+#print axioms Problem5.Work.Q112GraphThirteen.noOddIOII
+#print axioms Problem5.Work.Q112GraphThirteen.noOddOIO
+#print axioms Problem5.Work.Q112GraphThirteen.noOddOOIOOO
+#print axioms Problem5.Work.Q112GraphThirteen.noOddOOI
+#print axioms Problem5.Work.Q112GraphThirteen.noOddOIOO
+
+#print axioms Problem5.Work.Q112RawThirteen.excludedAll
+
+#print axioms Problem5.Work.Q112SizeThirteen.targetThroughThirteen
+#print axioms Problem5.Work.Q112SizeThirteen.fourteenNodeLowerBound
+#print axioms Problem5.Work.Q112SizeThirteen.minimumBounds
+#print axioms Problem5.Work.Q112SizeThirteen.twentyEightNotMinimal

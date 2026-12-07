@@ -14274,6 +14274,258 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddSignedCycle",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddSignedPath",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddIO",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddEqI",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddEqIO",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddEqOI",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddEqIOO",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddEqIII",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddEqIOOO",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddEqIOII",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddEqOIO",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddEqOOIOOO",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddEqOOI",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddEqOIOO",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddOI",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddIOO",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddIII",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddIOOO",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddIOII",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddOIO",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddOOIOOO",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddOOI",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112GraphThirteen.noOddOIOO",
+      "module": "Problem5.Work.Q112GraphThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112RawThirteen.excludedAll",
+      "module": "Problem5.Work.Q112RawThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112SizeThirteen.targetThroughThirteen",
+      "module": "Problem5.Work.Q112SizeThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112SizeThirteen.fourteenNodeLowerBound",
+      "module": "Problem5.Work.Q112SizeThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112SizeThirteen.minimumBounds",
+      "module": "Problem5.Work.Q112SizeThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112SizeThirteen.twentyEightNotMinimal",
+      "module": "Problem5.Work.Q112SizeThirteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

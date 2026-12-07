@@ -77,4 +77,5 @@ jobs:
       - name: Replay separator size controls
         run: |
           python3 -E -B research/work/Q110/compact/literal_census.py
-          python3 -E -B research/work/Q110/finite-typing/residual_graphs.py 13
+          python3 -E -B research/work/Q112/coverage/certify_thirteen.py
+          (cd formal && lake env lean ../research/work/Q112/thirteen/row574.lean)

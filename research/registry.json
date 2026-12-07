@@ -5423,7 +5423,7 @@
       "status": "open",
       "path": "research/questions/Q110.md",
       "owner": "",
-      "next_step": "Improve the closed interval 13 to 24. Q111 isolates the literal family and Q112 tracks size thirteen.",
+      "next_step": "Improve the interval 14 to 24. Q115 tracks size fourteen and Q113 tracks shorter beta ancestors.",
       "depends_on": [
         "C141",
         "C069",
@@ -5444,7 +5444,8 @@
         "research/claims/C149.md",
         "research/claims/C150.md",
         "research/claims/C151.md",
-        "research/questions/Q113.md"
+        "research/questions/Q113.md",
+        "research/claims/C152.md"
       ],
       "reviews": []
     },
@@ -5564,10 +5565,10 @@
     {
       "id": "Q112",
       "title": "Can the global separator lower bound reach fourteen nodes?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q112.md",
       "owner": "",
-      "next_step": "The complete syntax partition is proved. Certify the 731 listed thirteen-node terms against raw positive typing.",
+      "next_step": "Use C152. Size fourteen has separate scopes in Q115.",
       "depends_on": [
         "C145",
         "C147"
@@ -5580,9 +5581,16 @@
         "research/claims/C148.md",
         "research/claims/C149.md",
         "formal/Problem5/Work/Q112SizeThirteenCover.lean",
-        "formal/Problem5/Work/Q112SizeThirteenList.lean"
+        "formal/Problem5/Work/Q112SizeThirteenList.lean",
+        "research/claims/C152.md",
+        "formal/Problem5/Work/Q112SizeThirteen.lean",
+        "formal/Problem5/Work/Q112RawThirteen.lean",
+        "formal/Problem5/Work/Q112GraphThirteen.lean",
+        "research/work/Q112/coverage/certify_thirteen.py"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/q112-size.md"
+      ]
     },
     {
       "id": "E005",
@@ -5631,7 +5639,7 @@
       "status": "established",
       "path": "research/claims/C148.md",
       "owner": "",
-      "next_step": "Combine the exclusions with exhaustive raw size-twelve coverage in Q112.",
+      "next_step": "Use the full size-twelve coverage result in C149.",
       "depends_on": [
         "C147"
       ],
@@ -5651,7 +5659,7 @@
       "status": "established",
       "path": "research/claims/C149.md",
       "owner": "",
-      "next_step": "Check the 731 negative size-thirteen terms and the complete thirteen-node partition in Q112.",
+      "next_step": "The next size is discharged in C152.",
       "depends_on": [
         "C144",
         "C147",
@@ -5770,12 +5778,39 @@
       "next_step": "Derive target typings for the 98 graph-positive terms or prove a separation. Independently certify the 4,897 negative walks and exact-size coverage.",
       "depends_on": [
         "C144",
-        "C149"
+        "C149",
+        "C152"
       ],
       "evidence": [
         "research/work/Q110/finite-typing/residual_graphs.py"
       ],
       "reviews": []
+    },
+    {
+      "id": "C152",
+      "title": "Every closed separator has at least fourteen nodes",
+      "status": "established",
+      "path": "research/claims/C152.md",
+      "owner": "",
+      "next_step": "Check the fourteen-node residuals in Q115 and seek shorter witnesses in Q110.",
+      "depends_on": [
+        "C144",
+        "C149"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q112SizeThirteen.lean",
+        "formal/Problem5/Work/Q112SizeThirteenCover.lean",
+        "formal/Problem5/Work/Q112RawThirteen.lean",
+        "formal/Problem5/Work/Q112GraphThirteen.lean",
+        "research/work/Q112/coverage/certify_thirteen.py",
+        "research/work/Q112/thirteen/row574.lean",
+        "formal/Problem5/Work/Q112SizeThirteenList.lean",
+        "formal/Problem5/Work/Q110Thirteen.lean",
+        "research/work/Q110/finite-typing/residual_graphs.py"
+      ],
+      "reviews": [
+        "reviews/q112-size.md"
+      ]
     }
   ]
 }
