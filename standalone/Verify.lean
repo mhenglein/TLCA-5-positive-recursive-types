@@ -1,4 +1,5 @@
 import Problem5.Paper
+import Problem5.Solution
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
 

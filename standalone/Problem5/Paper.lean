@@ -1,4 +1,5 @@
-import Problem5.Solution
+import Problem5.Target
+import Problem5.Work.Q109Separation
 
 /-!
 # The 28-node separator
@@ -31,7 +32,7 @@ def displayed : Subject :=
     .lam f (.app (.app (.var f) peel) (.app (.app (.var f) push) (.var x)))
   .lam a (.lam x (.app client callback))
 
-abbrev witness : Term := Solution.witness
+abbrev witness : Term := Q109Witness.witness
 
 theorem displayedCode (env : List Nat) : displayed.code env = witness := rfl
 
