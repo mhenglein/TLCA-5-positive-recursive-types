@@ -1,0 +1,2711 @@
+[
+  {
+    "positive_row": 46,
+    "nodes": 16,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "app",
+          0,
+          [
+            "app",
+            0,
+            [
+              "lam",
+              0
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 47,
+    "nodes": 16,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "app",
+          0,
+          [
+            "app",
+            0,
+            [
+              "lam",
+              0
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              2,
+              [
+                "app",
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 51,
+    "nodes": 16,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "app",
+              1,
+              0
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              2,
+              [
+                "app",
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 67,
+    "nodes": 16,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              1
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 88,
+    "nodes": 16,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": "row88Strict",
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              2
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                1,
+                [
+                  "app",
+                  1,
+                  2
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 121,
+    "nodes": 17,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "app",
+              1,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 122,
+    "nodes": 17,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "app",
+              1,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              2,
+              [
+                "app",
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 135,
+    "nodes": 17,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 136,
+    "nodes": 17,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 151,
+    "nodes": 17,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                1,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                1,
+                2
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 158,
+    "nodes": 17,
+    "q120": "unresolved",
+    "existing_target": "Q116PruningPositive.typable",
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              2
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 183,
+    "nodes": 18,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "app",
+          0,
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 184,
+    "nodes": 18,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "app",
+          0,
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              2,
+              [
+                "app",
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 185,
+    "nodes": 18,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "app",
+          0,
+          [
+            "app",
+            0,
+            [
+              "lam",
+              0
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 188,
+    "nodes": 18,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "app",
+              1,
+              0
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 194,
+    "nodes": 18,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "app",
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 198,
+    "nodes": 18,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "app",
+                1,
+                0
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 199,
+    "nodes": 18,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              1
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 228,
+    "nodes": 19,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "app",
+          0,
+          [
+            "lam",
+            [
+              "app",
+              0,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 231,
+    "nodes": 19,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              1,
+              [
+                "app",
+                1,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 232,
+    "nodes": 19,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              1,
+              [
+                "app",
+                1,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              2,
+              [
+                "app",
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 234,
+    "nodes": 19,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "app",
+              1,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 239,
+    "nodes": 19,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "app",
+                0,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 240,
+    "nodes": 19,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "app",
+                0,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 243,
+    "nodes": 19,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "app",
+                1,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 244,
+    "nodes": 19,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 263,
+    "nodes": 19,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                0,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                1,
+                [
+                  "app",
+                  1,
+                  2
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 265,
+    "nodes": 19,
+    "q120": "unresolved",
+    "existing_target": "Q116PruningPositive.typable",
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                0,
+                2
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 266,
+    "nodes": 19,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                1,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                1,
+                [
+                  "app",
+                  1,
+                  2
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 267,
+    "nodes": 19,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                1,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                1,
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 269,
+    "nodes": 19,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                1,
+                [
+                  "app",
+                  1,
+                  2
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 272,
+    "nodes": 19,
+    "q120": "unresolved",
+    "existing_target": "Q116PruningPositive.typable",
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                1
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 287,
+    "nodes": 20,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "app",
+          0,
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "app",
+                0,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 288,
+    "nodes": 20,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "app",
+          0,
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "app",
+                0,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              2,
+              [
+                "app",
+                2,
+                1
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 289,
+    "nodes": 20,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "app",
+          0,
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "lam",
+                0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 292,
+    "nodes": 20,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "app",
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 293,
+    "nodes": 20,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "app",
+                1,
+                0
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 299,
+    "nodes": 20,
+    "q120": "unresolved",
+    "existing_target": "Q116PruningPositive.typable",
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                0,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 300,
+    "nodes": 20,
+    "q120": "unresolved",
+    "existing_target": "Q116PruningPositive.typable",
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "app",
+                  1,
+                  [
+                    "lam",
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 301,
+    "nodes": 20,
+    "q120": "unresolved",
+    "existing_target": "Q116PruningPositive.typable",
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 308,
+    "nodes": 21,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              1,
+              [
+                "app",
+                1,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 311,
+    "nodes": 21,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "app",
+                0,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 312,
+    "nodes": 21,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "app",
+                1,
+                [
+                  "app",
+                  0,
+                  [
+                    "lam",
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 313,
+    "nodes": 21,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "app",
+                1,
+                [
+                  "app",
+                  0,
+                  [
+                    "lam",
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 314,
+    "nodes": 21,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "app",
+                1,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 316,
+    "nodes": 21,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              1,
+              [
+                "app",
+                1,
+                [
+                  "app",
+                  0,
+                  [
+                    "lam",
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 328,
+    "nodes": 21,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                0,
+                [
+                  "app",
+                  2,
+                  0
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 329,
+    "nodes": 21,
+    "q120": "unresolved",
+    "existing_target": "Q116PruningPositive.typable",
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                0,
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 332,
+    "nodes": 22,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "app",
+      [
+        "lam",
+        [
+          "app",
+          0,
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "app",
+                0,
+                [
+                  "lam",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "lam",
+        [
+          "lam",
+          [
+            "app",
+            1,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 334,
+    "nodes": 22,
+    "q120": "unresolved",
+    "existing_target": null,
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                0,
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    1,
+                    [
+                      "lam",
+                      0
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 336,
+    "nodes": 22,
+    "q120": "unresolved",
+    "existing_target": "Q116PruningPositive.typable",
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                0,
+                [
+                  "app",
+                  2,
+                  [
+                    "lam",
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 337,
+    "nodes": 22,
+    "q120": "unresolved",
+    "existing_target": "Q116PruningPositive.typable",
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "lam",
+              [
+                "app",
+                2,
+                [
+                  "app",
+                  1,
+                  [
+                    "lam",
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 339,
+    "nodes": 23,
+    "q120": "unresolved",
+    "existing_target": "Q117RebindingOmega.typable",
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              0,
+              [
+                "app",
+                1,
+                [
+                  "app",
+                  0,
+                  [
+                    "lam",
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "positive_row": 340,
+    "nodes": 23,
+    "q120": "unresolved",
+    "existing_target": "Q117RebindingPositive.typable",
+    "direct_target": null,
+    "term": [
+      "lam",
+      [
+        "app",
+        [
+          "lam",
+          [
+            "app",
+            0,
+            [
+              "app",
+              1,
+              [
+                "app",
+                1,
+                [
+                  "app",
+                  0,
+                  [
+                    "lam",
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "lam",
+          [
+            "lam",
+            [
+              "app",
+              1,
+              [
+                "lam",
+                [
+                  "app",
+                  2,
+                  [
+                    "app",
+                    2,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  }
+]
+
