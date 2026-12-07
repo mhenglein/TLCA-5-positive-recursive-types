@@ -1985,3 +1985,7 @@ import Problem5
 
 #print axioms Problem5.Work.Q110FiniteTyping.memTermsAt
 #print axioms Problem5.Work.Q110FiniteTyping.coveredSound
+
+#print axioms Problem5.Work.Q112NegativeTwelve.noOddCycleTwoOutput
+#print axioms Problem5.Work.Q112NegativeTwelve.noOddCycleThree
+#print axioms Problem5.Work.Q112NegativeTwelve.excluded

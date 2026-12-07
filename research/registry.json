@@ -5563,7 +5563,7 @@
       "status": "open",
       "path": "research/questions/Q112.md",
       "owner": "",
-      "next_step": "Certify the negative source cycles for all residual terms at sizes twelve and thirteen.",
+      "next_step": "Check exhaustive size-twelve coverage and the 731 negative size-thirteen residuals.",
       "depends_on": [
         "C145",
         "C147"
@@ -5572,7 +5572,8 @@
         "formal/Problem5/Work/Q110FiniteTyping.lean",
         "formal/Problem5/Work/Q110OrdinaryEleven.lean",
         "formal/Problem5/Work/Q110Thirteen.lean",
-        "research/work/Q110/finite-typing/residual_graphs.py"
+        "research/work/Q110/finite-typing/residual_graphs.py",
+        "research/claims/C148.md"
       ],
       "reviews": []
     },
@@ -5615,6 +5616,26 @@
       ],
       "reviews": [
         "reviews/q110-size.md"
+      ]
+    },
+    {
+      "id": "C148",
+      "title": "All 101 negative twelve-node residuals fail positive typing",
+      "status": "established",
+      "path": "research/claims/C148.md",
+      "owner": "",
+      "next_step": "Combine the exclusions with exhaustive raw size-twelve coverage in Q112.",
+      "depends_on": [
+        "C147"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q112NegativeTwelve.lean",
+        "formal/Problem5/Work/Q038SourceSemantics.lean",
+        "research/work/Q112/coverage/check_twelve.py",
+        "research/work/Q112/negative-twelve/negative.md"
+      ],
+      "reviews": [
+        "reviews/q112-size.md"
       ]
     }
   ]

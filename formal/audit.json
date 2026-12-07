@@ -14077,6 +14077,33 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q112NegativeTwelve.noOddCycleTwoOutput",
+      "module": "Problem5.Work.Q112NegativeTwelve",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112NegativeTwelve.noOddCycleThree",
+      "module": "Problem5.Work.Q112NegativeTwelve",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q112NegativeTwelve.excluded",
+      "module": "Problem5.Work.Q112NegativeTwelve",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

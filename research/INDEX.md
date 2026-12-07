@@ -598,6 +598,10 @@ No records yet.
   - Owner: unassigned
   - Next: Certify the next size-twelve and size-thirteen residuals in Q112.
 
+- [C148: All 101 negative twelve-node residuals fail positive typing](../research/claims/C148.md) (established)
+  - Owner: unassigned
+  - Next: Combine the exclusions with exhaustive raw size-twelve coverage in Q112.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -1068,4 +1072,4 @@ No records yet.
 
 - [Q112: Can the global separator lower bound reach fourteen nodes?](../research/questions/Q112.md) (open)
   - Owner: unassigned
-  - Next: Certify the negative source cycles for all residual terms at sizes twelve and thirteen.
+  - Next: Check exhaustive size-twelve coverage and the 731 negative size-thirteen residuals.
