@@ -1,6 +1,6 @@
 # Searching for shorter beta ancestors
 
-A closed term of at most 23 nodes cannot reach any of the 18 size-24 or 220 size-25 graph-positive literal targets in one or two beta steps, according to this exhaustive Python check. There is no restriction on the size of an intermediate term. The targets are precisely the members of the earlier literal grammar that pass its positive graph test. The checked 24-node separator is among them. Other target families and longer paths remain open. [Target generation](../../Q110/compact/census.md) · [Known witness](../../../../formal/Problem5/Work/Q110Identity.lean)
+A closed term of at most 23 nodes cannot reach any of the 12,094 graph-positive literal targets of sizes 24 through 27 in one or two beta steps, according to this exhaustive Python check. There is no restriction on the size of an intermediate term. The targets are precisely the members of the earlier literal grammar that pass its positive graph test. The checked 24-node separator is among them. Other target families and longer paths remain open. [Target generation](../../Q110/compact/census.md) · [Known witness](../../../../formal/Problem5/Work/Q110Identity.lean)
 
 ## Inverting a step which uses its argument
 
@@ -29,6 +29,15 @@ The forward control uses its own capture-avoiding substitution and enumerates al
 
 ## Larger target sets and a third contraction
 
-The same two-step calculation covers all 1,571 size-26 graph-positive targets. There are 538 non-erasing intermediates of size 28 and 155,352 of size 29. No closed source through size 23 reaches one of these targets in two steps. Run `python3.12 -B research/work/Q113/ancestors/two_steps.py 26` to reproduce this extension.
+The same two-step calculation covers all 1,571 size-26 and all 10,285 size-27 targets with passing graphs. No closed source through size 23 reaches any of them in one or two steps. The exact counts of distinct non-erasing intermediates follow.
+
+| Target size | Targets | Intermediate size | Distinct intermediates |
+| --- | ---: | ---: | ---: |
+| 26 | 1,571 | 28 | 538 |
+| 26 | 1,571 | 29 | 155,352 |
+| 27 | 10,285 | 29 | 4,115 |
+| 27 | 10,285 | 30 | 1,095,321 |
+
+Run `python3.12 -B research/work/Q113/ancestors/two_steps.py 26 27` to reproduce these rows.
 
 For the specific Lean witness of size 24, require only that the final step uses its argument. Its 87 distinct non-erasing predecessors have 4,580 distinct non-erasing predecessors between them. The middle step can also erase, which is covered separately by the missing-subtree matcher. The three-step check still finds no source through 23 nodes. It verifies the exact target syntax in Lean before searching. Three-step paths ending in erasure remain open. [Reproduction](three_steps.py)
