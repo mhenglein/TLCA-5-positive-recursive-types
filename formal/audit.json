@@ -15065,6 +15065,97 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q116Pruning.covers",
+      "module": "Problem5.Work.Q116Pruning",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q116Pruning.reachable",
+      "module": "Problem5.Work.Q116Pruning",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q116Pruning.mem_iff_reachable",
+      "module": "Problem5.Work.Q116Pruning",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q116Pruning.smaller",
+      "module": "Problem5.Work.Q116Pruning",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q116Pruning.staysInScope",
+      "module": "Problem5.Work.Q116Pruning",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q116Pruning.properCount",
+      "module": "Problem5.Work.Q116Pruning",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q116Pruning.distinct",
+      "module": "Problem5.Work.Q116Pruning",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q116PruningPositive.typable",
+      "module": "Problem5.Work.Q116PruningPositive",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q116PruningNegative.terms_length",
+      "module": "Problem5.Work.Q116PruningNegative",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q116PruningNegative.excluded",
+      "module": "Problem5.Work.Q116PruningNegative",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q116PruningResult.properTarget",
+      "module": "Problem5.Work.Q116PruningResult",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q116PruningResult.separates_iff_original",
+      "module": "Problem5.Work.Q116PruningResult",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

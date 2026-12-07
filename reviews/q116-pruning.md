@@ -1,0 +1,7 @@
+# Q116 application-deletion review
+
+The operational rule can delete the root or move under a lambda or either side of an application. It preserves binder indices and scope. Each step strictly decreases the node count. Lean proves both directions between finite sequences of these operations and the recursive list. The list removes duplicates and retains the original as the zero-step case. [Reachability and count](../formal/Problem5/Work/Q116Pruning.lean)
+
+A direct enumeration of individual steps independently recovered all 381 proper subjects. Its 15 first steps included both ways of dropping each application wherever these give different terms. The two raw certificate tables matched the original subjects by definitional equality. The independently verified one-gap term supplies the remaining higher-kinded typing. Every finite check in the final implication uses the kernel. [Independent check](../research/work/Q116/check_prunings.py) · [Final implication](../formal/Problem5/Work/Q116PruningResult.lean)
+
+For five of the explicit certificates, the callback takes a polymorphic identity and the outer variable supplies the required result. Four other certificates use a callback argument of type ∀X.(E→X)→X. The supplied peel can inhabit that type whenever its input has type E. These derivations refer to the same raw subject on both sides. [Certificate table](../formal/Problem5/Work/Q116PruningPositive.lean)

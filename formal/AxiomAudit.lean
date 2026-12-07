@@ -2123,3 +2123,19 @@ import Problem5
 #print axioms Problem5.Work.Q115CoverageC.row9
 #print axioms Problem5.Work.Q115CoverageC.row10
 #print axioms Problem5.Work.Q115CoverageC.row11
+
+#print axioms Problem5.Work.Q116Pruning.covers
+#print axioms Problem5.Work.Q116Pruning.reachable
+#print axioms Problem5.Work.Q116Pruning.mem_iff_reachable
+#print axioms Problem5.Work.Q116Pruning.smaller
+#print axioms Problem5.Work.Q116Pruning.staysInScope
+#print axioms Problem5.Work.Q116Pruning.properCount
+#print axioms Problem5.Work.Q116Pruning.distinct
+
+#print axioms Problem5.Work.Q116PruningPositive.typable
+
+#print axioms Problem5.Work.Q116PruningNegative.terms_length
+#print axioms Problem5.Work.Q116PruningNegative.excluded
+
+#print axioms Problem5.Work.Q116PruningResult.properTarget
+#print axioms Problem5.Work.Q116PruningResult.separates_iff_original

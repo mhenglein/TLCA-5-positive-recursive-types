@@ -630,6 +630,10 @@ No records yet.
   - Owner: unassigned
   - Next: Search sizes 15 through 23 or improve either bound in Q110.
 
+- [C156: No proper application pruning of the 24-node witness separates](../research/claims/C156.md) (established)
+  - Owner: unassigned
+  - Next: Try other changes to binders or constructions outside the application deletions in Q110.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -1096,7 +1100,7 @@ No records yet.
 
 - [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (open)
   - Owner: unassigned
-  - Next: Improve the interval 15 to 24. Q116 tracks application deletions and Q113 tracks shorter beta ancestors.
+  - Next: Improve the interval 15 to 24. A smaller witness must use a different construction from the 381 prunings in C156.
 
 - [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (open)
   - Owner: unassigned
@@ -1118,6 +1122,6 @@ No records yet.
   - Owner: unassigned
   - Next: Use C155 for the size-fourteen theorem.
 
-- [Q116: Can deleting applications from the 24-node witness preserve separation?](../research/questions/Q116.md) (open)
+- [Q116: Can deleting applications from the 24-node witness preserve separation?](../research/questions/Q116.md) (resolved)
   - Owner: unassigned
-  - Next: Check all 381 proper prunings of the 24-node witness in Lean.
+  - Next: Use C156 for all repeated application deletions of this witness.

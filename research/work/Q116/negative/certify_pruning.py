@@ -1,6 +1,6 @@
 """Generate Lean exclusions for the exact Q116 pruning subjects.
 
-The input is the coordinator's JSON array of raw terms.  Proof construction is
+The input is an ordered JSON array of raw terms.  Proof construction is
 delegated to the checked Q112 certificate helper so source equations and graph
 walk reconstruction stay shared with the earlier exhaustive proofs.
 """
@@ -12,7 +12,6 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[4]
-DEFAULT_INPUT = Path("/tmp/q117-prune-neg.json")
 DESTINATION = ROOT / "formal/Problem5/Work/Q116PruningNegative.lean"
 EXPECTED = 40
 
@@ -83,7 +82,7 @@ def read_terms(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, default=DEFAULT_INPUT,
+    parser.add_argument("--input", type=Path, required=True,
                         help="JSON array of exact pruning subjects")
     parser.add_argument("--write", action="store_true",
                         help="write the generated Lean source")

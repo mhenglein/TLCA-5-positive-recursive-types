@@ -270,3 +270,7 @@ import Problem5.Work.Q115CoverageA
 import Problem5.Work.Q115CoverageB
 import Problem5.Work.Q115CoverageC
 import Problem5.Work.Q115SizeFourteen
+import Problem5.Work.Q116Pruning
+import Problem5.Work.Q116PruningPositive
+import Problem5.Work.Q116PruningNegative
+import Problem5.Work.Q116PruningResult

@@ -5423,7 +5423,7 @@
       "status": "open",
       "path": "research/questions/Q110.md",
       "owner": "",
-      "next_step": "Improve the interval 15 to 24. Q116 tracks application deletions and Q113 tracks shorter beta ancestors.",
+      "next_step": "Improve the interval 15 to 24. A smaller witness must use a different construction from the 381 prunings in C156.",
       "depends_on": [
         "C141",
         "C069",
@@ -5447,7 +5447,8 @@
         "research/questions/Q113.md",
         "research/claims/C152.md",
         "research/claims/C155.md",
-        "research/questions/Q116.md"
+        "research/questions/Q116.md",
+        "research/claims/C156.md"
       ],
       "reviews": []
     },
@@ -5888,17 +5889,44 @@
     {
       "id": "Q116",
       "title": "Can deleting applications from the 24-node witness preserve separation?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q116.md",
       "owner": "",
-      "next_step": "Check all 381 proper prunings of the 24-node witness in Lean.",
+      "next_step": "Use C156 for all repeated application deletions of this witness.",
       "depends_on": [
         "C144"
       ],
       "evidence": [
-        "formal/Problem5/Work/Q110Identity.lean"
+        "formal/Problem5/Work/Q110Identity.lean",
+        "research/claims/C156.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/q116-pruning.md"
+      ]
+    },
+    {
+      "id": "C156",
+      "title": "No proper application pruning of the 24-node witness separates",
+      "status": "established",
+      "path": "research/claims/C156.md",
+      "owner": "",
+      "next_step": "Try other changes to binders or constructions outside the application deletions in Q110.",
+      "depends_on": [
+        "C144",
+        "C146",
+        "C148",
+        "C153"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q116Pruning.lean",
+        "formal/Problem5/Work/Q116PruningResult.lean",
+        "formal/Problem5/Work/Q116PruningPositive.lean",
+        "formal/Problem5/Work/Q116PruningNegative.lean",
+        "research/work/Q116/check_prunings.py"
+      ],
+      "reviews": [
+        "reviews/q116-pruning.md"
+      ]
     }
   ]
 }
