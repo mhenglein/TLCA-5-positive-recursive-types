@@ -24,23 +24,19 @@
 from Curry-style \(\Fw\)}
 \end{center}
 \begin{abstract}
-We answer Pawe\l{} Urzyczyn's TLCA Problem 5. One positive recursive equation
-types a closed, unannotated lambda term with 28 syntax nodes. Any Curry-style
-\(\Fw\) typing of that same term would give one parameter a type whose input
-and output have finite arrow counts \(s\) and \(t\). Two uses of the parameter
-and two arguments supplied to the enclosing function force both \(s\le t\)
-and \(t+1\le s\). The argument allows a different polymorphic instantiation
-at each use. A standalone Lean package checks the proof.
+One positive recursive equation types a closed 28-node lambda term.
+A Curry-style \(\Fw\) typing of the same term would assign one parameter a
+type whose input and output arrow counts satisfy \(t+1\le s\le t\), even
+with independent polymorphic instantiations. Lean checks this solution to
+Pawe\l{} Urzyczyn's TLCA Problem 5.
 \end{abstract}
 
 \section{The witness}
-Urzyczyn asked in 1993 whether positive recursive types can type a pure
-lambda term beyond the reach of \(\Fw\) \cite{question}. The familiar example
-\(22K\), with \(2\) the Church numeral, separates positive recursive types
-from System~\(F\), but has an \(\Fw\) typing \cite{question,positive,reconstruction}.
-
-Write application left-associatively. The following are textual abbreviations.
-In particular, the \(a\) in \(L_a\) refers to the outermost binder of \(M\).
+Urzyczyn asked whether positive recursive types can type a pure lambda term
+beyond the reach of \(\Fw\) \cite{question}. His example \(22K\), with \(2\) the
+Church numeral, separates positive recursive types from System~\(F\) and admits
+an \(\Fw\) typing \cite{positive,reconstruction}. Below, application associates
+to the left and the outermost lambda of \(M\) binds the \(a\) in \(L_a\).
 \begin{align*}
  K   &= \lambda r.\lambda z.r,
  & L_a &= \lambda r.r\,a,\\
@@ -50,58 +46,52 @@ In particular, the \(a\) in \(L_a\) refers to the outermost binder of \(M\).
 \begin{theorem}\label{thm:main}
 The closed term \(M\) has a positive recursive typing. There is no Curry-style
 \(\Fw\) typing of \(M\) in any well-formed finite environment, at any result
-type. The expanded term has 28 nodes, counting each variable occurrence,
-application and lambda once.
+type. Counting each variable occurrence, application and lambda once gives
+\(3+4+10+11=28\) nodes from \(K,L_a,F\) and the surrounding term.
 \end{theorem}
-Indeed, \(K,L_a,F\) contribute 3, 4 and 10 nodes, and the surrounding term supplies 11.
+\paragraph{Positive recursive types.}
+Add \(\mu X.B\) to simple types when all occurrences of \(X\) in \(B\) are
+positive. Entering the domain of an arrow reverses the sign. Fold and unfold
+let the same term pass in either direction between \(B[X:=\mu X.B]\) and
+\(\mu X.B\).
+\begin{lemma}\label{lem:positive}
+For \(R=\mu X.o\to X\) with \(o\) a type variable, the empty term context
+assigns \(M:o\to R\to R\).
+\end{lemma}
+\begin{proof}
+The occurrence of \(X\) is positive. Put \(G=R\to R\). For \(r:R\) and \(z:o\),
+\(\lambda z.r:o\to R\) folds to \(R\), giving \(K:G\). For \(a:o\), unfolding
+\(r\) gives \(r:o\to R\), hence \(r\,a:R\) and \(L_a:G\).
+For \(g:G\) and \(y:R\), both \(g\,y\) and \(g\,(g\,y)\) have type \(R\).
+Folding \(\lambda z.g\,(g\,y):o\to R\) gives \(g\) its final argument, so
+\(F:G\to G\). With \(f:G\to G\) and \(x:R\), both calls to \(f\) return
+functions \(R\to R\), and \((f\,L_a)((f\,K)x):R\). Abstract \(f\), apply to
+\(F\), then abstract \(x\) and \(a\).
+\end{proof}
 
-\paragraph{The two judgments.}
-The positive system retains the variable, lambda and application rules. Its types have arrows and a binder \(\mu X.B\).
-Every occurrence of \(X\) in \(B\) must be positive. Entering the domain of
-an arrow reverses its sign. For such a \(B\), a typing of \(m\) at
-\(B[X:=\mu X.B]\) gives a typing of the same \(m\) at \(\mu X.B\), and
-conversely.
-
-In Curry-style \(\Fw\), the term grammar is just \(x,\lambda x.m,m\,n\).
-Kinds and constructors have grammars
+\paragraph{Curry-style \(\Fw\).}
+Terms are \(x,\lambda x.m,m\,n\). Kinds and constructors are given by
 \[
  \kappa ::= \kind \mid \kappa\to\kappa,\qquad
  A,B ::= X\mid A\to B\mid \forall X{:}\kappa.B\mid\lambda X{:}\kappa.B\mid A\,B .
 \]
-The context \(\Delta\) assigns kinds to constructor variables. Each type in
-the term context \(\Gamma\) has kind \(\kind\). Arrows have proper-type
-operands and result, and a universal has a proper body. Constructor abstraction
-and application use the ordinary arrow-kind rules. Thus an application \(H\,C\)
-may itself have kind \(\kind\), and there is no bound on kind order.
-The judgment \(\Delta;\Gamma\jdg m:A\) has the variable, lambda and application
-rules. It also permits generalization over a fresh constructor variable absent
-from the free variables of \(\Gamma\), instantiation with any constructor of
-the required kind, and conversion between constructor \(\alpha\beta\)-equal
-types. All three rules preserve the term. These are the retained Curry-style
-rules in \cite[\S4, Figs.~1--3]{ahn}. See also the normal-form presentation
-in \cite[\S3.1]{alpha}.
+In \(\Delta;\Gamma\jdg m:A\), \(\Delta\) assigns kinds and \(\Gamma\) assigns
+proper types (kind \(\kind\)). Arrows take proper types and universals have
+proper bodies. Constructor abstraction and application use the usual arrow-kind
+rules at all finite kinds. Besides variable, lambda and application rules,
+three rules preserve the term. One may generalize over a constructor variable
+fresh for \(\Gamma\), instantiate a universal at any constructor of its
+binder's kind, or convert between \(\alpha\beta\)-equal constructors
+\cite[\S4, Figs.~1--3]{ahn} (see also \cite[\S3.1]{alpha}).
 
-\section{The positive derivation}
-\begin{lemma}\label{lem:positive}
-For a type variable \(o\), let \(R=\mu X.o\to X\). In the empty term context,
-\(M:o\to R\to R\).
-\end{lemma}
-\begin{proof}
-The occurrence of \(X\) is positive. Put \(G=R\to R\). For \(r:R\) and
-\(z:o\), the term \(\lambda z.r:o\to R\) folds to \(R\). Hence \(K:G\).
-For \(a:o\) and \(r:R\), unfolding \(r\) gives \(r:o\to R\), so
-\(r\,a:R\) and \(L_a:G\).
-
-For \(g:G\) and \(y:R\), both \(g\,y\) and \(g\,(g\,y)\) have type \(R\).
-With \(z:o\), folding \(\lambda z.g\,(g\,y):o\to R\) gives \(g\) its final
-argument of type \(R\). Hence \(F:G\to G\). Now take \(f:G\to G\) and \(x:R\).
-Both \(f\,K\) and \(f\,L_a\) have type \(G\), so \((f\,L_a)((f\,K)x):R\).
-Abstract \(f\), apply to \(F\), then abstract \(x\) and \(a\).
-\end{proof}
+At finite kinds, constructor reduction is simply typed lambda reduction.
+Each constructor has a unique \(\beta\)-normal form up to renaming. A proper
+normal form is an arrow, a universal, or a variable applied to zero or more
+arguments. A constructor lambda has function kind, and an application headed
+by a lambda would reduce. In particular, equal arrows have equal domains and
+codomains, and no arrow is convertible to a universal.
 
 \section{One declaration with two independent instances}
-The two calls \(f\,K\) and \(f\,L_a\) can use different instances of \(f\).
-The application that binds \(f\) has just one argument derivation, for \(F\).
 \begin{lemma}[Shared declaration]\label{lem:origin}
 If \(\Fw\) types \(M\), there is a finite kind context \(\Delta\) and a
 proper type \(G_0\) in it with both of the following properties.
@@ -115,35 +105,52 @@ proper type \(G_0\) in it with both of the following properties.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-Write \(C=(f\,L_a)((f\,K)x)\). Invert the two outer lambdas of \(M\).
-Suppressing kind contexts, the application rule uses the same \(D\) in both
-premises.
+Fix one typing of \(M\). Inside its two outer lambdas, the application
+of \(\lambda f.C\) to \(F\), with \(C=(f\,L_a)((f\,K)x)\), uses the rule
 \[
  \frac{\Gamma\jdg\lambda f.C:D\to E\qquad \Gamma\jdg F:D}
       {\Gamma\jdg(\lambda f.C)\,F:E}
 \]
-The left premise gives \(C\) a typing under \(f:D\). Both occurrences of
-\(f\) therefore look up \(D\). In the right premise there is one derivation
-of \(F=\lambda g.\lambda y.\cdots\). Exposing its lambda rule for \(g\)
-fixes \(G_0\) and gives the body typing in part 1.
+In the left premise the lambda rule builds an arrow. Generalization may put
+a universal outside it. If that universal is later instantiated at \(P\),
+substitute \(P\) throughout the premise of the generalization. Why is this
+valid? At a lookup the context entry and its use change together. Substitution
+passes through arrows in the lambda and application rules, respects
+\(\beta\)-conversion, and passes under a universal after renaming its binder
+fresh. This proves the step by induction on the typing. The generalized
+variable is absent from \(\Gamma\), so \(\Gamma\) stays fixed. Matching the arrow with \(D\to E\)
+therefore gives \(C:E\) under \(f:D\). Both occurrences of \(f\) look up this \(D\).
 
-Follow that rule out to \(D\), then from each lookup of \(f:D\) to its
-application. Along either path the type is convertible to an arrow with
-domain \(G_0\sigma\) under zero or more leading universals. At the lambda rule
-\(\sigma\) is the identity. Generalization adds a binder and lifts the
-substitution. Instantiation
-removes one and composes its substitution with \(\sigma\). Conversion
-preserves the shape since arrows and universals are distinct and convertible
-arrows have convertible domains. Thus the
-\leanref{Work/Q109SharedDomain}{94-L103}{domain at each call}
-comes from the \(G_0\) fixed in the right premise. Following the paths
-separately gives \(G_0\sigma_K\) for \(K\) and \(G_0\sigma_L\) for \(L_a\).
+Now use the \emph{right} premise. It contains one typing of \(F=\lambda g.\cdots\).
+At its lambda rule, call the declaration of \(g\) in the body \(G_0\).
+This gives part 1. Trace the type of \(F\) out from that rule to \(D\).
+At every step, up to conversion, it has the shape
+\[
+        \forall\bar Y.\,(G_0\theta)\to V .
+\]
+Here \(\theta\) assigns well-kinded constructors to the variables of \(\Delta\),
+the kind context at that lambda rule. Its entries may mention \(\bar Y\).
+Initially the prefix is empty and \(\theta\) is the
+identity. Generalization adds a fresh binder. Instantiating a leading \(Y\)
+at \(P\) also substitutes in every entry of \(\theta\), so the new domain is
+\[
+ (G_0\theta)[Y:=P]=G_0\theta',\qquad \theta'(X)=(\theta(X))[Y:=P].
+\]
+For example, an entry \(\theta(X)=Y\to Y\) becomes \(P\to P\).
+The declaration \(G_0\) stays fixed. Conversion preserves the displayed
+shape by uniqueness of normal forms.
+
+Continue from \(D\) along each lookup of \(f\) to its call. The same calculation
+applies since a variable gets its type by lookup followed only by type rules.
+Extending a branch by a fresh kind variable leaves the free variables of
+\(D\) unchanged. At the application rule the function must have an exposed arrow,
+so the prefix is empty and its domain is the required argument type.
+The \(K\) branch gives \(K:G_0\sigma_K\) and the \(L_a\) branch gives
+\(L_a:G_0\sigma_L\). Both start from the one right premise. Each call
+chooses its own substitution.
 \end{proof}
 
 \section{Counting arrows}
-A well-kinded constructor has a unique \(\beta\)-normal form up to renaming.
-Here constructor reduction is simply typed lambda reduction at finite kinds,
-with the arrow and universal constructors also normalized in their components.
 For a proper type \(T\), count the arrows down the right side of its normal
 form. This \emph{right-spine length} satisfies
 \[
@@ -151,50 +158,54 @@ form. This \emph{right-spine length} satisfies
  \ell(A\to B)=1+\ell(B),\qquad
  \ell(\forall X{:}\kappa.B)=\ell(B).
 \]
-The variable \(X\) at the end of this path is its \emph{terminal head}.
-Arguments in \(\vec C\) may have higher kinds. Substitution keeps every
-arrow already on the path and passes under each universal. Only replacing
-the terminal head can expose more arrows. If it stays headed by a variable,
-the count stays exact. A binder protects its variable for as long as the
-binder remains. For example, \(\ell(\forall X.X)=0\), but instantiation
-at \(o\to o\) gives length one.
+The variable \(X\) at the end of the path is its \emph{terminal head}.
+Substitution passes under arrows and universals. Reducing the arguments of
+\(X\,\vec C\) cannot change its variable head, even at higher kinds. Each
+existing arrow survives. Only replacing \(X\) can add more. The count is exact when the terminal expression
+still has a variable head after substitution and normalization.
 
 \paragraph{Why there is a first arrow.}
-If \(G_0\) had length zero, its normal form would consist of universals
-followed by a neutral. If the head came from \(\Delta\), instantiating those
-universals could never turn that head into an arrow. Yet \(g:G_0\) is
-applied inside the body in Lemma~\ref{lem:origin}. If the head were bound by
-one of those universals, substituting for \(\Delta\) would leave it bound.
-An instance \(G_0\sigma_K\) would still have length zero. But \(K\) begins
-with a lambda. Exposing its lambda rule and opening those universals at
-fresh variables gives an arrow, a contradiction. Thus \(G_0\) has the form
+If \(\ell(G_0)=0\), its normal form is \(\forall\bar X.H\,\vec C\).
+There are two possibilities for the variable \(H\).
+
+If \(H\) is free in \(G_0\), look inside \(F\), at \(g\,y\).
+Here \(g:G_0\) and \(H\) is fixed in \(\Delta\). The call can instantiate
+the prefix \(\bar X\), but every choice leaves the head \(H\).
+It cannot generalize \(H\) while \(H\) occurs in the declaration of \(g\).
+The application rule requires an arrow and \(H\,\vec C'\) cannot be one.
+
+If \(H\) is bound by the prefix, use \(K:G_0\sigma_K\) from
+Lemma~\ref{lem:origin}. The substitution affects only \(\Delta\). Instantiate
+each prefix binder at a new variable of its kind, in an extended kind context.
+This is an allowed choice for every universal typing. The resulting type has
+the fresh variable for \(H\) at its head. Yet \(K=\lambda r.\lambda z.r\)
+begins with a lambda. Its rule builds an arrow and substitutions through that
+rule preserve the arrow. A lambda therefore cannot have this variable-headed
+type. Both possibilities are exhausted. Thus
 \[
- \forall X_1{:}\kappa_1\ldots X_k{:}\kappa_k.\,A\to B,\qquad
- s=\ell(A),\quad t=\ell(B),
+ G_0\equiv\forall X_1{:}\kappa_1\ldots X_k{:}\kappa_k.\,A\to B,\qquad
+ s=\ell(A),\quad t=\ell(B).
 \]
-up to constructor conversion. These \(s,t\) are measured before either
-substitution. The prefix may be empty. In each operand typing, open it at
-fresh variables. The lifted substitution acts on \(\Delta\) and fixes the
-fresh \(X_i\).
+We measure \(s,t\) before either call. At \(K\) and \(L_a\) open the
+possibly empty prefix at fresh variables as above. Each operand substitution
+acts on \(\Delta\) and fixes these \(X_i\).
 
 \begin{lemma}[The two gaps]\label{lem:gaps}
-Consider an occurrence \(g\,(\lambda z_1\ldots z_n.g\,u)\) using the fixed
-declaration \(g:G_0\). If the receiving input has exact length \(s\) through
-these typing rules, then \(t+n\le s\). If the inner output keeps its exact
-length \(t\) through its use, then \(s\le t+n\).
+With \(g:G_0\), let \(T\) be the argument type of the outer call in
+\(g\,(\lambda z_1\ldots z_n.g\,u)\). If its required input still has length \(s\),
+then \(t+n\le s\). If the inner output still contributes exactly \(t\) arrows
+to \(T\) under those \(n\) lambdas, then \(s\le t+n\).
 \end{lemma}
 \begin{proof}
-Let \(T\) be the type of the argument required by the outer call and put
-\(h=\ell(T)\). From the receiving input we get \(s\le h\). From the inner
-result we get at least \(t\) arrows, and the \(n\) lambdas add \(n\) more,
-so \(t+n\le h\). Generalization adds only a universal, instantiation
-preserves each lower bound, and conversion preserves the normalized count.
-If the receiving input stays exact, \(h=s\), giving \(t+n\le s\).
-If the inner result stays exact through its use, \(h=t+n\), giving
-\(s\le t+n\). Lean's \leanref{Work/Q109EndpointBounds}{58-L62}{\code{compareBounds}}
-makes each comparison on that same \(T\).
-In \(F\), the call \(g\,(g\,y)\) has \(n=0\), and
-\(g\,(\lambda z.g\,(g\,y))\) has \(n=1\).
+Put \(h=\ell(T)\). Both premises of the outer application use this same \(T\).
+In the function premise \(T\) is an instance of the input and
+retains at least \(s\) arrows. In the argument premise
+the inner call contributes at least \(t\) arrows, and each of the \(n\) lambdas
+adds one. Generalization adds no arrows, and instantiation preserves both
+lower bounds. Thus \(s\le h\) and \(t+n\le h\). If the input count is exact,
+replace \(h\) by \(s\) in the second inequality. If the output stays exact,
+replace \(h\) by \(t+n\) in the first. In \(F\), the zero gap is \(g\,(g\,y)\).
+The one gap is \(g\,(\lambda z.g\,(g\,y))\).
 \end{proof}
 
 \begin{lemma}[The two supplied terms]\label{lem:operands}
@@ -212,57 +223,50 @@ terminal head stays fixed, the result has an exact count \(v\) with
 and \(t+1\le s\).
 \end{proof}
 
-\section{Why the cases are exhaustive}
-The terminal head of either endpoint is declared in \(\Delta\) (\emph{ambient}),
-bound by one of the \(X_i\) (\emph{prefix}), or bound by a universal on the
-path inside that endpoint (\emph{inside}). The input and output heads select
-their bounds independently.
+\section{Where each count is exact}
+Each terminal head is declared in \(\Delta\) (\emph{ambient}), in the
+prefix \(\bar X\), or under a universal \emph{inside} its endpoint.
+It matters which type the application rule asks us to compare.
+For example, take \(P=\forall X.X\), of length zero. If \(k:P\to D\),
+then \(k\,u\) requires \(u:P\), including the universal. If \(j:D\to P\),
+then \(j\,v:P\) may be instantiated at \(o\to o\), giving length one.
 
-\begin{itemize}
-\item \emph{Output.} A quantifier inside \(B\) can be instantiated after
-      the call. An ambient head survives both that step and instantiation
-      of the prefix.
-      The zero gap therefore has \(h=t\), giving \(s\le t\). For a prefix
-      head or a head inside \(B\), compare at \(K\). The prefix variables
-      are fresh there, and a quantifier inside the specified output remains
-      in that type during the comparison. Its count is exactly \(t\), so
-      Lemma~\ref{lem:operands} gives \(s+1\le t\).
-\item \emph{Input.} At the receiving call an ambient head of \(A\) stays
-      fixed. A head bound inside \(A\) also stays bound because the argument
-      must have the whole required domain, including its quantifiers.
-      In both cases the gap with one lambda has \(h=s\), giving \(t+1\le s\).
-      A prefix head can change at a generic call. At \(L_a\) it is a fresh
-      variable and stays fixed when \(r\) is applied. Lemma~\ref{lem:operands}
-      then gives \(t+1\le s\).
-\end{itemize}
-\begin{center}
-\begin{tabular}{@{}lll@{}}
-\multicolumn{3}{@{}l}{Sources of \(s\le t\) (output) and \(t+1\le s\) (input), in that order}\\[3pt]
-\toprule
- & \(B\) ambient & \(B\) prefix or inside\\
-\midrule
-\(A\) prefix            & zero gap and \(L_a\) & \(K\) and \(L_a\)\\
-\(A\) ambient or inside & zero gap and one gap & \(K\) and one gap\\
-\bottomrule
-\end{tabular}
-\end{center}
-In every cell \(s\le t\) and \(t+1\le s\). This is impossible for natural
-numbers. Lemma~\ref{lem:origin} therefore excludes every \(\Fw\) typing of
+\paragraph{The output head gives \(s\le t\).}
+If the head of \(B\) is ambient, it stays a variable in the body of \(F\).
+Instantiating the prefix at \(g\), or a universal in its result, acts on
+other variables. The result \(g\,y\) thus has its exact count even when
+used as the argument of \(g\,(g\,y)\). Lemma~\ref{lem:gaps} gives \(s\le h=t\).
+If the head is in the prefix or inside \(B\), compare instead with the
+\emph{required output} of \(K\). The prefix is open at fresh variables.
+Every binder inside \(B\) is still present in the type that \(\lambda z.r\)
+must meet. Either head survives, so this type has exactly \(t\) arrows.
+Lemma~\ref{lem:operands} gives the stronger \(s+1\le t\).
+
+\paragraph{The input head gives \(t+1\le s\).}
+If the head of \(A\) is ambient or inside \(A\), use the outer call
+\(g\,(\lambda z.g\,(g\,y))\). Prefix instantiation fixes an ambient head.
+The function premise requires the whole input \(A\) with its internal binders
+still in place, as for \(k\) above. In either case the required type has
+\(h=s\), so Lemma~\ref{lem:gaps} gives \(t+1\le h=s\).
+If the input head is in the prefix, use \(L_a\). There it is a fresh variable
+free in the declaration of \(r\). Instantiating universals of \(r\), or of
+its result, cannot replace it. Applying \(r\) to \(a\) therefore removes
+exactly one arrow. Lemma~\ref{lem:operands} gives \(t+1\le s\).
+
+One output case and one input case always apply to the same \(s,t\).
+Together they give \(t+1\le s\le t\), impossible for natural numbers.
+Lemma~\ref{lem:origin} therefore excludes every \(\Fw\) typing of
 \(M\). Together with Lemma~\ref{lem:positive} this proves
 Theorem~\ref{thm:main}. The number 28 describes this witness. A further
 \hrefrepo{research/claims/C144.md}{checked witness} has 24 nodes.
 
 \section{Checking the proof}
-The Lean development also checks the link to named syntax. It independently
-spells \(M\) with names and shows that replacing names by binder distances
-gives the displayed term in every surrounding environment. On the positive
-side it derives the named type directly; the only recursive substitution is
-into \(o\to X\), which has no internal binder. On the \(\Fw\) side every
-assignment in a well-formed finite named context translates to an indexed
-typing of the same subject. Induction on the named assignment translates
-capture-free substitution, identifies renamed binders, and carries
-constructor \(\beta\)-conversion to indexed conversion. This forward implication
-transfers the impossibility result to the named rules \cite{alpha,ahn}.
+Lean checks that replacing the bound names of the displayed \(M\) by binder
+distances gives the formal witness. It also derives the named positive typing
+directly. Every named \(\Fw\) assignment in a well-formed finite context
+translates to an indexed assignment of the same term. Induction on the named
+rules preserves capture-free substitution and constructor \(\beta\)-conversion,
+so the impossibility result applies to the named rules \cite{alpha,ahn}.
 
 \begin{center}
 \small
@@ -278,9 +282,11 @@ Lemma~\ref{lem:positive}. Positive typing &
   \leanref{Paper}{48-L50}{\code{namedPositive}}\\
 Lemma~\ref{lem:origin}. One declaration &
   \leanref{Paper}{66-L83}{\code{sharedDeclaration}},
-  \leanref{Work/Q109SharedDomain}{83-L87}{\code{generic}}\\
+  \leanref{Work/Q109SharedDomain}{83-L87}{\code{generic}},
+  \leanref{Work/Q109CallbackOrigin}{192-L204}{\code{sharedCallsAt}}\\
 Lemma~\ref{lem:origin}. Each call's instance &
   \leanref{Paper}{52-L62}{\code{AtInstance}},
+  \leanref{Work/Q109SharedDomain}{48-L62}{\code{originInst}},
   \leanref{Work/Q109SharedDomain}{94-L103}{\code{domainAt}}\\
 First arrow and fresh opening &
   \leanref{Work/Q109Separation}{72-L92}{\code{excludeGapsSeed}},
