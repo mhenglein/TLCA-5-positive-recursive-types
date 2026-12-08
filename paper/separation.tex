@@ -43,6 +43,15 @@ to the left and the outermost lambda of \(M\) binds the \(a\) in \(L_a\).
  F   &= \lambda g.\lambda y.g\,(\lambda z.g\,(g\,y)),
  & M &= \lambda a.\lambda x.\bigl(\lambda f.(f\,L_a)\,((f\,K)\,x)\bigr)\,F .
 \end{align*}
+Suppose every use of \(g\) had the same simple type \(A\to B\). In
+\(g\,(g\,y)\), an output goes straight back in as an input, forcing \(A=B\).
+The outer call feeds \(g\) the function \(\lambda z.g\,(g\,y)\). If \(z:o\),
+this forces \(A=o\to B\). Together the calls ask for \(B=o\to B\). Positive
+recursion gives exactly that type. Could polymorphism escape by choosing a
+different instance at each call? This is why we supply both \(K\), which
+wraps its input in one extra lambda, and \(L_a\), which applies its input to
+one argument.
+
 \begin{theorem}\label{thm:main}
 The closed term \(M\) has a positive recursive typing. There is no Curry-style
 \(\Fw\) typing of \(M\) in any well-formed finite environment, at any result
@@ -71,10 +80,8 @@ functions \(R\to R\), and \((f\,L_a)((f\,K)x):R\). Abstract \(f\), apply to
 
 \paragraph{Curry-style \(\Fw\).}
 Terms are \(x,\lambda x.m,m\,n\). Kinds and constructors are given by
-\[
- \kappa ::= \kind \mid \kappa\to\kappa,\qquad
- A,B ::= X\mid A\to B\mid \forall X{:}\kappa.B\mid\lambda X{:}\kappa.B\mid A\,B .
-\]
+\(\kappa ::= \kind \mid \kappa\to\kappa\) and
+\(A,B ::= X\mid A\to B\mid \forall X{:}\kappa.B\mid\lambda X{:}\kappa.B\mid A\,B\).
 In \(\Delta;\Gamma\jdg m:A\), \(\Delta\) assigns kinds and \(\Gamma\) assigns
 proper types (kind \(\kind\)). Arrows take proper types and universals have
 proper bodies. Constructor abstraction and application use the usual arrow-kind
