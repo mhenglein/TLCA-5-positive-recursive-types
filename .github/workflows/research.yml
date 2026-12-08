@@ -10,8 +10,13 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    uses: ./.github/workflows/changes.yml
+
   research:
     name: Research checks
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.paper_only != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

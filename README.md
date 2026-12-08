@@ -33,7 +33,14 @@ Every possible separator has a representative H K, where K=λx z.x and H is clos
 
 ## Check the workspace
 
-Install Python 3.11+ and Lean 4.33.1 with Lake. Use the two commands below from the repository root.
+For a change confined to `paper/`, CI rebuilds the four-page PDF, checks its Lean links, and replays the standalone proof. To run these checks locally, install Tectonic 0.17.0, Poppler, Python 3.11+, and Lean 4.33.1 with Lake. Run both commands from the repository root.
+
+```sh
+python3 scripts/check_paper.py
+./standalone/check.sh
+```
+
+CI runs the full audit for changes elsewhere, mixed changes, and manual runs. You can run the main checks locally.
 
 ```sh
 python3 scripts/check.py

@@ -1,0 +1,33 @@
+name: Identify paper-only changes
+
+on:
+  workflow_call:
+    outputs:
+      paper_only:
+        description: A nonempty change confined to paper/
+        value: ${{ jobs.scope.outputs.paper_only }}
+
+permissions:
+  contents: read
+
+jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      paper_only: ${{ steps.diff.outputs.paper_only }}
+    steps:
+      - name: Check out the history for the comparison
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Check all changed paths
+        id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.after }}
+        run: |
+          paper_only=$(python3 scripts/ci_scope.py "$EVENT" "$BASE" "$HEAD_SHA")
+          echo "paper_only=$paper_only" >> "$GITHUB_OUTPUT"
+          echo "Paper-only change: $paper_only"
