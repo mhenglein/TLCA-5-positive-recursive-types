@@ -93,3 +93,73 @@ piece of the published counterexample, the reverse rule comparisons,
 the literal-family proof and the full mixed-deletion classification
 have distinct obligations. The [size-15 investigation](../research/questions/Q118.md)
 still requires all finite decisions and the final universal theorem.
+
+## Follow-up on the two older working copies
+
+[Review scope](https://github.com/mhenglein/TLCA-5-positive-recursive-types/issues/13#issuecomment-7680383239)
+and [excerpt scope](https://github.com/mhenglein/TLCA-5-positive-recursive-types/issues/13#issuecomment-7680413694).
+Compared with `608c917`. Both originals and their branches remain intact.
+
+**Q090.** The untracked outline on `83840ae` proposes an arbitrary-kind
+unary induction followed by a two-sided induction on the original
+tree, with the same declaration used at both calls. Its three-leaf
+control is ((2 3) 2), of value 512. It lists the application conversion
+as an obligation. The branch's observer delegates to the general
+tree observer. On main [C127](../research/claims/C127.md) supplies the
+unary step. [C129](../research/claims/C129.md) proves the stronger
+exact declaration by pointwise conversion, including zero, 512
+and the opposite bracketing of value 64. See
+[treeBidir, common and observer](../formal/Problem5/Work/Q090PointwiseTree.lean).
+The plan adds no missing result. Its file digest is
+`3b00a65ea09722827bde10a2695b059c65f4aa5c6ff66b87c0cd5136a208ef89`.
+
+**Q099.** The protocol implementation at `f499cfc` and main has identical
+Git blob `fa45b5a36f30688a3e981a6a75e82366fd732f63`.
+[consume](../formal/Problem5/Work/Q100ProtocolPending.lean) uses both
+steps. [rule](../formal/Problem5/Work/Q100TwoHeadTyping.lean) supplies
+a stable, proper declaration for arbitrary typed heads and pending
+operands. Main's [open proof](../formal/Problem5/Work/Q091OpenMarked.lean)
+uses EnvBy, MarkedBy and Rule. This is the route used by
+[C125](../research/claims/C125.md) and [C126](../research/claims/C126.md).
+
+The local edit instead augments the original environment with a second
+admissible family. It retains the protected-binder condition. At fixed
+selection and demand predicates it assumes closure under renaming,
+replay for selected **variables** and transfer of every original
+supplier typing to the enlarged environment. Under these assumptions
+typingWithExtra gives a proper System F type in the given open context
+at zero pending arguments. The transfer assumption is substantial.
+Rule quantifies over arbitrary typed heads and requires stability,
+so the two interfaces have different hypotheses.
+
+The original file's SHA-256 is
+`3c6fbc01a466a811638a8beff0d6da22bf26d1f746c345bed27259430a0644cd`.
+An isolated copy passed Lean 4.33.1 and kernel replay against its
+existing dependencies. The [review excerpt](q099-extra.lean.inc)
+retains only the five extra declarations. It omits the draft's
+visibility edits and leaves the audited module unchanged. The excerpt
+is outside the formal imports and awaits independent review before
+any use. It makes no change to the status of Q099 or the minimum.
+A fresh source archive of `540d51d` built the dependencies and
+passed kernel replay of the excerpt with the current module.
+Both versions of typingWithExtra used propext, Classical.choice
+and Quot.sound. Both original file hashes matched after the checks.
+For a separate replay from a clean source archive, use the following
+commands inside its `formal` directory.
+
+```sh
+export LEAN_NUM_THREADS=1
+cat Problem5/Work/Q091OpenMarked.lean ../reviews/q099-extra.lean.inc > Extra.lean
+lake build Problem5.Work.Q080DelayedTyping
+lake env lean -DwarningAsError=true Extra.lean -o .lake/build/lib/lean/Extra.olean
+lake env leanchecker Extra
+printf '%s\n' 'import Extra' '#print axioms Problem5.Work.Q091OpenMarked.typingWithExtra' | lake env lean --stdin
+```
+
+**Separate ongoing work.** The size-15 question in the earlier
+snapshot was resolved by [C172](../research/claims/C172.md) and
+the marked-call family by [C173](../research/claims/C173.md).
+The size-16 coverage development at `641b567` and size-17 unary
+and table work at `631d97e` and `696e3e1` were in active verification
+at this comparison. The [size-17 scan](../research/work/Q110/seventeen/attempt.md)
+on main is experimental. The older drafts supply no size bound.

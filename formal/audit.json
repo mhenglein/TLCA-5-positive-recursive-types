@@ -15924,6 +15924,57 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q110Unary.sound",
+      "module": "Problem5.Work.Q110Unary",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110UnarySurface.typable",
+      "module": "Problem5.Work.Q110UnarySurface",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110UnaryPositive.typable",
+      "module": "Problem5.Work.Q110UnaryPositive",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110UnarySharp.oneException",
+      "module": "Problem5.Work.Q110UnarySharp",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110UnaryTable.allTyped",
+      "module": "Problem5.Work.Q110UnaryTable",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110UnaryNecessary.necessary",
+      "module": "Problem5.Work.Q110UnaryNecessary",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

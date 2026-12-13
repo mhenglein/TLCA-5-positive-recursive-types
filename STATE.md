@@ -10,6 +10,8 @@ Keeping F = λg y.g (λz.g (g y)), the least closed separator of the form λa.(�
 
 The same minimum holds in the family with the four marked calls f I, f (λr.r U), g (g V) and g (λz.g W). All 1,068 shorter terms in this family fail positive typing. [Exact syntax and family minimum](research/claims/C173.md)
 
+For a shared redex whose two bodies use only variable functions, suppose the shared parameter f receives only variables and lambdas. A separator must pass f some λr.V in which r acts as a function. The 24-node witness does this once. [Unary rule and 56 size-17 typings](research/claims/C174.md)
+
 One positive fold suffices even when its conclusion must be the immediate argument of an application. The checked expanded term reduces in five steps to the separator. [C142](research/claims/C142.md) · [Verification receipt](results/problem-5-separation.json)
 
 ## Earlier bounds and related results
