@@ -706,9 +706,9 @@ No records yet.
   - Owner: unassigned
   - Next: Use the checked witness as the upper bound in Q110.
 
-- [Q003: Find an Fω untypability certificate using a model or invariant](../research/questions/Q003.md) (open)
+- [Q003: Find an Fω untypability certificate using a model or invariant](../research/questions/Q003.md) (resolved)
   - Owner: unassigned
-  - Next: Use an unrestricted negative certificate on a positive instance of the fixed observer.
+  - Next: The unrestricted invariant is proved. See Q033 for the separate fixed observer.
 
 - [Q004: Characterize which signed constraint cycles give positive-recursive typings](../research/questions/Q004.md) (resolved)
   - Owner: unassigned
@@ -898,9 +898,9 @@ No records yet.
   - Owner: unassigned
   - Next: Find a positive nonnormal operator at the stream input with every target domain rejected by the constructor spectrum. Exclude the normal, safe-expansion and fold-only cases.
 
-- [Q051: Can one exceptional selected lambda be typed by a shared package?](../research/questions/Q051.md) (open)
+- [Q051: Can one exceptional selected lambda be typed by a shared package?](../research/questions/Q051.md) (resolved)
   - Owner: unassigned
-  - Next: Use different input instances at different calls of the conflicting function class. The all-graph inclusion is open.
+  - Next: Use the one-conflict theorem. A uniform input at all sites already fails by C059.
 
 - [Q052: What is the exact constructor interface for a K arrow?](../research/questions/Q052.md) (resolved)
   - Owner: unassigned

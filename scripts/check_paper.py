@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = Path("paper/separation.tex")
 PDF = Path("paper/separation.pdf")
-REPO = "https://github.com/mhenglein/positive-recursive-types/blob/"
+REPO = "https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/"
 
 LEAN_MACRO = re.compile(
     r"\\newcommand\{\\leanref\}\[3\]\{\\href\{"

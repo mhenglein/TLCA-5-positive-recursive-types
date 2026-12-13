@@ -2199,3 +2199,13 @@ import Problem5
 #print axioms Problem5.Work.Q110OuterCall.detected
 #print axioms Problem5.Work.Q110OuterCall.least
 #print axioms Problem5.Work.Q110OuterCall.controls
+
+#print axioms Problem5.Work.Q108UnaryReserve.capturedRigidOmega
+#print axioms Problem5.Work.Q108UnaryReserve.capturedRigidTypable
+#print axioms Problem5.Work.Q108UnaryReserve.capturedOmega
+#print axioms Problem5.Work.Q108UnaryReserve.capturedSimple
+#print axioms Problem5.Work.Q108UnaryReserve.capturedPositive
+#print axioms Problem5.Work.Q108UnaryReserve.capturedPushBoth
+#print axioms Problem5.Work.Q108UnaryReserve.capturedPushRigidBoth
+#print axioms Problem5.Work.Q108UnaryReserve.capturedDuplicatedBoth
+#print axioms Problem5.Work.Q108UnaryReserve.capturedDuplicatedRigidBoth

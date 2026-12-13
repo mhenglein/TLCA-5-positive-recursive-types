@@ -77,16 +77,23 @@
     {
       "id": "Q003",
       "title": "Find an F\u03c9 untypability certificate using a model or invariant",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q003.md",
       "owner": "",
-      "next_step": "Use an unrestricted negative certificate on a positive instance of the fixed observer.",
-      "depends_on": [],
+      "next_step": "The unrestricted invariant is proved. See Q033 for the separate fixed observer.",
+      "depends_on": [
+        "C139",
+        "C140",
+        "C141"
+      ],
       "evidence": [
         "formal/Problem5/Work/Q019FixedType.lean",
         "formal/Problem5/Work/Q031FixedObserver.lean",
         "research/work/Q031/attempt.md",
-        "research/work/Q031/check_controls.py"
+        "research/work/Q031/check_controls.py",
+        "research/claims/C139.md",
+        "research/claims/C140.md",
+        "research/claims/C141.md"
       ],
       "reviews": [
         "reviews/fourth-parallel-pass.md",
@@ -2354,19 +2361,23 @@
     {
       "id": "Q051",
       "title": "Can one exceptional selected lambda be typed by a shared package?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q051.md",
       "owner": "",
-      "next_step": "Use different input instances at different calls of the conflicting function class. The all-graph inclusion is open.",
+      "next_step": "Use the one-conflict theorem. A uniform input at all sites already fails by C059.",
       "depends_on": [
-        "C059"
+        "C059",
+        "C070",
+        "C081"
       ],
       "evidence": [
         "formal/Problem5/Work/Q051ConflictPackages.lean",
         "formal/Problem5/Work/Q051UniformInput.lean",
         "research/work/Q051/attempt.md",
         "research/work/Q051/uniform-input.md",
-        "research/work/Q051/uniform-input.py"
+        "research/work/Q051/uniform-input.py",
+        "research/claims/C070.md",
+        "research/claims/C081.md"
       ],
       "reviews": [
         "reviews/sixth-parallel-pass.md"
@@ -5326,9 +5337,13 @@
         "C138"
       ],
       "evidence": [
-        "research/questions/Q108.md"
+        "research/questions/Q108.md",
+        "formal/Problem5/Work/Q108UnaryReserve.lean",
+        "research/work/Q108/unary-reserve/result.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/publication-and-branches.md"
+      ]
     },
     {
       "id": "Q109",
