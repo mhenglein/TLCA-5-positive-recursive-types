@@ -690,6 +690,10 @@ No records yet.
   - Owner: unassigned
   - Next: Test stronger restrictions on arguments with a local operator.
 
+- [C171: A repeated variable must take more arguments in the inner call](../research/claims/C171.md) (established)
+  - Owner: unassigned
+  - Next: Use the inequality to reduce the number of separate source certificates at larger sizes.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)

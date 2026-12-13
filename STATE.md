@@ -95,6 +95,8 @@ A smallest separator must contain a redex. At every such site its supplied argum
 
 A smallest closed separator cannot contain x U if x is bound by a leading lambda and U is a variable with any number of lambdas in front. This applies under inner binders too. The proof replaces one call by a fresh outer parameter. [Shortening theorem and executable test](research/claims/C165.md)
 
+A positive term can contain x (x a) but never x a x. In x U₁ … Uₚ (λz₁ … zₖ.x V₁ … Vᵣ) the inner x must have more arguments, so p < r. Both occurrences must refer to the same binder. The test detects 21,884 of the 26,995 negative residuals at size 16. [Exact condition and comparison](research/claims/C171.md)
+
 In any call x U on a leading parameter of a smallest separator, U must use a binder between the leading prefix and the call. If U is beta-normal, it must apply such a variable as a function. [Local argument theorem](research/claims/C170.md)
 
 After its leading lambdas, every smallest closed separator must start with a redex that duplicates a nonvariable argument. This rule continues through either child of applications up to the next lambda. Together the two structural tests leave 1,372,734 possible size-16 terms in a computational count. [Proof and scope](research/claims/C166.md)
