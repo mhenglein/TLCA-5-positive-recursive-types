@@ -5481,7 +5481,8 @@
         "research/claims/C171.md",
         "research/claims/C172.md",
         "research/claims/C173.md",
-        "research/work/Q110/seventeen/attempt.md"
+        "research/work/Q110/seventeen/attempt.md",
+        "research/claims/C174.md"
       ],
       "reviews": [
         "reviews/q110-seventeen.md"
@@ -6403,6 +6404,32 @@
       ],
       "reviews": [
         "reviews/q111-literal.md"
+      ]
+    },
+    {
+      "id": "C174",
+      "title": "A unary separator with variable or lambda inputs must call a supplied binder",
+      "status": "established",
+      "path": "research/claims/C174.md",
+      "owner": "",
+      "next_step": "Test computed callback inputs beyond the variable and lambda cases.",
+      "depends_on": [
+        "C144"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110Unary.lean",
+        "formal/Problem5/Work/Q110UnaryPositive.lean",
+        "formal/Problem5/Work/Q110UnarySharp.lean",
+        "formal/Problem5/Work/Q110UnarySurface.lean",
+        "formal/Problem5/Work/Q110UnaryTable.lean",
+        "research/work/Q110/unary/attempt.md",
+        "research/work/Q110/unary/subjects.jsonl",
+        "research/work/Q110/unary/derive.py",
+        "formal/Problem5/Work/Q110UnaryNecessary.lean",
+        "research/work/Q110/unary/Controls.lean"
+      ],
+      "reviews": [
+        "reviews/q110-unary.md"
       ]
     }
   ]
