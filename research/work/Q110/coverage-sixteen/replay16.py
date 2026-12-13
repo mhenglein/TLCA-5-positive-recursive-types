@@ -20,6 +20,8 @@ EXPECTED = {
     "Q110CoverageSixteen.exhaust": STANDARD,
     "Q110CoverageSixteen.joinChunks": STANDARD,
     "Q110CoverageSixteen.bucketOfChunk": {"propext"},
+    "Q110StrictSixteenTable.partitionExact": set(),
+    "Q110StrictSixteenTable.counts": set(),
     "Q110StrictSixteenTable.typable": {"propext", "Quot.sound"},
     "Q110NegativeSixteen.excludedAll": STANDARD,
     "Q118SizeFifteen.sixteenNodeLowerBound": STANDARD,
@@ -33,7 +35,15 @@ def audit(out, lean, env):
         f"#print axioms Problem5.Work.{name}\n" for name in EXPECTED)
     report = subprocess.check_output([lean, "--stdin"], cwd=out, env=env, input=code, text=True)
     (out / "axioms.log").write_text(report)
-    for name, expected in EXPECTED.items():
+    check_report(report, EXPECTED)
+
+
+def check_report(report, declarations):
+    for name, expected in declarations.items():
+        if not expected:
+            if f"'Problem5.Work.{name}' does not depend on any axioms" not in report.splitlines():
+                raise ValueError(name)
+            continue
         prefix = re.escape(f"'Problem5.Work.{name}' depends on axioms: ")
         match = re.search(prefix + r"\[([^\]]*)\]", report)
         if not match or set(match.group(1).split(", ")) != expected:
@@ -70,6 +80,9 @@ def main():
                                           "Q110NegativeSixteen"]
             or receipt.get("status") != "PASS"):
         parser.error("expected a completed negative replay on the pinned compiler")
+    for directory, module in [(args.fifteen, "Q118SizeFifteen"), (args.positive, "Q110StrictSixteenTable")]:
+        check_report((directory / "axioms.log").read_text(),
+                     {n: a for n, a in EXPECTED.items() if n.startswith(module + ".")})
     source = out / "src/Problem5/Work"
     generate(args.export, source)
     shutil.copy2(HERE / (MODULE + ".lean"), source)
