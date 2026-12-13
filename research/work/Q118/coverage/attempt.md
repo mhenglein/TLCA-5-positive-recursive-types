@@ -86,3 +86,15 @@ propext and Quot.sound. The lookup lemma used only propext.
 
 Status remains UNKNOWN until all row checks, list equalities, final
 composition, kernel replay and axiom audit pass. The current bound is 15 to 24.
+
+### Intermediate replay checkpoint
+
+The index modules passed kernel replay. In a separate check Lean compared
+all indexed positive terms with Q118Positive.terms by definitional equality.
+For both the positive and negative lists the first and last terms passed
+the full test and failed when the corresponding index was removed. These
+four controls catch accidental bypasses, but are not a coverage proof.
+
+The rows for k = 5 through 12 have passed both compilation and kernel
+replay. The five largest rows, the complete negative table comparison,
+and the final implication are pending. The claim on #120 remains active.
