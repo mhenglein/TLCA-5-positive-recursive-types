@@ -55,12 +55,12 @@ C160 JSONL for the optional size-15 comparison. Each process uses one
 Lean worker with a ten-minute CPU limit per process.
 
 ```sh
-python3.12 -B research/work/Q110/sixteen/restricted.py 15 --control "$work/census.jsonl"
+python3.12 -B research/work/Q110/sixteen/restricted.py 15 --control "$export_path"
 python3.12 -B research/work/Q110/sixteen/restricted.py 16
 ```
 
-The variable `work` denotes the replay directory from the
-[Q118 instructions](../../Q118/coverage/attempt.md). Add `--show-terms` to
+The variable `export_path` denotes the export file from the
+[Q118 instructions](../../Q118/negative-replay/README.md). Add `--show-terms` to
 emit the remaining records. An unexpected graph verdict or a failed
 check stops the run. Only a completed run supplies totals.
 
