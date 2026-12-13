@@ -20,3 +20,49 @@ of outer and intervening lambdas. Work in progress.
    ask an independent reader to check the predicate and composition.
 
 An interrupted check is unknown. The unrestricted minimum stays separate.
+
+## Predicate and proof
+
+The [predicate](../../../formal/Problem5/Work/Q111Literal.lean) requires
+a closed term consisting of k leading lambdas followed by (λf.c) (λg.b).
+The client c must contain both f (λv.v) and f (λr.r U). The callback b
+must contain both g (g V) and g (λz.g W). U, V and W are arbitrary.
+Following a lambda increments the index of the marked binder. Following
+an application visits both children, including those of a matched call.
+For example, the final call in g (λz.g (g W)) can supply the inner call
+of the zero gap while the first two calls supply the one gap.
+
+The shape test forgets variable indices. Induction proves that each
+actual match remains a possible match. No callback shape works below
+eight nodes. No client shape works below seven. At a total below 24
+the callback and three outer nodes leave at most twelve for the prefix
+and client. So a candidate client has at most six variables in scope
+at its root, including f. The two ambiguous sizes seven and eight have
+no legal filling, even at this maximum depth. In f (λr.r I), for
+example, the inner call acts on r instead of f.
+
+The body sizes must therefore be 9+i and 8+j with k+i+j ≤ 3. The
+`covered` theorem uses all these triples. It proves membership for every
+closed term in the specified family below 24. The original census
+places the patterns by position and checks an independent count by
+recognition flags. The ordered compact JSON terms, one per line with
+trailing newlines, have SHA-256
+`25006f3bbe17ce70f2c45e5786236b9473496390401dbb6fd8369b7d8e0e16cb`.
+This digest pins this replay order. The old census used sets.
+
+## Reproduction
+
+Use a clean checkout with no existing formal/.lake, Python 3.12 and
+Lean 4.33.1. The script uses Lake's build cache if present. Run from
+the project root with a fresh output directory outside the checkout.
+
+```sh
+work=$(mktemp -d)
+python3.12 -B research/work/Q111/check.py "$work/literal"
+```
+
+The [runner](check.py) reuses Q112's graph certificate generator.
+Each of the four parts has 267 proof subjects. The [combined proof](Q111Minimum.lean)
+requires equality in order with the entire Lean family. The graph
+argument concerns arbitrary positive typings, with no bound on type
+size. Neither the digest nor the counts supply a logical premise.

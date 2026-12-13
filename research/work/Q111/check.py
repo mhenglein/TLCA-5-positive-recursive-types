@@ -19,6 +19,7 @@ sys.path.insert(0, str(HERE.parent / "Q112/coverage"))
 from literal_census import checked, lean_term
 from certify_thirteen import certificate
 
+ORDERED_SHA = "25006f3bbe17ce70f2c45e5786236b9473496390401dbb6fd8369b7d8e0e16cb"
 LITERAL = "Q111Literal"
 PARTS = [f"Q111Part{i}" for i in range(4)]
 FINAL = "Q111Minimum"
@@ -74,7 +75,9 @@ def generate(src):
     if len(set(raw)) != 1068 or Counter(map(size, raw)) != {20: 4, 21: 26, 22: 150, 23: 888}:
         raise ValueError("Census mismatch")
     content = "".join(json.dumps(t, separators=(",", ":")) + "\n" for t in raw)
-    print("SHA-256", hashlib.sha256(content.encode()).hexdigest(), flush=True)
+    if hashlib.sha256(content.encode()).hexdigest() != ORDERED_SHA:
+        raise ValueError("Ordered subjects differ from the checked census")
+    print("SHA-256", ORDERED_SHA, flush=True)
     src.mkdir(parents=True)
     for i, part in enumerate(PARTS):
         batch = raw[267*i:267*(i+1)]
