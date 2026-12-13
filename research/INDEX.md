@@ -674,6 +674,10 @@ No records yet.
   - Owner: unassigned
   - Next: Prove coverage for the restricted grammar before using it for a size bound.
 
+- [C167: A restricted enumeration covers every least closed separator](../research/claims/C167.md) (established)
+  - Owner: unassigned
+  - Next: Certify the size-16 residuals and prove all finite buckets.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
