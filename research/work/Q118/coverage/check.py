@@ -23,6 +23,8 @@ AUDIT = {
     "Q118CoverageShapes.bucketOfChunk": {"propext"},
     "Q118CoverageLookup.lookupSound": {"propext"},
     "Q118CoverageLookup.classify": BASIC,
+    "Q118Zero.left": BASIC,
+    "Q118Zero.right": BASIC,
     "Q118Positive.typable": BASIC,
     "Q118NegativeFifteen.excludedAll": STANDARD,
     **{"Q118SizeFifteen." + n: STANDARD for n in (
@@ -76,6 +78,7 @@ def main():
     lib = out / "lib"
     generate(args.export, source)
     shutil.copy2(HERE / "Q118SizeFifteen.lean", source)
+    shutil.copy2(HERE / "Q118Zero.lean", source)
     subprocess.run(["lake", "build", *["Problem5.Work." + name for name in
                     [*HELPERS, "Q118Positive", "Q115SizeFourteen"]]], cwd=FORMAL, check=True)
     shutil.copytree(FORMAL / ".lake/build/lib/lean", lib)
@@ -90,7 +93,7 @@ def main():
     for name in HELPERS + ["Q118Positive", "Q115SizeFourteen"]:
         replay(name)
     parts = sorted(path.stem for path in source.glob("Q118IndexPart*.lean"))
-    for name in [*parts, "Q118Index", "Q118IndexExact",
+    for name in ["Q118Zero", *parts, "Q118Index", "Q118IndexExact",
                  *(f"Q118Row{i:02d}" for i in reversed(range(13))), "Q118SizeFifteen"]:
         print(f"checking {name}", flush=True)
         subprocess.run([lean, "-DwarningAsError=true", source / f"{name}.lean",

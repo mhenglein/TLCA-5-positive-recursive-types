@@ -107,3 +107,18 @@ conditionally on the remaining rows. This is no substitute for those
 decisions. The four largest rows and the final combined theorem are
 still pending. The claim on #120 remains active.
 [Integration scope](https://github.com/mhenglein/TLCA-5-positive-recursive-types/issues/120#issuecomment-7673766671).
+
+### The row with no leading lambdas
+
+The next two rows, k = 3 and k = 2, passed. The k = 1 replay
+was still running when the final row was prepared. At k = 0 a
+one-node left or right operand has no in-scope assignment. The
+[empty-side proof](Q118Zero.lean) establishes both entire buckets
+symbolically. All other splits use the same kernel decisions.
+
+A first attempt to unfold the whole list for the right side hit the
+kernel recursion limit. The repair takes apart membership before
+reducing just the singleton operand. Both lemmas passed leanchecker
+and use only propext and Quot.sound. A comparison with the original
+generated sources found a change only to the unstarted zero row.
+The proof and tests for every other row were left in place.

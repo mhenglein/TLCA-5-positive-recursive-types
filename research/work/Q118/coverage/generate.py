@@ -108,7 +108,9 @@ theorem negExact : subjects negatives = Q118NegativeFifteen.negativeCases := by
   simp only [negatives, splitJoin, {equations}, List.append_assoc]
   rfl
 """)
-    for k in range(13):
+    module(out / "Q118Row00.lean", ["Q118Index", "Q118Zero"],
+           "open Q118Zero\ncertify_zero_row row0 using fallback\n")
+    for k in range(1, 13):
         module(out / f"Q118Row{k:02d}.lean", ["Q118Index", "Q118CoverageBatch"],
                f"open Q118CoverageBatch\ncertify_fifteen_row row{k} using fallback at {k}\n")
 

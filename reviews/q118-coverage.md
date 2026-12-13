@@ -38,3 +38,14 @@ preflight check. Lean still proves the subject equalities.
 
 The independent reading found no defect in the proposed composition. At
 that point the four largest rows and final replay had yet to finish.
+
+## Boundary review
+
+A further independent reading checked Q118Zero.lean. With no prefix
+the singleton variable shape in either operand is uninhabited. The
+left and right theorems discharge operator sizes 1 and 13 without
+expanding the large opposite shape list. The generator uses the
+original one-bucket proof for 0 and 2 through 12. All 14 statements
+are required by the same AllFrom proof. The two shortcut lemmas passed
+kernel replay and axiom checks. Their success does not settle the other
+splits. The row and final checks remain separate obligations.
