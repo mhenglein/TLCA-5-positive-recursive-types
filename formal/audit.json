@@ -15698,6 +15698,61 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q118CoverageDepth.depthSound",
+      "module": "Problem5.Work.Q118CoverageDepth",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q118CoverageShapes.verifiedSound",
+      "module": "Problem5.Work.Q118CoverageShapes",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q118CoverageShapes.exhaust",
+      "module": "Problem5.Work.Q118CoverageShapes",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q118CoverageLookup.lookupSound",
+      "module": "Problem5.Work.Q118CoverageLookup",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q118CoverageLookup.classify",
+      "module": "Problem5.Work.Q118CoverageLookup",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q118CoverageShapes.joinChunks",
+      "module": "Problem5.Work.Q118CoverageShapes",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q118CoverageShapes.bucketOfChunk",
+      "module": "Problem5.Work.Q118CoverageShapes",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }
