@@ -53,3 +53,27 @@ The aggregate partition and count proofs use no axioms. The remaining
 three audited declarations classified, strict and typable use propext
 and Quot.sound. Their transitive dependencies include the relevant
 batch proofs. No separate axiom count per individual term is claimed.
+
+## Source results
+
+Q110NegativeSeventeen.excludedAll proves that each of the 27,206
+listed terms lacks a positive recursive typing. The first 63 batches
+contain 426 terms each and the last contains 368. The aggregate proves
+the list equality and its length. All 65 generated modules and the
+graph dependency passed kernel replay. The seven aggregate axiom
+sets use only propext, Quot.sound and Classical.choice. The membership
+lemma negativeIn_mem uses just propext and Quot.sound.
+
+For a check on the generated files, update a SHA-256 successively
+with each filename, a zero byte and its file bytes in numeric part
+order followed by the aggregate. With the generator at 220821b the
+results were
+
+- target `4832a5a8bf891c86a6d9d64787f6a125de6269cf2dd443c321d01366fc9f40ae`
+- source `5937ff767a3d6feb719f089d994768ac99b6661d7965018e76a96da6d92fab04`.
+
+The full run used Lean 4.33.1 and Python 3.12.5. A fresh worktree
+built its dependencies before the target batches. The negative run
+used the same worktree. Both receipts and logs matched the expected
+module names and axiom sets. The lists alone do not show that a
+least separator of size 17 must reach one of them.

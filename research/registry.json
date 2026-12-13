@@ -5482,7 +5482,8 @@
         "research/claims/C172.md",
         "research/claims/C173.md",
         "research/work/Q110/seventeen/attempt.md",
-        "research/claims/C174.md"
+        "research/claims/C174.md",
+        "research/claims/C175.md"
       ],
       "reviews": [
         "reviews/q110-seventeen.md"
@@ -6430,6 +6431,29 @@
       ],
       "reviews": [
         "reviews/q110-unary.md"
+      ]
+    },
+    {
+      "id": "C175",
+      "title": "The two restricted size-17 tables exclude every listed term",
+      "status": "established",
+      "path": "research/claims/C175.md",
+      "owner": "",
+      "next_step": "Prove coverage of all least separators of size seventeen.",
+      "depends_on": [
+        "C160",
+        "C167",
+        "C168",
+        "C171",
+        "C174"
+      ],
+      "evidence": [
+        "research/work/Q110/tables-seventeen/attempt.md",
+        "research/work/Q110/tables-seventeen/replay.py",
+        "research/work/Q110/seventeen/attempt.md"
+      ],
+      "reviews": [
+        "reviews/q110-tables-seventeen.md"
       ]
     }
   ]
