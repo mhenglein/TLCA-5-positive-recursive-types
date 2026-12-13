@@ -2188,3 +2188,14 @@ import Problem5
 #print axioms Problem5.Work.Q119MixedResult.distinct
 #print axioms Problem5.Work.Q119MixedResult.everyIndex
 #print axioms Problem5.Work.Q119MixedResult.typable
+
+#print axioms Problem5.Work.Q110OuterCall.variableAvailable
+#print axioms Problem5.Work.Q110OuterCall.closedAvailable
+#print axioms Problem5.Work.Q110OuterCall.lambdaAvailable
+#print axioms Problem5.Work.Q110OuterCall.callAvailable
+#print axioms Problem5.Work.Q110OuterCall.saving
+#print axioms Problem5.Work.Q110OuterCall.closeSize
+#print axioms Problem5.Work.Q110OuterCall.shrink
+#print axioms Problem5.Work.Q110OuterCall.detected
+#print axioms Problem5.Work.Q110OuterCall.least
+#print axioms Problem5.Work.Q110OuterCall.controls

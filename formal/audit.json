@@ -15467,6 +15467,86 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q110OuterCall.variableAvailable",
+      "module": "Problem5.Work.Q110OuterCall",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110OuterCall.closedAvailable",
+      "module": "Problem5.Work.Q110OuterCall",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110OuterCall.lambdaAvailable",
+      "module": "Problem5.Work.Q110OuterCall",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110OuterCall.callAvailable",
+      "module": "Problem5.Work.Q110OuterCall",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110OuterCall.saving",
+      "module": "Problem5.Work.Q110OuterCall",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110OuterCall.closeSize",
+      "module": "Problem5.Work.Q110OuterCall",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110OuterCall.shrink",
+      "module": "Problem5.Work.Q110OuterCall",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110OuterCall.detected",
+      "module": "Problem5.Work.Q110OuterCall",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110OuterCall.least",
+      "module": "Problem5.Work.Q110OuterCall",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110OuterCall.controls",
+      "module": "Problem5.Work.Q110OuterCall",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }
