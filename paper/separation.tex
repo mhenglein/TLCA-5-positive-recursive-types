@@ -1,64 +1,97 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype}
-\usepackage[a4paper,left=25mm,right=25mm,top=23mm,bottom=23mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,array}
-\usepackage{xcolor}
+\usepackage{lmodern}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array}
 \usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
 \hypersetup{pdftitle={A closed term separating positive recursive types from Curry-style System F omega},
   pdfsubject={A solution to TLCA Problem 5},pdflang={en}}
+
 \newcommand{\Fw}{F_{\!\omega}}
 \newcommand{\jdg}{\mathrel{\vdash}}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\kind}{\mathord{*}}
 \newcommand{\hrefrepo}[2]{\href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/main/#1}{#2}}
 % Pin line links to the checked Lean source used for this edition.
-\definecolor{leanblue}{HTML}{204F73}
-\newcommand{\leanref}[3]{\href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/85499cba547fd130c16d7f7b7d002e13523605fe/standalone/Problem5/#1.lean\#L#2}{\textcolor{leanblue}{#3}}}
+\newcommand{\leanref}[3]{\href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/85499cba547fd130c16d7f7b7d002e13523605fe/standalone/Problem5/#1.lean\#L#2}{#3}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
-\setlength{\emergencystretch}{1.5em}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\title{A closed term separating positive recursive types
+  from Curry-style \(\Fw\)}
+% The original manuscript has no author byline.
+\author{}
+\date{13 December 2026}
+
 \begin{document}
-\begin{center}
-{\LARGE A closed term separating positive recursive types\\[3pt]
-from Curry-style \(\Fw\)}
-\end{center}
+\maketitle
 \begin{abstract}
-One positive recursive equation types a closed 28-node lambda term.
-A Curry-style \(\Fw\) typing of the same term would assign one parameter a
-type whose input and output arrow counts satisfy \(t+1\le s\le t\), even
-with independent polymorphic instantiations. Lean checks this solution to
-Pawe\l{} Urzyczyn's TLCA Problem 5.
+We exhibit a closed pure lambda term with a positive recursive type
+and no Curry-style System~\(\Fw\) typing. This answers TLCA Problem~5,
+posed by Pawe\l{} Urzyczyn. A single equation \(R=o\to R\) suffices
+for the positive typing. In any proposed target typing, two uses of a parameter
+must share a declaration, although their polymorphic instances may
+differ. Counting arrows in the normal form of that declaration gives
+incompatible bounds \(t+1\le s\le t\). The argument allows constructors
+of every finite kind. Lean checks both claims for the same term.
 \end{abstract}
 
-\section{The witness}
-Urzyczyn asked whether positive recursive types can type a pure lambda term
-beyond the reach of \(\Fw\) \cite{question}. His example \(22K\), with \(2\) the
-Church numeral, separates positive recursive types from System~\(F\) and admits
-an \(\Fw\) typing \cite{positive,reconstruction}. Below, application associates
-to the left and the outermost lambda of \(M\) binds the \(a\) in \(L_a\).
-\begin{align*}
- K   &= \lambda r.\lambda z.r,
- & L_a &= \lambda r.r\,a,\\
- F   &= \lambda g.\lambda y.g\,(\lambda z.g\,(g\,y)),
- & M &= \lambda a.\lambda x.\bigl(\lambda f.(f\,L_a)\,((f\,K)\,x)\bigr)\,F .
-\end{align*}
-Suppose every use of \(g\) had the same simple type \(A\to B\). In
-\(g\,(g\,y)\), an output goes straight back in as an input, forcing \(A=B\).
-The outer call feeds \(g\) the function \(\lambda z.g\,(g\,y)\). If \(z:o\),
-this forces \(A=o\to B\). Together the calls ask for \(B=o\to B\). Positive
-recursion gives exactly that type. Could polymorphism escape by choosing a
-different instance at each call? This is why we supply both \(K\), which
-wraps its input in one extra lambda, and \(L_a\), which applies its input to
-one argument.
+\section{Introduction}\label{sec:intro}
+
+Urzyczyn asked in 1993 whether positive recursive types can type
+a pure lambda term beyond the reach of \(\Fw\)~\cite{question}.
+His earlier example \(22K\), where \(2\) is the Church numeral
+and \(K\) the first projection, separates positive recursive types
+from System~\(F\) but admits an \(\Fw\) typing~\cite{positive,reconstruction}.
+We consider the original syntax throughout. A typing of a reduct
+or a translation would not answer the question.
+
+\subsection{The term and the result}
+
+Application associates to the left. The outermost lambda of \(M\)
+binds the occurrence of \(a\) in \(L_a\). Set
+\begin{equation}\label{eq:witness}
+\begin{aligned}
+ K   &= \lambda r.\lambda z.r, & L_a &= \lambda r.r\,a,\\
+ F   &= \lambda g.\lambda y.g\,(\lambda z.g\,(g\,y)),\\
+ M   &= \lambda a.\lambda x.\bigl(\lambda f.(f\,L_a)\,((f\,K)\,x)\bigr)\,F .
+\end{aligned}
+\end{equation}
 
 \begin{theorem}\label{thm:main}
-The closed term \(M\) has a positive recursive typing. There is no Curry-style
-\(\Fw\) typing of \(M\) in any well-formed finite environment, at any result
-type. Counting each variable occurrence, application and lambda once gives
-\(3+4+10+11=28\) nodes from \(K,L_a,F\) and the surrounding term.
+Let \(o\) be a type variable and \(R=\mu X.o\to X\).
+The closed term \(M\) in \cref{eq:witness} has positive recursive
+type \(o\to R\to R\) in the empty term context. No well-formed
+finite environment assigns \(M\) any Curry-style \(\Fw\) type.
 \end{theorem}
-\paragraph{Positive recursive types.}
+
+Counting each variable occurrence, application and lambda once gives
+28 nodes. The contributions of \(K,L_a,F\) and the surrounding term
+are \(3,4,10\) and \(11\), respectively.
+
+\subsection{Why the two arguments matter}
+
+Suppose every use of \(g\) in \(F\) had the same simple type \(A\to B\).
+The inner application \(g\,(g\,y)\) passes an output straight back as
+an input, forcing \(A=B\). The outer application passes the function
+\(\lambda z.g\,(g\,y)\) to \(g\). If \(z:o\), this forces \(A=o\to B\).
+The two requirements give \(B=o\to B\).
+
+Polymorphism allows the three calls to choose different instances.
+The two arguments supplied to \(f\) limit this freedom in opposite
+ways. The projection \(K\) returns its input under an extra lambda,
+whereas \(L_a\) applies its input to one argument. We trace the two
+calls to a single declaration in \cref{sec:sharing}. We then count
+arrows before instantiation in \cref{sec:count}, and determine where
+each count must be exact in \cref{sec:exact}.
+
+\section{The two type assignments}\label{sec:types}
+\subsection{Positive recursive types}
 Add \(\mu X.B\) to simple types when all occurrences of \(X\) in \(B\) are
 positive. Entering the domain of an arrow reverses the sign. Fold and unfold
 let the same term pass in either direction between \(B[X:=\mu X.B]\) and
@@ -75,21 +108,40 @@ For \(g:G\) and \(y:R\), both \(g\,y\) and \(g\,(g\,y)\) have type \(R\).
 Folding \(\lambda z.g\,(g\,y):o\to R\) gives \(g\) its final argument, so
 \(F:G\to G\). With \(f:G\to G\) and \(x:R\), both calls to \(f\) return
 functions \(R\to R\), and \((f\,L_a)((f\,K)x):R\). Abstract \(f\), apply to
-\(F\), then abstract \(x\) and \(a\).
+\(F\), then bind both outer parameters.
 \end{proof}
 
-\paragraph{Curry-style \(\Fw\).}
-Terms are \(x,\lambda x.m,m\,n\). Kinds and constructors are given by
-\(\kappa ::= \kind \mid \kappa\to\kappa\) and
-\(A,B ::= X\mid A\to B\mid \forall X{:}\kappa.B\mid\lambda X{:}\kappa.B\mid A\,B\).
+\subsection{Curry-style \texorpdfstring{\(\Fw\)}{System F omega}}
+We use the following grammar for terms, kinds and constructors.
+\begin{align*}
+ m,n &\Coloneqq x\mid\lambda x.m\mid m\,n,\\
+ \kappa &\Coloneqq \kind \mid \kappa\to\kappa,\\
+ A,B &\Coloneqq X\mid A\to B\mid \forall X{:}\kappa.B
+     \mid\lambda X{:}\kappa.B\mid A\,B.
+\end{align*}
 In \(\Delta;\Gamma\jdg m:A\), \(\Delta\) assigns kinds and \(\Gamma\) assigns
 proper types (kind \(\kind\)). Arrows take proper types and universals have
 proper bodies. Constructor abstraction and application use the usual arrow-kind
-rules at all finite kinds. Besides variable, lambda and application rules,
-three rules preserve the term. One may generalize over a constructor variable
-fresh for \(\Gamma\), instantiate a universal at any constructor of its
-binder's kind, or convert between \(\alpha\beta\)-equal constructors
+rules at all finite kinds. In addition to the variable, abstraction
+and application rules, three rules preserve the subject
 \cite[\S4, Figs.~1--3]{ahn} (see also \cite[\S3.1]{alpha}).
+\[
+  \frac{\Delta,X{:}\kappa;\Gamma\jdg m:B}
+       {\Delta;\Gamma\jdg m:\forall X{:}\kappa.B}
+  \quad
+  \frac{\Delta;\Gamma\jdg m:\forall X{:}\kappa.B
+         \qquad \Delta\jdg P:\kappa}
+       {\Delta;\Gamma\jdg m:B[X:=P]}
+\]
+\[
+  \frac{\Delta;\Gamma\jdg m:A\qquad A\equiv_{\alpha\beta}B
+        \qquad \Delta\jdg B:\kind}
+       {\Delta;\Gamma\jdg m:B}
+\]
+In the first rule, \(X\) is fresh for \(\Delta\) and \(\Gamma\).
+In the second, \(P\) may itself contain universals. Conversion in the
+last rule acts only on constructors. None of these rules performs
+a reduction on the term \(m\).
 
 At finite kinds, constructor reduction is simply typed lambda reduction.
 Each constructor has a unique \(\beta\)-normal form up to renaming. A proper
@@ -98,17 +150,23 @@ arguments. A constructor lambda has function kind, and an application headed
 by a lambda would reduce. In particular, equal arrows have equal domains and
 codomains, and no arrow is convertible to a universal.
 
-\section{One declaration with two independent instances}
+\section{One declaration with two independent instances}\label{sec:sharing}
+
+The type assigned to \(f\) comes from one derivation of \(F\).
+We need the declaration of \(g\) inside that derivation, before
+generalization or instantiation at either use of \(f\).
+
 \begin{lemma}[Shared declaration]\label{lem:origin}
 If \(\Fw\) types \(M\), there is a finite kind context \(\Delta\) and a
 proper type \(G_0\) in it with both of the following properties.
 \begin{enumerate}
 \item The body \(\lambda y.g\,(\lambda z.g\,(g\,y))\) has a typing
-      under \(g:G_0\).
+      in a well-formed term context extended by \(g:G_0\).
 \item \(K\) has type \(G_0\sigma_K\), and \(L_a\) has type \(G_0\sigma_L\).
       Here each \(\sigma\) substitutes well-kinded constructors for the
       variables of \(\Delta\). The target kind contexts, term contexts and
-      substitutions may differ.
+      substitutions may differ. Each term context is well formed in
+      its target kind context.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -116,17 +174,16 @@ Fix one typing of \(M\). Inside its two outer lambdas, the application
 of \(\lambda f.C\) to \(F\), with \(C=(f\,L_a)((f\,K)x)\), uses the rule
 \[
  \frac{\Gamma\jdg\lambda f.C:D\to E\qquad \Gamma\jdg F:D}
-      {\Gamma\jdg(\lambda f.C)\,F:E}
+      {\Gamma\jdg(\lambda f.C)\,F:E}.
 \]
 In the left premise the lambda rule builds an arrow. Generalization may put
 a universal outside it. If that universal is later instantiated at \(P\),
-substitute \(P\) throughout the premise of the generalization. Why is this
-valid? At a lookup the context entry and its use change together. Substitution
+substitute \(P\) throughout the premise of the generalization. At a lookup the context entry and its use change together. Substitution
 passes through arrows in the lambda and application rules, respects
 \(\beta\)-conversion, and passes under a universal after renaming its binder
 fresh. This proves the step by induction on the typing. The generalized
 variable is absent from \(\Gamma\), so \(\Gamma\) stays fixed. Matching the arrow with \(D\to E\)
-therefore gives \(C:E\) under \(f:D\). Both occurrences of \(f\) look up this \(D\).
+therefore gives \(C:E\) under \(f:D\). Both uses of \(f\) start at \(D\).
 
 Now use the \emph{right} premise. It contains one typing of \(F=\lambda g.\cdots\).
 At its lambda rule, call the declaration of \(g\) in the body \(G_0\).
@@ -157,7 +214,8 @@ The \(K\) branch gives \(K:G_0\sigma_K\) and the \(L_a\) branch gives
 chooses its own substitution.
 \end{proof}
 
-\section{Counting arrows}
+\section{Counting arrows}\label{sec:count}
+\begin{definition}\label{def:length}
 For a proper type \(T\), count the arrows down the right side of its normal
 form. This \emph{right-spine length} satisfies
 \[
@@ -166,12 +224,19 @@ form. This \emph{right-spine length} satisfies
  \ell(\forall X{:}\kappa.B)=\ell(B).
 \]
 The variable \(X\) at the end of the path is its \emph{terminal head}.
+\end{definition}
+
 Substitution passes under arrows and universals. Reducing the arguments of
 \(X\,\vec C\) cannot change its variable head, even at higher kinds. Each
-existing arrow survives. Only replacing \(X\) can add more. The count is exact when the terminal expression
+existing arrow survives. Only replacing \(X\) can add more. The count is exact if the terminal expression
 still has a variable head after substitution and normalization.
+For instance, \(Y\to X\,Y\) has length one for
+\(X:\kind\to\kind\) and \(Y:\kind\). Replacing \(X\) by
+\(\lambda Z{:}\kind.Z\to Z\) changes the normal form to
+\(Y\to Y\to Y\), of length two. Replacing only \(Y\) can change
+the argument of \(X\) but cannot change the count.
 
-\paragraph{Why there is a first arrow.}
+\subsection{Why there is a first arrow}
 If \(\ell(G_0)=0\), its normal form is \(\forall\bar X.H\,\vec C\).
 There are two possibilities for the variable \(H\).
 
@@ -182,7 +247,7 @@ It cannot generalize \(H\) while \(H\) occurs in the declaration of \(g\).
 The application rule requires an arrow and \(H\,\vec C'\) cannot be one.
 
 If \(H\) is bound by the prefix, use \(K:G_0\sigma_K\) from
-Lemma~\ref{lem:origin}. The substitution affects only \(\Delta\). Instantiate
+\Cref{lem:origin}. The substitution affects only \(\Delta\). Instantiate
 each prefix binder at a new variable of its kind, in an extended kind context.
 This is an allowed choice for every universal typing. The resulting type has
 the fresh variable for \(H\) at its head. Yet \(K=\lambda r.\lambda z.r\)
@@ -197,6 +262,10 @@ We measure \(s,t\) before either call. At \(K\) and \(L_a\) open the
 possibly empty prefix at fresh variables as above. Each operand substitution
 acts on \(\Delta\) and fixes these \(X_i\).
 
+\subsection{Bounds from the body and its two operands}
+
+We call the number of intervening lambdas between the outer and inner
+calls a \emph{gap}. In \(F\) the gaps are zero and one.
 \begin{lemma}[The two gaps]\label{lem:gaps}
 With \(g:G_0\), let \(T\) be the argument type of the outer call in
 \(g\,(\lambda z_1\ldots z_n.g\,u)\). If its required input still has length \(s\),
@@ -230,44 +299,63 @@ terminal head stays fixed, the result has an exact count \(v\) with
 and \(t+1\le s\).
 \end{proof}
 
-\section{Where each count is exact}
+\section{Where each count is exact}\label{sec:exact}
 Each terminal head is declared in \(\Delta\) (\emph{ambient}), in the
 prefix \(\bar X\), or under a universal \emph{inside} its endpoint.
 It matters which type the application rule asks us to compare.
-For example, take \(P=\forall X.X\), of length zero. If \(k:P\to D\),
+\begin{example}\label{ex:universal}
+Take \(P=\forall X.X\), of length zero. If \(k:P\to D\),
 then \(k\,u\) requires \(u:P\), including the universal. If \(j:D\to P\),
 then \(j\,v:P\) may be instantiated at \(o\to o\), giving length one.
+\end{example}
 
-\paragraph{The output head gives \(s\le t\).}
+\begin{proof}[Proof of \cref{thm:main}]
+\Cref{lem:positive} proves the positive assertion. Suppose an
+\(\Fw\) typing exists. Fix the declaration from \cref{lem:origin}
+and the two counts from \cref{sec:count}.
+
+\emph{The output head gives \(s\le t\).}
 If the head of \(B\) is ambient, it stays a variable in the body of \(F\).
 Instantiating the prefix at \(g\), or a universal in its result, acts on
 other variables. The result \(g\,y\) thus has its exact count even when
-used as the argument of \(g\,(g\,y)\). Lemma~\ref{lem:gaps} gives \(s\le h=t\).
+used as the argument of \(g\,(g\,y)\). \Cref{lem:gaps} gives \(s\le h=t\).
 If the head is in the prefix or inside \(B\), compare instead with the
 \emph{required output} of \(K\). The prefix is open at fresh variables.
 Every binder inside \(B\) is still present in the type that \(\lambda z.r\)
 must meet. Either head survives, so this type has exactly \(t\) arrows.
-Lemma~\ref{lem:operands} gives the stronger \(s+1\le t\).
+\Cref{lem:operands} gives the stronger \(s+1\le t\).
 
-\paragraph{The input head gives \(t+1\le s\).}
+\emph{The input head gives \(t+1\le s\).}
 If the head of \(A\) is ambient or inside \(A\), use the outer call
 \(g\,(\lambda z.g\,(g\,y))\). Prefix instantiation fixes an ambient head.
 The function premise requires the whole input \(A\) with its internal binders
-still in place, as for \(k\) above. In either case the required type has
-\(h=s\), so Lemma~\ref{lem:gaps} gives \(t+1\le h=s\).
+still in place, as for \(k\) in \cref{ex:universal}. In either case the required type has
+\(h=s\), so \Cref{lem:gaps} gives \(t+1\le h=s\).
 If the input head is in the prefix, use \(L_a\). There it is a fresh variable
 free in the declaration of \(r\). Instantiating universals of \(r\), or of
 its result, cannot replace it. Applying \(r\) to \(a\) therefore removes
-exactly one arrow. Lemma~\ref{lem:operands} gives \(t+1\le s\).
+exactly one arrow. \Cref{lem:operands} gives \(t+1\le s\).
 
 One output case and one input case always apply to the same \(s,t\).
-Together they give \(t+1\le s\le t\), impossible for natural numbers.
-Lemma~\ref{lem:origin} therefore excludes every \(\Fw\) typing of
-\(M\). Together with Lemma~\ref{lem:positive} this proves
-Theorem~\ref{thm:main}. The number 28 describes this witness. A further
-\hrefrepo{research/claims/C144.md}{checked witness} has 24 nodes.
+Together they give
+\[
+             t+1\le s\le t,
+\]
+which is impossible for natural numbers. This excludes the assumed
+typing of \(M\).
+\end{proof}
 
-\section{Checking the proof}
+\subsection{The size question}
+
+A separate \hrefrepo{research/claims/C144.md}{machine-checked construction}
+has 24 nodes. With the same \(F\) as in \cref{eq:witness}, it is
+\[
+  \lambda a.\bigl(\lambda f.f\,(\lambda r.r\,(a\,(f\,(\lambda v.v))))\bigr)\,F .
+\]
+It has no \(\Fw\) typing and has positive type \(((R\to R)\to o)\to(R\to R)\).
+The least possible size of a closed separator remains open.
+
+\section{Formal verification and reproducibility}\label{sec:lean}
 Lean checks that replacing the bound names of the displayed \(M\) by binder
 distances gives the formal witness. It also derives the named positive typing
 directly. Every named \(\Fw\) assignment in a well-formed finite context
@@ -275,23 +363,30 @@ translates to an indexed assignment of the same term. Induction on the named
 rules preserves capture-free substitution and constructor \(\beta\)-conversion,
 so the impossibility result applies to the named rules \cite{alpha,ahn}.
 
-\begin{center}
+The entries in \cref{tab:lean} link to a fixed revision of the formal
+proof. The two bounds \code{fromOutput} and \code{fromInput} are local to
+\leanref{Work/Q109TelescopeObstruction}{46-L92}{\code{excludeOpenedSeed}}.
+
+\begin{table}[htbp]
+\centering
+\caption{Mathematical steps and their Lean declarations.}\label{tab:lean}
 \small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.58\linewidth}@{}}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}p{.57\linewidth}@{}}
 \toprule
 Mathematical step & Lean source\\
 \midrule
 Term, size, and closedness &
   \leanref{Paper}{19-L37}{\code{displayedCode}},
   \leanref{Paper}{41}{\code{size}}, \leanref{Paper}{39}{\code{closed}}\\
-Lemma~\ref{lem:positive}. Positive typing &
+\Cref{lem:positive}. Positive typing &
   \leanref{Paper}{43-L46}{\code{positiveTyping}},
   \leanref{Paper}{48-L50}{\code{namedPositive}}\\
-Lemma~\ref{lem:origin}. One declaration &
+\Cref{lem:origin}. One declaration &
   \leanref{Paper}{66-L83}{\code{sharedDeclaration}},
   \leanref{Work/Q109SharedDomain}{83-L87}{\code{generic}},
   \leanref{Work/Q109CallbackOrigin}{192-L204}{\code{sharedCallsAt}}\\
-Lemma~\ref{lem:origin}. Each call's instance &
+\Cref{lem:origin}. Each call's instance &
   \leanref{Paper}{52-L62}{\code{AtInstance}},
   \leanref{Work/Q109SharedDomain}{48-L62}{\code{originInst}},
   \leanref{Work/Q109SharedDomain}{94-L103}{\code{domainAt}}\\
@@ -301,10 +396,10 @@ First arrow and fresh opening &
 When a count stays exact &
   \leanref{Work/Q103JointFamily}{60-L72}{\code{Spine.sub}},
   \leanref{Work/Q103JointFamily}{95-L101}{\code{Spine.inst}}\\
-Lemma~\ref{lem:gaps}. Two bounds on \(T\) &
+\Cref{lem:gaps}. Two bounds on \(T\) &
   \leanref{Work/Q109EndpointBounds}{184-L201}{\code{gapBounds}},
   \leanref{Work/Q109EndpointBounds}{58-L62}{\code{compareBounds}}\\
-Lemma~\ref{lem:operands}. Counts at \(K,L_a\) &
+\Cref{lem:operands}. Counts at \(K,L_a\) &
   \leanref{Work/Q109EndpointBounds}{223-L227}{\code{pushMinimum}},
   \leanref{Work/Q109EndpointBounds}{229-L233}{\code{peelHeight}},
   \leanref{Work/Q109EndpointBounds}{58-L62}{\code{compareBounds}}\\
@@ -312,22 +407,30 @@ Four cases and contradiction &
   \leanref{Work/Q103JointFamily}{220-L227}{\code{partition}},
   \leanref{Work/Q109TelescopeObstruction}{83-L86}{\code{fromOutput}},
   \leanref{Work/Q109TelescopeObstruction}{88-L92}{\code{fromInput}}\\
-Theorem~\ref{thm:main} and named formulation &
+\Cref{thm:main} and named formulation &
   \leanref{Paper}{95-L99}{\code{noOmega}},
   \leanref{Paper}{110-L112}{\code{separation}},
   \leanref{Paper}{101-L108}{\code{noNamedAssignment}}\\
 \bottomrule
 \end{tabular}
-\end{center}
-The two bounds \code{fromOutput} and \code{fromInput} are local to
-\leanref{Work/Q109TelescopeObstruction}{46-L92}{\code{excludeOpenedSeed}}.
-From the \href{https://github.com/mhenglein/TLCA-5-positive-recursive-types}{repository}
-with Lean 4.33.1 installed, run \code{./standalone/check.sh}. It builds the
-direct proof and the original theorem \code{Problem5.Solution.separation}
-from source, checks the witness and axiom dependencies, and replays both
-proofs in a fresh kernel. The final theorem uses propositional extensionality,
+\end{table}
+
+\paragraph{Reproduction.}
+Run \code{./standalone/check.sh} with Lean 4.33.1 from the root of the
+\href{https://github.com/mhenglein/TLCA-5-positive-recursive-types}{repository}.
+The script builds the original theorem
+\code{Problem5.Solution.separation} and the direct proof from source. It checks
+the witness and axiom dependencies and replays both proofs in a
+fresh kernel. The final theorem uses propositional extensionality,
 classical choice and quotient soundness.
 
+\paragraph{Acknowledgement.}
+The research software is credited to Marcus Henglein.
+AI assistance was used in the formal development, editing and internal
+review. The kernel checks concern the formal statements and proofs.
+
+\begingroup
+\small
 \begin{thebibliography}{5}
 \bibitem{question} P. Urzyczyn. \href{https://tlca.di.unito.it/opltlca/opltlcasu12.html}{Problem 5}.
 \emph{TLCA List of Open Problems}. Submitted 1993.
@@ -342,4 +445,5 @@ classical choice and quotient soundness.
 \href{https://doi.org/10.1007/978-3-642-38946-7_4}{System \(F_i\): a higher-order polymorphic lambda-calculus with erasable term-indices}.
 \emph{TLCA 2013}, LNCS 7941, 15--30.
 \end{thebibliography}
+\endgroup
 \end{document}

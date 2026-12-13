@@ -126,7 +126,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/paper-bin"
           tar -xzf "$archive" -C "$RUNNER_TEMP/paper-bin" tectonic
           echo "$RUNNER_TEMP/paper-bin" >> "$GITHUB_PATH"
-      - name: Rebuild the four-page PDF and verify its Lean links
+      - name: Rebuild the standalone source archive and verify the PDF and Lean links
         run: python3 scripts/check_paper.py
       - *install-lean
       - name: Compare the calculus definitions and original theorem with the research proof

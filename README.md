@@ -1,6 +1,6 @@
 # Positive recursive types versus System Fω
 
-[Read the paper (PDF)](paper/separation.pdf) · [Editable LaTeX](paper/separation.tex) · [Lean proof](formal/Problem5/Solution.lean)
+[Read the paper (PDF)](paper/separation.pdf) · [Editable LaTeX](paper/separation.tex) · [Standalone source (ZIP)](paper/separation-source.zip) · [Lean proof](formal/Problem5/Solution.lean)
 
 **Can positive recursive types type a pure lambda term that unrestricted Curry-style System Fω cannot type?** Yes. The paper gives a closed 28-node example. Lean checks both the positive typing and the impossibility of any Fω typing for that same term, at every finite kind order.
 
@@ -31,7 +31,9 @@ Use Lean 4.33.1 with Lake, Python 3.11 or later, Tectonic 0.17.0 and Poppler. Fr
 python3 scripts/check_paper.py
 ```
 
-The first command rebuilds and replays the direct proof and the original theorem. The second rebuilds the four-page paper and compares its text, embedded links and pinned Lean references with the published copy.
+The first command replays both Lean proofs. The second checks the source archive, compiles it in a clean directory and compares the text, links and pinned Lean references with the published PDF.
+
+To build the paper alone, unpack the [source archive](paper/separation-source.zip) and run `tectonic separation.tex`. The bibliography is included. After editing the source in this repository, run `python3 scripts/check_paper.py --build` to refresh the PDF and ZIP.
 
 [Standalone instructions](standalone/README.md) · [Full Lean audit](formal/README.md) · [Current results and open questions](STATE.md) · [Research index](research/INDEX.md) · [Reviews](reviews/) · [Contributing](CONTRIBUTING.md)
 

@@ -1,6 +1,8 @@
 """Exercise pinned references and stale PDFs without calling external services."""
 from collections import Counter
 from pathlib import Path
+import io
+import zipfile
 import subprocess
 import sys
 import tempfile
@@ -54,3 +56,19 @@ class PaperOutputTests(unittest.TestCase):
             check_paper.compare_outputs(("old", *pages[1:]), pages, {4: urls}, {4: urls})
         with self.assertRaisesRegex(check_paper.PaperCheckError, "links differ.*page 3"):
             check_paper.compare_outputs(pages, pages, {4: urls}, {3: urls})
+
+    def test_page_count_follows_the_source(self):
+        pages = tuple(f"page {i}" for i in range(7))
+        check_paper.compare_outputs(pages, pages, {}, {})
+        with self.assertRaisesRegex(check_paper.PaperCheckError, "different page counts"):
+            check_paper.compare_outputs(pages, pages[:-1], {}, {})
+
+    def test_standalone_package(self):
+        content = b"manuscript"
+        data = check_paper.source_package(content)
+        self.assertEqual(data, check_paper.source_package(content))
+        self.assertNotEqual(data, check_paper.source_package(b"edited"))
+        with zipfile.ZipFile(io.BytesIO(data)) as package:
+            self.assertEqual(package.namelist(), ["separation.tex", "BUILD.txt"])
+            self.assertEqual(package.read("separation.tex"), content)
+            self.assertIn(b"tectonic separation.tex", package.read("BUILD.txt"))

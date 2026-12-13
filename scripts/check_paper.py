@@ -2,16 +2,28 @@
 """Build the paper and verify its text, links, and pinned Lean references."""
 from __future__ import annotations
 
+import argparse
 from collections import Counter, defaultdict
+import io
 import re
 import subprocess
 import tempfile
 from pathlib import Path
+import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = Path("paper/separation.tex")
 PDF = Path("paper/separation.pdf")
+PACKAGE = Path("paper/separation-source.zip")
+BUILD = b"""Build the paper with Tectonic 0.17.0 in this directory.
+
+    tectonic separation.tex
+
+The bibliography is part of the manuscript. No project-specific files
+or Lean installation are needed. Tectonic may fetch standard packages
+on the first run.
+"""
 REPO = "https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/"
 
 LEAN_MACRO = re.compile(
@@ -102,8 +114,8 @@ def pdf_pages(pdf: Path, root: Path, label: str) -> None:
     if not match:
         raise PaperCheckError(f"pdfinfo did not report a page count for {label}")
     pages = int(match.group(1))
-    if pages != 4:
-        raise PaperCheckError(f"{label} must have four pages; found {pages}")
+    if pages < 1:
+        raise PaperCheckError(f"{label} has no pages")
 
 
 def pdf_text(pdf: Path, root: Path) -> tuple[str, ...]:
@@ -133,6 +145,8 @@ def compare_outputs(
     checked_annotations: Annotations,
     built_annotations: Annotations,
 ) -> None:
+    if len(checked_text) != len(built_text):
+        raise PaperCheckError("checked-in and rebuilt PDFs have different page counts")
     for page, (checked, built) in enumerate(zip(checked_text, built_text, strict=True), 1):
         if checked != built:
             raise PaperCheckError(f"checked-in PDF text differs from the fresh build on page {page}")
@@ -140,29 +154,59 @@ def compare_outputs(
             raise PaperCheckError(f"checked-in PDF links differ from the fresh build on page {page}")
 
 
-def check(root: Path = ROOT) -> None:
+def source_package(tex: bytes) -> bytes:
+    """Keep the same bytes on every platform, including member timestamps."""
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w") as package:
+        for name, data in [(PAPER.name, tex), ("BUILD.txt", BUILD)]:
+            item = zipfile.ZipInfo(name)
+            item.create_system = 3
+            item.external_attr = 0o100644 << 16
+            package.writestr(item, data)
+    return stream.getvalue()
+
+
+def check(root: Path = ROOT, *, build: bool = False) -> None:
     checked = root / PDF
     source_urls = checked_source_urls(root, (root / PAPER).read_text(encoding="utf-8"))
+    package = source_package((root / PAPER).read_bytes())
+    if not build and (root / PACKAGE).read_bytes() != package:
+        raise PaperCheckError("standalone source archive differs from the manuscript")
     with tempfile.TemporaryDirectory(prefix="paper-check-") as temporary:
-        run(["tectonic", "--outdir", temporary, str(PAPER)], root)
-        built = Path(temporary) / PDF.name
-        pdf_pages(checked, root, "checked-in paper")
+        folder = Path(temporary)
+        with zipfile.ZipFile(io.BytesIO(package)) as archive:
+            archive.extractall(folder)
+        run(["tectonic", "--keep-logs", PAPER.name], folder)
+        log = (folder / PAPER.with_suffix(".log").name).read_text(encoding="utf-8")
+        warning = re.search(
+            r"(?im)^.*(?:Overfull \\[hv]box|Missing character:|undefined (?:references|citations)|"
+            r"(?:Reference|Citation) .+ undefined|multiply defined|Font Warning:).*$", log)
+        if warning:
+            raise PaperCheckError(warning.group(0))
+        built = folder / PDF.name
         pdf_pages(built, root, "fresh paper build")
         built_annotations = pdf_annotations(built, root)
         embedded = {url for page in built_annotations.values() for url in page}
         if embedded != source_urls:
             raise PaperCheckError(f"URLs differ between TeX and PDF: {sorted(embedded ^ source_urls)}")
+        if build:
+            checked.write_bytes(built.read_bytes())
+            (root / PACKAGE).write_bytes(package)
+        pdf_pages(checked, root, "checked-in paper")
         compare_outputs(pdf_text(checked, root), pdf_text(built, root),
                         pdf_annotations(checked, root), built_annotations)
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--build", action="store_true", help="update the PDF and source archive")
+    args = parser.parse_args()
     try:
-        check()
+        check(build=args.build)
     except (OSError, PaperCheckError) as exc:
         print(f"FAIL: {exc}")
         return 1
-    print("PASS: four-page paper text, embedded links, and pinned Lean references verified")
+    print("PASS: source archive, paper text, embedded links and pinned Lean references verified")
     return 0
 
 
