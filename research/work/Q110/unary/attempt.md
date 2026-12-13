@@ -118,3 +118,15 @@ and so contradicts separation. The [controls](Controls.lean) instantiate
 both syntax premises on C144, check the marked call, distinguish a
 shadowing ordinary variable from a marked binder and reject a computed
 input.
+
+## Verification
+
+The clean source archive of 631d97e regenerated the exact table,
+built all six modules and replayed them with leanchecker, including
+a separate replay of the existing Q110Identity. All controls passed.
+The six axiom sets matched formal/audit.json. The general rule, the
+surface theorem and the finite target list use propext and Quot.sound.
+The positive refinement, explicit necessity and 24-node boundary also
+use Classical.choice. [Independent review](../../../../reviews/q110-unary.md).
+The next question is how far the argument extends when f can take a
+computed input.
