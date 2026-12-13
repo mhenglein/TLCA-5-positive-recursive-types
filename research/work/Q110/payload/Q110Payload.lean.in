@@ -1,0 +1,121 @@
+import Problem5.Work.Q110Identity
+import Problem5.Work.Q110FiniteTyping
+import Problem5.Work.Q112GraphThirteen
+import Problem5.Work.Q115SystemFCert
+
+namespace Problem5.Work.Q110Payload
+open Q001Basis (InScope)
+open Q039LinearExpansion (nodes)
+open Q038SourceSemantics Q112GraphThirteen Q115SystemFCert
+
+set_option Elab.async false
+set_option maxRecDepth 50000
+set_option maxHeartbeats 80000000
+
+/-- λa.(λf.f (λr.r V)) (λg y.g (λz.g (g y))). Inside V, indices 0,1,2 are r,f,a. -/
+def subject (v : Term) : Term :=
+  .lam (.app (.lam (.app (.var 0) (.lam (.app (.var 0) v)))) (.lam (.lam Q109UnequalGaps.gapBody)))
+
+theorem size (v : Term) : nodes (subject v) = nodes v + 18 := by
+  simp only [subject, nodes, Q109UnequalGaps.gapBody]
+  omega
+
+private theorem changeArrow {a b c d : Value} (x : a = c) (y : b = d) :
+    arrow a b = arrow c d := by cases x; cases y; rfl
+
+open Omega
+open Q043ConsumerSets (Proper SystemF embed)
+
+def bot : Ty := .all .star (.var 0)
+def domain : Nat → Ty
+  | 0 => bot
+  | n+1 => .arr bot (domain n)
+
+def peel (n : Nat) : Ty := .all .star (.arr (.arr (domain n) (.var 0)) (.var 0))
+def seed (n : Nat) : Ty := .arr (domain n) (.arr (domain n) bot)
+def shared (n : Nat) : Ty := .arr (peel n) (.arr (seed n) bot)
+def context (n : Nat) : List Ty := [.arr (domain n) (.var 0), shared n, bot]
+
+private theorem botOk : Proper d bot := .all (.var rfl)
+
+private theorem domOk (n : Nat) : Proper d (domain n) := by
+  induction n with
+  | zero => exact botOk
+  | succ _ ih => exact .arr botOk ih
+
+private theorem domSub (n : Nat) (s : Nat → Ty) : (domain n).subst s = domain n := by
+  induction n with
+  | zero => rfl
+  | succ k ih => change Ty.arr _ ((domain k).subst s) = _; rw [ih]; rfl
+
+private theorem domRen (n : Nat) (r : Nat → Nat) : (domain n).rename r = domain n := by
+  induction n with
+  | zero => rfl
+  | succ k ih => change Ty.arr _ ((domain k).rename r) = _; rw [ih]; rfl
+
+private theorem peelOk (n : Nat) : Proper d (peel n) :=
+  .all (.arr (.arr (domOk n) (.var rfl)) (.var rfl))
+
+private theorem seedOk (n : Nat) : Proper d (seed n) :=
+  .arr (domOk n) (.arr (domOk n) botOk)
+
+private theorem usePeel (h : SystemF d e f (peel n)) (ha : Proper d a) :
+    SystemF d e f (.arr (.arr (domain n) a) a) := by
+  simpa only [instantiate, Ty.subst, domSub] using SystemF.inst h ha
+
+/-- A single declaration works at any payload size if V can supply its fixed
+    domain uniformly in the fresh result variable X. -/
+theorem uniform (n : Nat) (h : SystemF [.star] (context n) v (domain n)) :
+    SystemF [] [] (subject v) (.arr bot (.arr (seed n) bot)) := by
+  have hs : Proper [] (shared n) := .arr (peelOk n) (.arr (seedOk n) botOk)
+  refine .lam botOk (.app (.lam hs (.app (.var rfl hs) ?_)) ?_)
+  · apply SystemF.gen
+    refine .lam (.arr (domOk n) (.var rfl)) (.app (.var rfl (.arr (domOk n) (.var rfl))) ?_)
+    have same : ([shared n, bot].map (Ty.rename Nat.succ)) = [shared n, bot] := by
+      simp only [List.map, shared, seed, peel, Ty.rename, domRen]
+      rfl
+    rw [same]
+    exact h
+  · refine .lam (peelOk n) (.lam (seedOk n) ?_)
+    refine .app (usePeel (.var rfl (peelOk n)) botOk) (.lam (domOk n) ?_)
+    refine .app (usePeel (.var rfl (peelOk n)) botOk) ?_
+    exact .app (usePeel (.var rfl (peelOk n)) (.arr (domOk n) botOk)) (.var rfl (seedOk n))
+
+private theorem target (n : Nat) (c : Certificate)
+    (ok : infer [.star] (context n) c = some (domain n)) :
+    Omega.Typable (subject (erase c)) :=
+  ⟨[], _, _, by simp, embed (uniform n (inferSound ok))⟩
+
+private abbrev Row := {v : Term // Positive.Typable (subject v) → Omega.Typable (subject v)}
+
+-- INSERT_CHECKED_ROWS
+
+private def payloads := (List.range 6).flatMap (Q110FiniteTyping.termsAt 3)
+
+private theorem exactRows : rows.map Subtype.val = payloads := by rfl
+
+theorem count : payloads.length = 239 := by decide +kernel
+
+theorem shorter (closed : InScope 0 (subject v)) (small : nodes (subject v) < 24)
+    (positive : Positive.Typable (subject v)) : Omega.Typable (subject v) := by
+  rw [size] at small
+  have scope : InScope 3 v := closed.1.2.2
+  have mem : v ∈ payloads := List.mem_flatMap.mpr
+    ⟨nodes v, List.mem_range.mpr (by omega), Q110FiniteTyping.memTermsAt scope⟩
+  rw [← exactRows] at mem
+  obtain ⟨row, _, eq⟩ := List.mem_map.mp mem
+  subst v
+  exact row.property positive
+
+def separates (v : Term) : Prop :=
+  InScope 0 (subject v) ∧ Positive.Typable (subject v) ∧ ¬ Omega.Typable (subject v)
+
+theorem minimum : (∃ v, separates v ∧ nodes (subject v) = 24) ∧
+    ∀ v, separates v → 24 ≤ nodes (subject v) := by
+  constructor
+  · refine ⟨.app (.var 2) (.app (.var 1) Term.identity), ?_, rfl⟩
+    exact ⟨Q110Identity.closed, ⟨[], _, by simp, Q110Identity.positive⟩, Q110Identity.noOmega⟩
+  · rintro v ⟨closed, positive, noTarget⟩
+    exact Nat.le_of_not_gt fun small => noTarget (shorter closed small positive)
+
+end Problem5.Work.Q110Payload

@@ -662,6 +662,10 @@ No records yet.
   - Owner: unassigned
   - Next: Certify the other mixed-edit classes and the completeness of the reachable-term list.
 
+- [C164: Varying the argument of the peel alone cannot beat 24 nodes](../research/claims/C164.md) (established)
+  - Owner: unassigned
+  - Next: Vary the client or callback in Q110.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
