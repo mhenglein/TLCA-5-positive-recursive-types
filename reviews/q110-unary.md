@@ -25,3 +25,11 @@ binder f retains one input D. Either prohibited variable argument
 would force D = D → S. The reader identified an implicit induction
 in the passage from the syntax to the two formal grammars. The new
 Q110UnaryNecessary module at 2f28aa8 makes this step explicit.
+
+On the final pass the reader verified that Unary recurses into both
+bodies, Inputs follows the index of f, and Calls marks the first
+lambda only when it is passed to f. The translation and closure
+arguments now give the stated necessity directly for arbitrary k.
+The conclusion uses the recursive predicate Calls. The application
+r U described in the claim unpacks that predicate. The controls
+include the real witness and a shadowing countercheck.
