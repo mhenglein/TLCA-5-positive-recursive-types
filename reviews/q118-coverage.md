@@ -49,3 +49,16 @@ original one-bucket proof for 0 and 2 through 12. All 14 statements
 are required by the same AllFrom proof. The two shortcut lemmas passed
 kernel replay and axiom checks. Their success does not settle the other
 splits. The row and final checks remain separate obligations.
+
+## Completed kernel replay
+
+The final readback of `Q118SizeFifteen.exhaustive` requires only
+`InScope 0 m` and `nodes m = 15`. Its two membership alternatives
+use the original `negativeCases` and `terms` declarations. The printed
+proof uses both list equalities and applies the general exhaustion
+theorem to the checked rows and projection case. The printed
+`minimumBounds` has no premises. The earlier conditional test played
+no part in this replay. The runner audited all 17 axiom sets and the
+source comparison matched all 25 files including the final composition.
+The [record](../research/work/Q118/coverage/attempt.md) includes the
+interruption and the digest of the actual inputs.
