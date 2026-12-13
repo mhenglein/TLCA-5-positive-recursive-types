@@ -19,7 +19,7 @@ In symbols, a yes answer proves ∃ M, PosTypable(M) ∧ ¬ OmegaTypable(M). A n
 
 ## Formal status
 
-**Yes.** Lean proves `Problem5.Target.Separation` with a closed 28-node term. With `R = μX.o → X`, the term has positive type `o → R → R` in the empty term context. The same term has no Curry-style Fω typing at any result type in any well-formed finite environment. This witness also refutes `Problem5.Target.Inclusion`. [Four-page proof](../paper/separation.pdf) · [Lean separation theorem](../standalone/Problem5/Paper.lean#L95-L112) · [Refutation of inclusion](../formal/Problem5/Solution.lean#L25-L29)
+**Yes.** Lean proves `Problem5.Target.Separation` with a closed 28-node term. With `R = μX.o → X`, the term has positive type `o → R → R` in the empty term context. The same term has no Curry-style Fω typing at any result type in any well-formed finite environment. This witness also refutes `Problem5.Target.Inclusion`. [Paper proof](../paper/separation.pdf) · [Lean separation theorem](../standalone/Problem5/Paper.lean#L95-L112) · [Refutation of inclusion](../formal/Problem5/Solution.lean#L25-L29)
 
 The positive derivation uses the fold and unfold rules above. On the Fω side, every typing in a well-formed finite named context gives an indexed typing of the same term. This implication transfers the impossibility result to the named rules. [Named positive derivation](../standalone/Problem5/Work/Q109Witness.lean#L50-L67) · [Named Fω translation](../standalone/Problem5/Work/Q006NormalAssignment.lean#L311-L320)
 

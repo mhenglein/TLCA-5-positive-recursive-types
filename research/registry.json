@@ -6274,6 +6274,26 @@
       ]
     },
     {
+      "id": "C169",
+      "title": "All 26,995 negative subjects in the restricted size-16 table lack positive typings",
+      "status": "established",
+      "path": "research/claims/C169.md",
+      "owner": "",
+      "next_step": "Check universal coverage of the size-16 structural search.",
+      "depends_on": [
+        "C160",
+        "C167"
+      ],
+      "evidence": [
+        "research/work/Q110/negative-sixteen/attempt.md",
+        "research/work/Q110/negative-sixteen/replay.py",
+        "research/work/Q118/negative-replay/certify_fifteen.py"
+      ],
+      "reviews": [
+        "reviews/q110-negative-sixteen.md"
+      ]
+    },
+    {
       "id": "C170",
       "title": "A call on a leading parameter must depend on a local binder",
       "status": "established",

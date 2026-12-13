@@ -5,8 +5,8 @@ Starting main was `3f64fb8457c4128a87b11eb6f0dc9af0df6f3ebe`.
 
 ## Reading copy
 
-The [four-page PDF](../paper/separation.pdf) is the reading copy. Its
-[LaTeX source](../paper/separation.tex) contains the bibliography. The
+The [four-page PDF](https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/85c491dd891ff87f93a9b8f4d5cd02b80efaa638/paper/separation.pdf) was the reading copy. Its
+[LaTeX source](https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/85c491dd891ff87f93a9b8f4d5cd02b80efaa638/paper/separation.tex) contained the bibliography. The
 repository links now use the current project name. The original line
 references remain pinned to the checked Lean revision. A clean Tectonic
 0.17.0 build produced four pages. Visual inspection covered all four,
