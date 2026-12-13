@@ -15700,6 +15700,58 @@
       ]
     },
     {
+      "name": "Problem5.Work.Q110Sixteen.inBucket",
+      "module": "Problem5.Work.Q110Sixteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Sixteen.covered",
+      "module": "Problem5.Work.Q110Sixteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110SixteenCuts.noVariable",
+      "module": "Problem5.Work.Q110SixteenCuts",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110SixteenCuts.noClosedErase",
+      "module": "Problem5.Work.Q110SixteenCuts",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110SixteenCuts.necessary",
+      "module": "Problem5.Work.Q110SixteenCuts",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110SixteenCuts.controls",
+      "module": "Problem5.Work.Q110SixteenCuts",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
       "name": "Problem5.Work.Q118CoverageDepth.depthSound",
       "module": "Problem5.Work.Q118CoverageDepth",
       "allowed_axioms": [

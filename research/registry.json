@@ -6225,6 +6225,30 @@
       "reviews": [
         "reviews/q110-head.md"
       ]
+    },
+    {
+      "id": "C167",
+      "title": "A restricted enumeration covers every least closed separator",
+      "status": "established",
+      "path": "research/claims/C167.md",
+      "owner": "",
+      "next_step": "Certify the size-16 residuals and prove all finite buckets.",
+      "depends_on": [
+        "C046",
+        "C069",
+        "C165",
+        "C166"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110Sixteen.lean",
+        "formal/Problem5/Work/Q110SixteenCuts.lean",
+        "research/work/Q110/sixteen/attempt.md",
+        "research/work/Q110/sixteen/scan.lean",
+        "research/work/Q110/sixteen/restricted.py"
+      ],
+      "reviews": [
+        "reviews/q110-sixteen.md"
+      ]
     }
   ]
 }

@@ -2220,6 +2220,13 @@ import Problem5
 #print axioms Problem5.Work.Q110Head.head
 #print axioms Problem5.Work.Q110Head.controls
 
+#print axioms Problem5.Work.Q110Sixteen.inBucket
+#print axioms Problem5.Work.Q110Sixteen.covered
+#print axioms Problem5.Work.Q110SixteenCuts.noVariable
+#print axioms Problem5.Work.Q110SixteenCuts.noClosedErase
+#print axioms Problem5.Work.Q110SixteenCuts.necessary
+#print axioms Problem5.Work.Q110SixteenCuts.controls
+
 #print axioms Problem5.Work.Q118CoverageDepth.depthSound
 #print axioms Problem5.Work.Q118CoverageShapes.verifiedSound
 #print axioms Problem5.Work.Q118CoverageShapes.exhaust
