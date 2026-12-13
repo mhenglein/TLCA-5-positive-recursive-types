@@ -1,5 +1,12 @@
 # Review of size-15 coverage
 
+**Final independent review passed.** The reader checked the complete
+row range, projection, scope of every filling, equality with both
+certificate lists, replay logs, receipt and 17 axiom checks. The
+proof needs no assumption of disjointness or complete type inference.
+The pending steps below describe earlier checkpoints. See the
+[completed replay](#completed-kernel-replay).
+
 ## First independent reading, 13 December 2026
 
 The reviewer checked the bound on repeated bottom arguments against the
@@ -48,7 +55,7 @@ expanding the large opposite shape list. The generator uses the
 original one-bucket proof for 0 and 2 through 12. All 14 statements
 are required by the same AllFrom proof. The two shortcut lemmas passed
 kernel replay and axiom checks. Their success does not settle the other
-splits. The row and final checks remain separate obligations.
+splits. The row and final checks were separate obligations at that point.
 
 ## Completed kernel replay
 

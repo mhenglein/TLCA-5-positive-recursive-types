@@ -65,7 +65,11 @@ example. It makes no assertion of minimality.
 
 ## Reproduction and interim evidence
 
-Use Python 3.12 and Lean 4.33.1. The second command needs a fresh output
+Use Python 3.12 and Lean 4.33.1. For a clean rebuild use a fresh
+checkout with no formal/.lake directory. The script respects existing
+Lake caches. The dedicated command below checks the finite rows and
+final theorem separately from the ordinary Lake build and its axiom
+audit. The second command needs a fresh output
 directory. Reuse the original replay and JSONL if present. The first command
 costs a full scan and 65 module checks on a fresh machine.
 
