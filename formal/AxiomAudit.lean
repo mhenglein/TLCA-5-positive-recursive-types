@@ -2235,3 +2235,16 @@ import Problem5
 
 #print axioms Problem5.Work.Q110Local.necessary
 #print axioms Problem5.Work.Q110Local.controls
+
+#print axioms Problem5.Work.Q110Spine.more
+#print axioms Problem5.Work.Q110Spine.necessary
+#print axioms Problem5.Work.Q110Spine.realizable
+#print axioms Problem5.Work.Q110Spine.controls
+
+#print axioms Problem5.Work.Q118CoverageDepth.depthSound
+#print axioms Problem5.Work.Q118CoverageShapes.verifiedSound
+#print axioms Problem5.Work.Q118CoverageShapes.exhaust
+#print axioms Problem5.Work.Q118CoverageLookup.lookupSound
+#print axioms Problem5.Work.Q118CoverageLookup.classify
+#print axioms Problem5.Work.Q118CoverageShapes.joinChunks
+#print axioms Problem5.Work.Q118CoverageShapes.bucketOfChunk

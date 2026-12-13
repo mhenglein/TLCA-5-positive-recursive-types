@@ -2,7 +2,7 @@
 
 **Yes. A closed lambda term has a positive recursive type and no Curry-style Fω typing. The original proof uses a 28-node witness.** The source uses just R=μX.o→X. The target argument covers arbitrary result types, contexts and finite kind orders. [Proof and witness](research/work/Q109/unequal-gaps/separation.md) · [Lean theorem](formal/Problem5/Solution.lean) · [Canonical claim](research/claims/C141.md)
 
-The smallest closed separator has between 15 and 24 nodes. Lean checks both bounds. The 24-node term supplies identity inside the argument passed at the other call. [Universal lower bound](research/claims/C155.md) · [24-node witness](research/claims/C144.md) · [Smallest closed separator](research/questions/Q110.md)
+The smallest closed separator has between 16 and 24 nodes. Lean checks both bounds. The 24-node term supplies identity inside the argument passed at the other call. [Universal lower bound](research/claims/C172.md) · [24-node witness](research/claims/C144.md) · [Smallest closed separator](research/questions/Q110.md)
 
 Lean rules out all 381 proper application prunings of the 24-node witness. It also rules out all 30 ways to remove one lambda and rebind its uses. [Application deletions](research/claims/C156.md) · [Binder removals](research/claims/C157.md)
 
@@ -95,6 +95,8 @@ A smallest separator must contain a redex. At every such site its supplied argum
 
 A smallest closed separator cannot contain x U if x is bound by a leading lambda and U is a variable with any number of lambdas in front. This applies under inner binders too. The proof replaces one call by a fresh outer parameter. [Shortening theorem and executable test](research/claims/C165.md)
 
+A positive term can contain x (x a) but never x a x. In x U₁ … Uₚ (λz₁ … zₖ.x V₁ … Vᵣ) the inner x must have more arguments, so p < r. Both occurrences must refer to the same binder. The test detects 21,884 of the 26,995 negative residuals at size 16. [Exact condition and comparison](research/claims/C171.md)
+
 In any call x U on a leading parameter of a smallest separator, U must use a binder between the leading prefix and the call. If U is beta-normal, it must apply such a variable as a function. [Local argument theorem](research/claims/C170.md)
 
 After its leading lambdas, every smallest closed separator must start with a redex that duplicates a nonvariable argument. This rule continues through either child of applications up to the next lambda. Together the two structural tests leave 1,372,734 possible size-16 terms in a computational count. [Proof and scope](research/claims/C166.md)
@@ -107,8 +109,7 @@ On the separate closed S/K basis, a smallest witness must start with S applied t
 
 | Issue | First obligation |
 |---|---|
-| [#112 · Smallest closed separator](https://github.com/mhenglein/positive-recursive-types/issues/112) | Search sizes 15 through 23 or raise the universal lower bound. [Scope and node count](research/questions/Q110.md) |
-| [#120 · Fifteen-node terms](https://github.com/mhenglein/positive-recursive-types/issues/120) | All 642 target typings and 27,724 source exclusions are checked. Prove coverage of every raw term. [Census](research/questions/Q118.md) |
+| [#112 · Smallest closed separator](https://github.com/mhenglein/positive-recursive-types/issues/112) | Search sizes 16 through 23 or raise the universal lower bound. [Scope and node count](research/questions/Q110.md) |
 | [#121 · Mixed deletions](https://github.com/mhenglein/positive-recursive-types/issues/121) | Check the full edit closure of the 24-node witness. [Question and census](research/questions/Q119.md) |
 | [#113 · Literal identity and peel](https://github.com/mhenglein/positive-recursive-types/issues/113) | Certify the family census below 24 in Lean. [Grammar and counts](research/questions/Q111.md) |
 | [#115 · Shorter beta ancestors](https://github.com/mhenglein/positive-recursive-types/issues/115) | Check longer paths into the literal construction. [Two-step exclusion](research/questions/Q113.md) |

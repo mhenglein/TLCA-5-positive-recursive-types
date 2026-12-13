@@ -15802,6 +15802,95 @@
       "name": "Problem5.Work.Q110Local.controls",
       "module": "Problem5.Work.Q110Local",
       "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q110Spine.more",
+      "module": "Problem5.Work.Q110Spine",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Spine.necessary",
+      "module": "Problem5.Work.Q110Spine",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Spine.realizable",
+      "module": "Problem5.Work.Q110Spine",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Spine.controls",
+      "module": "Problem5.Work.Q110Spine",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q118CoverageDepth.depthSound",
+      "module": "Problem5.Work.Q118CoverageDepth",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q118CoverageShapes.verifiedSound",
+      "module": "Problem5.Work.Q118CoverageShapes",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q118CoverageShapes.exhaust",
+      "module": "Problem5.Work.Q118CoverageShapes",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q118CoverageLookup.lookupSound",
+      "module": "Problem5.Work.Q118CoverageLookup",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q118CoverageLookup.classify",
+      "module": "Problem5.Work.Q118CoverageLookup",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q118CoverageShapes.joinChunks",
+      "module": "Problem5.Work.Q118CoverageShapes",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q118CoverageShapes.bucketOfChunk",
+      "module": "Problem5.Work.Q118CoverageShapes",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }
