@@ -10,3 +10,46 @@ ordered partition of the full list gives those two lists, then use the
 appropriate derivation on each side. For the negatives use the C160
 template on fresh input and check the exact list and its length.
 A table proves a claim only for its own members. No size bound follows.
+
+## Reproduction
+
+Use Python 3.12 and Lean 4.33.1. In a fresh checkout, reuse the
+[bounded export](../seventeen/attempt.md). The commands below use the
+same scratch `work` variable and two new output directories. They run
+serially with one Lean worker, at most 1,200 seconds per generated
+compilation or kernel replay. A timeout leaves the result unknown.
+
+```sh
+for side in target negative; do
+  nice -n 16 python3.12 -B research/work/Q110/tables-seventeen/replay.py \
+    "$side" "$work/out/size17.jsonl" "$work/$side" || exit 1
+done
+```
+
+The runner preserves the two subject digests in the scan record.
+It also checks size, scope, distinctness, verdicts and the combined
+order. The SHA-256 of all compact JSON pairs [verdict,term] including
+final newlines is
+`3bbeb5b90de745e67137820cf2a8d06333d79d638e7c59a224d29f31d4aa559b`.
+The initial runner at 220821b checked order only within each list.
+After independent review, the strengthened reader returned identical
+records in identical order for both lists. Controls rejected an open
+term, a duplicate, an unknown verdict and a transposition. The proof
+generators were unchanged. The digests identify the inputs. Lean
+establishes the statements for the actual generated syntax.
+
+## Target results
+
+All 57 strict batches and the aggregate passed compilation and kernel
+replay. Q110Unary, Q110UnaryTable and Q115SystemFCert passed separate
+kernel replay. For 7,241 cases the strict certificates erase to the
+raw subject lists by definitional equality. The remaining 56 cases
+match the unary table. The aggregate Q110TargetSeventeen.partitionExact
+compares both lists with the partition of the original ordered terms,
+including their interleaving. The proof of typable uses either the
+strict embedding or the direct unary theorem.
+
+The aggregate partition and count proofs use no axioms. The remaining
+three audited declarations classified, strict and typable use propext
+and Quot.sound. Their transitive dependencies include the relevant
+batch proofs. No separate axiom count per individual term is claimed.

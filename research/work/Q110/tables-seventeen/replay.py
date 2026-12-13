@@ -32,9 +32,33 @@ AUDIT = {
 }
 
 
+def size(t, depth=0):
+    if type(t) is int and 0 <= t < depth:
+        return 1
+    if type(t) is list and len(t) == 2 and t[0] == "lam":
+        return 1 + size(t[1], depth + 1)
+    if type(t) is list and len(t) == 3 and t[0] == "app":
+        return 1 + size(t[1], depth) + size(t[2], depth)
+    raise ValueError("malformed or open term")
+
+
 def read(path, module):
     verdict = "positive_recursive" if module == TARGET else "negative_cycle"
-    rows = [r for line in path.read_text().splitlines() if (r := json.loads(line))["verdict"] == verdict]
+    rows = []
+    full = hashlib.sha256()
+    seen = set()
+    for line in path.read_text().splitlines():
+        r = json.loads(line)
+        tag, t = r["verdict"], r["term"]
+        key = json.dumps(t, separators=(",", ":"))
+        if tag not in ("positive_recursive", "negative_cycle") or size(t) != 17 or key in seen:
+            raise ValueError("unexpected verdict, size or duplicate")
+        seen.add(key)
+        full.update((json.dumps([tag, t], separators=(",", ":")) + "\n").encode())
+        if tag == verdict:
+            rows.append(r)
+    if full.hexdigest() != "3bbeb5b90de745e67137820cf2a8d06333d79d638e7c59a224d29f31d4aa559b":
+        raise ValueError("unexpected global export order")
     lines = [json.dumps(r["term"], separators=(",", ":")) + "\n" for r in rows]
     if len(set(lines)) != len(lines) or (len(lines), hashlib.sha256("".join(lines).encode()).hexdigest()) != DIGEST[module]:
         raise ValueError("Expected the exact ordered scan subjects for " + module)
