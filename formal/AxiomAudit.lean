@@ -2253,3 +2253,15 @@ import Problem5
 #print axioms Problem5.Work.Q111Literal.clientSize
 #print axioms Problem5.Work.Q111Literal.covered
 #print axioms Problem5.Work.Q111Literal.attained
+
+#print axioms Problem5.Work.Q110Unary.sound
+
+#print axioms Problem5.Work.Q110UnarySurface.typable
+
+#print axioms Problem5.Work.Q110UnaryPositive.typable
+
+#print axioms Problem5.Work.Q110UnarySharp.oneException
+
+#print axioms Problem5.Work.Q110UnaryTable.allTyped
+
+#print axioms Problem5.Work.Q110UnaryNecessary.necessary

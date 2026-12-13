@@ -702,6 +702,10 @@ No records yet.
   - Owner: unassigned
   - Next: A shorter witness must change the surrounding form or one of the four marked calls.
 
+- [C174: A unary separator with variable or lambda inputs must call a supplied binder](../research/claims/C174.md) (established)
+  - Owner: unassigned
+  - Next: Test computed callback inputs beyond the variable and lambda cases.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
