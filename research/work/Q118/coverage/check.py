@@ -18,6 +18,8 @@ AUDIT = {
     "Q118CoverageDepth.depthSound": BASIC,
     "Q118CoverageShapes.verifiedSound": BASIC,
     "Q118CoverageShapes.exhaust": BASIC,
+    "Q118CoverageShapes.joinChunks": STANDARD,
+    "Q118CoverageShapes.bucketOfChunk": {"propext"},
     "Q118CoverageLookup.lookupSound": {"propext"},
     "Q118CoverageLookup.classify": BASIC,
     "Q118Positive.typable": BASIC,
@@ -75,7 +77,7 @@ def main():
         subprocess.run([checker, "Problem5.Work." + name], cwd=out, env=env, check=True)
         print(f"kernel PASS {name}", flush=True)
 
-    for name in HELPERS + ["Q118Positive"]:
+    for name in HELPERS + ["Q118Positive", "Q115SizeFourteen"]:
         replay(name)
     parts = sorted(path.stem for path in source.glob("Q118IndexPart*.lean"))
     for name in [*parts, "Q118Index", "Q118IndexExact",

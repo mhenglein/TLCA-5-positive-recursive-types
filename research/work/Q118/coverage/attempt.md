@@ -95,6 +95,15 @@ For both the positive and negative lists the first and last terms passed
 the full test and failed when the corresponding index was removed. These
 four controls catch accidental bypasses, but are not a coverage proof.
 
-The rows for k = 5 through 12 have passed both compilation and kernel
-replay. The five largest rows, the complete negative table comparison,
-and the final implication are pending. The claim on #120 remains active.
+The C160 replay of 64 negative batches and their aggregate passed.
+Q118IndexExact then proved both list equalities in Lean, including the
+order of the original batches and all hypotheses used for membership.
+Its kernel replay passed. The helper audit also covers joinChunks (the
+three standard axioms) and bucketOfChunk (only propext).
+
+The rows for k = 4 through 12 have passed both compilation and kernel
+replay. In a separate partial test the target implication compiled
+conditionally on the remaining rows. This is no substitute for those
+decisions. The four largest rows and the final combined theorem are
+still pending. The claim on #120 remains active.
+[Integration scope](https://github.com/mhenglein/TLCA-5-positive-recursive-types/issues/120#issuecomment-7673766671).
