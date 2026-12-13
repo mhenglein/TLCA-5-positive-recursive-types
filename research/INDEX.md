@@ -666,6 +666,10 @@ No records yet.
   - Owner: unassigned
   - Next: Vary the client or callback in Q110.
 
+- [C165: A shortest closed separator cannot call a leading parameter on a projection](../research/claims/C165.md) (established)
+  - Owner: unassigned
+  - Next: Combine the leading-parameter test with the size search in Q110.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)

@@ -5456,7 +5456,8 @@
         "research/claims/C159.md",
         "research/claims/C160.md",
         "research/claims/C163.md",
-        "research/claims/C164.md"
+        "research/claims/C164.md",
+        "research/claims/C165.md"
       ],
       "reviews": []
     },
@@ -6168,6 +6169,25 @@
       ],
       "reviews": [
         "reviews/q110-payload.md"
+      ]
+    },
+    {
+      "id": "C165",
+      "title": "A shortest closed separator cannot call a leading parameter on a projection",
+      "status": "established",
+      "path": "research/claims/C165.md",
+      "owner": "",
+      "next_step": "Combine the leading-parameter test with the size search in Q110.",
+      "depends_on": [
+        "C046"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110OuterCall.lean",
+        "research/work/Q110/outer/attempt.md",
+        "research/work/Q110/outer/count.py"
+      ],
+      "reviews": [
+        "reviews/q110-outer.md"
       ]
     }
   ]

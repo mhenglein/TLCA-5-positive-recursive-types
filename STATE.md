@@ -93,6 +93,8 @@ If a closed positive two-head term fails strict System F, exactly one literal la
 
 A smallest separator must contain a redex. At every such site its supplied argument must be a non-variable term. Reversing a variable alias preserves the exact target judgment in scope, regardless of duplication. [New minimality theorem](research/claims/C069.md) A redex at its root must duplicate the bound variable. Under a larger context it can also erase an open argument. Exact one-use expansion works under arbitrary binders and at every Fω result type. [Minimality and the open-erasure control](research/claims/C046.md)
 
+A smallest closed separator cannot contain x U if x is bound by a leading lambda and U is a variable with any number of lambdas in front. This applies under inner binders too. The proof replaces one call by a fresh outer parameter. [Shortening theorem and executable test](research/claims/C165.md)
+
 On the separate closed S/K basis, a smallest witness must start with S applied to at least two arguments and contain at least eleven leaves. The complete search covered 5,840,806 trees. It left 224 after the graph tests. Explicit System F certificates type all 224, including the last case solved by the obstruction chat. A separate 17-leaf tree is positive and Fω-typable, and reduces to the published example 22K outside System F. This checks why targeting Fω matters beyond the finite search. [Ten-leaf evidence](experiments/records/E001.md) · [Seventeen-leaf control](research/work/Q012/round-three/sk-numeral-control.md)
 
 ## Independent next contributions
