@@ -66,8 +66,10 @@ binds the occurrence of \(a\) in \(L_a\). Set
 \begin{theorem}\label{thm:main}
 Let \(o\) be a type variable and \(R=\mu X.o\to X\).
 The closed term \(M\) in \cref{eq:witness} has positive recursive
-type \(o\to R\to R\) in the empty term context. No well-formed
-finite environment assigns \(M\) any Curry-style \(\Fw\) type.
+type \(o\to R\to R\) in the empty term context. For every finite kind
+context \(\Delta\), well-formed finite term context \(\Gamma\) and proper
+type \(A\), the Curry-style \(\Fw\) judgment
+\(\Delta;\Gamma\jdg M:A\) is underivable.
 \end{theorem}
 
 Counting each variable occurrence, application and lambda once gives
@@ -160,8 +162,10 @@ generalization or instantiation at either use of \(f\).
 If \(\Fw\) types \(M\), there is a finite kind context \(\Delta\) and a
 proper type \(G_0\) in it with both of the following properties.
 \begin{enumerate}
-\item The body \(\lambda y.g\,(\lambda z.g\,(g\,y))\) has a typing
-      in a well-formed term context extended by \(g:G_0\).
+\item For some well-formed term context \(\Gamma\) and proper type \(B\),
+      \[
+        \Delta;\Gamma,g:G_0\jdg \lambda y.g\,(\lambda z.g\,(g\,y)):B.
+      \]
 \item \(K\) has type \(G_0\sigma_K\), and \(L_a\) has type \(G_0\sigma_L\).
       Here each \(\sigma\) substitutes well-kinded constructors for the
       variables of \(\Delta\). The target kind contexts, term contexts and
@@ -228,8 +232,10 @@ The variable \(X\) at the end of the path is its \emph{terminal head}.
 
 Substitution passes under arrows and universals. Reducing the arguments of
 \(X\,\vec C\) cannot change its variable head, even at higher kinds. Each
-existing arrow survives. Only replacing \(X\) can add more. The count is exact if the terminal expression
-still has a variable head after substitution and normalization.
+existing arrow survives. Only replacing \(X\) can add more. We call
+the count \emph{exact} when the length is unchanged. This holds if
+the terminal expression still has a variable head after substitution
+and normalization.
 For instance, \(Y\to X\,Y\) has length one for
 \(X:\kind\to\kind\) and \(Y:\kind\). Replacing \(X\) by
 \(\lambda Z{:}\kind.Z\to Z\) changes the normal form to
@@ -353,7 +359,10 @@ has 24 nodes. With the same \(F\) as in \cref{eq:witness}, it is
   \lambda a.\bigl(\lambda f.f\,(\lambda r.r\,(a\,(f\,(\lambda v.v))))\bigr)\,F .
 \]
 It has no \(\Fw\) typing and has positive type \(((R\to R)\to o)\to(R\to R)\).
-The least possible size of a closed separator remains open.
+The least possible size of a closed separator remains open. The
+\href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/0c44dbb02d1f3452427df36433407c214011602d/formal/Problem5/Work/Q110Identity.lean\#L10-L40}{separate Lean proof}
+can be checked in \code{formal/} with
+\code{lake build Problem5.Work.Q110Identity}.
 
 \section{Formal verification and reproducibility}\label{sec:lean}
 Lean checks that replacing the bound names of the displayed \(M\) by binder
@@ -422,7 +431,7 @@ The script builds the original theorem
 \code{Problem5.Solution.separation} and the direct proof from source. It checks
 the witness and axiom dependencies and replays both proofs in a
 fresh kernel. The final theorem uses propositional extensionality,
-classical choice and quotient soundness.
+classical choice and quotient soundness. This standalone check covers the 28-node result.
 
 \paragraph{Acknowledgement.}
 The research software is credited to Marcus Henglein.

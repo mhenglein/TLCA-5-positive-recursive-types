@@ -47,3 +47,15 @@ trees used by that run and this edition agree throughout `standalone/`.
 Run `./standalone/check.sh` and `python3 scripts/check_paper.py` from
 the repository root. To typeset without Lean or Git, extract the source
 ZIP and run `tectonic separation.tex`.
+
+Independent internal reading checked the shared declaration, endpoint
+bounds and named versus indexed scope against Lean. The final text makes
+the quantifiers explicit, defines exactness, and distinguishes the
+standalone proof from the newly linked 24-node declaration. A separate
+reader checked layout, attribution and the standalone package. The
+last changes were rebuilt and all six pages inspected again.
+
+The first clean reproduction at `27e6f42` passed the paper and repository
+checks. Experiment E003 reached its 600-second wall limit on a busy
+machine, so that run was inconclusive. The final replay keeps the same
+limit and inputs.
