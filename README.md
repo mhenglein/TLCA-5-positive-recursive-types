@@ -18,7 +18,7 @@ M = λa.(λf.f (λr.r (a (f I)))) F
 
 With R = μX.o→X and G = R→R, M has positive type (G→o)→G. Both calls to f must share one declaration. The two ways F calls its input impose incompatible requirements on that declaration in Fω. [24-node proof](formal/Problem5/Work/Q110Identity.lean)
 
-**The minimum remains open between 15 and 24.** [Lean rules out every size through 14](research/claims/C155.md). The two [size-15 tables](research/questions/Q118.md) are checked. Proving that the tests and tables cover all closed inputs is a separate step.
+**The minimum remains open between 16 and 24.** [Lean rules out every size through 15](research/claims/C172.md). The [coverage proof](research/work/Q118/coverage/Q118SizeFifteen.lean) accounts for every in-scope variable choice and uses the exact tables of 642 typings and 27,724 exclusions.
 
 **New results.** Keeping F and replacing the expression inside the peel λr.r V by any in-scope V cannot improve on 24 in [this family](research/claims/C164.md). In any smallest example, a variable bound by a leading lambda cannot take a variable as its argument, even inside a local lambda. [Shortening proof](research/claims/C165.md)
 

@@ -2,7 +2,7 @@
 
 13 December 2026, Q118 coverage session on `codex/tlca5-q118-coverage`.
 Base `512e7fe7ff105e71fcb361ee328d7f988ece6deb`. [Scope](https://github.com/mhenglein/TLCA-5-positive-recursive-types/issues/120#issuecomment-7672970171).
-Status is exploratory.
+Completed. [Universal theorem](../../../claims/C172.md). Interim checkpoints below record the order of the work.
 
 ## Exact question
 
@@ -50,7 +50,7 @@ from clean source, inspect all pages, check attribution and proof scope, and
 verify the exact files and links on GitHub before reporting publication.
 Keep provisional minimum-size work separate from the established existence proof.
 
-### Public paper readback
+### Initial paper readback before the [journal revision](../../../../paper/separation.tex)
 
 On 13 December 2026 GitHub reported public `main` at `512e7fe7ff105e71fcb361ee328d7f988ece6deb`.
 The [LaTeX](https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/512e7fe7ff105e71fcb361ee328d7f988ece6deb/paper/separation.tex)
@@ -65,7 +65,11 @@ example. It makes no assertion of minimality.
 
 ## Reproduction and interim evidence
 
-Use Python 3.12 and Lean 4.33.1. The second command needs a fresh output
+Use Python 3.12 and Lean 4.33.1. For a clean rebuild use a fresh
+checkout with no formal/.lake directory. The script respects existing
+Lake caches. The dedicated command below checks the finite rows and
+final theorem separately from the ordinary Lake build and its axiom
+audit. The second command needs a fresh output
 directory. Reuse the original replay and JSONL if present. The first command
 costs a full scan and 65 module checks on a fresh machine.
 
@@ -122,3 +126,22 @@ reducing just the singleton operand. Both lemmas passed leanchecker
 and use only propext and Quot.sound. A comparison with the original
 generated sources found a change only to the unstarted zero row.
 The proof and tests for every other row were left in place.
+
+## Final replay
+
+Lean 4.33.1 checked every row from k = 12 down to k = 0, the
+projection case and both exact table equalities. The kernel replay
+of row 1 was interrupted after compilation. It was restarted from
+the completed module. No incomplete replay was counted as a pass.
+The combined module imports every row. No row hypothesis remains.
+All 17 expected axiom sets matched. The six final theorems use
+propext, Classical.choice and Quot.sound.
+
+The checked source at e7575cb was run in stages, reusing the completed
+C160 replay. Regenerating only the index and row sources reproduced
+their bytes. The 25 staged files, including Q118Zero.lean and
+Q118SizeFifteen.lean, have SHA-256 `fb4c2f24559ff4a0c34c72e6e6d452ad6b711d27435e786b313681f4077119e2`.
+Hash the sorted filenames, each followed by a zero byte and the file
+contents. This is a reproducibility check. Exhaustion comes from
+[the Lean proof](Q118SizeFifteen.lean). Only the four general helpers
+are part of the ordinary formal build.

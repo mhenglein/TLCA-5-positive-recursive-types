@@ -292,7 +292,9 @@ import Problem5.Work.Q110Sixteen
 import Problem5.Work.Q110SixteenCuts
 import Problem5.Work.Q110StrictSixteen
 import Problem5.Work.Q110Local
+import Problem5.Work.Q110Spine
 import Problem5.Work.Q118CoverageDepth
 import Problem5.Work.Q118CoverageShapes
 import Problem5.Work.Q118CoverageLookup
 import Problem5.Work.Q118CoverageBatch
+import Problem5.Work.Q111Literal

@@ -5438,7 +5438,7 @@
       "status": "open",
       "path": "research/questions/Q110.md",
       "owner": "",
-      "next_step": "Improve the interval 15 to 24. In Q118 only the universal size-fifteen coverage theorem remains.",
+      "next_step": "Improve the interval 16 to 24. Check coverage of all least separators at size sixteen.",
       "depends_on": [
         "C141",
         "C069",
@@ -5472,7 +5472,15 @@
         "research/claims/C160.md",
         "research/claims/C163.md",
         "research/claims/C164.md",
-        "research/claims/C165.md"
+        "research/claims/C165.md",
+        "research/claims/C166.md",
+        "research/claims/C167.md",
+        "research/claims/C168.md",
+        "research/claims/C169.md",
+        "research/claims/C170.md",
+        "research/claims/C171.md",
+        "research/claims/C172.md",
+        "research/claims/C173.md"
       ],
       "reviews": []
     },
@@ -5555,10 +5563,10 @@
     {
       "id": "Q111",
       "title": "Is 24 minimal for the literal identity and peel construction?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q111.md",
       "owner": "",
-      "next_step": "Check the family enumeration and each source exclusion in Lean.",
+      "next_step": "Use the family minimum in C173 to focus the unrestricted search on other constructions.",
       "depends_on": [
         "C144",
         "E005"
@@ -5566,9 +5574,12 @@
       "evidence": [
         "research/work/Q110/compact/census.md",
         "research/work/Q110/compact/literal_census.py",
-        "formal/Problem5/Work/Q110Identity.lean"
+        "formal/Problem5/Work/Q110Identity.lean",
+        "research/claims/C173.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/q111-literal.md"
+      ]
     },
     {
       "id": "C146",
@@ -6022,7 +6033,7 @@
       "status": "established",
       "path": "research/claims/C159.md",
       "owner": "",
-      "next_step": "Connect the two initial tests and all certified residual subjects to every closed fifteen-node term.",
+      "next_step": "Use C172 for all sizes through fifteen.",
       "depends_on": [
         "C153",
         "C155"
@@ -6031,7 +6042,8 @@
         "formal/Problem5/Work/Q118Positive.lean",
         "research/work/Q118/check_positive.py",
         "research/work/Q118/scout.py",
-        "research/work/Q118/scan.lean"
+        "research/work/Q118/scan.lean",
+        "research/claims/C172.md"
       ],
       "reviews": [
         "reviews/q118-fifteen.md"
@@ -6040,10 +6052,10 @@
     {
       "id": "Q118",
       "title": "Does any closed fifteen-node term separate the systems?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q118.md",
       "owner": "",
-      "next_step": "Connect the two initial tests and all certified residual subjects to every closed fifteen-node term.",
+      "next_step": "Use C172 for all sizes through fifteen.",
       "depends_on": [
         "C155",
         "C159",
@@ -6053,9 +6065,12 @@
         "research/work/Q118/census.md",
         "research/work/Q118/scout.py",
         "research/claims/C159.md",
-        "research/claims/C160.md"
+        "research/claims/C160.md",
+        "research/claims/C172.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/q118-coverage.md"
+      ]
     },
     {
       "id": "C160",
@@ -6063,7 +6078,7 @@
       "status": "established",
       "path": "research/claims/C160.md",
       "owner": "",
-      "next_step": "Prove that the size-fifteen partition covers every closed raw term.",
+      "next_step": "Use C172 for all sizes through fifteen.",
       "depends_on": [
         "C148",
         "C154",
@@ -6073,7 +6088,8 @@
         "research/work/Q118/negative-replay/certify_fifteen.py",
         "research/work/Q118/negative-replay/README.md",
         "formal/Problem5/Work/Q038SourceSemantics.lean",
-        "research/work/Q118/negative-replay/replay.py"
+        "research/work/Q118/negative-replay/replay.py",
+        "research/claims/C172.md"
       ],
       "reviews": [
         "reviews/q118-fifteen.md"
@@ -6311,6 +6327,79 @@
       ],
       "reviews": [
         "reviews/q110-local.md"
+      ]
+    },
+    {
+      "id": "C171",
+      "title": "A repeated variable must take more arguments in the inner call",
+      "status": "established",
+      "path": "research/claims/C171.md",
+      "owner": "",
+      "next_step": "Use the inequality to reduce the number of separate source certificates at larger sizes.",
+      "depends_on": [
+        "C045",
+        "C167"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110Spine.lean",
+        "research/work/Q110/spine/attempt.md",
+        "research/work/Q110/spine/compare.py",
+        "research/work/Q110/spine/scan.lean",
+        "formal/Problem5/Work/Q112GraphThirteen.lean"
+      ],
+      "reviews": [
+        "reviews/q110-spine.md"
+      ]
+    },
+    {
+      "id": "C172",
+      "title": "Every closed separator has at least sixteen nodes",
+      "status": "established",
+      "path": "research/claims/C172.md",
+      "owner": "",
+      "next_step": "Test whether the restrictions on least separators suffice for the next size.",
+      "depends_on": [
+        "C144",
+        "C155",
+        "C159",
+        "C160"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q118CoverageDepth.lean",
+        "formal/Problem5/Work/Q118CoverageShapes.lean",
+        "formal/Problem5/Work/Q118CoverageLookup.lean",
+        "formal/Problem5/Work/Q118CoverageBatch.lean",
+        "research/work/Q118/coverage/attempt.md",
+        "research/work/Q118/coverage/Q118Zero.lean",
+        "research/work/Q118/coverage/Q118SizeFifteen.lean",
+        "research/work/Q118/coverage/check.py",
+        "research/work/Q118/coverage/generate.py"
+      ],
+      "reviews": [
+        "reviews/q118-coverage.md"
+      ]
+    },
+    {
+      "id": "C173",
+      "title": "The four marked calls require at least 24 nodes for a positive typing",
+      "status": "established",
+      "path": "research/claims/C173.md",
+      "owner": "",
+      "next_step": "A shorter witness must change the surrounding form or one of the four marked calls.",
+      "depends_on": [
+        "C045",
+        "C144"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q111Literal.lean",
+        "research/work/Q111/attempt.md",
+        "research/work/Q111/Q111Minimum.lean",
+        "research/work/Q111/check.py",
+        "research/work/Q110/compact/literal_census.py",
+        "formal/Problem5/Work/Q112GraphThirteen.lean"
+      ],
+      "reviews": [
+        "reviews/q111-literal.md"
       ]
     }
   ]

@@ -644,11 +644,11 @@ No records yet.
 
 - [C159: All 642 graph-positive fifteen-node residuals have strict System F typings](../research/claims/C159.md) (established)
   - Owner: unassigned
-  - Next: Connect the two initial tests and all certified residual subjects to every closed fifteen-node term.
+  - Next: Use C172 for all sizes through fifteen.
 
 - [C160: All 27,724 negative fifteen-node residuals fail positive typing](../research/claims/C160.md) (established)
   - Owner: unassigned
-  - Next: Prove that the size-fifteen partition covers every closed raw term.
+  - Next: Use C172 for all sizes through fifteen.
 
 - [C161: Three shared callbacks accept their own outputs any finite number of times](../research/claims/C161.md) (established)
   - Owner: unassigned
@@ -689,6 +689,18 @@ No records yet.
 - [C170: A call on a leading parameter must depend on a local binder](../research/claims/C170.md) (established)
   - Owner: unassigned
   - Next: Test stronger restrictions on arguments with a local operator.
+
+- [C171: A repeated variable must take more arguments in the inner call](../research/claims/C171.md) (established)
+  - Owner: unassigned
+  - Next: Use the inequality to reduce the number of separate source certificates at larger sizes.
+
+- [C172: Every closed separator has at least sixteen nodes](../research/claims/C172.md) (established)
+  - Owner: unassigned
+  - Next: Test whether the restrictions on least separators suffice for the next size.
+
+- [C173: The four marked calls require at least 24 nodes for a positive typing](../research/claims/C173.md) (established)
+  - Owner: unassigned
+  - Next: A shorter witness must change the surrounding form or one of the four marked calls.
 
 ## Experiments
 
@@ -1156,11 +1168,11 @@ No records yet.
 
 - [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (open)
   - Owner: unassigned
-  - Next: Improve the interval 15 to 24. In Q118 only the universal size-fifteen coverage theorem remains.
+  - Next: Improve the interval 16 to 24. Check coverage of all least separators at size sixteen.
 
-- [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (open)
+- [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (resolved)
   - Owner: unassigned
-  - Next: Check the family enumeration and each source exclusion in Lean.
+  - Next: Use the family minimum in C173 to focus the unrestricted search on other constructions.
 
 - [Q112: Can the global separator lower bound reach fourteen nodes?](../research/questions/Q112.md) (resolved)
   - Owner: unassigned
@@ -1186,9 +1198,9 @@ No records yet.
   - Owner: unassigned
   - Next: Use C157 for the complete single-binder result.
 
-- [Q118: Does any closed fifteen-node term separate the systems?](../research/questions/Q118.md) (open)
+- [Q118: Does any closed fifteen-node term separate the systems?](../research/questions/Q118.md) (resolved)
   - Owner: unassigned
-  - Next: Connect the two initial tests and all certified residual subjects to every closed fifteen-node term.
+  - Next: Use C172 for all sizes through fifteen.
 
 - [Q119: Can mixed application and binder deletions yield a smaller separator?](../research/questions/Q119.md) (open)
   - Owner: unassigned

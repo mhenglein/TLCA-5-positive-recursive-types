@@ -15804,6 +15804,40 @@
       "allowed_axioms": []
     },
     {
+      "name": "Problem5.Work.Q110Spine.more",
+      "module": "Problem5.Work.Q110Spine",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Spine.necessary",
+      "module": "Problem5.Work.Q110Spine",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Spine.realizable",
+      "module": "Problem5.Work.Q110Spine",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Spine.controls",
+      "module": "Problem5.Work.Q110Spine",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
       "name": "Problem5.Work.Q118CoverageDepth.depthSound",
       "module": "Problem5.Work.Q118CoverageDepth",
       "allowed_axioms": [
@@ -15856,6 +15890,39 @@
       "module": "Problem5.Work.Q118CoverageShapes",
       "allowed_axioms": [
         "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q111Literal.callbackSize",
+      "module": "Problem5.Work.Q111Literal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q111Literal.clientSize",
+      "module": "Problem5.Work.Q111Literal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q111Literal.covered",
+      "module": "Problem5.Work.Q111Literal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q111Literal.attained",
+      "module": "Problem5.Work.Q111Literal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
       ]
     }
   ]
