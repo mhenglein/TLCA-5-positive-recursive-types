@@ -291,3 +291,4 @@ import Problem5.Work.Q110Head
 import Problem5.Work.Q110Sixteen
 import Problem5.Work.Q110SixteenCuts
 import Problem5.Work.Q110StrictSixteen
+import Problem5.Work.Q110Local

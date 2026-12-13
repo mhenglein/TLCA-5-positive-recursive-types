@@ -15788,6 +15788,20 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q110Local.necessary",
+      "module": "Problem5.Work.Q110Local",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Local.controls",
+      "module": "Problem5.Work.Q110Local",
+      "allowed_axioms": []
     }
   ]
 }

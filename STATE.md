@@ -95,6 +95,8 @@ A smallest separator must contain a redex. At every such site its supplied argum
 
 A smallest closed separator cannot contain x U if x is bound by a leading lambda and U is a variable with any number of lambdas in front. This applies under inner binders too. The proof replaces one call by a fresh outer parameter. [Shortening theorem and executable test](research/claims/C165.md)
 
+In any call x U on a leading parameter of a smallest separator, U must use a binder between the leading prefix and the call. If U is beta-normal, it must apply such a variable as a function. [Local argument theorem](research/claims/C170.md)
+
 After its leading lambdas, every smallest closed separator must start with a redex that duplicates a nonvariable argument. This rule continues through either child of applications up to the next lambda. Together the two structural tests leave 1,372,734 possible size-16 terms in a computational count. [Proof and scope](research/claims/C166.md)
 
 Lean proves that every least closed separator belongs to the restricted search and passes three further redex tests. At 16 nodes the run leaves 26,995 negative and 1,435 graph-positive residuals. All 1,435 have checked target typings. [Target table](research/claims/C168.md) [Theorem and limits](research/claims/C167.md)

@@ -2232,3 +2232,6 @@ import Problem5
 #print axioms Problem5.Work.Q110StrictSixteen.external
 #print axioms Problem5.Work.Q110StrictSixteen.internal
 #print axioms Problem5.Work.Q110StrictSixteen.literal
+
+#print axioms Problem5.Work.Q110Local.necessary
+#print axioms Problem5.Work.Q110Local.controls
