@@ -698,6 +698,10 @@ No records yet.
   - Owner: unassigned
   - Next: Test whether the restrictions on least separators suffice for the next size.
 
+- [C173: The four marked calls require at least 24 nodes for a positive typing](../research/claims/C173.md) (established)
+  - Owner: unassigned
+  - Next: A shorter witness must change the surrounding form or one of the four marked calls.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -1166,9 +1170,9 @@ No records yet.
   - Owner: unassigned
   - Next: Improve the interval 16 to 24. Check coverage of all least separators at size sixteen.
 
-- [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (open)
+- [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (resolved)
   - Owner: unassigned
-  - Next: Check the family enumeration and each source exclusion in Lean.
+  - Next: Use the family minimum in C173 to focus the unrestricted search on other constructions.
 
 - [Q112: Can the global separator lower bound reach fourteen nodes?](../research/questions/Q112.md) (resolved)
   - Owner: unassigned

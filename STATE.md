@@ -8,6 +8,8 @@ Lean rules out all 381 proper application prunings of the 24-node witness. It al
 
 Keeping F = λg y.g (λz.g (g y)), the least closed separator of the form λa.(λf.f (λr.r V)) F has exactly 24 nodes. Lean allows arbitrary V and excludes all 239 shorter choices. [Fixed callback proof](research/claims/C164.md)
 
+The same minimum holds in the family with the four marked calls f I, f (λr.r U), g (g V) and g (λz.g W). All 1,068 shorter terms in this family fail positive typing. [Exact syntax and family minimum](research/claims/C173.md)
+
 One positive fold suffices even when its conclusion must be the immediate argument of an application. The checked expanded term reduces in five steps to the separator. [C142](research/claims/C142.md) · [Verification receipt](results/problem-5-separation.json)
 
 ## Earlier bounds and related results
@@ -111,7 +113,6 @@ On the separate closed S/K basis, a smallest witness must start with S applied t
 |---|---|
 | [#112 · Smallest closed separator](https://github.com/mhenglein/positive-recursive-types/issues/112) | Search sizes 16 through 23 or raise the universal lower bound. [Scope and node count](research/questions/Q110.md) |
 | [#121 · Mixed deletions](https://github.com/mhenglein/positive-recursive-types/issues/121) | Check the full edit closure of the 24-node witness. [Question and census](research/questions/Q119.md) |
-| [#113 · Literal identity and peel](https://github.com/mhenglein/positive-recursive-types/issues/113) | Certify the family census below 24 in Lean. [Grammar and counts](research/questions/Q111.md) |
 | [#115 · Shorter beta ancestors](https://github.com/mhenglein/positive-recursive-types/issues/115) | Check longer paths into the literal construction. [Two-step exclusion](research/questions/Q113.md) |
 | [#52 · Force a type cycle](https://github.com/mhenglein/positive-recursive-types/issues/52) | Construct a nonnormal positive operator whose every target input fails the exact K test. Pure variable aliases, single-use expansions and safe erasures along a path to normal form preserve an explicit K input. [Lean criterion](research/claims/C057.md) |
 | [#35 · Fixed-observer search](https://github.com/mhenglein/positive-recursive-types/issues/35) | Start beyond size 17. Prefer positive applications outside the let-polymorphic cases. The 22K control shows where System F proofs reach their limit. |

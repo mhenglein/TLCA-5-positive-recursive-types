@@ -5479,7 +5479,8 @@
         "research/claims/C169.md",
         "research/claims/C170.md",
         "research/claims/C171.md",
-        "research/claims/C172.md"
+        "research/claims/C172.md",
+        "research/claims/C173.md"
       ],
       "reviews": []
     },
@@ -5562,10 +5563,10 @@
     {
       "id": "Q111",
       "title": "Is 24 minimal for the literal identity and peel construction?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q111.md",
       "owner": "",
-      "next_step": "Check the family enumeration and each source exclusion in Lean.",
+      "next_step": "Use the family minimum in C173 to focus the unrestricted search on other constructions.",
       "depends_on": [
         "C144",
         "E005"
@@ -5573,9 +5574,12 @@
       "evidence": [
         "research/work/Q110/compact/census.md",
         "research/work/Q110/compact/literal_census.py",
-        "formal/Problem5/Work/Q110Identity.lean"
+        "formal/Problem5/Work/Q110Identity.lean",
+        "research/claims/C173.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/q111-literal.md"
+      ]
     },
     {
       "id": "C146",
@@ -6373,6 +6377,29 @@
       ],
       "reviews": [
         "reviews/q118-coverage.md"
+      ]
+    },
+    {
+      "id": "C173",
+      "title": "The four marked calls require at least 24 nodes for a positive typing",
+      "status": "established",
+      "path": "research/claims/C173.md",
+      "owner": "",
+      "next_step": "A shorter witness must change the surrounding form or one of the four marked calls.",
+      "depends_on": [
+        "C045",
+        "C144"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q111Literal.lean",
+        "research/work/Q111/attempt.md",
+        "research/work/Q111/Q111Minimum.lean",
+        "research/work/Q111/check.py",
+        "research/work/Q110/compact/literal_census.py",
+        "formal/Problem5/Work/Q112GraphThirteen.lean"
+      ],
+      "reviews": [
+        "reviews/q111-literal.md"
       ]
     }
   ]

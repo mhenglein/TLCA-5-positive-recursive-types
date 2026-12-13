@@ -2248,3 +2248,8 @@ import Problem5
 #print axioms Problem5.Work.Q118CoverageLookup.classify
 #print axioms Problem5.Work.Q118CoverageShapes.joinChunks
 #print axioms Problem5.Work.Q118CoverageShapes.bucketOfChunk
+
+#print axioms Problem5.Work.Q111Literal.callbackSize
+#print axioms Problem5.Work.Q111Literal.clientSize
+#print axioms Problem5.Work.Q111Literal.covered
+#print axioms Problem5.Work.Q111Literal.attained
