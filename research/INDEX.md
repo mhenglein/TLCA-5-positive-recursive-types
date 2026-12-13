@@ -670,6 +670,10 @@ No records yet.
   - Owner: unassigned
   - Next: Combine the leading-parameter test with the size search in Q110.
 
+- [C166: Every smallest closed separator has a duplicating head redex with a nonvariable argument](../research/claims/C166.md) (established)
+  - Owner: unassigned
+  - Next: Prove coverage for the restricted grammar before using it for a size bound.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)

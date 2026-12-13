@@ -2209,3 +2209,13 @@ import Problem5
 #print axioms Problem5.Work.Q108UnaryReserve.capturedPushRigidBoth
 #print axioms Problem5.Work.Q108UnaryReserve.capturedDuplicatedBoth
 #print axioms Problem5.Work.Q108UnaryReserve.capturedDuplicatedRigidBoth
+
+#print axioms Problem5.Work.Q110Head.available
+#print axioms Problem5.Work.Q110Head.argument
+#print axioms Problem5.Work.Q110Head.noVariable
+#print axioms Problem5.Work.Q110Head.duplicate
+#print axioms Problem5.Work.Q110Head.noAlias
+#print axioms Problem5.Work.Q110Head.required
+#print axioms Problem5.Work.Q110Head.notProjection
+#print axioms Problem5.Work.Q110Head.head
+#print axioms Problem5.Work.Q110Head.controls

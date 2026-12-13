@@ -95,6 +95,8 @@ A smallest separator must contain a redex. At every such site its supplied argum
 
 A smallest closed separator cannot contain x U if x is bound by a leading lambda and U is a variable with any number of lambdas in front. This applies under inner binders too. The proof replaces one call by a fresh outer parameter. [Shortening theorem and executable test](research/claims/C165.md)
 
+After its leading lambdas, every smallest closed separator must start with a redex that duplicates a nonvariable argument. This rule continues through either child of applications up to the next lambda. Together the two structural tests leave 1,372,734 possible size-16 terms in a computational count. [Proof and scope](research/claims/C166.md)
+
 On the separate closed S/K basis, a smallest witness must start with S applied to at least two arguments and contain at least eleven leaves. The complete search covered 5,840,806 trees. It left 224 after the graph tests. Explicit System F certificates type all 224, including the last case solved by the obstruction chat. A separate 17-leaf tree is positive and Fω-typable, and reduces to the published example 22K outside System F. This checks why targeting Fω matters beyond the finite search. [Ten-leaf evidence](experiments/records/E001.md) · [Seventeen-leaf control](research/work/Q012/round-three/sk-numeral-control.md)
 
 ## Independent next contributions

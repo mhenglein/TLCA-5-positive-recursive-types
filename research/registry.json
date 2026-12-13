@@ -6204,6 +6204,27 @@
       "reviews": [
         "reviews/q110-outer.md"
       ]
+    },
+    {
+      "id": "C166",
+      "title": "Every smallest closed separator has a duplicating head redex with a nonvariable argument",
+      "status": "established",
+      "path": "research/claims/C166.md",
+      "owner": "",
+      "next_step": "Prove coverage for the restricted grammar before using it for a size bound.",
+      "depends_on": [
+        "C046",
+        "C069",
+        "C165"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110Head.lean",
+        "research/work/Q110/head/attempt.md",
+        "research/work/Q110/head/combined.py"
+      ],
+      "reviews": [
+        "reviews/q110-head.md"
+      ]
     }
   ]
 }
