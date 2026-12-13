@@ -15,6 +15,8 @@ HELPERS = ["Q110CoverageSixteen", "Q110CoverageSixteenBatch"]
 MODULE = "Q110SizeSixteen"
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 EXPECTED = {
+    "Q110CoverageSixteen.shortOperator": {"propext", "Quot.sound"},
+    "Q110CoverageSixteen.bareArgument": {"propext", "Quot.sound"},
     "Q110CoverageSixteen.exhaust": STANDARD,
     "Q110CoverageSixteen.joinChunks": STANDARD,
     "Q110CoverageSixteen.bucketOfChunk": {"propext"},
@@ -71,6 +73,7 @@ def main():
     source = out / "src/Problem5/Work"
     generate(args.export, source)
     shutil.copy2(HERE / (MODULE + ".lean"), source)
+    shutil.copy2(HERE / "Q110SixteenBoundary.lean", source)
     deps = [*HELPERS, "Q110StrictSixteen", "Q115SystemFCert", "Q118CoverageBatch",
             "Q118Positive", "Q115SizeFourteen", "Q112GraphThirteen"]
     subprocess.run(["lake", "build", *["Problem5.Work." + d for d in deps]],
@@ -94,7 +97,7 @@ def main():
     for name in [*HELPERS, "Q110StrictSixteenTable", "Q110NegativeSixteen", "Q118SizeFifteen"]:
         replay(name)
     parts = sorted(path.stem for path in source.glob("Q110IndexSixteenPart*.lean"))
-    for name in [*parts, "Q110IndexSixteen", "Q110IndexSixteenExact", "Q110SixteenOmissions",
+    for name in ["Q110SixteenBoundary", *parts, "Q110IndexSixteen", "Q110IndexSixteenExact", "Q110SixteenOmissions",
                  *(f"Q110RowSixteen{i:02d}" for i in reversed(range(14))), MODULE]:
         subprocess.run([lean, "-DwarningAsError=true", source / (name + ".lean"),
                         "-o", lib / "Problem5/Work" / (name + ".olean")],

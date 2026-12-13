@@ -67,3 +67,16 @@ Rows 13 through 04 passed compilation and kernel replay. Rows 03
 through 00, endpoint controls, the combined theorem, the size-15
 lower bound and the full audit remain pending. There is no new
 universal size bound at this checkpoint.
+
+## Small operands
+
+For the last three rows, with at most two leading lambdas, the
+two-node operator has only one variable leaf. At three nodes a
+variable in operator position already fails the head condition.
+This leaves a double lambda with a single variable. In both cases
+duplication is impossible whatever the argument. With no prefix,
+a bare variable argument is out of scope. Q110SixteenBoundary
+proves these statements for an arbitrary fallback test. Both
+theorems passed kernel replay with only propext and Quot.sound.
+Only the three unstarted rows changed. All other generated files
+matched byte for byte. Each row still requires all 15 splits.

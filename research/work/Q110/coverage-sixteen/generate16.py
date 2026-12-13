@@ -104,8 +104,10 @@ theorem negExact : subjects negatives = Q110NegativeSixteen.negativeCases := by
                          f"(Q110SixteenCuts.cut {m} || test {other} {m}) = false := by decide +kernel")
     module(out, "Q110SixteenOmissions", ["Q110IndexSixteen"], "\n".join(tests))
     for k in range(14):
-        module(out, f"Q110RowSixteen{k:02d}", ["Q110IndexSixteen", "Q110CoverageSixteenBatch"],
-               f"open Q110CoverageSixteen\ncertify_sixteen_row row{k} using fallback at {k}\n")
+        helper = "Q110SixteenBoundary" if k <= 2 else "Q110CoverageSixteenBatch"
+        command = "certify_boundary_row" if k <= 2 else "certify_sixteen_row"
+        module(out, f"Q110RowSixteen{k:02d}", ["Q110IndexSixteen", helper],
+               f"open Q110CoverageSixteen\n{command} row{k} using fallback at {k}\n")
 
 
 if __name__ == "__main__":
