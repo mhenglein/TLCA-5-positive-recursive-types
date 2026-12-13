@@ -5455,7 +5455,8 @@
         "research/claims/C157.md",
         "research/claims/C159.md",
         "research/claims/C160.md",
-        "research/claims/C163.md"
+        "research/claims/C163.md",
+        "research/claims/C164.md"
       ],
       "reviews": []
     },
@@ -6148,6 +6149,25 @@
       ],
       "reviews": [
         "reviews/q119-mixed.md"
+      ]
+    },
+    {
+      "id": "C164",
+      "title": "Varying the argument of the peel alone cannot beat 24 nodes",
+      "status": "established",
+      "path": "research/claims/C164.md",
+      "owner": "",
+      "next_step": "Vary the client or callback in Q110.",
+      "depends_on": [
+        "C144"
+      ],
+      "evidence": [
+        "research/work/Q110/payload/attempt.md",
+        "research/work/Q110/payload/Q110Payload.lean.in",
+        "research/work/Q110/payload/check.py"
+      ],
+      "reviews": [
+        "reviews/q110-payload.md"
       ]
     }
   ]

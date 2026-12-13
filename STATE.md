@@ -6,6 +6,8 @@ The smallest closed separator has between 15 and 24 nodes. Lean checks both boun
 
 Lean rules out all 381 proper application prunings of the 24-node witness. It also rules out all 30 ways to remove one lambda and rebind its uses. [Application deletions](research/claims/C156.md) · [Binder removals](research/claims/C157.md)
 
+Keeping F = λg y.g (λz.g (g y)), the least closed separator of the form λa.(λf.f (λr.r V)) F has exactly 24 nodes. Lean allows arbitrary V and excludes all 239 shorter choices. [Fixed callback proof](research/claims/C164.md)
+
 One positive fold suffices even when its conclusion must be the immediate argument of an application. The checked expanded term reduces in five steps to the separator. [C142](research/claims/C142.md) · [Verification receipt](results/problem-5-separation.json)
 
 ## Earlier bounds and related results

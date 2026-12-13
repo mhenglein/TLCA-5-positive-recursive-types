@@ -67,7 +67,8 @@ Exploration may be parallel. Integration is serialized and reviewed.
 - Use a named branch and separate worktree for each implementation or proof attempt.
 - Give each worker a base commit, exact question, allowed paths, dependencies, limits, and required evidence.
 - Use one writer per path. Shared ledgers, generated indexes, import aggregators, and workflows need an explicit integrator.
-- Research workers do not publish directly to `main`. An owner-authorized integrator reviews and validates the combined tree.
+- For owner-directed work, the coordinating agent is the authorized integrator. After review and verification, push scoped commits directly to `main` without a pull request or another approval. Use a fast-forward push only. If the remote advances, inspect the new commits and recheck the combined tree.
+- The coordinating agent posts issue claims and releases as part of the work without asking for approval each time. Keep scratch outputs and private paths local.
 - Record a visible issue claim with session, base SHA, branch, write paths, excluded paths, validation plan, and local-only work.
 - Release file ownership explicitly when stopping, completing, or handing off. A timestamp, missing assignee, or queued task does not release a path.
 - Preserve disagreements and competing results until evidence resolves them. Do not overwrite a worker's branch or use force updates.
@@ -88,6 +89,10 @@ scope have been read back.
 Independent review should check definitions, quantifiers, both directions of a
 reduction, imported theorem hypotheses, and coverage or termination. A second
 implementation that repeats the same optimization is not independent evidence.
+
+## Paper publication
+
+Keep each current paper on public `main` as editable LaTeX with its dependencies and matching PDF. Keep direct links to both files and the build command in the README. For each paper update, build from clean source, inspect the pages and verify the published files and links on GitHub. Credit prior work and separate proved results from open questions.
 
 ## Reproducibility
 
