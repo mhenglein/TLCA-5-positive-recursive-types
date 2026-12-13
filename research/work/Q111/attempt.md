@@ -2,7 +2,7 @@
 
 [Q111 scope](https://github.com/mhenglein/TLCA-5-positive-recursive-types/issues/113#issuecomment-7677516305).
 Base 4a11790. Investigate the whole literal family with arbitrary numbers
-of outer and intervening lambdas. Work in progress.
+of outer and intervening lambdas. Completed. See the final replay below.
 
 1. Recognize each of the four calls at any depth. Update the index of
    the marked binder at every lambda. Do not assume distinct subtrees.
@@ -66,3 +66,23 @@ Each of the four parts has 267 proof subjects. The [combined proof](Q111Minimum.
 requires equality in order with the entire Lean family. The graph
 argument concerns arbitrary positive typings, with no bound on type
 size. Neither the digest nor the counts supply a logical premise.
+
+## Completed replay
+
+The fresh worktree at 8b510ad started without a formal/.lake directory.
+The 124-job build passed. Kernel replay passed for Q111Literal,
+Q110Identity, Q112GraphThirteen, all four parts and Q111Minimum.
+The generated sources matched the earlier ordered export byte for byte.
+The seven axiom checks gave the following results.
+
+| Declarations | Axioms |
+|---|---|
+| callbackSize, clientSize, covered | propext, Quot.sound |
+| exactList | propext |
+| attained, excluded, minimum | propext, Classical.choice, Quot.sound |
+
+The replayed `excluded` theorem has just family membership and the
+strict size bound as hypotheses. The combined `minimum` uses the actual
+witness and gives both the existence of a separator and a lower bound
+on **every positive** term in the family. This settles Q111. It leaves
+open terms that do not exhibit all four calls at these two binders.
