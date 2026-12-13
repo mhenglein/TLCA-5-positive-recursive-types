@@ -140,6 +140,10 @@ retains only the five extra declarations. It omits the draft's
 visibility edits and leaves the audited module unchanged. The excerpt
 is outside the formal imports and awaits independent review before
 any use. It makes no change to the status of Q099 or the minimum.
+A fresh source archive of `540d51d` built the dependencies and
+passed kernel replay of the excerpt with the current module.
+Both versions of typingWithExtra used propext, Classical.choice
+and Quot.sound. Both original file hashes matched after the checks.
 For a separate replay from a clean source archive, use the following
 commands inside its `formal` directory.
 
