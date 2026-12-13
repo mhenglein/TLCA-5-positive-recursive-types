@@ -37,3 +37,27 @@ the earlier size-15 and C168 axiom logs and audits both axiom-free
 C168 partition and count equalities again. The negative input has a
 separate receipt. These checks supplement kernel replay. The combined
 theorem was still pending during this review.
+
+## Final independent review
+
+The final reader found no coverage or quantifier gap. The result
+for a least candidate uses the full set of prefix and left-size
+splits, including the boundary proofs. The traversal restricts a
+variable operator applied to a projection to local indices and
+retains the allowed choices below binders. At 16 nodes C172
+provides minimality against every closed separator. Thus there
+is no circular appeal to the size-16 result.
+
+The reader checked the logs of every row and every index part,
+the clean restart of row 02, the exact list composition, the
+omission controls, the earlier inputs and the final theorem.
+The 27 source files matched and all 15 axiom sets agreed. A
+second check of the named aggregates used copies because direct
+leanchecker discovery had skipped symlinks. The reader verified
+the successful replay and audit. Earlier checkpoint language is
+now explicitly historical.
+
+The resulting `targetThroughSixteen` quantifies over all closed
+positive terms of size at most 16. `minimumBounds` gives a least
+size between 17 and 24 inclusive. Neither theorem asserts that
+17 is attained.

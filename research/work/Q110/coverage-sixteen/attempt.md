@@ -63,9 +63,9 @@ with two digits. Digest checks and omission controls were added
 after index generation. All previously generated modules compared
 byte for byte with those emitted by the updated generator.
 
-Rows 13 through 04 passed compilation and kernel replay. Rows 03
-through 00, endpoint controls, the combined theorem, the size-15
-lower bound and the full audit were pending at this checkpoint. The completed replay is recorded below.
+The initial run covered rows 13 through 04. The three smallest
+prefixes then used the boundary lemmas below. The completed replay
+covers every row, including 03.
 
 ## Small operands
 
