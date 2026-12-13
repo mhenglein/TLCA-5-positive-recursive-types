@@ -5480,9 +5480,12 @@
         "research/claims/C170.md",
         "research/claims/C171.md",
         "research/claims/C172.md",
-        "research/claims/C173.md"
+        "research/claims/C173.md",
+        "research/work/Q110/seventeen/attempt.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/q110-seventeen.md"
+      ]
     },
     {
       "id": "C142",
