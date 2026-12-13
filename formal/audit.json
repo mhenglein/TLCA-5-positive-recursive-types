@@ -15547,6 +15547,157 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q108UnaryReserve.capturedRigidOmega",
+      "module": "Problem5.Work.Q108UnaryReserve",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q108UnaryReserve.capturedRigidTypable",
+      "module": "Problem5.Work.Q108UnaryReserve",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q108UnaryReserve.capturedOmega",
+      "module": "Problem5.Work.Q108UnaryReserve",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q108UnaryReserve.capturedSimple",
+      "module": "Problem5.Work.Q108UnaryReserve",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q108UnaryReserve.capturedPositive",
+      "module": "Problem5.Work.Q108UnaryReserve",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q108UnaryReserve.capturedPushBoth",
+      "module": "Problem5.Work.Q108UnaryReserve",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q108UnaryReserve.capturedPushRigidBoth",
+      "module": "Problem5.Work.Q108UnaryReserve",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q108UnaryReserve.capturedDuplicatedBoth",
+      "module": "Problem5.Work.Q108UnaryReserve",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q108UnaryReserve.capturedDuplicatedRigidBoth",
+      "module": "Problem5.Work.Q108UnaryReserve",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Head.available",
+      "module": "Problem5.Work.Q110Head",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Head.argument",
+      "module": "Problem5.Work.Q110Head",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Head.noVariable",
+      "module": "Problem5.Work.Q110Head",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Head.duplicate",
+      "module": "Problem5.Work.Q110Head",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Head.noAlias",
+      "module": "Problem5.Work.Q110Head",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Head.required",
+      "module": "Problem5.Work.Q110Head",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Head.notProjection",
+      "module": "Problem5.Work.Q110Head",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Head.head",
+      "module": "Problem5.Work.Q110Head",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Head.controls",
+      "module": "Problem5.Work.Q110Head",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }

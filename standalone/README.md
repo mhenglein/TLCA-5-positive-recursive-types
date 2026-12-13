@@ -16,7 +16,7 @@ The command builds two proofs from source. The paper's argument works directly o
 
 ## Read the proof
 
-Start with the [paper](https://github.com/mhenglein/positive-recursive-types/blob/main/paper/separation.pdf) and [the Lean argument](Problem5/Paper.lean). The declarations below are in `Problem5.Paper`. The paper numbers its four lemmas so a reader can move between the argument and the source.
+Start with the [paper](https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/main/paper/separation.pdf) and [the Lean argument](Problem5/Paper.lean). The declarations below are in `Problem5.Paper`. The paper numbers its four lemmas so a reader can move between the argument and the source.
 
 | Mathematical step | Lean declaration |
 | --- | --- |
@@ -29,7 +29,7 @@ Start with the [paper](https://github.com/mhenglein/positive-recursive-types/blo
 
 The lower-level proofs explain [why both uses share a declaration](Problem5/Work/Q109SharedDomain.lean), [how a gap bounds the input and output arrow counts](Problem5/Work/Q109EndpointBounds.lean), and [how the four endpoint cases contradict those bounds](Problem5/Work/Q109TelescopeObstruction.lean). The checker reads the [inductive typing rules](Problem5/Omega.lean), [positive recursive rules](Problem5/Positive.lean) and [existential statement](Problem5/Target.lean) directly. CI also compares the [named typing and conversion rules](Rules.lean) with the original library, and compiles the paper's Lean argument against both copies.
 
-The editable paper is [available as LaTeX](https://github.com/mhenglein/positive-recursive-types/blob/main/paper/separation.tex). To rebuild the PDF, run `tectonic paper/separation.tex` from the repository root.
+The editable paper is [available as LaTeX](https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/main/paper/separation.tex). To rebuild the PDF, run `tectonic paper/separation.tex` from the repository root.
 
 The final theorem uses Lean’s propositional extensionality, classical choice and quotient soundness. The [verification file](Verify.lean) records the exact dependencies of each named step. The package requires no search data or certificate tables.
 
