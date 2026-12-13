@@ -18,9 +18,11 @@ M = λa.(λf.f (λr.r (a (f I)))) F
 
 With R = μX.o→X and G = R→R, M has positive type (G→o)→G. Both calls to f must share one declaration. The two ways F calls its input impose incompatible requirements on that declaration in Fω. [24-node proof](formal/Problem5/Work/Q110Identity.lean)
 
-**The minimum remains open between 16 and 24.** [Lean rules out every size through 15](research/claims/C172.md). The [coverage proof](research/work/Q118/coverage/Q118SizeFifteen.lean) accounts for every in-scope variable choice and uses the exact tables of 642 typings and 27,724 exclusions.
+**The minimum is between 17 and 24 nodes.** Lean rules out every size through 16. The [size-15 proof](research/claims/C172.md) covers all in-scope variable choices using two tests and the exact tables of 642 typings and 27,724 exclusions. At [size 16](research/claims/C176.md), any separator would be a smallest one. Structural restrictions then reduce the proof to two tests and 28,430 checked cases.
 
-**New results.** Keeping F and replacing the expression inside the peel λr.r V by any in-scope V cannot improve on 24 in [this family](research/claims/C164.md). In any smallest example, a variable bound by a leading lambda cannot take a variable as its argument, even inside a local lambda. [Shortening proof](research/claims/C165.md)
+**Why the call to r matters.** Suppose both bodies of (λf.C) (λg.B) use only variables as functions, and f takes only variables or lambdas. Even with arbitrary leading lambdas, separation [requires a call](research/claims/C174.md) to the first binder of some lambda passed to f. The example above makes exactly one such call. The [four marked calls](research/claims/C173.md) in that construction already force a minimum of 24 in their family.
+
+**What remains open.** The [size-17 tables](research/claims/C175.md) rule out all 34,503 listed terms. A proof that every potential smallest separator of that size is covered is still missing. [Other restrictions and searches](research/questions/Q110.md)
 
 ## Check the proof and paper
 

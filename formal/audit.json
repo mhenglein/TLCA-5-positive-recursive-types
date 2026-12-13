@@ -15975,6 +15975,31 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q110CoverageSixteen.exhaust",
+      "module": "Problem5.Work.Q110CoverageSixteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110CoverageSixteen.joinChunks",
+      "module": "Problem5.Work.Q110CoverageSixteen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110CoverageSixteen.bucketOfChunk",
+      "module": "Problem5.Work.Q110CoverageSixteen",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }

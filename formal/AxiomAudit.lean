@@ -2265,3 +2265,7 @@ import Problem5
 #print axioms Problem5.Work.Q110UnaryTable.allTyped
 
 #print axioms Problem5.Work.Q110UnaryNecessary.necessary
+
+#print axioms Problem5.Work.Q110CoverageSixteen.exhaust
+#print axioms Problem5.Work.Q110CoverageSixteen.joinChunks
+#print axioms Problem5.Work.Q110CoverageSixteen.bucketOfChunk

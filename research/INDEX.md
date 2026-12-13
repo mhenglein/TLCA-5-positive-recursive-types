@@ -676,15 +676,15 @@ No records yet.
 
 - [C167: A restricted enumeration covers every least closed separator](../research/claims/C167.md) (established)
   - Owner: unassigned
-  - Next: Certify the size-16 residuals and prove all finite buckets.
+  - Next: Use the size-16 coverage result C176 when testing size seventeen.
 
 - [C168: All 1,435 graph-positive residual subjects at size 16 have target typings](../research/claims/C168.md) (established)
   - Owner: unassigned
-  - Next: Prove the finite coverage implication for the C167 buckets.
+  - Next: Use the size-16 coverage result C176 when testing size seventeen.
 
 - [C169: All 26,995 negative subjects in the restricted size-16 table lack positive typings](../research/claims/C169.md) (established)
   - Owner: unassigned
-  - Next: Check universal coverage of the size-16 structural search.
+  - Next: Use the size-16 coverage result C176 when testing size seventeen.
 
 - [C170: A call on a leading parameter must depend on a local binder](../research/claims/C170.md) (established)
   - Owner: unassigned
@@ -696,7 +696,7 @@ No records yet.
 
 - [C172: Every closed separator has at least sixteen nodes](../research/claims/C172.md) (established)
   - Owner: unassigned
-  - Next: Test whether the restrictions on least separators suffice for the next size.
+  - Next: Use the size-16 coverage result C176 when testing size seventeen.
 
 - [C173: The four marked calls require at least 24 nodes for a positive typing](../research/claims/C173.md) (established)
   - Owner: unassigned
@@ -709,6 +709,10 @@ No records yet.
 - [C175: The two restricted size-17 tables exclude every listed term](../research/claims/C175.md) (established)
   - Owner: unassigned
   - Next: Prove coverage of all least separators of size seventeen.
+
+- [C176: Every closed separator has at least seventeen nodes](../research/claims/C176.md) (established)
+  - Owner: unassigned
+  - Next: Use the restricted size-17 tables in a new exhaustive coverage proof.
 
 ## Experiments
 
@@ -1176,7 +1180,7 @@ No records yet.
 
 - [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (open)
   - Owner: unassigned
-  - Next: Improve the interval 16 to 24. Check coverage of all least separators at size sixteen.
+  - Next: Improve the interval 17 to 24. Prove universal coverage at size seventeen or find a shorter separator.
 
 - [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (resolved)
   - Owner: unassigned

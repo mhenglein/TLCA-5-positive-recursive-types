@@ -5438,7 +5438,7 @@
       "status": "open",
       "path": "research/questions/Q110.md",
       "owner": "",
-      "next_step": "Improve the interval 16 to 24. Check coverage of all least separators at size sixteen.",
+      "next_step": "Improve the interval 17 to 24. Prove universal coverage at size seventeen or find a shorter separator.",
       "depends_on": [
         "C141",
         "C069",
@@ -5483,7 +5483,8 @@
         "research/claims/C173.md",
         "research/work/Q110/seventeen/attempt.md",
         "research/claims/C174.md",
-        "research/claims/C175.md"
+        "research/claims/C175.md",
+        "research/claims/C176.md"
       ],
       "reviews": [
         "reviews/q110-seventeen.md"
@@ -6253,7 +6254,7 @@
       "status": "established",
       "path": "research/claims/C167.md",
       "owner": "",
-      "next_step": "Certify the size-16 residuals and prove all finite buckets.",
+      "next_step": "Use the size-16 coverage result C176 when testing size seventeen.",
       "depends_on": [
         "C046",
         "C069",
@@ -6277,7 +6278,7 @@
       "status": "established",
       "path": "research/claims/C168.md",
       "owner": "",
-      "next_step": "Prove the finite coverage implication for the C167 buckets.",
+      "next_step": "Use the size-16 coverage result C176 when testing size seventeen.",
       "depends_on": [
         "C167",
         "C161"
@@ -6300,7 +6301,7 @@
       "status": "established",
       "path": "research/claims/C169.md",
       "owner": "",
-      "next_step": "Check universal coverage of the size-16 structural search.",
+      "next_step": "Use the size-16 coverage result C176 when testing size seventeen.",
       "depends_on": [
         "C160",
         "C167"
@@ -6362,7 +6363,7 @@
       "status": "established",
       "path": "research/claims/C172.md",
       "owner": "",
-      "next_step": "Test whether the restrictions on least separators suffice for the next size.",
+      "next_step": "Use the size-16 coverage result C176 when testing size seventeen.",
       "depends_on": [
         "C144",
         "C155",
@@ -6454,6 +6455,35 @@
       ],
       "reviews": [
         "reviews/q110-tables-seventeen.md"
+      ]
+    },
+    {
+      "id": "C176",
+      "title": "Every closed separator has at least seventeen nodes",
+      "status": "established",
+      "path": "research/claims/C176.md",
+      "owner": "",
+      "next_step": "Use the restricted size-17 tables in a new exhaustive coverage proof.",
+      "depends_on": [
+        "C144",
+        "C165",
+        "C166",
+        "C167",
+        "C168",
+        "C169",
+        "C172"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110CoverageSixteen.lean",
+        "formal/Problem5/Work/Q110CoverageSixteenBatch.lean",
+        "research/work/Q110/coverage-sixteen/Q110SixteenBoundary.lean",
+        "research/work/Q110/coverage-sixteen/Q110SizeSixteen.lean",
+        "research/work/Q110/coverage-sixteen/attempt.md",
+        "research/work/Q110/coverage-sixteen/generate16.py",
+        "research/work/Q110/coverage-sixteen/replay16.py"
+      ],
+      "reviews": [
+        "reviews/q110-coverage-sixteen.md"
       ]
     }
   ]

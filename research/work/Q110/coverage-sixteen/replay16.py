@@ -54,7 +54,13 @@ def attach(base, names, lib):
     # These are generated, checked modules only. Build all permanent dependencies locally.
     for name in names:
         p = (base / "lib/Problem5/Work" / (name + ".olean")).resolve(strict=True)
-        (lib / "Problem5/Work" / p.name).symlink_to(p)
+        dest = lib / "Problem5/Work" / p.name
+        # leanchecker discovers its named targets as regular files.
+        # Lean imports may still refer to the large part files via symlinks.
+        if name in ("Q118SizeFifteen", "Q110StrictSixteenTable", "Q110NegativeSixteen"):
+            shutil.copy2(p, dest)
+        else:
+            dest.symlink_to(p)
 
 
 def main():

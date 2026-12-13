@@ -304,3 +304,5 @@ import Problem5.Work.Q110UnaryPositive
 import Problem5.Work.Q110UnarySharp
 import Problem5.Work.Q110UnaryTable
 import Problem5.Work.Q110UnaryNecessary
+import Problem5.Work.Q110CoverageSixteen
+import Problem5.Work.Q110CoverageSixteenBatch

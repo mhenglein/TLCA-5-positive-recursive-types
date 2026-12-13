@@ -50,7 +50,7 @@ python3.12 -B research/work/Q110/coverage-sixteen/replay16.py \
   "$size16" "$coverage15" "$target16" "$negative16" "$work/coverage16"
 ```
 
-## Verification checkpoint
+## Earlier verification checkpoint
 
 The two helper modules passed kernel replay. Exhaustion and chunk
 joining use propext, Classical.choice and Quot.sound. The conversion
@@ -65,8 +65,7 @@ byte for byte with those emitted by the updated generator.
 
 Rows 13 through 04 passed compilation and kernel replay. Rows 03
 through 00, endpoint controls, the combined theorem, the size-15
-lower bound and the full audit remain pending. There is no new
-universal size bound at this checkpoint.
+lower bound and the full audit were pending at this checkpoint. The completed replay is recorded below.
 
 ## Small operands
 
@@ -80,3 +79,34 @@ proves these statements for an arbitrary fallback test. Both
 theorems passed kernel replay with only propext and Quot.sound.
 Only the three unstarted rows changed. All other generated files
 matched byte for byte. Each row still requires all 15 splits.
+
+## Completed replay
+
+Using the proof sources at 93fc398, all fourteen prefix rows and all fifteen operator sizes per
+row had passed kernel replay. Row 02 was interrupted during compilation
+before it produced an object. It was rebuilt and replayed from its
+unchanged source. The endpoint controls, table equalities and combined
+theorem also passed. The 27 generated or copied Lean sources matched
+the reference sources byte for byte. Feeding each filename, one zero
+byte and the file contents into SHA-256 in filename order gives
+`656d0fbd52f37b980bb07190eadfedb28981e7e92820c564083e6576afec907a`.
+
+A reproduction check found that direct leanchecker invocation did
+not discover a symlinked aggregate as its named target. Lean had
+imported the files successfully. The runner now copies just the
+three aggregates and links the large dependencies. With those copies,
+both helpers, the boundary module, all three earlier aggregates,
+index equality, omission controls and final theorem passed kernel
+replay again. The axiom report was byte-identical. The original
+row proofs were retained. This was a staged clean replay, with no
+second run of the full set of rows.
+
+All fifteen axiom sets matched. The C168 partition and count
+equalities are axiom-free. The final five statements use only
+propext, Classical.choice and Quot.sound. In particular
+`seventeenNodeLowerBound` needs only closure, positive typability
+and absence of an unrestricted Fω typing of that term.
+`targetThroughSixteen` gives the direct implication at all smaller
+sizes. `minimumBounds` includes the existing upper bound and
+attainment of the least size. See [C176](../../../claims/C176.md).
+The next size requires separate coverage of the [size-17 tables](../../../claims/C175.md).
