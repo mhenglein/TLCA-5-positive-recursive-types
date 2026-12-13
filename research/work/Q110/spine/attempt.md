@@ -19,7 +19,7 @@ check axioms and obtain independent review.
 
 Consider the call `x a x`. If x has type A → B → C then its second
 argument forces B = A → B → C. This is a cycle with one input edge.
-In `x (x a)`, by contrast, x may have type A → A and a may have type A.
+In `x (x a)`, x may have type A → A and a may have type A.
 The difference between the two examples persists at every depth.
 
 At a given site, the [Lean function](../../../../formal/Problem5/Work/Q110Spine.lean)
@@ -73,7 +73,9 @@ It traverses each spine from the root, tracks absolute binder levels
 and counts pending arguments. The [Lean scan](scan.lean) works from
 the leaf with relative indices. All 28,430 answers agreed.
 
-| First applicable exclusion | Negative | Graph-positive |
+Count a term once in the highest row that applies anywhere in it.
+
+| Exclusion by priority | Negative | Graph-positive |
 |---|---:|---:|
 | Same variable under zero or more lambdas, no cancellation | 20,794 | 0 |
 | Argument head already applied, no cancellation | 264 | 0 |

@@ -5472,7 +5472,13 @@
         "research/claims/C160.md",
         "research/claims/C163.md",
         "research/claims/C164.md",
-        "research/claims/C165.md"
+        "research/claims/C165.md",
+        "research/claims/C166.md",
+        "research/claims/C167.md",
+        "research/claims/C168.md",
+        "research/claims/C169.md",
+        "research/claims/C170.md",
+        "research/claims/C171.md"
       ],
       "reviews": []
     },
@@ -6311,6 +6317,28 @@
       ],
       "reviews": [
         "reviews/q110-local.md"
+      ]
+    },
+    {
+      "id": "C171",
+      "title": "A repeated variable must take more arguments in the inner call",
+      "status": "established",
+      "path": "research/claims/C171.md",
+      "owner": "",
+      "next_step": "Use the inequality to reduce the number of separate source certificates at larger sizes.",
+      "depends_on": [
+        "C045",
+        "C167"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110Spine.lean",
+        "research/work/Q110/spine/attempt.md",
+        "research/work/Q110/spine/compare.py",
+        "research/work/Q110/spine/scan.lean",
+        "formal/Problem5/Work/Q112GraphThirteen.lean"
+      ],
+      "reviews": [
+        "reviews/q110-spine.md"
       ]
     }
   ]
