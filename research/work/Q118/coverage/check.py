@@ -8,6 +8,7 @@ import shutil
 import subprocess
 
 from generate import generate, HERE
+from certify_fifteen import PART_COUNT, RECORDS_SHA
 
 ROOT = HERE.parents[3]
 FORMAL = ROOT / "formal"
@@ -42,6 +43,16 @@ def audit(env, lean, out):
             raise ValueError(f"Unexpected dependencies for {name}. See axioms.log")
 
 
+def check_receipt(receipt):
+    """Require the precise C160 replay, including the aggregate, before the long run."""
+    expected = [f"Problem5.Work.Q118NegativeFifteenPart{i:02d}" for i in range(PART_COUNT)]
+    if (any(receipt.get(k) != "PASS" for k in ("status", "aggregate_compile", "aggregate_checker"))
+            or receipt.get("export_sha256") != RECORDS_SHA
+            or sorted(receipt.get("compiled_parts", [])) != expected
+            or sorted(receipt.get("checked_parts", [])) != expected):
+        raise ValueError("Expected a complete C160 replay of the canonical export")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("export", type=Path)
@@ -52,8 +63,7 @@ def main():
     if out.is_relative_to(ROOT) or out.exists():
         p.error("use a fresh directory outside the repository")
     receipt = json.loads((args.negative / "replay-receipt.json").read_text())
-    if receipt["status"] != "PASS" or len(receipt["checked_parts"]) != 64:
-        p.error("negative replay is incomplete")
+    check_receipt(receipt)
     os.environ["LEAN_NUM_THREADS"] = "1"
     prefix = Path(subprocess.check_output(["lake", "env", "lean", "--print-prefix"],
                                           text=True, cwd=FORMAL).strip())

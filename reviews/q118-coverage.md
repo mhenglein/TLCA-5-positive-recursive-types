@@ -18,3 +18,23 @@ term equality. This implication alone cannot prove coverage. The finite
 row decisions must succeed, and the two inorder lists must equal the
 actual Q118 certificate subjects. The final composition and full replay
 remain pending at this checkpoint.
+
+## Independent composition review
+
+At 6ebfbe2 the reviewer read the generated proof construction and the final
+theorems. The 13 rows of 14 buckets have the required ranges. The separate
+projection check handles the all-lambda case. The shortcut needs only
+one-way soundness. Equality of the 64 negative lists and the positive list
+ties successful tests to the actual imported predicates. The final theorem
+quantifies over arbitrary closed terms, including every legal filling of
+each shape. Its application to the earlier bound uses the identical syntax.
+
+The reviewer suggested checking the C160 receipt more closely. The runner
+now requires the canonical export digest, both complete module lists, and
+both aggregate statuses. A local control accepted the genuine receipt
+and rejected a wrong hash, a failed overall status, a missing compilation,
+a repeated part, and either missing aggregate success. The receipt is a
+preflight check. Lean still proves the subject equalities.
+
+The independent reading found no defect in the proposed composition. At
+that point the four largest rows and final replay had yet to finish.
