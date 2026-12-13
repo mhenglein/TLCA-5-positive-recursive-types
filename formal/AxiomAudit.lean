@@ -2226,3 +2226,9 @@ import Problem5
 #print axioms Problem5.Work.Q110SixteenCuts.noClosedErase
 #print axioms Problem5.Work.Q110SixteenCuts.necessary
 #print axioms Problem5.Work.Q110SixteenCuts.controls
+
+#print axioms Problem5.Work.Q110StrictSixteen.callbackAt
+#print axioms Problem5.Work.Q110StrictSixteen.step
+#print axioms Problem5.Work.Q110StrictSixteen.external
+#print axioms Problem5.Work.Q110StrictSixteen.internal
+#print axioms Problem5.Work.Q110StrictSixteen.literal

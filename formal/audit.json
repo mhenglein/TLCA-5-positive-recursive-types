@@ -15750,6 +15750,44 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q110StrictSixteen.callbackAt",
+      "module": "Problem5.Work.Q110StrictSixteen",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110StrictSixteen.step",
+      "module": "Problem5.Work.Q110StrictSixteen",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110StrictSixteen.external",
+      "module": "Problem5.Work.Q110StrictSixteen",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110StrictSixteen.internal",
+      "module": "Problem5.Work.Q110StrictSixteen",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110StrictSixteen.literal",
+      "module": "Problem5.Work.Q110StrictSixteen",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

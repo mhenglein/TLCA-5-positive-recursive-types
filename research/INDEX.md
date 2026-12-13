@@ -678,6 +678,10 @@ No records yet.
   - Owner: unassigned
   - Next: Certify the size-16 residuals and prove all finite buckets.
 
+- [C168: All 1,435 graph-positive residual subjects at size 16 have target typings](../research/claims/C168.md) (established)
+  - Owner: unassigned
+  - Next: Prove the finite coverage implication for the C167 buckets.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
