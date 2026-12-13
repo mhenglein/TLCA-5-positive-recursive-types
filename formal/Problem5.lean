@@ -290,6 +290,8 @@ import Problem5.Work.Q108UnaryReserve
 import Problem5.Work.Q110Head
 import Problem5.Work.Q110Sixteen
 import Problem5.Work.Q110SixteenCuts
+import Problem5.Work.Q110StrictSixteen
+import Problem5.Work.Q110Local
 import Problem5.Work.Q118CoverageDepth
 import Problem5.Work.Q118CoverageShapes
 import Problem5.Work.Q118CoverageLookup

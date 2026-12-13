@@ -95,9 +95,11 @@ A smallest separator must contain a redex. At every such site its supplied argum
 
 A smallest closed separator cannot contain x U if x is bound by a leading lambda and U is a variable with any number of lambdas in front. This applies under inner binders too. The proof replaces one call by a fresh outer parameter. [Shortening theorem and executable test](research/claims/C165.md)
 
+In any call x U on a leading parameter of a smallest separator, U must use a binder between the leading prefix and the call. If U is beta-normal, it must apply such a variable as a function. [Local argument theorem](research/claims/C170.md)
+
 After its leading lambdas, every smallest closed separator must start with a redex that duplicates a nonvariable argument. This rule continues through either child of applications up to the next lambda. Together the two structural tests leave 1,372,734 possible size-16 terms in a computational count. [Proof and scope](research/claims/C166.md)
 
-Lean proves that every least closed separator belongs to the restricted search and passes three further redex tests. At 16 nodes the run leaves 26,995 negative and 1,435 graph-positive residuals to certify. [Theorem and limits](research/claims/C167.md)
+Lean proves that every least closed separator belongs to the restricted search and passes three further redex tests. At 16 nodes the run leaves 26,995 negative and 1,435 graph-positive residuals. All 1,435 have checked target typings. [Target table](research/claims/C168.md) [Theorem and limits](research/claims/C167.md)
 
 On the separate closed S/K basis, a smallest witness must start with S applied to at least two arguments and contain at least eleven leaves. The complete search covered 5,840,806 trees. It left 224 after the graph tests. Explicit System F certificates type all 224, including the last case solved by the obstruction chat. A separate 17-leaf tree is positive and Fω-typable, and reduces to the published example 22K outside System F. This checks why targeting Fω matters beyond the finite search. [Ten-leaf evidence](experiments/records/E001.md) · [Seventeen-leaf control](research/work/Q012/round-three/sk-numeral-control.md)
 

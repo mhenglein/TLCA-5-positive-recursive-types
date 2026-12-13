@@ -2227,6 +2227,15 @@ import Problem5
 #print axioms Problem5.Work.Q110SixteenCuts.necessary
 #print axioms Problem5.Work.Q110SixteenCuts.controls
 
+#print axioms Problem5.Work.Q110StrictSixteen.callbackAt
+#print axioms Problem5.Work.Q110StrictSixteen.step
+#print axioms Problem5.Work.Q110StrictSixteen.external
+#print axioms Problem5.Work.Q110StrictSixteen.internal
+#print axioms Problem5.Work.Q110StrictSixteen.literal
+
+#print axioms Problem5.Work.Q110Local.necessary
+#print axioms Problem5.Work.Q110Local.controls
+
 #print axioms Problem5.Work.Q118CoverageDepth.depthSound
 #print axioms Problem5.Work.Q118CoverageShapes.verifiedSound
 #print axioms Problem5.Work.Q118CoverageShapes.exhaust

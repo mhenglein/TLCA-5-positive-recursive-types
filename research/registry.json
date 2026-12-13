@@ -6249,6 +6249,49 @@
       "reviews": [
         "reviews/q110-sixteen.md"
       ]
+    },
+    {
+      "id": "C168",
+      "title": "All 1,435 graph-positive residual subjects at size 16 have target typings",
+      "status": "established",
+      "path": "research/claims/C168.md",
+      "owner": "",
+      "next_step": "Prove the finite coverage implication for the C167 buckets.",
+      "depends_on": [
+        "C167",
+        "C161"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110StrictSixteen.lean",
+        "research/work/Q110/strict-sixteen/attempt.md",
+        "research/work/Q110/strict-sixteen/generate.py",
+        "research/work/Q110/strict-sixteen/infer.py",
+        "research/work/Q110/strict-sixteen/subjects.jsonl",
+        "research/work/Q110/strict-sixteen/replay.py"
+      ],
+      "reviews": [
+        "reviews/q110-strict-sixteen.md"
+      ]
+    },
+    {
+      "id": "C170",
+      "title": "A call on a leading parameter must depend on a local binder",
+      "status": "established",
+      "path": "research/claims/C170.md",
+      "owner": "",
+      "next_step": "Test stronger restrictions on arguments with a local operator.",
+      "depends_on": [
+        "C165",
+        "C166"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110Local.lean",
+        "research/work/Q110/local/attempt.md",
+        "research/work/Q110/local/compare.py"
+      ],
+      "reviews": [
+        "reviews/q110-local.md"
+      ]
     }
   ]
 }
