@@ -682,6 +682,10 @@ No records yet.
   - Owner: unassigned
   - Next: Prove the finite coverage implication for the C167 buckets.
 
+- [C169: All 26,995 negative subjects in the restricted size-16 table lack positive typings](../research/claims/C169.md) (established)
+  - Owner: unassigned
+  - Next: Check universal coverage of the size-16 structural search.
+
 - [C170: A call on a leading parameter must depend on a local binder](../research/claims/C170.md) (established)
   - Owner: unassigned
   - Next: Test stronger restrictions on arguments with a local operator.
