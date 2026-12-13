@@ -42,6 +42,18 @@ ancestor of main, a completed investigation, no live consumer or open
 pull request, and no conflicting local progress. Keep branch tips with
 uncertain ownership. Active size work remains separate.
 
+### Cleanup readback
+
+The remote inventory went from 127 to 43 branches. All 84 removed tips
+were ancestors of the starting main, attached to closed investigations
+without open PRs. Local branches and worktrees were preserved. Two
+merged branches still have live links in issue discussions (Q082
+rebuild and Q091 captured), and the Q099 client-protocol checkout has
+local changes. Those branches were retained. The atomic deletion
+required each reviewed tip to match. A second remote listing confirmed
+the exact difference and unchanged surviving tips.
+[Retired refs and commits](retired-branches.tsv)
+
 ## Q108
 
 [Integration scope](https://github.com/mhenglein/TLCA-5-positive-recursive-types/issues/110#issuecomment-7674030543).
@@ -53,7 +65,10 @@ and returns its captured seed. The rigid derivation assigns the supplied
 client D → ∀X.X→X. The reserve pair (0,0) is for the whole client.
 The discarded program may have a different effect, for example (0,2)
 in the duplicated control. The separate bottom typing alone would not
-establish the rigid result. Arbitrary unary closures remain open.
+establish the rigid result. Arbitrary unary closures remain open. In the original handoff,
+“ground seed” describes the role in the simple source derivation.
+The target proof assigns that seed the fresh type X. Independent
+review confirmed the scope and the distinction between the two typings.
 
 From formal, `LEAN_NUM_THREADS=1 lake build Problem5.Work.Q108UnaryReserve`
 and `lake env leanchecker Problem5.Work.Q108UnaryReserve` passed from
