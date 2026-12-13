@@ -16000,6 +16000,47 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q110CoverageSeventeen.duplicateSize",
+      "module": "Problem5.Work.Q110CoverageSeventeen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110CoverageSeventeen.firstOperator",
+      "module": "Problem5.Work.Q110CoverageSeventeen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110CoverageSeventeen.exhaust",
+      "module": "Problem5.Work.Q110CoverageSeventeen",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110CoverageSeventeen.appendChecked",
+      "module": "Problem5.Work.Q110CoverageSeventeen",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110CoverageSeventeen.bucketOfParts",
+      "module": "Problem5.Work.Q110CoverageSeventeen",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }

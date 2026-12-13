@@ -5484,7 +5484,8 @@
         "research/work/Q110/seventeen/attempt.md",
         "research/claims/C174.md",
         "research/claims/C175.md",
-        "research/claims/C176.md"
+        "research/claims/C176.md",
+        "research/claims/C177.md"
       ],
       "reviews": [
         "reviews/q110-seventeen.md"
@@ -6484,6 +6485,28 @@
       ],
       "reviews": [
         "reviews/q110-coverage-sixteen.md"
+      ]
+    },
+    {
+      "id": "C177",
+      "title": "Duplicating a variable needs at least five nodes inside a least separator",
+      "status": "established",
+      "path": "research/claims/C177.md",
+      "owner": "",
+      "next_step": "Use the six-node operator restriction in the exhaustive size-17 proof.",
+      "depends_on": [
+        "C166",
+        "C167",
+        "C170",
+        "C171"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110CoverageSeventeen.lean",
+        "formal/Problem5/Work/Q110CoverageSeventeenBatch.lean",
+        "research/work/Q110/coverage-seventeen/attempt.md"
+      ],
+      "reviews": [
+        "reviews/q110-coverage-seventeen.md"
       ]
     }
   ]

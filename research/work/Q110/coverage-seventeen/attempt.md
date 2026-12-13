@@ -1,0 +1,90 @@
+# Checking all 17-node candidates for minimality
+
+[Scope](https://github.com/mhenglein/TLCA-5-positive-recursive-types/issues/112#issuecomment-7682721820).
+Base e99a55b. Keep the C176 theorem and C175 certificates intact.
+
+A hypothetical size-17 separator is least by C176. Strip the leading
+lambdas. Split on their number and the size of the function of the first
+application. Prove that the traversal visits every possible assignment
+or has a proof that it cannot separate. Use C165, C166, C167 and C171
+before the expensive tests, with a uniform typing argument when possible.
+For the rest try the two earlier tests or check the full term at an
+indexed hit. Compare both subject lists with C175 in Lean, in order.
+Check omitted-table controls. Join all split proofs and apply the C175
+source and target results. An interrupted kernel decision or unproved
+split leaves the global bound unchanged. The scanner and digests alone
+prove no coverage claim.
+
+## General proof
+
+The five-node [duplication lemma](../../../claims/C177.md) applies to a
+subterm of any smallest closed separator. It implies a lower bound of
+six for the operator after the prefix. At size 17 the split has
+k prefix lambdas, one application, i nodes on the left and 16−k−i
+on the right. Closure rules out k = 0 with a one-node right side.
+
+The [traversal](../../../../formal/Problem5/Work/Q110CoverageSeventeen.lean)
+uses the following tests.
+
+1. Before the first local lambda, exclude variable operators. A lambda
+   operator must duplicate its binder and cannot have a variable argument.
+   At any depth, an immediate redex with a variable argument is impossible.
+2. Use the Q118 depth theorem on the whole shape if it succeeds. Otherwise
+   fill in the indices. In a duplicating body, track how many occurrences
+   are still required. If n are needed at an application, ask its left
+   child for at least n minus the number of leaves on the right. After
+   filling the left child, subtract its actual count from n. Both
+   subtractions saturate at zero. At a leaf, require the designated index
+   if exactly one use remains. At zero, check every in-scope index.
+3. At each application check the repeated head inequality of C171.
+   Inside local lambdas, apply the redex cuts of C167 and the local
+   argument test of C170. The latter implies the earlier projection
+   restriction. No restriction on surface heads propagates through
+   a local lambda.
+4. Try the first typing test, both lookups and then ordinary typing.
+   The order avoids unnecessary unification. Lean proves equality
+   with the Q118 disjunction. A successful lookup compares the full
+   raw term, even at an exact numerical key match.
+
+The [batch proof](../../../../formal/Problem5/Work/Q110CoverageSeventeenBatch.lean)
+checks groups of literal shapes. It also checks the equality between
+their concatenation and the generated list for that split. A one-group
+split checks the generated list directly. An initial pilot using implicit
+definitional equality reached 4.38 GB and was stopped. An explicit
+kernel decision on the list equality brought peak memory for the same
+six-prefix pilot down to 1.74 GB. That pilot used just the first test
+and is separate from the final row proofs.
+
+## Evidence and limits
+
+The general theorems, indexed tables, omission controls and ordered
+equalities passed Lean 4.33.1 kernel replay. The positive equality uses
+no axioms. The negative equality and the three main traversal theorems
+use only propext, Classical.choice and Quot.sound. The two list lemmas
+and test reordering use only propext. The original C175 and C176 inputs
+were reused without regenerating any typings or exclusions.
+
+At this checkpoint the general implication still needs its finite
+premise. The files for the 15 prefix lengths and 16 operator sizes
+per length include empty splits. The index proofs alone do not
+establish coverage. The global lower bound remains 17 until the rows
+and the final combination pass.
+
+## Reproduction
+
+Use the same pinned compiler for all three earlier outputs. Keep the
+directories referenced by their symbolic links. See the [size-16
+replay](../coverage-sixteen/attempt.md) and the [two C175
+replays](../tables-seventeen/attempt.md). From a clean checkout with
+a fresh output path, run
+
+```sh
+LEAN_NUM_THREADS=1 nice -n 14 python3.12 -B research/work/Q110/coverage-seventeen/replay17.py \
+  "$scan/size17.jsonl" "$sixteen" "$target17" "$negative17" "$out"
+```
+
+Here `scan` contains the C175 input, `sixteen` contains the completed
+C176 coverage run and the other two inputs are the C175 target and
+negative runs, respectively. The last argument must be outside the
+checkout. This is a separate, lengthy replay. The normal formal build
+checks only the general lemmas.

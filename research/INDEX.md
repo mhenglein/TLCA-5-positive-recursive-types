@@ -714,6 +714,10 @@ No records yet.
   - Owner: unassigned
   - Next: Use the restricted size-17 tables in a new exhaustive coverage proof.
 
+- [C177: Duplicating a variable needs at least five nodes inside a least separator](../research/claims/C177.md) (established)
+  - Owner: unassigned
+  - Next: Use the six-node operator restriction in the exhaustive size-17 proof.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)

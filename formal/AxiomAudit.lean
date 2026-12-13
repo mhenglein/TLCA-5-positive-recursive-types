@@ -2269,3 +2269,9 @@ import Problem5
 #print axioms Problem5.Work.Q110CoverageSixteen.exhaust
 #print axioms Problem5.Work.Q110CoverageSixteen.joinChunks
 #print axioms Problem5.Work.Q110CoverageSixteen.bucketOfChunk
+
+#print axioms Problem5.Work.Q110CoverageSeventeen.duplicateSize
+#print axioms Problem5.Work.Q110CoverageSeventeen.firstOperator
+#print axioms Problem5.Work.Q110CoverageSeventeen.exhaust
+#print axioms Problem5.Work.Q110CoverageSeventeen.appendChecked
+#print axioms Problem5.Work.Q110CoverageSeventeen.bucketOfParts
