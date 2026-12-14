@@ -31,7 +31,9 @@ LEAN_NUM_THREADS=1 python3 -B research/work/Q120/audit.py
 python3 scripts/check_paper.py
 ```
 
-The first command checks the two witnesses, the direct cases, the general proofs and their axiom lists. For the full classification run the [finite kernel replay](research/work/Q120/kernel.md#reproduction) as well. It generates the remaining modules locally. The [earlier minimum proof](research/work/Q110/residual18/attempt.md) has a separate replay. The second command rebuilds the paper from the source archive and compares the text, links and pinned Lean references. Run `./standalone/check.sh` for the original 28-node solution.
+The first command checks the two witnesses, the direct cases, the general proofs and their axiom lists. The [earlier minimum proof](research/work/Q110/residual18/attempt.md) has a separate replay. The second command rebuilds the paper from the source archive and compares the text, links and pinned Lean references. Run `./standalone/check.sh` for the original 28-node solution.
+
+**To verify the full classification**, also run the [smaller Lean replay](research/work/Q120/simplification/README.md#reproduction). It generates 120 modules locally and checks both 18-node witnesses and the exclusion of every other case. The [original replay](research/work/Q120/kernel.md#reproduction) generates 754 modules and proves the same theorem. See the [independent review](research/work/Q120/simplification/review.md) for the coverage and axiom checks.
 
 To build the paper alone, unpack the [source archive](paper/separation-source.zip) and run `tectonic separation.tex`. The bibliography is included. After editing the source in this repository, run `python3 scripts/check_paper.py --build` to refresh the PDF and ZIP.
 

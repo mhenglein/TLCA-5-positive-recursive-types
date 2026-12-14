@@ -4,7 +4,7 @@
 · [Original replay](../kernel.md) · [Public theorems](../Q120Complete.lean)
 · [Independent review](review.md)
 
-## Handoff
+## Verified result
 
 **PASS on 14 December 2026.** The complete smaller proof establishes the
 same unconditional minimum of 18 nodes and exactly the two α-classes
@@ -13,19 +13,18 @@ Generated Lean source shrank 91.93%. On the 41 matched blocks, compilation
 and kernel checking used 46.50% less CPU time. A complete matched timing
 of the old proof remains open.
 
-Ready for the coordinating integrator to review alongside the original
-replay. The verified public statement, coverage proof and axiom audit
-can stay in place. The next test is a wall-time comparison on a quiet host
-with equal numbers of workers.
+The streamlined replay uses the same public statement, coverage proof and
+axiom audit as the original. [Run it from a clean checkout](#reproduction)
+or [compare the measured costs](#matched-partial-comparisons).
 
-The branch is `codex/tlca5-lean-simplification-20261214`, based on
+The [verified revision](https://github.com/mhenglein/TLCA-5-positive-recursive-types/commit/a830f5b77ee6c2dac17130bc99a3c67b05e16224) was based on
 `652b09a54974336dbb0dd7d82d5602b94724a01b`. The paired pilot is
 `5b74b80e7d710a7caf1ad80667525747b6c09252`. The proof and generators
 are pinned by `62b42290db89e660055fcbdd6eefe16c40177b8c`. Review and
 receipt checks followed in `ce314dc5e98f8fac4c0088ed87fe76d31c11848b`
 and `3f0ce9a8a1e3ccdc55c861cf20e15276446d1ad1`.
 The fixed comparison sample is in `dc7bac5c31e12635eae73190a42d9921209da4f3`.
-All tracked changes are confined to this directory. The original proof,
+The original proof,
 both witnesses, the shared library and the registries are untouched.
 
 ## Argument
@@ -194,8 +193,7 @@ cmp "$out/export" "$out/alt-export"
 ```
 
 For an optional full matched comparison on a quiet machine, use the same
-library, export, worker count and fresh directories. This is also the
-next timing test for the integrator.
+library, export, worker count and fresh directories.
 
 ```sh
 nice -n 16 python3.13 -Bu "$d/verify.py" baseline "$out/export" "$out/old" --jobs 4

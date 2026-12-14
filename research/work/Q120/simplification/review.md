@@ -3,7 +3,7 @@
 Two independent Codex readers examined `62b42290db89e660055fcbdd6eefe16c40177b8c`
 relative to `652b09a54974336dbb0dd7d82d5602b94724a01b`. One checked
 the proof and imports. The other checked the proposals and measurement
-code. Neither found a blocking proof issue. [Replay status](RESUME.md)
+code. Neither found a blocking proof issue. [Replay status](README.md)
 is reported separately.
 
 ## Proof review
@@ -102,7 +102,7 @@ module. The Python queue interruption left no failed or missing Lean
 check. The final source matched the base byte for byte. All nine
 statements and axiom lists had the expected scope. The old timing
 attempt had only 420 compilations, so it cannot supply a full
-comparison. See the [matched inputs and limits](RESUME.md#matched-partial-comparisons).
+comparison. See the [matched inputs and limits](README.md#matched-partial-comparisons).
 
 For the partial timing comparison the reader independently recovered
 exactly the 33 complete batches and 41 original block IDs from the 75
