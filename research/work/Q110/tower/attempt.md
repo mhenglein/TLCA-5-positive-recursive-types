@@ -23,3 +23,26 @@ its domain and codomain. The callback returns another arrow so it
 iterates again. Check that the direct g g case is already impossible
 by the source semantics. Test all three sufficient conditions on the
 existing C175 lists, separately from the general proofs.
+
+A fourth case uses E = ⊥ → ⊥. Give g type E and all other variables
+type ⊥. If B begins with an application and g has no lambda argument,
+all calls can return ⊥. Thus the shared lambda has type E → E.
+A variable B cannot call y, and the fourth case requires that call.
+
+## Statement for review
+
+In λa₁…aₖ.(λx.xⁿ aᵢ) (λg y.B), assume every application in B has
+a variable as immediate function. Separation requires all four.
+
+1. B uses y as a function.
+2. B contains g (g V) or g (λr.V).
+3. B begins with a lambda or contains g (λr.V).
+4. If no argument to g is an application, some g (λr.V) has a call
+   r W in V.
+
+In particular if B does not start with a lambda, at least one lambda
+must be supplied to g. There is no claim of sufficiency. These are
+conditions on raw syntax at arbitrary size. In the C175 lists all
+398 target and 187 excluded terms with this unary callback and the
+six-node operator fail at least one condition, in the order 1,4,2,3.
+The counts only measure how often a necessary condition fails.

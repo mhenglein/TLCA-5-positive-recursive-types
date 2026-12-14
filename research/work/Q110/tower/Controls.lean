@@ -1,4 +1,4 @@
-import Problem5.Work.Q110Tower
+import Problem5.Work.Q110TowerFlat
 
 namespace Problem5.Work.Q110Tower.Controls
 open Q001Basis Q110UnarySurface Q110UnaryNecessary
@@ -25,3 +25,22 @@ example : Inputs 0 (.lam (.app (.var 0) (.app (.var 1) (.var 0)))) := by
   simp [Inputs]
 
 end Problem5.Work.Q110Tower.Controls
+
+namespace Problem5.Work.Q110TowerFlat.Controls
+
+example : Special true 1 (.app (.var 1) (.app (.var 1) (.var 0))) ∧
+    ¬ Special false 1 (.app (.var 1) (.app (.var 1) (.var 0))) := by
+  simp [Special,Needs]
+
+example : Special false 1 (.lam (.app (.var 2) (.lam (.var 0)))) ∧
+    ¬ Special true 1 (.lam (.app (.var 1) (.lam (.var 0)))) := by
+  simp [Special,Needs]
+
+example : ¬ Special true 1 (.app (.var 1) (.app (.var 0) (.app (.var 1) (.var 0)))) := by
+  simp [Special,Needs]
+
+example : ¬ Active 0 (.lam (.app (.var 0) (.var 1))) ∧
+    Active 0 (.lam (.app (.var 1) (.var 0))) := by
+  simp [Active]
+
+end Problem5.Work.Q110TowerFlat.Controls
