@@ -17,11 +17,14 @@ def load(path):
     return json.loads(path.read_text())
 
 
-def totals(out, base):
-    info = load(out / "report.json")
+def totals(out, base, split=None):
+    if split is None:
+        info, receipts = load(out / "report.json"), {}
+    else:
+        info, receipts = split
     stages = load(out / "plan.json")
     names = list(chain.from_iterable(stages))
-    if info["status"] != "PASS" or len(set(names)) != len(names) or len(names) != info["modules"]:
+    if (split is None and info["status"] != "PASS") or len(set(names)) != len(names) or len(names) != info["modules"]:
         raise ValueError("incomplete replay")
     src = out / "src/Problem5/Work"
     lib = out / "lib"
@@ -35,7 +38,8 @@ def totals(out, base):
     for name in names:
         path = src / (name + ".lean")
         obj = lib / "Problem5/Work" / (name + ".olean")
-        record = load(out / (name + ".json"))
+        checked = receipts.get(name, out)
+        record = load(checked / (name + ".json"))
         if (checksum(path), checksum(obj)) != (record["source"], record["object"]):
             raise ValueError(name)
         digest.update(path.name.encode() + b"\x00" + path.read_bytes())
@@ -45,7 +49,8 @@ def totals(out, base):
         for phase in ("compile", "kernel"):
             sums[phase + "_sum"] += record[phase]["seconds"]
             peak[phase + "_peak_rss"] = max(peak[phase + "_peak_rss"], record[phase]["peak_rss_bytes"])
-            text = (out / f"{name}.{phase}.log").read_text()
+            folder = out if phase == "compile" else checked
+            text = (folder / f"{name}.{phase}.log").read_text()
             # Darwin /usr/bin/time -l has per-command CPU times rounded to hundredths.
             m = re.search(r"([0-9.]+) real\s+([0-9.]+) user\s+([0-9.]+) sys", text)
             inst = re.search(r"(\d+)\s+instructions retired", text)
@@ -57,7 +62,9 @@ def totals(out, base):
     if digest.hexdigest() != info["sha256"] or info["export"] != EXPORT:
         raise ValueError("input or source hash")
     for k, v in (sums | peak).items():
-        if abs(info[k] - v) > 0.001:
+        if split is not None:
+            info[k] = round(v, 3)
+        elif abs(info[k] - v) > 0.001:
             raise ValueError((k, info[k], v))
     info["combined_wall"] = round(info["compile_wall"] + info["kernel_wall"], 3)
     info["combined_sum"] = round(info["compile_sum"] + info["kernel_sum"], 3)
@@ -67,14 +74,18 @@ def totals(out, base):
     return info
 
 
-def compare(old, new):
+def dependencies():
     root = FORMAL / ".lake/build/lib/lean"
     base = {p.relative_to(root): checksum(p) for p in sorted(root.rglob("*.olean"))}
     if len(base) != 160:
         raise ValueError("use the clean Q120-only library described in RESUME.md")
-    for path in (old, new):
-        if (path / "axioms.log").read_bytes() != (old / "axioms.log").read_bytes():
-            raise ValueError("different statement or axiom readback")
+    return base
+
+
+def compare(old, new):
+    base = dependencies()
+    if (new / "axioms.log").read_bytes() != (old / "axioms.log").read_bytes():
+        raise ValueError("different statement or axiom readback")
     a, b = totals(old, base), totals(new, base)
     if (a["mode"], b["mode"]) != ("baseline", "stream") or a["sha256"] != BASELINE:
         raise ValueError("unexpected replay")

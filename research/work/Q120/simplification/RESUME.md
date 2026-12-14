@@ -163,3 +163,40 @@ Next require both final reports and run
 `python3.13 -Bu "$d/compare_runs.py" "$out/old" "$out/new"`.
 It checks both readbacks, the 160 dependencies, every source and object
 digest and the totals. Keep all build and timing logs local.
+
+## Clean compilation and readback
+
+All 120 stream modules compiled with warnings as errors from the fresh
+tree in 2,010.576 s wall (four workers). The 72,527,208 bytes of objects
+exclude the common library. The nine final declarations and exact axiom
+lists passed an initial readback. The complete kernel replay remains
+pending at this checkpoint.
+
+The timed repeat of the old proof stopped voluntarily after all 345
+generation modules and 75 certificate modules compiled. Increasing
+contention threatened completion of the new replay before the deadline.
+The 420 old modules are a partial build only. No complete run-to-run
+speedup can be inferred from it. The old source hash and the six matched
+pilots remain available. The original library and both fresh trees had
+160 identical common objects by a byte comparison.
+
+For a normal reproduction run the stream command above to completion.
+On this host the main kernel pool started with four workers. Two more
+single-threaded workers took unstarted modules in reverse order using
+[tailcheck.py](tailcheck.py) on the same untouched library. Separate
+logs are kept. The optional commands below use the stream command's
+stdout saved as `$out/new.log`. Start the first while the kernel phase
+is in progress and run the second only after all modules pass.
+
+```sh
+nice -n 16 python3.13 -Bu "$d/tailcheck.py" "$out/new" "$out/tail" 2
+python3.13 -Bu "$d/tailcheck.py" report "$out/new" "$out/tail" "$out/new.log"
+```
+
+The report uses each module's first successful check once. It requires
+all original source and object hashes, the pinned cumulative source
+digest and the 160 common imports. It measures elapsed kernel time
+from creation of the first time log on macOS to the last required
+receipt, and re-reads declarations and axioms. The two-run comparison
+command in the previous checkpoint applies to two completed ordinary
+runs. No checks are accepted from earlier pilots.
