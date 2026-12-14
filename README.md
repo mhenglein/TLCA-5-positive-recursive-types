@@ -6,17 +6,21 @@
 
 Paweł Urzyczyn [posed TLCA Problem 5 in 1993](https://tlca.di.unito.it/opltlca/opltlcasu12.html). His earlier example 22K separates positive recursive types from System F, but admits an Fω typing. [Sources and prior work](sources/README.md)
 
-## A smallest separator
+## The two smallest separators
 
 ```text
-W = λa.(λx.x (x a)) (λg y.g (y (g (λz.y))))
+B = λg y.g (y (g (λz.y)))
+W = λa.(λx.x (x a)) B
+V = (λx a.x (x a)) B
 ```
 
-Count seven variable occurrences, six applications and five lambdas. With R = μX.o→X and H = R→o, W has positive type H→H. The two calls to g use y in opposite ways. The argument λz.y adds an arrow. The call y (…) consumes one. Passing the result of x a back to x prevents polymorphic instantiation from resolving that conflict. [Proof](research/claims/C183.md) · [Lean witness](formal/Problem5/Work/Q110Minimum.lean) · [Exact minimum](research/work/Q110/residual18/Q110ExactMinimum.lean)
+These are **all** the closed 18-node separators up to renaming bound variables. W starts with a lambda and V with an application. Each takes one β-step to λa.B (B a). The typing comparison always uses the original term. [Classification](research/claims/C185.md) · [Both witnesses in Lean](formal/Problem5/Work/Q120Pair.lean)
 
-**Why 18 is minimal.** Every smaller closed term with a positive typing also has an Fω typing. At [size 15](research/claims/C172.md), Lean covers every in-scope variable choice with two tests, 642 typings and 27,724 exclusions. [Size 16](research/claims/C176.md) uses 28,430 further certificates. At [size 17](research/claims/C180.md), Lean checks all remaining splits against two tests and 34,503 certified terms. No exhaustive search at 18 is needed.
+Each term has seven variable occurrences, six applications and five lambdas. With R = μX.o→X and H = R→o, both have positive type H→H. The two calls to g use y in opposite ways. The argument λz.y adds an arrow. The call y (…) consumes one. Passing the result of x a back to x prevents polymorphic instantiation from resolving that conflict. [Proof for W](research/claims/C183.md) · [Moving the binder](research/claims/C184.md)
 
-**What remains open.** Which other 18-node terms separate? A [different 18-node example](formal/Problem5/Work/Q110DoubleControl.lean) has both typings. The [earlier constructions and structural results](research/questions/Q110.md) help distinguish the cases.
+**Why 18 is minimal.** Every smaller closed term with a positive typing also has an Fω typing. At [size 15](research/claims/C172.md), Lean covers every in-scope variable choice with two tests, 642 typings and 27,724 exclusions. [Size 16](research/claims/C176.md) uses 28,430 further certificates. At [size 17](research/claims/C180.md), Lean checks all remaining splits against two tests and 34,503 certified terms. [Exact minimum](research/work/Q110/residual18/Q110ExactMinimum.lean)
+
+**Why the list is complete.** A Lean proof reduces the question to a finite test. The [computer-assisted check](research/work/Q120/coverage.md) passes all 176 splits. Two enumerations agree on the entire set of 30,985 terms remaining after graph tests. Lean checks a typing or a match with W or V for every one of them. The [next question](research/questions/Q120.md) concerns a 19-node term with an identity seed.
 
 ## Check the proof and paper
 

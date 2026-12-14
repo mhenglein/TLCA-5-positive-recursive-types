@@ -4,7 +4,9 @@
 
 **The minimum is exactly 18 nodes.** The closed term λa.(λx.x (x a)) (λg y.g (y (g (λz.y)))) has positive type (R→o)→(R→o) and no unrestricted Fω typing. The result of x a supplies the next input. The two calls of g force incompatible arrow counts. [Proof](research/claims/C183.md) · [All smaller terms](research/claims/C180.md) · [Exact Lean theorem](research/work/Q110/residual18/Q110ExactMinimum.lean) · [Reproduction](research/work/Q110/residual18/attempt.md)
 
-The example attains the [six-node operator bound](research/claims/C179.md) after one leading lambda and satisfies the [four iteration restrictions](research/claims/C181.md). The earlier [20-node example](research/claims/C182.md) starts with an application and attains the corresponding seven-node bound. The minimum theorem leaves the classification of all minimizers open. [History and evidence](research/questions/Q110.md)
+**There are exactly two minimum separators up to α-equivalence.** Put B = λg y.g (y (g (λz.y))). They are λa.(λx.x (x a)) B and (λx a.x (x a)) B. Each takes one β-step to λa.B (B a). Both have seven variable occurrences, six applications and five abstractions. [Two witnesses and 23 exclusions](research/claims/C184.md) · [Computer-assisted classification](research/claims/C185.md) · [Source rules](research/work/Q120/names.md)
+
+The first example attains the [six-node operator bound](research/claims/C179.md) after one leading lambda and satisfies the [four iteration restrictions](research/claims/C181.md). The second starts with a seven-node abstraction. **Open.** Can (λx.x (x I)) U separate with I = λv.v and a closed 11-node U? This would take 19 nodes. The [20-node example](research/claims/C182.md) uses 12 nodes for U. [Minimum history](research/questions/Q110.md) · [Classification](research/questions/Q120.md)
 
 Lean rules out all 381 proper application prunings of the 24-node witness. It also rules out all 30 ways to remove one lambda and rebind its uses. [Application deletions](research/claims/C156.md) · [Binder removals](research/claims/C157.md)
 

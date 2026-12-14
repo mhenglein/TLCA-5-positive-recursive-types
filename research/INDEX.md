@@ -740,11 +740,15 @@ No records yet.
 
 - [C183: The minimum closed separator has exactly 18 nodes](../research/claims/C183.md) (established)
   - Owner: unassigned
-  - Next: Classify other minimizers separately.
+  - Next: Use C185 for the classification of all minimizers.
 
 - [C184: Exactly two of the 25 direct cases at size 18 separate](../research/claims/C184.md) (established)
   - Owner: unassigned
-  - Next: Verify coverage of the remaining terms in Q120.
+  - Next: Use C185 for coverage outside the list.
+
+- [C185: Exactly two closed 18-node terms separate up to renaming bound variables](../research/claims/C185.md) (established)
+  - Owner: unassigned
+  - Next: Discharge the finite premise by a separate kernel replay.
 
 ## Experiments
 
@@ -1212,7 +1216,7 @@ No records yet.
 
 - [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (resolved)
   - Owner: unassigned
-  - Next: Use C183 for the exact minimum. Classification of all minimizers is separate.
+  - Next: For the separate classification of all minimizers see Q120.
 
 - [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (resolved)
   - Owner: unassigned
@@ -1250,6 +1254,6 @@ No records yet.
   - Owner: unassigned
   - Next: Prove the mixed-edit closure and the remaining simple and negative classes in Lean.
 
-- [Q120: Which closed 18-node terms separate up to renaming bound variables?](../research/questions/Q120.md) (open)
+- [Q120: Which closed 18-node terms separate up to renaming bound variables?](../research/questions/Q120.md) (resolved)
   - Owner: codex/tlca-5-20261214
-  - Next: Check exhaustive coverage outside the 25 direct cases in C184.
+  - Next: Replay the complete finite traversal in the kernel. The 19-node identity-seed question remains open.
