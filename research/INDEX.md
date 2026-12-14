@@ -708,7 +708,7 @@ No records yet.
 
 - [C175: The two restricted size-17 tables exclude every listed term](../research/claims/C175.md) (established)
   - Owner: unassigned
-  - Next: Prove coverage of all least separators of size seventeen.
+  - Next: Use C180 for the separate proof of size-17 coverage.
 
 - [C176: Every closed separator has at least seventeen nodes](../research/claims/C176.md) (established)
   - Owner: unassigned
@@ -725,6 +725,10 @@ No records yet.
 - [C179: A six-node leading operator must iterate its argument twice](../research/claims/C179.md) (established)
   - Owner: unassigned
   - Next: Analyze the second iterate on prefix parameters.
+
+- [C180: Every closed positive term through seventeen nodes has an Fω typing](../research/claims/C180.md) (established)
+  - Owner: unassigned
+  - Next: Decide size 18 and then size 19 if needed.
 
 - [C181: Iterating a unary callback forces four syntax conditions](../research/claims/C181.md) (established)
   - Owner: unassigned
@@ -1200,7 +1204,7 @@ No records yet.
 
 - [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (open)
   - Owner: unassigned
-  - Next: Finish the remaining size-17 coverage decisions and check the combined theorem, or find a separator below 24 nodes.
+  - Next: Rule out closed separators at 18 and 19 nodes, or exhibit a smaller verified witness.
 
 - [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (resolved)
   - Owner: unassigned

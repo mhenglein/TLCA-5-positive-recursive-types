@@ -2,7 +2,9 @@
 
 **Yes. A closed lambda term has a positive recursive type and no Curry-style Fω typing. The original proof uses a 28-node witness.** The source uses just R=μX.o→X. The target argument covers arbitrary result types, contexts and finite kind orders. [Proof and witness](research/work/Q109/unequal-gaps/separation.md) · [Lean theorem](formal/Problem5/Solution.lean) · [Canonical claim](research/claims/C141.md)
 
-The smallest closed separator has between 17 and 24 nodes. Lean checks both bounds. The 24-node term supplies identity inside the argument passed at the other call. [Universal lower bound](research/claims/C176.md) · [24-node witness](research/claims/C144.md) · [Smallest closed separator](research/questions/Q110.md)
+**The minimum is between 18 and 20 nodes.** A [20-node separator](research/claims/C182.md) applies the same function twice to identity. The result of the first application is the argument to the second. Lean also checks the [universal lower bound](research/claims/C180.md) by a separate finite replay. [What remains at 18 and 19](research/questions/Q110.md)
+
+If a smallest example starts with an application, its operator needs [at least seven nodes](research/claims/C179.md). After a nonempty prefix of lambdas the only six-node operator is λx.x (x a) with a bound in the prefix. Its iterates on a prefix seed obey [four restrictions](research/claims/C181.md) for unary callbacks. The new witness uses identity instead.
 
 Lean rules out all 381 proper application prunings of the 24-node witness. It also rules out all 30 ways to remove one lambda and rebind its uses. [Application deletions](research/claims/C156.md) · [Binder removals](research/claims/C157.md)
 
@@ -109,7 +111,7 @@ In any call x U on a leading parameter of a smallest separator, U must use a bin
 
 After its leading lambdas, every smallest closed separator must start with a redex that duplicates a nonvariable argument. This rule continues through either child of applications up to the next lambda. Together the two structural tests leave 1,372,734 possible size-16 terms in a computational count. [Proof and scope](research/claims/C166.md)
 
-Lean proves that every least closed separator belongs to the restricted search and passes three further redex tests. At 16 nodes the run leaves 26,995 negative and 1,435 graph-positive residuals. All 1,435 have checked target typings. All 26,995 have [source exclusions](research/claims/C169.md). The [coverage proof](research/claims/C176.md) now rules out size 16. At size 17, [both tables](research/claims/C175.md) are checked and the [coverage replay](research/work/Q110/coverage-seventeen/attempt.md) is in progress. [Target table](research/claims/C168.md) [Theorem and limits](research/claims/C167.md)
+Lean proves that every least closed separator belongs to the restricted search and passes three further redex tests. At 16 nodes the run leaves 26,995 negative and 1,435 graph-positive residuals. All 1,435 have checked target typings. All 26,995 have [source exclusions](research/claims/C169.md). The [coverage proof](research/claims/C176.md) now rules out size 16. At size 17, [both tables](research/claims/C175.md) are checked and the [coverage replay](research/work/Q110/coverage-seventeen/attempt.md) rules out separation. [Target table](research/claims/C168.md) [Theorem and limits](research/claims/C167.md)
 
 On the separate closed S/K basis, a smallest witness must start with S applied to at least two arguments and contain at least eleven leaves. The complete search covered 5,840,806 trees. It left 224 after the graph tests. Explicit System F certificates type all 224, including the last case solved by the obstruction chat. A separate 17-leaf tree is positive and Fω-typable, and reduces to the published example 22K outside System F. This checks why targeting Fω matters beyond the finite search. [Ten-leaf evidence](experiments/records/E001.md) · [Seventeen-leaf control](research/work/Q012/round-three/sk-numeral-control.md)
 
@@ -117,7 +119,7 @@ On the separate closed S/K basis, a smallest witness must start with S applied t
 
 | Issue | First obligation |
 |---|---|
-| [#112 · Smallest closed separator](https://github.com/mhenglein/positive-recursive-types/issues/112) | Search sizes 17 through 23 or raise the universal lower bound. [Scope and node count](research/questions/Q110.md) |
+| [#112 · Smallest closed separator](https://github.com/mhenglein/positive-recursive-types/issues/112) | Decide sizes 18 and 19. [Scope and node count](research/questions/Q110.md) |
 | [#121 · Mixed deletions](https://github.com/mhenglein/positive-recursive-types/issues/121) | Check the full edit closure of the 24-node witness. [Question and census](research/questions/Q119.md) |
 | [#115 · Shorter beta ancestors](https://github.com/mhenglein/positive-recursive-types/issues/115) | Check longer paths into the literal construction. [Two-step exclusion](research/questions/Q113.md) |
 | [#52 · Force a type cycle](https://github.com/mhenglein/positive-recursive-types/issues/52) | Construct a nonnormal positive operator whose every target input fails the exact K test. Pure variable aliases, single-use expansions and safe erasures along a path to normal form preserve an explicit K input. [Lean criterion](research/claims/C057.md) |

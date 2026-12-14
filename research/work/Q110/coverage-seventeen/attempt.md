@@ -55,7 +55,7 @@ kernel decision on the list equality brought peak memory for the same
 six-prefix pilot down to 1.74 GB. That pilot used just the first test
 and is separate from the final row proofs.
 
-## Evidence and limits
+## First checkpoint
 
 The general theorems, indexed tables, omission controls and ordered
 equalities passed Lean 4.33.1 kernel replay. The positive equality uses
@@ -64,11 +64,10 @@ use only propext, Classical.choice and Quot.sound. The two list lemmas
 and test reordering use only propext. The original C175 and C176 inputs
 were reused without regenerating any typings or exclusions.
 
-At this checkpoint the general implication still needs its finite
+At this checkpoint the general implication still needed its finite
 premise. The files for the 15 prefix lengths and 16 operator sizes
 per length include empty splits. The index proofs alone do not
-establish coverage. The global lower bound remains 17 until the rows
-and the final combination pass.
+establish coverage. The later [completed replay](#completed-replay) discharges this obligation.
 
 ## Reproduction
 
@@ -120,3 +119,33 @@ the same grouping and kernel equality check apply as before. The
 other 62 source files and all their decisions are unchanged. The
 65-file digest after this change is
 `49dd802dc559ec82ca24f9785a2c0cd83ddfd3aefc85ce202a7c8ce6079ceac2`.
+
+## Completed replay
+
+The final combination at 9e01453 uses the new [20-node
+witness](../../../claims/C182.md). The other 64 modules match the
+wide version above. The final 65-file digest using the same convention
+is `4b3575fe6a8c570dc65e2c0bb27e10d906ec6c8a37a2ad66a22d1dff08385cf3`.
+All 65 names have successful compilation and kernel replay records.
+An earlier scratch invocation missed a leading zero in a filename.
+It made no decision and was repeated with the generated names.
+
+Both wide cases passed. With k = 1 the replacement compiled at a
+sampled peak of 3,255,040 KiB. With k = 0 compilation used 5,051,088 KiB
+and kernel replay used 4,269,728 KiB. Each worker used one Lean thread.
+The proof does not depend on these memory estimates.
+
+The final module was built and kernel-replayed again with a clean
+dependency build and the same 64 checked intermediate modules. These
+were compared byte for byte. Both environments gave identical
+statement readbacks and matched the 22 expected axiom sets listed in
+[replay17.py](replay17.py). The five public results of
+[Q110SizeSeventeen](Q110SizeSeventeen.lean) use only propext,
+Classical.choice and Quot.sound. Neither replay re-inferred the
+earlier certificate tables. The C176 source manifest checks identity
+of the sources. It is not by itself a proof that an arbitrary binary
+was built from them. Use the cited C176 replay to obtain those inputs.
+
+The conclusion is [C180](../../../claims/C180.md). Every closed
+positive term through size 17 is typable on the same syntax in Fω.
+The next open sizes are 18 and 19. No larger lower bound follows.

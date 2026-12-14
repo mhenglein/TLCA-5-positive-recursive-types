@@ -5438,7 +5438,7 @@
       "status": "open",
       "path": "research/questions/Q110.md",
       "owner": "",
-      "next_step": "Finish the remaining size-17 coverage decisions and check the combined theorem, or find a separator below 24 nodes.",
+      "next_step": "Rule out closed separators at 18 and 19 nodes, or exhibit a smaller verified witness.",
       "depends_on": [
         "C141",
         "C069",
@@ -5488,7 +5488,9 @@
         "research/claims/C177.md",
         "research/claims/C178.md",
         "research/claims/C179.md",
-        "research/claims/C181.md"
+        "research/claims/C181.md",
+        "research/claims/C180.md",
+        "research/claims/C182.md"
       ],
       "reviews": [
         "reviews/q110-seventeen.md"
@@ -6444,7 +6446,7 @@
       "status": "established",
       "path": "research/claims/C175.md",
       "owner": "",
-      "next_step": "Prove coverage of all least separators of size seventeen.",
+      "next_step": "Use C180 for the separate proof of size-17 coverage.",
       "depends_on": [
         "C160",
         "C167",
@@ -6555,6 +6557,37 @@
       ],
       "reviews": [
         "reviews/q110-erased.md"
+      ]
+    },
+    {
+      "id": "C180",
+      "title": "Every closed positive term through seventeen nodes has an F\u03c9 typing",
+      "status": "established",
+      "path": "research/claims/C180.md",
+      "owner": "",
+      "next_step": "Decide size 18 and then size 19 if needed.",
+      "depends_on": [
+        "C165",
+        "C166",
+        "C167",
+        "C170",
+        "C171",
+        "C175",
+        "C176",
+        "C177",
+        "C182"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110CoverageSeventeen.lean",
+        "formal/Problem5/Work/Q110CoverageSeventeenBatch.lean",
+        "research/work/Q110/coverage-seventeen/attempt.md",
+        "research/work/Q110/coverage-seventeen/generate17.py",
+        "research/work/Q110/coverage-seventeen/Q110WideSeventeen.lean",
+        "research/work/Q110/coverage-seventeen/Q110SizeSeventeen.lean",
+        "research/work/Q110/coverage-seventeen/replay17.py"
+      ],
+      "reviews": [
+        "reviews/q110-coverage-seventeen.md"
       ]
     },
     {

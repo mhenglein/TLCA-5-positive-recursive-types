@@ -8,21 +8,19 @@ Paweł Urzyczyn [posed TLCA Problem 5 in 1993](https://tlca.di.unito.it/opltlca/
 
 ## How small can the term be?
 
-The [smallest verified example](research/claims/C144.md) has **24 nodes**. Count each variable occurrence, application and lambda once, after expanding the abbreviations below.
+The [smallest verified example](research/claims/C182.md) has **20 nodes**. Count each variable occurrence, application and lambda once.
 
 ```text
 I = λv.v
-F = λg y.g (λz.g (g y))
-M = λa.(λf.f (λr.r (a (f I)))) F
+U = λg y.g (λz.g (g (y z)))
+N = (λx.x (x I)) U
 ```
 
-With R = μX.o→X and G = R→R, M has positive type (G→o)→G. Both calls to f must share one declaration. The two ways F calls its input impose incompatible requirements on that declaration in Fω. [24-node proof](formal/Problem5/Work/Q110Identity.lean)
+With R = μX.o→X and G = R→R, N has positive type G. The key step is that **the result of x I is the next input to x**. Tracking its domain back to y forces an impossible arrow count in the case the earlier proof handled with a separate argument. [Source typing](formal/Problem5/Work/Q110Double.lean) · [Fω exclusion](formal/Problem5/Work/Q110DoubleBound.lean)
 
-**The minimum is between 17 and 24 nodes.** Lean rules out every size through 16. The [size-15 proof](research/claims/C172.md) covers all in-scope variable choices using two tests and the exact tables of 642 typings and 27,724 exclusions. At [size 16](research/claims/C176.md), any separator would be a smallest one. Structural restrictions then reduce the proof to two tests and 28,430 checked cases.
+**The minimum is between 18 and 20 nodes.** Lean covers every size through 17. The [size-15 proof](research/claims/C172.md) covers all in-scope variable choices with two tests, 642 typings and 27,724 exclusions. The [size-16 proof](research/claims/C176.md) uses 28,430 further certificates. At [size 17](research/claims/C180.md), Lean checks every remaining split against two tests and 34,503 certified terms.
 
-**Why the call to r matters.** Suppose both bodies of (λf.C) (λg.B) use only variables as functions, and f takes only variables or lambdas. Even with arbitrary leading lambdas, separation [requires a call](research/claims/C174.md) to the first binder of some lambda passed to f. The example above makes exactly one such call. The [four marked calls](research/claims/C173.md) in that construction already force a minimum of 24 in their family.
-
-**What remains open.** The [size-17 tables](research/claims/C175.md) rule out all 34,503 listed terms. The [coverage proof](research/work/Q110/coverage-seventeen/attempt.md) still needs the remaining finite checks. [Other restrictions and searches](research/questions/Q110.md)
+**What remains open.** Does a separator exist at 18 or 19 nodes? Removing the middle call to g gives an [18-node term with both typings](formal/Problem5/Work/Q110DoubleControl.lean). The earlier [24-node construction](research/claims/C144.md) is still minimal within its [four-call family](research/claims/C173.md). [Structural results and open cases](research/questions/Q110.md)
 
 ## Check the proof and paper
 
@@ -33,7 +31,9 @@ Use Lean 4.33.1 with Lake, Python 3.11 or later, Tectonic 0.17.0 and Poppler. Fr
 python3 scripts/check_paper.py
 ```
 
-The first command replays both Lean proofs. The second checks the source archive, compiles it in a clean directory and compares the text, links and pinned Lean references with the published PDF.
+The first command replays the two standalone proofs for 28 nodes. The second checks the source archive, compiles it in a clean directory and compares the text, links and pinned Lean references with the published PDF.
+
+For the 20-node result, run `cd formal && LEAN_NUM_THREADS=1 lake build Problem5.Work.Q110DoubleBound` in a separate shell. See the [kernel and axiom checks](research/work/Q110/double/attempt.md) and [dedicated lower-bound replay](research/work/Q110/coverage-seventeen/attempt.md).
 
 To build the paper alone, unpack the [source archive](paper/separation-source.zip) and run `tectonic separation.tex`. The bibliography is included. After editing the source in this repository, run `python3 scripts/check_paper.py --build` to refresh the PDF and ZIP.
 
