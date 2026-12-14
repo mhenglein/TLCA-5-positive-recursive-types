@@ -22,6 +22,8 @@ EXPECTED = {
     **{"Q110CoverageSeventeen." + n: STANDARD for n in ("duplicateSize", "firstOperator", "exhaust")},
     "Q110CoverageSeventeen.appendChecked": {"propext"},
     "Q110CoverageSeventeen.bucketOfParts": {"propext"},
+    "Q110CoverageSeventeen.wide": STANDARD,
+    "Q110CoverageSeventeen.partOfGroups": {"propext"},
     "Q110IndexSeventeen.same": {"propext"},
     "Q110IndexSeventeen.negExact": STANDARD,
     "Q110IndexSeventeen.posExact": set(),
@@ -108,6 +110,7 @@ def order(source):
     yield from sorted(p.stem for p in source.glob("Q110IndexSeventeenPart*.lean"))
     yield from sorted(p.stem for p in source.glob("Q110IndexSeventeenGood*.lean"))
     yield from ["Q110IndexSeventeen", "Q110SeventeenOmissions", "Q110IndexSeventeenExact"]
+    yield "Q110WideSeventeen"
     for k in reversed(range(15)):
         row = f"Q110RowSeventeen{k:02d}"
         yield from sorted(p.stem for p in source.glob(row + "Left*.lean"))

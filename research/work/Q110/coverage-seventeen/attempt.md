@@ -105,3 +105,18 @@ kernel replay. So did the split with zero leading lambdas and a
 six-node operator. Prefix rows 0 through 4 still require completion.
 No row uses the later projection theorem C178. The result for arbitrary
 sizes remains 17–24 at this checkpoint.
+
+## Splitting the two longest operators
+
+The single-prefix row with a fourteen-node operator hit the local
+5,400,000 KiB guard during elaboration. This interrupted attempt is
+inconclusive. The [replacement](Q110WideSeventeen.lean) handles just
+the two cases with i = 14. For either k = 0 or k = 1, separate the
+operator list into lambdas and fourteen application lists, one for
+each possible left child size from zero to thirteen. Empty lists are
+allowed. The theorem `wide` distributes filtering and pairing over
+concatenation and reassembles the original bucket. Within each piece
+the same grouping and kernel equality check apply as before. The
+other 62 source files and all their decisions are unchanged. The
+65-file digest after this change is
+`49dd802dc559ec82ca24f9785a2c0cd83ddfd3aefc85ce202a7c8ce6079ceac2`.

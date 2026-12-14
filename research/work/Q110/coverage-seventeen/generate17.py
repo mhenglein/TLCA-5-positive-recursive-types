@@ -122,6 +122,8 @@ theorem negExact : subjects negatives = Q110NegativeSeventeen.negativeCases := b
 
 
 def generate_rows(out):
+    wide = "Q110WideSeventeen"
+    (out / (wide + ".lean")).write_bytes((HERE / (wide + ".lean")).read_bytes())
     helpers = ["Q110IndexSeventeen", "Q110CoverageSeventeenBatch"]
     for k in range(15):
         name = f"Q110RowSeventeen{k:02d}"
@@ -136,8 +138,12 @@ def generate_rows(out):
                 part = f"{name}Left{i:02d}"
                 imports.append(part)
                 proof = f"split{k}_{i}"
-                module(out, part, helpers, "open Q110CoverageSeventeen\n"
-                       f"certify_seventeen_split {proof} using fallback at {k}, {i}\n")
+                if i == 14:
+                    module(out, part, ["Q110IndexSeventeen", wide], "open Q110CoverageSeventeen\n"
+                           f"certify_wide {proof} using fallback at {k}\n")
+                else:
+                    module(out, part, helpers, "open Q110CoverageSeventeen\n"
+                           f"certify_seventeen_split {proof} using fallback at {k}, {i}\n")
                 proofs.append(proof)
             else:
                 proofs.append("by decide +kernel")
