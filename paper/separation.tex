@@ -40,8 +40,11 @@ differ. Counting arrows in the normal form of that declaration gives
 incompatible bounds \(t+1\le s\le t\). The argument allows constructors
 of every finite kind. A second construction uses the result of the
 first application as the argument of the next. It gives a closed
-separator with 20 nodes. Lean checks the positive assignment and
-target exclusion on the same syntax in each construction.
+separator with 20 nodes. We show that the minimum is 18, counting
+each variable occurrence, application and abstraction once. The
+smallest construction uses one parameter both under a new abstraction
+and as a function. Lean checks the witnesses and a finite proof
+covering every smaller closed term.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -54,7 +57,18 @@ from System~\(F\) but admits an \(\Fw\) typing~\cite{positive,reconstruction}.
 We consider the original syntax throughout. A typing of a reduct
 or a translation would not answer the question.
 
-\subsection{The term and the result}
+The smallest closed example has 18 nodes. It is
+\begin{equation}\label{eq:min}
+ W=\lambda a.\bigl(\lambda x.x\,(x\,a)\bigr)
+           \bigl(\lambda g.\lambda y.g\,(y\,(g\,(\lambda z.y)))\bigr).
+\end{equation}
+The two arguments of \(g\) use \(y\) in opposite ways. Abstraction
+adds an arrow, whereas application consumes one. We develop the
+counting argument first for a term in which the two effects occur
+separately. In \cref{sec:minimum} we show why they conflict in \(W\)
+and how the lower bound is verified.
+
+\subsection{The first construction}
 
 Application associates to the left. The outermost lambda of \(M\)
 binds the occurrence of \(a\) in \(L_a\). Set
@@ -474,12 +488,67 @@ The
 can be checked in \code{formal/} with
 \code{lake build Problem5.Work.Q110Identity}.
 
-\begin{theorem}\label{thm:bounds}
-The least number of nodes of a closed separator lies between 18 and 20,
-inclusive.
+\section{A smallest closed separator}\label{sec:minimum}
+
+\begin{theorem}\label{thm:min}
+Let \(R=\mu X.o\to X\) and \(H=R\to o\). The term \(W\) of
+\cref{eq:min} has positive type \(H\to H\) in the empty term
+context. No finite kind context, well-formed term context and
+proper result type give it a Curry-style \(\Fw\) typing.
 \end{theorem}
 \begin{proof}
-The upper bound is \cref{thm:twenty}. The lower bound uses a finite
+Take \(a,g:H\), \(y:R\) and \(z:o\). The term \(\lambda z.y\)
+folds to type \(R\), so \(g\,(\lambda z.y):o\). Unfolding \(y\)
+gives \(y\,(g\,(\lambda z.y)):R\). The outer call returns \(o\).
+The abstraction over \(g,y\) thus has type \(H\to H\), as required
+for the two calls to \(x\).
+
+Suppose now that \(W\) has a target typing. Let \(D\) and \(Y\)
+denote the generic declarations of \(g\) and \(y\), respectively.
+At the introduction of \(y\), the declaration of \(g\) has only
+been weakened by fresh type variables. We need just the second
+domain assertion of \cref{lem:twice}. Its proof applies unchanged
+to the two calls \(x\,a\) and \(x\,(x\,a)\), since it only tracks
+the result type of the first call. In particular, an instance
+\(D\sigma\) assigned to \(x\,a\) must have an arrow after its
+universal prefix, inherited from the abstraction over \(y\).
+Opening the prefix at fresh variables, the domain of this arrow
+is an instance \(Y\tau\). The same substitution \(\tau\) applies
+to the typing of the body under \(y\).
+
+The normal form of \(D\) must itself have an arrow. Otherwise an
+ambient terminal head would prevent the calls to \(g\), and a head
+bound by the prefix would survive substitution in \(D\sigma\),
+contrary to the preceding paragraph. Write
+\[
+ D\equiv\forall\bar X.A\to B,\qquad s=\ell(A),\qquad v=\ell(Y).
+\]
+Every input to \(g\) has at least \(s\) arrows.
+
+If the terminal head of \(A\) is bound in \(\bar X\), then \(Y\tau\)
+has exactly \(s\) arrows. Its terminal head is free after we open
+the prefix. Thus in the specialized premise the argument
+\(y\,(g\,(\lambda z.y))\) of the outer call must have length \(r\)
+with \(r+1=s\), contradicting \(s\le r\).
+
+In all other cases the two generic inputs to \(g\) have exactly
+\(s\) arrows. The inner argument \(\lambda z.y\) gives
+\[
+                       v+1\le s.
+\]
+If the terminal head of \(Y\) is free in its declaration, the outer
+argument consumes one arrow of \(Y\), giving \(s+1=v\). If the head
+is bound inside \(Y\), then \(Y\tau\) still has exactly \(v\)
+arrows. As an instance of the input \(A\), it has at least \(s\).
+Both cases are impossible.
+\end{proof}
+
+\begin{theorem}\label{thm:bounds}
+The least number of nodes of a closed separator is 18.
+\end{theorem}
+\begin{proof}
+The term in \cref{thm:min} has seven variable occurrences, six
+applications and five abstractions. The lower bound uses a finite
 kernel-checked calculation. We describe its scope and the reduction
 to the finite checks.
 
@@ -512,8 +581,9 @@ typing. All alternatives contradict separation.
 The \hrefrepo{research/work/Q110/coverage-seventeen/attempt.md}{finite replay}
 is separate from the ordinary build. The
 \hrefrepo{research/work/Q110/coverage-seventeen/Q110SizeSeventeen.lean}{combined theorem}
-quantifies over all closed terms. The remaining sizes below the witness
-are 18 and 19.
+rules out every smaller closed term. Finding a single witness
+suffices at 18. The proof leaves open the classification of all
+terms attaining the minimum.
 
 \section{Formal verification and reproducibility}\label{sec:lean}
 Lean checks that replacing the bound names of the displayed \(M\) by binder
@@ -591,6 +661,16 @@ and the \href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/
 In \code{formal/}, run \code{lake build Problem5.Work.Q110DoubleBound}.
 The \hrefrepo{research/work/Q110/double/attempt.md}{replay instructions}
 give separate kernel and axiom checks for both modules.
+
+For \(W\), run \code{lake build Problem5.Work.Q110Minimum} in
+the same directory. The indexed proof gives the
+\href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/918045590baacad6a0d17665604c7a1184c4a25e/formal/Problem5/Work/Q110Minimum.lean\#L8-L31}{positive typing},
+\href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/918045590baacad6a0d17665604c7a1184c4a25e/formal/Problem5/Work/Q110Minimum.lean\#L82-L100}{domain relation} and
+\href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/918045590baacad6a0d17665604c7a1184c4a25e/formal/Problem5/Work/Q110Minimum.lean\#L153-L231}{unrestricted exclusion}.
+The \hrefrepo{research/work/Q110/residual18/attempt.md}{separate replay}
+combines this with the finite calculation to prove
+\href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/918045590baacad6a0d17665604c7a1184c4a25e/research/work/Q110/residual18/Q110ExactMinimum.lean\#L10-L23}{minimality}.
+It uses the same three axioms as the original separation theorem.
 
 \paragraph{Acknowledgement.}
 The research software is credited to Marcus Henglein.
