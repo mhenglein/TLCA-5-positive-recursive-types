@@ -2295,3 +2295,15 @@ import Problem5
 #print axioms Problem5.Work.Q110TowerFlat.flat
 #print axioms Problem5.Work.Q110TowerFlat.loop
 #print axioms Problem5.Work.Q110TowerFlat.necessary
+
+#print axioms Problem5.Work.Q110Double.size
+#print axioms Problem5.Work.Q110Double.positive
+#print axioms Problem5.Work.Q110Double.closed
+#print axioms Problem5.Work.Q110Double.returned
+#print axioms Problem5.Work.Q110Double.link
+
+#print axioms Problem5.Work.Q110DoubleBound.noOmega
+#print axioms Problem5.Work.Q110DoubleBound.separatorAt20
+
+#print axioms Problem5.Work.Q110DoubleControl.allIterates
+#print axioms Problem5.Work.Q110DoubleControl.bothAt18

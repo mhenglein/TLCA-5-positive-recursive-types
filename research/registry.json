@@ -6578,6 +6578,28 @@
       "reviews": [
         "reviews/q110-tower.md"
       ]
+    },
+    {
+      "id": "C182",
+      "title": "A double application gives a 20-node closed separator",
+      "status": "established",
+      "path": "research/claims/C182.md",
+      "owner": "",
+      "next_step": "Determine whether either smaller unresolved size admits separation.",
+      "depends_on": [
+        "C141",
+        "C144",
+        "C146"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110Double.lean",
+        "formal/Problem5/Work/Q110DoubleBound.lean",
+        "formal/Problem5/Work/Q110DoubleControl.lean",
+        "research/work/Q110/double/attempt.md"
+      ],
+      "reviews": [
+        "reviews/q110-double.md"
+      ]
     }
   ]
 }

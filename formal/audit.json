@@ -16178,6 +16178,76 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q110Double.size",
+      "module": "Problem5.Work.Q110Double",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q110Double.positive",
+      "module": "Problem5.Work.Q110Double",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Double.closed",
+      "module": "Problem5.Work.Q110Double",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Double.returned",
+      "module": "Problem5.Work.Q110Double",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Double.link",
+      "module": "Problem5.Work.Q110Double",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110DoubleBound.noOmega",
+      "module": "Problem5.Work.Q110DoubleBound",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110DoubleBound.separatorAt20",
+      "module": "Problem5.Work.Q110DoubleBound",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110DoubleControl.allIterates",
+      "module": "Problem5.Work.Q110DoubleControl",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110DoubleControl.bothAt18",
+      "module": "Problem5.Work.Q110DoubleControl",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

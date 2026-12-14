@@ -312,3 +312,6 @@ import Problem5.Work.Q110Saturated
 import Problem5.Work.Q110Erased
 import Problem5.Work.Q110Tower
 import Problem5.Work.Q110TowerFlat
+import Problem5.Work.Q110Double
+import Problem5.Work.Q110DoubleBound
+import Problem5.Work.Q110DoubleControl

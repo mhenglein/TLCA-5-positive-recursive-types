@@ -730,6 +730,10 @@ No records yet.
   - Owner: unassigned
   - Next: Check which conditions survive when the seed is a lambda.
 
+- [C182: A double application gives a 20-node closed separator](../research/claims/C182.md) (established)
+  - Owner: unassigned
+  - Next: Determine whether either smaller unresolved size admits separation.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
