@@ -5486,7 +5486,8 @@
         "research/claims/C175.md",
         "research/claims/C176.md",
         "research/claims/C177.md",
-        "research/claims/C178.md"
+        "research/claims/C178.md",
+        "research/claims/C179.md"
       ],
       "reviews": [
         "reviews/q110-seventeen.md"
@@ -6530,6 +6531,29 @@
       ],
       "reviews": [
         "reviews/q110-saturated.md"
+      ]
+    },
+    {
+      "id": "C179",
+      "title": "A six-node leading operator must iterate its argument twice",
+      "status": "established",
+      "path": "research/claims/C179.md",
+      "owner": "",
+      "next_step": "Analyze the second iterate on prefix parameters.",
+      "depends_on": [
+        "C166",
+        "C167",
+        "C170",
+        "C171",
+        "C177",
+        "C178"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110Erased.lean",
+        "research/work/Q110/erased/attempt.md"
+      ],
+      "reviews": [
+        "reviews/q110-erased.md"
       ]
     }
   ]

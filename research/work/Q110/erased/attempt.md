@@ -32,3 +32,28 @@ so the new erasure test excludes it. In each other application
 split each child must use x exactly once by C177. A three-node
 child is either λy z.x or x aᵢ by the outer-call test and C171.
 C171 excludes every ordering except x (x aᵢ).
+
+## Verification
+
+The [result](../../../claims/C179.md) passed a clean Lean 4.33.1 build
+from the archive at 1368e8d (63 jobs), kernel replay, and readback of
+all four statements. Each uses propext, Classical.choice and Quot.sound.
+There are no generated tables. For a clean checkout run
+
+```sh
+cd formal
+export LEAN_NUM_THREADS=1
+lake build Problem5.Work.Q110Erased
+lake env leanchecker Problem5.Work.Q110Erased
+lake env lean --stdin <<'LEAN'
+import Problem5.Work.Q110Erased
+open Problem5.Work.Q110Erased
+#print axioms unavailable
+#print axioms necessary
+#print axioms six
+#print axioms emptyPrefix
+LEAN
+```
+
+A next question is whether the second iterate can separate when U
+is a normal function that uses both of its first two binders.

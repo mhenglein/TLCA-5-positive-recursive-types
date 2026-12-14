@@ -2281,3 +2281,8 @@ import Problem5
 #print axioms Problem5.Work.Q110Saturated.bareExact
 #print axioms Problem5.Work.Q110Saturated.bareRequired
 #print axioms Problem5.Work.Q110Saturated.controls
+
+#print axioms Problem5.Work.Q110Erased.unavailable
+#print axioms Problem5.Work.Q110Erased.necessary
+#print axioms Problem5.Work.Q110Erased.six
+#print axioms Problem5.Work.Q110Erased.emptyPrefix
