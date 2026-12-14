@@ -726,6 +726,10 @@ No records yet.
   - Owner: unassigned
   - Next: Analyze the second iterate on prefix parameters.
 
+- [C181: Iterating a unary callback forces four syntax conditions](../research/claims/C181.md) (established)
+  - Owner: unassigned
+  - Next: Check which conditions survive when the seed is a lambda.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)

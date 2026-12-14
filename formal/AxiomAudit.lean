@@ -2286,3 +2286,12 @@ import Problem5
 #print axioms Problem5.Work.Q110Erased.necessary
 #print axioms Problem5.Work.Q110Erased.six
 #print axioms Problem5.Work.Q110Erased.emptyPrefix
+
+#print axioms Problem5.Work.Q110Tower.iterate
+#print axioms Problem5.Work.Q110Tower.safeIteration
+#print axioms Problem5.Work.Q110Tower.necessary
+
+#print axioms Problem5.Work.Q110TowerFlat.silent
+#print axioms Problem5.Work.Q110TowerFlat.flat
+#print axioms Problem5.Work.Q110TowerFlat.loop
+#print axioms Problem5.Work.Q110TowerFlat.necessary

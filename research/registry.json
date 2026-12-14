@@ -5487,7 +5487,8 @@
         "research/claims/C176.md",
         "research/claims/C177.md",
         "research/claims/C178.md",
-        "research/claims/C179.md"
+        "research/claims/C179.md",
+        "research/claims/C181.md"
       ],
       "reviews": [
         "reviews/q110-seventeen.md"
@@ -6554,6 +6555,28 @@
       ],
       "reviews": [
         "reviews/q110-erased.md"
+      ]
+    },
+    {
+      "id": "C181",
+      "title": "Iterating a unary callback forces four syntax conditions",
+      "status": "established",
+      "path": "research/claims/C181.md",
+      "owner": "",
+      "next_step": "Check which conditions survive when the seed is a lambda.",
+      "depends_on": [
+        "C171",
+        "C174"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110Tower.lean",
+        "formal/Problem5/Work/Q110TowerFlat.lean",
+        "research/work/Q110/tower/attempt.md",
+        "research/work/Q110/tower/Controls.lean",
+        "research/work/Q110/tower/measure.py"
+      ],
+      "reviews": [
+        "reviews/q110-tower.md"
       ]
     }
   ]

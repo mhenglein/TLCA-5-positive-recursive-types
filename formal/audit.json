@@ -16116,6 +16116,68 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q110Tower.iterate",
+      "module": "Problem5.Work.Q110Tower",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Tower.safeIteration",
+      "module": "Problem5.Work.Q110Tower",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Tower.necessary",
+      "module": "Problem5.Work.Q110Tower",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110TowerFlat.silent",
+      "module": "Problem5.Work.Q110TowerFlat",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110TowerFlat.flat",
+      "module": "Problem5.Work.Q110TowerFlat",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110TowerFlat.loop",
+      "module": "Problem5.Work.Q110TowerFlat",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110TowerFlat.necessary",
+      "module": "Problem5.Work.Q110TowerFlat",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

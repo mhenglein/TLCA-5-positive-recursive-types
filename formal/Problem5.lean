@@ -310,3 +310,5 @@ import Problem5.Work.Q110CoverageSeventeen
 import Problem5.Work.Q110CoverageSeventeenBatch
 import Problem5.Work.Q110Saturated
 import Problem5.Work.Q110Erased
+import Problem5.Work.Q110Tower
+import Problem5.Work.Q110TowerFlat
