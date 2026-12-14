@@ -50,3 +50,71 @@ an operator is what distinguishes this example from the iterates in
 Q119Iteration. The original 24-node proof used a separate supplied
 lambda to force consumption of an arrow. The new argument obtains it
 from the type of the inner result. This yields an upper bound only.
+
+## Formal evidence
+
+The strict System F search in [infer.py](../strict-sixteen/infer.py)
+returned no certificate for N. The unrestricted exclusion uses no
+search result. The [first module](../../../../formal/Problem5/Work/Q110Double.lean)
+proves closure, size, positive typing and the relation between the
+two domains. The [second](../../../../formal/Problem5/Work/Q110DoubleBound.lean)
+specializes the original callback premise and proves the contradiction
+for every derivation. Scope and types use the original indexed syntax.
+
+Lean 4.33.1 passed clean builds from archives of f58899b and 26511d0.
+The latter changes only the exclusion namespace to match the module
+name required by the audit. On the final source 119 build jobs, two
+kernel replays and the following seven readbacks passed.
+
+| Declaration | Axioms |
+| --- | --- |
+| size | none |
+| positive | propext |
+| closed | propext, Classical.choice |
+| returned, link, noOmega | propext, Quot.sound |
+| separatorAt20 | propext, Classical.choice, Quot.sound |
+
+```sh
+cd formal
+export LEAN_NUM_THREADS=1
+lake build Problem5.Work.Q110DoubleBound
+lake env leanchecker Problem5.Work.Q110Double
+lake env leanchecker Problem5.Work.Q110DoubleBound
+lake env lean --stdin <<'LEAN'
+import Problem5.Work.Q110DoubleBound
+open Problem5.Work
+#print axioms Q110Double.size
+#print axioms Q110Double.positive
+#print axioms Q110Double.closed
+#print axioms Q110Double.returned
+#print axioms Q110Double.link
+#print axioms Q110DoubleBound.noOmega
+#print axioms Q110DoubleBound.separatorAt20
+#check Q110DoubleBound.separatorAt20
+LEAN
+```
+
+The next question is whether a shorter callback can force a similar
+loss of one arrow while retaining the other two constraints.
+
+## Removing one call
+
+Let V = λg y.g (λz.g (y z)). The 18-node term (λx.x (x I)) V
+has both typings. More generally, (λx.xⁿ I) V has an Fω typing
+for every n, starting at n = 0. This extends the constructor trick of
+[C146](../../../claims/C146.md) to a callback that applies y.
+
+Write O = ∀X.X and S X = O → X. Use one declaration for x of type
+∀T.G(T) → H(T), where T has kind * → * and
+
+```text
+G(T) = ∀X. S(T X) → T(S X)
+H(T) = ∀X. S(S(T X)) → T(S(S X)).
+```
+
+For g : G(T), y : S(S(T X)), z : O we have y z : S(T X). Thus
+g (y z) has type T(S X). The abstraction over z has type S(T(S X))
+and the outer call at S X gives T(S(S X)). Taking T = Sⁿ makes
+G(T) the polymorphic identity on Sⁿ⁺¹ X, and H(T) the corresponding
+identity on Sⁿ⁺² X. Start at I and increase the exponent at each call.
+There is no such conclusion here for different callback bodies.
