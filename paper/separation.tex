@@ -6,7 +6,7 @@
 \usepackage{microtype,booktabs,array}
 \usepackage[hidelinks]{hyperref}
 \usepackage[nameinlink,noabbrev,capitalise]{cleveref}
-\hypersetup{pdftitle={A closed term separating positive recursive types from Curry-style System F omega},
+\hypersetup{pdftitle={The two smallest closed separators of positive recursive types from Curry-style System F omega},
   pdfsubject={A solution to TLCA Problem 5},pdflang={en}}
 
 \newcommand{\Fw}{F_{\!\omega}}
@@ -22,8 +22,8 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}
 
-\title{A closed term separating positive recursive types
-  from Curry-style \(\Fw\)}
+\title{The two smallest closed separators of positive
+  recursive types from Curry-style \(\Fw\)}
 % The original manuscript has no author byline.
 \author{}
 \date{14 December 2026}
@@ -31,20 +31,16 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We exhibit a closed pure lambda term with a positive recursive type
-and no Curry-style System~\(\Fw\) typing. This answers TLCA Problem~5,
-posed by Pawe\l{} Urzyczyn. A single equation \(R=o\to R\) suffices
-for the positive typing. In any proposed target typing, two uses of a parameter
-must share a declaration, although their polymorphic instances may
-differ. Counting arrows in the normal form of that declaration gives
-incompatible bounds \(t+1\le s\le t\). The argument allows constructors
-of every finite kind. A second construction uses the result of the
-first application as the argument of the next. It gives a closed
-separator with 20 nodes. We show that the minimum is 18, counting
-each variable occurrence, application and abstraction once. The
-smallest construction uses one parameter both under a new abstraction
-and as a function. Lean checks the witnesses and a finite proof
-covering every smaller closed term.
+Exactly two closed pure lambda terms of minimum size have a
+positive recursive type and no Curry-style System~\(\Fw\) typing,
+up to renaming bound variables. Each has 18 nodes, counting
+variable occurrences, applications and abstractions. They have
+the same one-step reduct, yet the comparison concerns each original
+term. A single equation \(R=o\to R\) suffices for the positive typing.
+In the target, two uses of a parameter must share one declaration
+even if their instances differ. Counting arrows in its normal form
+gives incompatible bounds at every finite kind order. Lean checks
+both witnesses, the lower bound and the exhaustive classification.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -57,16 +53,26 @@ from System~\(F\) but admits an \(\Fw\) typing~\cite{positive,reconstruction}.
 We consider the original syntax throughout. A typing of a reduct
 or a translation would not answer the question.
 
-The smallest closed example has 18 nodes. It is
+The \href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/55fa3d61ce62e64aee808d738212f4a0bb5561e7/research/claims/C141.md}{28-node solution}
+below is recorded in the project history on 6 December 2026.
+Peng's separate solution~\cite{peng}, dated 13 December, uses
+a different term and proves optimal counts of one redex, one fold
+and one unfold. These dates alone do not settle priority of public
+disclosure. Here we minimize the number of syntax nodes among
+closed terms. There are exactly two minimizers,
 \begin{equation}\label{eq:min}
- W=\lambda a.\bigl(\lambda x.x\,(x\,a)\bigr)
-           \bigl(\lambda g.\lambda y.g\,(y\,(g\,(\lambda z.y)))\bigr).
+\begin{aligned}
+ B_* &= \lambda g.\lambda y.g\,(y\,(g\,(\lambda z.y))),\\
+ W &= \lambda a.(\lambda x.x\,(x\,a))\,B_*,
+ & V &= (\lambda x.\lambda a.x\,(x\,a))\,B_*.
+\end{aligned}
 \end{equation}
 The two arguments of \(g\) use \(y\) in opposite ways. Abstraction
 adds an arrow, whereas application consumes one. We develop the
 counting argument first for a term in which the two effects occur
 separately. In \cref{sec:minimum} we show why they conflict in \(W\)
-and how the lower bound is verified.
+and how the lower bound is verified. \Cref{sec:two} proves that
+the list in \cref{eq:min} is exhaustive.
 
 \subsection{The first construction}
 
@@ -453,12 +459,12 @@ Both alternatives give a contradiction.
 
 \subsection{Why the middle call matters}
 Deleting one call gives the 18-node term
-\((\lambda x.x\,(x\,I))\,V\), where
-\(V=\lambda g.\lambda y.g\,(\lambda z.g\,(y\,z))\).
-The positive assignment for \(N\) still works. This time \(\Fw\)
-also types the term. In fact, let \(x^n I\) denote \(n\) nested calls
-to \(x\), starting at \(I\). Then \((\lambda x.x^n I)\,V\) has
-an \(\Fw\) typing for every \(n\).
+\((\lambda x.x\,(x\,I))\,U_0\), where
+\(U_0=\lambda g.\lambda y.g\,(\lambda z.g\,(y\,z))\).
+The positive assignment for \(N\) still works. Now \(\Fw\)
+also types the term. Write \(x^n I\) for \(n\) calls to \(x\)
+starting at \(I\). Then \((\lambda x.x^n I)\,U_0\) is typable in
+\(\Fw\) for every~\(n\).
 
 To see this, put \(O=\forall X.X\), let \(S X=O\to X\), and write \(S^j\) for \(j\)-fold composition. Thus \(S^0 X=X\) and \(S^2 X=S(S X)\). Set
 \[
@@ -467,7 +473,7 @@ To see this, put \(O=\forall X.X\), let \(S X=O\to X\), and write \(S^j\) for \(
 \]
 Give \(g\) type \(P(T)\), \(y\) type \(S^2(T X)\) and \(z\) type \(O\).
 Then \(g\,(y\,z):T(S X)\), so the outer call at \(S X\) gives
-\(T(S^2 X)\). Hence \(V:\forall T{:}\kind\to\kind.P(T)\to Q(T)\).
+\(T(S^2 X)\). Hence \(U_0:\forall T{:}\kind\to\kind.P(T)\to Q(T)\).
 Use this one declaration for \(x\). At \(T=S^j\), the input is the
 polymorphic identity type on \(S^{j+1}X\) and the output is the
 corresponding type on \(S^{j+2}X\). Start with \(I:P(S^0)\) and
@@ -581,9 +587,64 @@ typing. All alternatives contradict separation.
 The \hrefrepo{research/work/Q110/coverage-seventeen/attempt.md}{finite replay}
 is separate from the ordinary build. The
 \hrefrepo{research/work/Q110/coverage-seventeen/Q110SizeSeventeen.lean}{combined theorem}
-rules out every smaller closed term. Finding a single witness
-suffices at 18. The proof leaves open the classification of all
-terms attaining the minimum.
+rules out every smaller closed term. This establishes the lower bound separately from the
+classification below.
+
+\section{Exactly two closed terms attain the minimum}\label{sec:two}
+
+\begin{theorem}\label{thm:two}
+A closed term separates the two systems at size 18 if and only
+if it is \(W\) or \(V\) of \cref{eq:min} up to renaming bound
+variables. They belong to different \(\alpha\)-classes, although
+both reduce in one step to \(\lambda a.B_*\,(B_*\,a)\).
+\end{theorem}
+\begin{proof}
+The root of \(W\) is a lambda and that of \(V\) an application.
+Contracting the displayed redex in each gives the claimed term.
+In \(V\), take \(x:H\to H\) and \(a:H\), with \(H=R\to o\).
+By the typing of \(B_*\) in \cref{thm:min}, this gives \(V:H\to H\).
+
+Suppose \(V\) had a target typing. Invert the application and the
+abstraction over \(x\). In a possibly extended kind context we obtain
+\(B_*:D\) and a typing of \(\lambda a.x\,(x\,a)\) with \(x:D\).
+Induct on the latter derivation to type \(W\) at the same type after
+removing \(x\) from the context. At generalization lift the typing
+of \(B_*\) to the extended context and reapply the rule. Instantiation
+and conversion reapply unchanged. At abstraction over \(a\),
+exchange the declarations of \(a\) and \(x\) in the premise.
+Abstract \(x\), apply to the closed \(B_*\) weakened by \(a\),
+then abstract \(a\). Both uses of \(x\) retain the same declaration.
+This contradicts \cref{thm:min} without a subject expansion step.
+
+For completeness, a size-18 separator is least by \cref{thm:bounds}.
+Strip the \(k\) initial lambdas and write the body as \(P\,Q\).
+The \hrefrepo{research/claims/C185.md}{necessary conditions for
+minimality} give \(i=|P|\ge6\). Since \(i+|Q|=17-k\) and
+\(|Q|\ge1\), we have \(k\le10\). If \(k=0\) then \(Q\) is closed,
+so \(|Q|\ge2\). In all cases \(i\le15\).
+
+These bounds give \(11\cdot16=176\) splits, including empty ones.
+For each split the \hrefrepo{research/work/Q120/kernel.md}{finite proof}
+generates shapes with all in-scope variable choices subject to the
+necessary conditions. Sufficient typing tests remove whole shapes
+or individual terms. For each residual the kernel checks an exclusion
+of positive typing, a target typing, or exact equality to one of the
+two displayed terms. Equality of the generated lists and the lists
+covered by the certificates is itself checked. This leaves only
+\(W\) and \(V\), both of size 18.
+\end{proof}
+
+The \hrefrepo{research/claims/C186.md}{same traversal} also gives
+a second lower bound. A least smaller separator could be padded
+to size 18 with unused outer lambdas. Weakening and abstraction
+preserve the positive typing, and inversion of a target typing
+would type the original term. The
+\href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/bf0c2f3c6b4db6cb9df0aa05f3481fee54c3f0ec/formal/Problem5/Work/Q120Padding.lean\#L61-L99}{padding lemma}
+shows that the necessary tests survive this extension, since the
+body and the indices referring to the old prefix do not change.
+The padded term must therefore appear in the traversal. It cannot
+be \(V\), which starts with an application, or \(W\), whose outer
+binder is used.
 
 \section{Formal verification and reproducibility}\label{sec:lean}
 Lean checks that replacing the bound names of the displayed \(M\) by binder
@@ -672,6 +733,21 @@ combines this with the finite calculation to prove
 \href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/918045590baacad6a0d17665604c7a1184c4a25e/research/work/Q110/residual18/Q110ExactMinimum.lean\#L10-L23}{minimality}.
 It uses the same three axioms as the original separation theorem.
 
+For \cref{thm:two}, the
+\href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/bf0c2f3c6b4db6cb9df0aa05f3481fee54c3f0ec/formal/Problem5/Work/Q120Pair.lean\#L32-L69}{binder exchange and both witnesses},
+\href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/bf0c2f3c6b4db6cb9df0aa05f3481fee54c3f0ec/research/work/Q120/Q120Complete.lean\#L12-L45}{classification, named version and minimality}
+and \href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/bf0c2f3c6b4db6cb9df0aa05f3481fee54c3f0ec/research/work/Q120/Q120Complete.lean\#L59-L65}{node counts and common reduct}
+are separate checks. From the repository root, run
+\begin{verbatim}
+LEAN_NUM_THREADS=1 python3 -B research/work/Q120/audit.py
+\end{verbatim}
+This checks the general lemmas only. Follow the
+\hrefrepo{research/work/Q120/kernel.md}{full replay instructions}
+to export the cases, generate and check the proof modules and
+replay the final theorem. The classification uses the same three
+axioms as the original proof. It takes no table or search verdict
+as a hypothesis.
+
 \paragraph{Acknowledgement.}
 The research software is credited to Marcus Henglein.
 AI assistance was used in the formal development, editing and internal
@@ -686,6 +762,10 @@ review. The kernel checks concern the formal statements and proofs.
 \emph{Fundamenta Informaticae} 28 (1996), 197--209.
 \bibitem{reconstruction} P. Urzyczyn. \href{https://doi.org/10.1017/S0960129597002302}{Type reconstruction in \(\Fw\)}.
 \emph{Mathematical Structures in Computer Science} 7 (1997), 329--358.
+\bibitem{peng} X.~Peng.
+\href{https://hexagonmath.org/2612.01529v1}{Positive Recursive Types
+and the Limits of System \(\Fw\)}.
+Hexagon 2612.01529v1, 13 December 2026.
 \bibitem{alpha} A. J. Kfoury, S. Ronchi della Rocca, J. Tiuryn and P. Urzyczyn.
 \href{https://doi.org/10.1006/inco.1998.2756}{Alpha-conversion and typability}.
 \emph{Information and Computation} 150 (1999), 1--21.

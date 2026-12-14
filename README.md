@@ -6,6 +6,8 @@
 
 Paweł Urzyczyn [posed TLCA Problem 5 in 1993](https://tlca.di.unito.it/opltlca/opltlcasu12.html). His earlier example 22K separates positive recursive types from System F, but admits an Fω typing. [Sources and prior work](sources/README.md)
 
+The [28-node argument](https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/55fa3d61ce62e64aee808d738212f4a0bb5561e7/research/claims/C141.md) is recorded in this repository’s history on 6 December 2026. [Xuyang Peng’s separate solution](https://hexagonmath.org/2612.01529v1), dated 13 December, uses a different term and proves optimal counts of redexes, folds and unfolds. The classification below minimizes total syntax nodes among closed terms. These dates alone do not establish priority of public disclosure.
+
 ## The two smallest separators
 
 ```text
