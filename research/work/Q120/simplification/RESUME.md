@@ -200,3 +200,23 @@ from creation of the first time log on macOS to the last required
 receipt, and re-reads declarations and axioms. The two-run comparison
 command in the previous checkpoint applies to two completed ordinary
 runs. No checks are accepted from earlier pilots.
+
+## Larger matched comparison in progress
+
+The interrupted build supplies complete old generation and hint modules
+for all original blocks in 33 of the new bundles. [matched.py](matched.py)
+freezes those 41 block numbers before timing the old kernel checks.
+Together they cover 14,257 shapes and 76,977 residuals. Selection is by
+availability and favours large certificate batches. Both shared stream
+helpers count in this comparison. Neither side includes joins.
+
+```sh
+nice -n 16 python3.13 -Bu "$d/matched.py" "$out/old" "$out/slice" 2
+python3.13 -Bu "$d/matched.py" report "$out/export" "$out/old" "$out/slice" "$out/new" "$out/tail"
+```
+
+The full stream and this partial comparison both still need their
+remaining kernel checks. The fresh-checkout infrastructure and six
+experiments passed again at `3f0ce9a8a1e3ccdc55c861cf20e15276446d1ad1`.
+Next read both reports, repeat the axiom audit, check the latest
+combined tree and hand off the verified scope in #125.
