@@ -26,7 +26,7 @@
   from Curry-style \(\Fw\)}
 % The original manuscript has no author byline.
 \author{}
-\date{13 December 2026}
+\date{14 December 2026}
 
 \begin{document}
 \maketitle
@@ -38,7 +38,10 @@ for the positive typing. In any proposed target typing, two uses of a parameter
 must share a declaration, although their polymorphic instances may
 differ. Counting arrows in the normal form of that declaration gives
 incompatible bounds \(t+1\le s\le t\). The argument allows constructors
-of every finite kind. Lean checks both claims for the same term.
+of every finite kind. A second construction uses the result of the
+first application as the argument of the next. It gives a closed
+separator with 20 nodes. Lean checks the positive assignment and
+target exclusion on the same syntax in each construction.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -75,6 +78,8 @@ type \(A\), the Curry-style \(\Fw\) judgment
 Counting each variable occurrence, application and lambda once gives
 28 nodes. The contributions of \(K,L_a,F\) and the surrounding term
 are \(3,4,10\) and \(11\), respectively.
+In \cref{sec:twenty} we reduce the count to 20 by tracing the domain
+of a result type back to a second parameter.
 
 \subsection{Why the two arguments matter}
 
@@ -351,18 +356,164 @@ which is impossible for natural numbers. This excludes the assumed
 typing of \(M\).
 \end{proof}
 
+\section{Using the first result as the next argument}\label{sec:twenty}
+
+We can dispense with the separate term \(L_a\) by applying one function
+twice. The key change to \(F\) occurs at its innermost call. We pass
+\(y\,z\) where \(F\) passed \(y\). Put
+\begin{equation}\label{eq:twenty}
+\begin{aligned}
+ I &= \lambda v.v, &
+ U &= \lambda g.\lambda y.g\,(\lambda z.g\,(g\,(y\,z))),\\
+ N &= (\lambda x.x\,(x\,I))\,U .
+\end{aligned}
+\end{equation}
+The left abstraction has seven nodes, \(U\) has twelve and the outer
+application adds one.
+
+\begin{theorem}\label{thm:twenty}
+The closed term \(N\) has positive type \(R\to R\) and admits no
+Curry-style \(\Fw\) typing.
+\end{theorem}
+
+For the positive assignment write \(G=R\to R\). Take \(g:G\), \(y:R\)
+and \(z:o\). Unfolding \(R\) gives \(y\,z:R\). Each application of
+\(g\) preserves \(R\), and the abstraction over \(z\) folds back to
+\(R\). Thus \(U:G\to G\). Assign \(x:G\to G\) and \(I:G\).
+
+\begin{lemma}\label{lem:twice}
+In a proposed target typing of \(N\), let \(D\) denote the generic
+declaration of \(g\) in the derivation of \(U\). There are instances
+\(D\sigma_1\) and \(D\sigma_2\) assigned respectively to \(I\) and
+\(x\,I\). Write \(Y\) for the declaration of \(y\) in that derivation
+under the abstraction over \(g\). If \(D\sigma_2\) converts to
+\(\forall\bar X.A'\to B'\), then, with \(\bar X\) fresh, some
+well-kinded substitution \(\tau\) gives \(Y\tau\equiv A'\).
+In this typing of the body, \(g\) still has an instance of \(D\).
+\end{lemma}
+\begin{proof}
+The proof of \cref{lem:origin} gives the first assertion with
+the two arguments \(I\) and \(x\,I\). For the second, as in the formal lemma \code{Q110Double.link}, retain the
+codomain when tracking the declaration of \(x\). At introduction of
+the abstraction over \(y\), its domain is \(Y\). Up to conversion
+and leading universals, every resulting arrow has domain an instance
+of \(Y\). Indeed, generalization adds a binder to the prefix,
+instantiation substitutes throughout the remaining type, and
+conversion preserves the domains of exposed arrows up to conversion.
+
+At introduction of the abstraction over \(g\), this property holds
+of the codomain. The same three rules preserve it there, since a
+substitution followed by another substitution is a substitution.
+It therefore holds of the result at the inner application \(x\,I\).
+The rules above that application may again introduce or eliminate
+universals or convert the type. Opening the remaining prefix at fresh
+variables exposes the claimed domain. Apply the resulting substitution
+to the whole premise of the abstraction over \(y\). Its context
+still assigns \(g\) an instance of \(D\), since intervening
+generalizations only weakened the earlier declaration.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:twenty}]
+It remains to exclude a target typing. The argument of \cref{sec:count}
+gives \(D\equiv\forall\bar X.A\to B\) with \(s=\ell(A)\) and
+\(t=\ell(B)\). In the zero-arrow case, \(I\) supplies the leading
+lambda needed in place of \(K\).
+
+Suppose first that the terminal head of \(A\) belongs to \(\bar X\).
+Open the prefix of \(D\sigma_2\) at fresh variables. By \cref{lem:twice},
+the declaration of \(y\) in the specialized premise has exactly \(s\)
+arrows. Its terminal head remains free in that declaration. In
+\(g\,(y\,z)\) the application \(y\,z\) consumes one arrow, and any
+resulting type has length \(v\) with \(v+1=s\). But the input to
+\(g\) still has at least \(s\) arrows. This would give \(s\le v<s\).
+
+Otherwise the generic input length is exact at the outer call of
+\(g\) in \(U\). The one-lambda gap gives \(t+1\le s\) by
+\cref{lem:gaps}. If the terminal head of \(B\) is ambient, the zero
+gap gives \(s\le t\). If it is bound in the prefix or inside \(B\),
+open the prefix of \(D\sigma_1\) at fresh variables. The identity
+returns its argument, which has at least \(s\) arrows. Since the
+output length there is exactly \(t\), again \(s\le t\).
+Both alternatives give a contradiction.
+\end{proof}
+
+\subsection{Why the middle call matters}
+Deleting one call gives the 18-node term
+\((\lambda x.x\,(x\,I))\,V\), where
+\(V=\lambda g.\lambda y.g\,(\lambda z.g\,(y\,z))\).
+The positive assignment for \(N\) still works. This time \(\Fw\)
+also types the term. In fact, let \(x^n I\) denote \(n\) nested calls
+to \(x\), starting at \(I\). Then \((\lambda x.x^n I)\,V\) has
+an \(\Fw\) typing for every \(n\).
+
+To see this, put \(O=\forall X.X\), let \(S X=O\to X\), and write \(S^j\) for \(j\)-fold composition. Thus \(S^0 X=X\) and \(S^2 X=S(S X)\). Set
+\[
+ P(T)=\forall X.S(T X)\to T(S X),\qquad
+ Q(T)=\forall X.S^2(T X)\to T(S^2 X).
+\]
+Give \(g\) type \(P(T)\), \(y\) type \(S^2(T X)\) and \(z\) type \(O\).
+Then \(g\,(y\,z):T(S X)\), so the outer call at \(S X\) gives
+\(T(S^2 X)\). Hence \(V:\forall T{:}\kind\to\kind.P(T)\to Q(T)\).
+Use this one declaration for \(x\). At \(T=S^j\), the input is the
+polymorphic identity type on \(S^{j+1}X\) and the output is the
+corresponding type on \(S^{j+2}X\). Start with \(I:P(S^0)\) and
+increase \(j\) at each call.
+The \href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/6bec816471876c5c09c96b576d7bc5482231e3ce/formal/Problem5/Work/Q110DoubleControl.lean\#L85-L108}{formal derivation}
+checks both the general iteration and the 18-node instance.
+
 \subsection{The size question}
 
-A separate \hrefrepo{research/claims/C144.md}{machine-checked construction}
+An earlier \hrefrepo{research/claims/C144.md}{machine-checked construction}
 has 24 nodes. With the same \(F\) as in \cref{eq:witness}, it is
 \[
   \lambda a.\bigl(\lambda f.f\,(\lambda r.r\,(a\,(f\,(\lambda v.v))))\bigr)\,F .
 \]
 It has no \(\Fw\) typing and has positive type \(((R\to R)\to o)\to(R\to R)\).
-The least possible size of a closed separator remains open. The
+The
 \href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/0c44dbb02d1f3452427df36433407c214011602d/formal/Problem5/Work/Q110Identity.lean\#L10-L40}{separate Lean proof}
 can be checked in \code{formal/} with
 \code{lake build Problem5.Work.Q110Identity}.
+
+\begin{theorem}\label{thm:bounds}
+The least number of nodes of a closed separator lies between 18 and 20,
+inclusive.
+\end{theorem}
+\begin{proof}
+The upper bound is \cref{thm:twenty}. The lower bound uses a finite
+kernel-checked calculation. We describe its scope and the reduction
+to the finite checks.
+
+Represent a variable by its distance to its binder, starting with zero.
+A term of a given size is a unary--binary tree with one variable at each
+leaf. At depth \(d\) that leaf has exactly the choices \(0,\ldots,d-1\).
+The \hrefrepo{research/claims/C172.md}{proof through size 15} covers every
+closed term. At size 15 two sufficient tests for typing are supplemented
+by 642 System~\(F\) derivations and 27,724 exclusions of positive typing.
+A table lookup compares the entire term, and Lean checks equality with
+the ordered lists of certificate subjects.
+
+At each subsequent size a putative separator would be a smallest one.
+This permits additional restrictions. For example, suppose a smallest separator contains a redex whose binder occurs exactly once in its body. Contract that redex. Positive typing survives by subject
+reduction. In the reverse direction factor the target derivation at
+the unique substituted occurrence, abstract its type and restore the
+application. The resulting shorter separator contradicts minimality.
+The \hrefrepo{research/claims/C176.md}{size-16 calculation} uses
+28,430 further certificates.
+
+At size 17 split by the number \(k\) of leading lambdas and the size
+\(i\) of the operator in the first application. A variable body is already
+typable. After the prefix the two children have sizes \(i\) and
+\(16-k-i\). The traversal checks all 15 possible prefix lengths and
+16 columns, including empty cases. It proves that every smallest
+separator must pass through to a typing test or one of the two exact
+lists. These give 7,297 target typings and 27,206 exclusions of positive
+typing. All alternatives contradict separation.
+\end{proof}
+The \hrefrepo{research/work/Q110/coverage-seventeen/attempt.md}{finite replay}
+is separate from the ordinary build. The
+\hrefrepo{research/work/Q110/coverage-seventeen/Q110SizeSeventeen.lean}{combined theorem}
+quantifies over all closed terms. The remaining sizes below the witness
+are 18 and 19.
 
 \section{Formal verification and reproducibility}\label{sec:lean}
 Lean checks that replacing the bound names of the displayed \(M\) by binder
@@ -432,6 +583,14 @@ The script builds the original theorem
 the witness and axiom dependencies and replays both proofs in a
 fresh kernel. The final theorem uses propositional extensionality,
 classical choice and quotient soundness. This standalone check covers the 28-node result.
+
+For the 20-node result, the separate indexed development gives the
+\href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/26511d01cff39a06652b609f8e0474ea38938209/formal/Problem5/Work/Q110Double.lean\#L9-L31}{syntax and positive derivation},
+the \href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/26511d01cff39a06652b609f8e0474ea38938209/formal/Problem5/Work/Q110Double.lean\#L151-L172}{two domain origins}
+and the \href{https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/26511d01cff39a06652b609f8e0474ea38938209/formal/Problem5/Work/Q110DoubleBound.lean\#L116-L137}{exclusion and combined theorem}.
+In \code{formal/}, run \code{lake build Problem5.Work.Q110DoubleBound}.
+The \hrefrepo{research/work/Q110/double/attempt.md}{replay instructions}
+give separate kernel and axiom checks for both modules.
 
 \paragraph{Acknowledgement.}
 The research software is credited to Marcus Henglein.
