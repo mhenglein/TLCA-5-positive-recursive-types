@@ -722,6 +722,10 @@ No records yet.
   - Owner: unassigned
   - Next: Test whether one bare use can be allowed under extra argument conditions.
 
+- [C179: A six-node leading operator must iterate its argument twice](../research/claims/C179.md) (established)
+  - Owner: unassigned
+  - Next: Analyze the second iterate on prefix parameters.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)

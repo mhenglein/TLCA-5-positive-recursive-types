@@ -16080,6 +16080,42 @@
       "name": "Problem5.Work.Q110Saturated.controls",
       "module": "Problem5.Work.Q110Saturated",
       "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q110Erased.unavailable",
+      "module": "Problem5.Work.Q110Erased",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Erased.necessary",
+      "module": "Problem5.Work.Q110Erased",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Erased.six",
+      "module": "Problem5.Work.Q110Erased",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Erased.emptyPrefix",
+      "module": "Problem5.Work.Q110Erased",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
