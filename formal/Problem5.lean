@@ -315,3 +315,4 @@ import Problem5.Work.Q110TowerFlat
 import Problem5.Work.Q110Double
 import Problem5.Work.Q110DoubleBound
 import Problem5.Work.Q110DoubleControl
+import Problem5.Work.Q110Minimum

@@ -16248,6 +16248,59 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q110Minimum.size",
+      "module": "Problem5.Work.Q110Minimum",
+      "allowed_axioms": []
+    },
+    {
+      "name": "Problem5.Work.Q110Minimum.positive",
+      "module": "Problem5.Work.Q110Minimum",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Minimum.closed",
+      "module": "Problem5.Work.Q110Minimum",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Minimum.link",
+      "module": "Problem5.Work.Q110Minimum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Minimum.coreImpossible",
+      "module": "Problem5.Work.Q110Minimum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Minimum.noOmega",
+      "module": "Problem5.Work.Q110Minimum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Minimum.separatorAt18",
+      "module": "Problem5.Work.Q110Minimum",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

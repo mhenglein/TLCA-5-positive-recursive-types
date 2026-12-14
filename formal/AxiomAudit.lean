@@ -2307,3 +2307,11 @@ import Problem5
 
 #print axioms Problem5.Work.Q110DoubleControl.allIterates
 #print axioms Problem5.Work.Q110DoubleControl.bothAt18
+
+#print axioms Problem5.Work.Q110Minimum.size
+#print axioms Problem5.Work.Q110Minimum.positive
+#print axioms Problem5.Work.Q110Minimum.closed
+#print axioms Problem5.Work.Q110Minimum.link
+#print axioms Problem5.Work.Q110Minimum.coreImpossible
+#print axioms Problem5.Work.Q110Minimum.noOmega
+#print axioms Problem5.Work.Q110Minimum.separatorAt18
