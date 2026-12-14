@@ -31,3 +31,14 @@ example : (Q120Parts.pieces 0 15).length = 43 := by decide +kernel
 example : (Q120Parts.pieces 1 14).length = 28 := by decide +kernel
 example : (Q120Parts.pieces 0 13).length = 14 := by decide +kernel
 example : Q120Coverage.bodies 0 16 = [] := by decide +kernel
+
+-- Recompute both winning shapes independently of the generated lists.
+open Q120Kernel (remaining)
+open Q115ShapeTyping (shape)
+
+private def firstCases := remaining 1 (shape Q110Minimum.core)
+private def otherCases := remaining 0 (shape second)
+example : firstCases.length = 46 ∧ Q110Minimum.witness ∈ firstCases := by decide +kernel
+example : otherCases.length = 15 ∧ second ∈ otherCases := by decide +kernel
+example : firstCases.erase Q110Minimum.witness ≠ firstCases := by decide +kernel
+example : otherCases.erase second ≠ otherCases := by decide +kernel
