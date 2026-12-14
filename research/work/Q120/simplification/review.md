@@ -3,7 +3,7 @@
 Two independent Codex readers examined `62b42290db89e660055fcbdd6eefe16c40177b8c`
 relative to `652b09a54974336dbb0dd7d82d5602b94724a01b`. One checked
 the proof and imports. The other checked the proposals and measurement
-code. Neither found a blocking proof issue. [Replay status](RESUME.md)
+code. Neither found a blocking proof issue. [Replay status](README.md)
 is reported separately.
 
 ## Proof review
@@ -81,3 +81,33 @@ omissions, wrong evidence, bad merges and malformed walks.
 and the two checker axiom lists. The reader recomputed the pilot totals
 and recommended rejecting incomplete CPU logs in the run comparison.
 [compare_runs.py](compare_runs.py) now requires both Darwin timing fields.
+
+## Independent readback after replay
+
+At `dc7bac5c31e12635eae73190a42d9921209da4f3` a reader recomputed
+both source digests and compared all 160 common objects in the clean
+library and both replay trees. All 280 project modules were reachable
+from Q120Complete. The reader matched the ordered sequence of 117,979
+shapes and prefix lengths against the pinned export. All 345 block
+namespaces appeared once in the joins, in order. There were 279 piece
+equalities, 62 length checks, 114 whole-split emptiness checks and
+3,913 batch decisions. Together these give 4,368 kernel decisions.
+All 188,635 decoded hint tags had the reported totals. Both witness
+offsets carried direct hints.
+
+The reader recomputed the full stream timings, peak memory and
+instruction counts from all 240 phase logs. The 55 primary and 65
+supplementary kernel checks were disjoint and covered every compiled
+module. The Python queue interruption left no failed or missing Lean
+check. The final source matched the base byte for byte. All nine
+statements and axiom lists had the expected scope. The old timing
+attempt had only 420 compilations, so it cannot supply a full
+comparison. See the [matched inputs and limits](README.md#matched-partial-comparisons).
+
+For the partial timing comparison the reader independently recovered
+exactly the 33 complete batches and 41 original block IDs from the 75
+available certificate modules. The old and new shapes agreed in order
+with the export. The 76,977 tags also agreed, with 41,900 negative,
+34,964 strict, 110 unary and 3 direct. W and V are outside this sample.
+The reader checked all 82 original and 35 stream module receipts and
+recomputed the 46.50% CPU reduction including both new helpers.

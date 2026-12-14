@@ -78,7 +78,7 @@ def dependencies():
     root = FORMAL / ".lake/build/lib/lean"
     base = {p.relative_to(root): checksum(p) for p in sorted(root.rglob("*.olean"))}
     if len(base) != 160:
-        raise ValueError("use the clean Q120-only library described in RESUME.md")
+        raise ValueError("use the clean Q120-only library described in README.md")
     return base
 
 

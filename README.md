@@ -6,6 +6,8 @@
 
 Paweł Urzyczyn [posed TLCA Problem 5 in 1993](https://tlca.di.unito.it/opltlca/opltlcasu12.html). His earlier example 22K separates positive recursive types from System F, but admits an Fω typing. [Sources and prior work](sources/README.md)
 
+The [28-node argument](https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/55fa3d61ce62e64aee808d738212f4a0bb5561e7/research/claims/C141.md) is recorded in this repository’s history on 6 December 2026. [Xuyang Peng’s separate solution](https://hexagonmath.org/2612.01529v1), dated 13 December, uses a different term and proves optimal counts of redexes, folds and unfolds. The classification below minimizes total syntax nodes among closed terms. These dates alone do not establish priority of public disclosure.
+
 ## The two smallest separators
 
 ```text
@@ -31,7 +33,9 @@ LEAN_NUM_THREADS=1 python3 -B research/work/Q120/audit.py
 python3 scripts/check_paper.py
 ```
 
-The first command checks the two witnesses, the direct cases, the general proofs and their axiom lists. For the full classification run the [finite kernel replay](research/work/Q120/kernel.md#reproduction) as well. It generates the remaining modules locally. The [earlier minimum proof](research/work/Q110/residual18/attempt.md) has a separate replay. The second command rebuilds the paper from the source archive and compares the text, links and pinned Lean references. Run `./standalone/check.sh` for the original 28-node solution.
+The first command checks the two witnesses, the direct cases, the general proofs and their axiom lists. The [earlier minimum proof](research/work/Q110/residual18/attempt.md) has a separate replay. The second command rebuilds the paper from the source archive and compares the text, links and pinned Lean references. Run `./standalone/check.sh` for the original 28-node solution.
+
+**To verify the full classification**, also run the [smaller Lean replay](research/work/Q120/simplification/README.md#reproduction). It generates 120 modules locally and checks both 18-node witnesses and the exclusion of every other case. The [original replay](research/work/Q120/kernel.md#reproduction) generates 754 modules and proves the same theorem. See the [independent review](research/work/Q120/simplification/review.md) for the coverage and axiom checks.
 
 To build the paper alone, unpack the [source archive](paper/separation-source.zip) and run `tectonic separation.tex`. The bibliography is included. After editing the source in this repository, run `python3 scripts/check_paper.py --build` to refresh the PDF and ZIP.
 
