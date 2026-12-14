@@ -4,8 +4,8 @@
 at 5e630d3cceac914ec893e0c6ef82e2e88e24dc7f on 14 December 2026.
 The [route](../../questions/Q120.md) separates the direct cases from
 coverage. Use the unchanged [size-17 lower bound](../../claims/C180.md).
-No new search at smaller sizes is needed to prove that any size-18
-separator is least.
+No new search at smaller sizes is needed to prove that any closed
+size-18 separator is least.
 
 ## The 25 direct cases
 
@@ -110,13 +110,19 @@ computer-assisted proof. The [full evaluation](coverage.md) passed
 all 176 splits. A second enumeration from prefix words agreed on
 the whole set of 30,985 terms after the graph tests. The direct
 list above accounts for both minimum separators. Lean proves that
-each other member of the common set has an Fω typing. The remaining
-issue for a proof entirely in the kernel is the evaluation of the traversal, including negative certificates.
+each other member of the common set has an Fω typing. The first
+traversal used an executable to evaluate the finite premise.
 
-A second route uses stronger uniform typing results on shapes and
-splits large lists into pieces. Require literal list equalities and
-validate each certificate in Lean. If the checks succeed, use the
-result to rederive the lower bound. A smaller least separator could
-be padded by unused lambdas. Its original tests still hold, and
+## Independent kernel proof
+
+[C186](../../claims/C186.md) closes the proof in the kernel. The
+[second traversal](kernel.md) uses stronger uniform typing tests on
+shapes and splits large lists into pieces. Lean checks the literal
+list equalities and validates every certificate. The resulting theorem
+also proves the lower bound again. A smaller least closed separator
+could be padded by unused lambdas. Its original tests still hold, and
 neither W nor V can be produced this way. This route does not
 require the finite tables below size 18.
+
+[Unconditional theorem](Q120Complete.lean) · [Review](../../../reviews/q120-kernel.md) ·
+[Open follow-up](../../questions/Q120.md#evidence-and-next-question)

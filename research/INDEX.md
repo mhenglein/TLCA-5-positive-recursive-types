@@ -740,15 +740,19 @@ No records yet.
 
 - [C183: The minimum closed separator has exactly 18 nodes](../research/claims/C183.md) (established)
   - Owner: unassigned
-  - Next: Use C185 for the classification of all minimizers.
+  - Next: See C186 for the exact classification of all minimizers.
 
 - [C184: Exactly two of the 25 direct cases at size 18 separate](../research/claims/C184.md) (established)
   - Owner: unassigned
-  - Next: Use C185 for coverage outside the list.
+  - Next: Use C186 for kernel-checked coverage outside the list.
 
 - [C185: Exactly two closed 18-node terms separate up to renaming bound variables](../research/claims/C185.md) (established)
   - Owner: unassigned
-  - Next: Discharge the finite premise by a separate kernel replay.
+  - Next: Use C186 for a kernel proof without an evaluation premise.
+
+- [C186: One size-18 traversal proves the lower bound and both least separators in Lean](../research/claims/C186.md) (established)
+  - Owner: unassigned
+  - Next: Can a closed 11-node operand with the identity seed give a 19-node separator?
 
 ## Experiments
 
@@ -1255,5 +1259,5 @@ No records yet.
   - Next: Prove the mixed-edit closure and the remaining simple and negative classes in Lean.
 
 - [Q120: Which closed 18-node terms separate up to renaming bound variables?](../research/questions/Q120.md) (resolved)
-  - Owner: codex/tlca-5-20261214
-  - Next: Replay the complete finite traversal in the kernel. The 19-node identity-seed question remains open.
+  - Owner: unassigned
+  - Next: Can a closed 11-node operand with the identity seed give a 19-node separator?

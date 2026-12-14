@@ -2,7 +2,7 @@
 
 [Read the paper (PDF)](paper/separation.pdf) · [Editable LaTeX](paper/separation.tex) · [Standalone source (ZIP)](paper/separation-source.zip) · [Lean proof](formal/Problem5/Solution.lean)
 
-**Can positive recursive types type a pure lambda term that unrestricted Curry-style System Fω cannot type?** Yes. The smallest closed example has **18 nodes**. Lean checks both the positive typing and the impossibility of any Fω typing for that same term, at every finite kind order.
+**Can positive recursive types type a pure lambda term that unrestricted Curry-style System Fω cannot type?** Yes. Among closed terms the minimum is **18 nodes**, with **exactly two** examples up to renaming bound variables. Lean checks the classification for arbitrary finite kind orders.
 
 Paweł Urzyczyn [posed TLCA Problem 5 in 1993](https://tlca.di.unito.it/opltlca/opltlcasu12.html). His earlier example 22K separates positive recursive types from System F, but admits an Fω typing. [Sources and prior work](sources/README.md)
 
@@ -14,24 +14,24 @@ W = λa.(λx.x (x a)) B
 V = (λx a.x (x a)) B
 ```
 
-These are **all** the closed 18-node separators up to renaming bound variables. W starts with a lambda and V with an application. Each takes one β-step to λa.B (B a). The typing comparison always uses the original term. [Classification](research/claims/C185.md) · [Both witnesses in Lean](formal/Problem5/Work/Q120Pair.lean)
+These are **all** the closed 18-node separators up to renaming bound variables. W starts with a lambda and V with an application. Each takes one β-step to λa.B (B a). The typing comparison always uses the original term. [Classification](research/claims/C186.md) · [Both witnesses](formal/Problem5/Work/Q120Pair.lean) · [Lean theorem](research/work/Q120/Q120Complete.lean)
 
 Each term has seven variable occurrences, six applications and five lambdas. With R = μX.o→X and H = R→o, both have positive type H→H. The two calls to g use y in opposite ways. The argument λz.y adds an arrow. The call y (…) consumes one. Passing the result of x a back to x prevents polymorphic instantiation from resolving that conflict. [Proof for W](research/claims/C183.md) · [Moving the binder](research/claims/C184.md)
 
-**Why 18 is minimal.** Every smaller closed term with a positive typing also has an Fω typing. At [size 15](research/claims/C172.md), Lean covers every in-scope variable choice with two tests, 642 typings and 27,724 exclusions. [Size 16](research/claims/C176.md) uses 28,430 further certificates. At [size 17](research/claims/C180.md), Lean checks all remaining splits against two tests and 34,503 certified terms. [Exact minimum](research/work/Q110/residual18/Q110ExactMinimum.lean)
+**Why the list is complete.** After any initial lambdas, the first redex of a least closed separator must use its parameter at least twice. This and other necessary conditions restrict the terms to check. Lean verifies every remaining case in [one traversal at size 18](research/work/Q120/kernel.md). If a smaller closed separator existed, a least one could be extended to size 18 by adding unused outer lambdas. It would still occur in the traversal. V has no outer lambda and W uses its outer binder. Neither can be such an extension.
 
-**Why the list is complete.** A Lean proof reduces the question to a finite test. The [computer-assisted check](research/work/Q120/coverage.md) passes all 176 splits. Two enumerations agree on the entire set of 30,985 terms remaining after graph tests. Lean checks a typing or a match with W or V for every one of them. The [next question](research/questions/Q120.md) concerns a 19-node term with an identity seed.
+The [original minimum proof](research/claims/C183.md) works up from [size 15](research/claims/C172.md) through [16](research/claims/C176.md) and [17](research/claims/C180.md). A [separate computer-assisted classification](research/claims/C185.md) starts from that bound. Two enumerators agree on all 30,985 subjects left after the graph tests in that approach. The [next question](research/questions/Q120.md) concerns a 19-node term with an identity seed.
 
 ## Check the proof and paper
 
 Use Lean 4.33.1 with Lake, Python 3.11 or later, Tectonic 0.17.0 and Poppler. From the repository root run
 
 ```sh
-(cd formal && LEAN_NUM_THREADS=1 lake build Problem5.Work.Q110Minimum && lake env leanchecker Problem5.Work.Q110Minimum)
+LEAN_NUM_THREADS=1 python3 -B research/work/Q120/audit.py
 python3 scripts/check_paper.py
 ```
 
-The first command builds and kernel-checks the 18-node witness. The [minimum replay](research/work/Q110/residual18/attempt.md) also requires the [separate finite proof](research/work/Q110/coverage-seventeen/attempt.md). The second command rebuilds the paper from the source archive and compares the text, links and pinned Lean references. Run `./standalone/check.sh` for the original 28-node solution.
+The first command checks the two witnesses, the direct cases, the general proofs and their axiom lists. For the full classification run the [finite kernel replay](research/work/Q120/kernel.md#reproduction) as well. It generates the remaining modules locally. The [earlier minimum proof](research/work/Q110/residual18/attempt.md) has a separate replay. The second command rebuilds the paper from the source archive and compares the text, links and pinned Lean references. Run `./standalone/check.sh` for the original 28-node solution.
 
 To build the paper alone, unpack the [source archive](paper/separation-source.zip) and run `tectonic separation.tex`. The bibliography is included. After editing the source in this repository, run `python3 scripts/check_paper.py --build` to refresh the PDF and ZIP.
 

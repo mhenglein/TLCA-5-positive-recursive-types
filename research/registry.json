@@ -6646,7 +6646,7 @@
       "status": "established",
       "path": "research/claims/C183.md",
       "owner": "",
-      "next_step": "Use C185 for the classification of all minimizers.",
+      "next_step": "See C186 for the exact classification of all minimizers.",
       "depends_on": [
         "C180",
         "C182",
@@ -6668,8 +6668,8 @@
       "title": "Which closed 18-node terms separate up to renaming bound variables?",
       "status": "resolved",
       "path": "research/questions/Q120.md",
-      "owner": "codex/tlca-5-20261214",
-      "next_step": "Replay the complete finite traversal in the kernel. The 19-node identity-seed question remains open.",
+      "owner": "",
+      "next_step": "Can a closed 11-node operand with the identity seed give a 19-node separator?",
       "depends_on": [
         "C180",
         "C183"
@@ -6679,11 +6679,15 @@
         "research/work/Q120/attempt.md",
         "research/claims/C185.md",
         "research/work/Q120/coverage.md",
-        "research/work/Q120/names.md"
+        "research/work/Q120/names.md",
+        "research/claims/C186.md",
+        "research/work/Q120/kernel.md",
+        "research/work/Q120/Q120Complete.lean"
       ],
       "reviews": [
         "reviews/q120-direct.md",
-        "reviews/q120-coverage.md"
+        "reviews/q120-coverage.md",
+        "reviews/q120-kernel.md"
       ]
     },
     {
@@ -6692,7 +6696,7 @@
       "status": "established",
       "path": "research/claims/C184.md",
       "owner": "",
-      "next_step": "Use C185 for coverage outside the list.",
+      "next_step": "Use C186 for kernel-checked coverage outside the list.",
       "depends_on": [
         "C183",
         "C182",
@@ -6717,7 +6721,7 @@
       "status": "established",
       "path": "research/claims/C185.md",
       "owner": "",
-      "next_step": "Discharge the finite premise by a separate kernel replay.",
+      "next_step": "Use C186 for a kernel proof without an evaluation premise.",
       "depends_on": [
         "C184",
         "C180",
@@ -6751,6 +6755,59 @@
         "research/work/Q120/audit.py"
       ],
       "reviews": [
+        "reviews/q120-coverage.md"
+      ]
+    },
+    {
+      "id": "C186",
+      "title": "One size-18 traversal proves the lower bound and both least separators in Lean",
+      "status": "established",
+      "path": "research/claims/C186.md",
+      "owner": "",
+      "next_step": "Can a closed 11-node operand with the identity seed give a 19-node separator?",
+      "depends_on": [
+        "C184",
+        "C166",
+        "C167",
+        "C170",
+        "C171",
+        "C174",
+        "C177",
+        "C178",
+        "C179",
+        "C010",
+        "C140"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q120Pair.lean",
+        "formal/Problem5/Work/Q120Residual.lean",
+        "formal/Problem5/Work/Q120Coverage.lean",
+        "formal/Problem5/Work/Q120Check.lean",
+        "formal/Problem5/Work/Q120Negative.lean",
+        "formal/Problem5/Work/Q120Arity.lean",
+        "formal/Problem5/Work/Q120Flexible.lean",
+        "formal/Problem5/Work/Q120Kernel.lean",
+        "formal/Problem5/Work/Q120Parts.lean",
+        "formal/Problem5/Work/Q120Padding.lean",
+        "formal/Problem5/Work/Q120Hints.lean",
+        "formal/Problem5/Work/Q120Named.lean",
+        "formal/Problem5/Work/Q120Names.lean",
+        "formal/Problem5/Work/Q120NamesSource.lean",
+        "research/work/Q120/kernel.md",
+        "research/work/Q120/names.md",
+        "research/work/Q120/export.lean",
+        "research/work/Q120/partition.py",
+        "research/work/Q120/hints.py",
+        "research/work/Q120/join.py",
+        "research/work/Q120/replay.py",
+        "research/work/Q120/Q120Complete.lean",
+        "research/work/Q120/crosscheck.py",
+        "research/work/Q120/controls.lean",
+        "research/work/Q120/audit.py"
+      ],
+      "reviews": [
+        "reviews/q120-kernel.md",
+        "reviews/q120-direct.md",
         "reviews/q120-coverage.md"
       ]
     }
