@@ -742,6 +742,10 @@ No records yet.
   - Owner: unassigned
   - Next: Classify other minimizers separately.
 
+- [C184: Exactly two of the 25 direct cases at size 18 separate](../research/claims/C184.md) (established)
+  - Owner: unassigned
+  - Next: Verify coverage of the remaining terms in Q120.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -1245,3 +1249,7 @@ No records yet.
 - [Q119: Can mixed application and binder deletions yield a smaller separator?](../research/questions/Q119.md) (open)
   - Owner: unassigned
   - Next: Prove the mixed-edit closure and the remaining simple and negative classes in Lean.
+
+- [Q120: Which closed 18-node terms separate up to renaming bound variables?](../research/questions/Q120.md) (open)
+  - Owner: codex/tlca-5-20261214
+  - Next: Check exhaustive coverage outside the 25 direct cases in C184.

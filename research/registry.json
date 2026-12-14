@@ -6662,6 +6662,50 @@
       "reviews": [
         "reviews/q110-residual18.md"
       ]
+    },
+    {
+      "id": "Q120",
+      "title": "Which closed 18-node terms separate up to renaming bound variables?",
+      "status": "open",
+      "path": "research/questions/Q120.md",
+      "owner": "codex/tlca-5-20261214",
+      "next_step": "Check exhaustive coverage outside the 25 direct cases in C184.",
+      "depends_on": [
+        "C180",
+        "C183"
+      ],
+      "evidence": [
+        "research/claims/C184.md",
+        "research/work/Q120/attempt.md"
+      ],
+      "reviews": [
+        "reviews/q120-direct.md"
+      ]
+    },
+    {
+      "id": "C184",
+      "title": "Exactly two of the 25 direct cases at size 18 separate",
+      "status": "established",
+      "path": "research/claims/C184.md",
+      "owner": "",
+      "next_step": "Verify coverage of the remaining terms in Q120.",
+      "depends_on": [
+        "C183",
+        "C182",
+        "C168",
+        "C163"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q120Pair.lean",
+        "formal/Problem5/Work/Q120Strict.lean",
+        "formal/Problem5/Work/Q120Schemes.lean",
+        "formal/Problem5/Work/Q120Residual.lean",
+        "research/work/Q110/residual18/subjects.jsonl",
+        "research/work/Q120/attempt.md"
+      ],
+      "reviews": [
+        "reviews/q120-direct.md"
+      ]
     }
   ]
 }
