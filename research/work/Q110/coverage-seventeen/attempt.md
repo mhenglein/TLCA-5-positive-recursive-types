@@ -148,4 +148,4 @@ was built from them. Use the cited C176 replay to obtain those inputs.
 
 The conclusion is [C180](../../../claims/C180.md). Every closed
 positive term through size 17 is typable on the same syntax in Fω.
-The next open sizes are 18 and 19. No larger lower bound follows.
+The separate [18-node proof](../../../claims/C183.md) attains the bound.

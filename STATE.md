@@ -2,9 +2,9 @@
 
 **Yes. A closed lambda term has a positive recursive type and no Curry-style Fω typing. The original proof uses a 28-node witness.** The source uses just R=μX.o→X. The target argument covers arbitrary result types, contexts and finite kind orders. [Proof and witness](research/work/Q109/unequal-gaps/separation.md) · [Lean theorem](formal/Problem5/Solution.lean) · [Canonical claim](research/claims/C141.md)
 
-**The minimum is between 18 and 20 nodes.** A [20-node separator](research/claims/C182.md) applies the same function twice to identity. The result of the first application is the argument to the second. Lean also checks the [universal lower bound](research/claims/C180.md) by a separate finite replay. [What remains at 18 and 19](research/questions/Q110.md)
+**The minimum is exactly 18 nodes.** The closed term λa.(λx.x (x a)) (λg y.g (y (g (λz.y)))) has positive type (R→o)→(R→o) and no unrestricted Fω typing. The result of x a supplies the next input. The two calls of g force incompatible arrow counts. [Proof](research/claims/C183.md) · [All smaller terms](research/claims/C180.md) · [Exact Lean theorem](research/work/Q110/residual18/Q110ExactMinimum.lean) · [Reproduction](research/work/Q110/residual18/attempt.md)
 
-If a smallest example starts with an application, its operator needs [at least seven nodes](research/claims/C179.md). After a nonempty prefix of lambdas the only six-node operator is λx.x (x a) with a bound in the prefix. Its iterates on a prefix seed obey [four restrictions](research/claims/C181.md) for unary callbacks. The new witness uses identity instead.
+The example attains the [six-node operator bound](research/claims/C179.md) after one leading lambda and satisfies the [four iteration restrictions](research/claims/C181.md). The earlier [20-node example](research/claims/C182.md) starts with an application and attains the corresponding seven-node bound. The minimum theorem leaves the classification of all minimizers open. [History and evidence](research/questions/Q110.md)
 
 Lean rules out all 381 proper application prunings of the 24-node witness. It also rules out all 30 ways to remove one lambda and rebind its uses. [Application deletions](research/claims/C156.md) · [Binder removals](research/claims/C157.md)
 
@@ -119,7 +119,6 @@ On the separate closed S/K basis, a smallest witness must start with S applied t
 
 | Issue | First obligation |
 |---|---|
-| [#112 · Smallest closed separator](https://github.com/mhenglein/positive-recursive-types/issues/112) | Decide sizes 18 and 19. [Scope and node count](research/questions/Q110.md) |
 | [#121 · Mixed deletions](https://github.com/mhenglein/positive-recursive-types/issues/121) | Check the full edit closure of the 24-node witness. [Question and census](research/questions/Q119.md) |
 | [#115 · Shorter beta ancestors](https://github.com/mhenglein/positive-recursive-types/issues/115) | Check longer paths into the literal construction. [Two-step exclusion](research/questions/Q113.md) |
 | [#52 · Force a type cycle](https://github.com/mhenglein/positive-recursive-types/issues/52) | Construct a nonnormal positive operator whose every target input fails the exact K test. Pure variable aliases, single-use expansions and safe erasures along a path to normal form preserve an explicit K input. [Lean criterion](research/claims/C057.md) |

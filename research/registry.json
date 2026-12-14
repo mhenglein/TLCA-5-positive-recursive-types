@@ -5435,10 +5435,10 @@
     {
       "id": "Q110",
       "title": "What is the smallest closed separator in pure lambda syntax?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q110.md",
       "owner": "",
-      "next_step": "Rule out closed separators at 18 and 19 nodes, or exhibit a smaller verified witness.",
+      "next_step": "Use C183 for the exact minimum. Classification of all minimizers is separate.",
       "depends_on": [
         "C141",
         "C069",
@@ -5490,10 +5490,16 @@
         "research/claims/C179.md",
         "research/claims/C181.md",
         "research/claims/C180.md",
-        "research/claims/C182.md"
+        "research/claims/C182.md",
+        "research/claims/C183.md",
+        "research/work/Q110/eighteen/attempt.md",
+        "research/work/Q110/residual18/subjects.jsonl",
+        "research/work/Q110/residual18/Q110ExactMinimum.lean"
       ],
       "reviews": [
-        "reviews/q110-seventeen.md"
+        "reviews/q110-seventeen.md",
+        "reviews/q110-eighteen.md",
+        "reviews/q110-residual18.md"
       ]
     },
     {
@@ -6469,7 +6475,7 @@
       "status": "established",
       "path": "research/claims/C176.md",
       "owner": "",
-      "next_step": "Use the restricted size-17 tables in a new exhaustive coverage proof.",
+      "next_step": "See C180 for the complete size-17 lower-bound calculation.",
       "depends_on": [
         "C144",
         "C165",
@@ -6498,7 +6504,7 @@
       "status": "established",
       "path": "research/claims/C177.md",
       "owner": "",
-      "next_step": "Use the six-node operator restriction in the exhaustive size-17 proof.",
+      "next_step": "See C180 for the complete size-17 lower-bound calculation.",
       "depends_on": [
         "C166",
         "C167",
@@ -6542,7 +6548,7 @@
       "status": "established",
       "path": "research/claims/C179.md",
       "owner": "",
-      "next_step": "Analyze the second iterate on prefix parameters.",
+      "next_step": "See C183 for the exact minimum and its witness.",
       "depends_on": [
         "C166",
         "C167",
@@ -6565,7 +6571,7 @@
       "status": "established",
       "path": "research/claims/C180.md",
       "owner": "",
-      "next_step": "Decide size 18 and then size 19 if needed.",
+      "next_step": "See C183 for the exact minimum and its witness.",
       "depends_on": [
         "C165",
         "C166",
@@ -6618,7 +6624,7 @@
       "status": "established",
       "path": "research/claims/C182.md",
       "owner": "",
-      "next_step": "Determine whether either smaller unresolved size admits separation.",
+      "next_step": "See C183 for the exact minimum and its witness.",
       "depends_on": [
         "C141",
         "C144",
@@ -6632,6 +6638,29 @@
       ],
       "reviews": [
         "reviews/q110-double.md"
+      ]
+    },
+    {
+      "id": "C183",
+      "title": "The minimum closed separator has exactly 18 nodes",
+      "status": "established",
+      "path": "research/claims/C183.md",
+      "owner": "",
+      "next_step": "Classify other minimizers separately.",
+      "depends_on": [
+        "C180",
+        "C182",
+        "C179",
+        "C181"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110Minimum.lean",
+        "research/work/Q110/residual18/attempt.md",
+        "research/work/Q110/residual18/Q110ExactMinimum.lean",
+        "research/work/Q110/residual18/replay.py"
+      ],
+      "reviews": [
+        "reviews/q110-residual18.md"
       ]
     }
   ]

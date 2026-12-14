@@ -2,38 +2,32 @@
 
 [Read the paper (PDF)](paper/separation.pdf) · [Editable LaTeX](paper/separation.tex) · [Standalone source (ZIP)](paper/separation-source.zip) · [Lean proof](formal/Problem5/Solution.lean)
 
-**Can positive recursive types type a pure lambda term that unrestricted Curry-style System Fω cannot type?** Yes. The paper gives a closed 28-node example. Lean checks both the positive typing and the impossibility of any Fω typing for that same term, at every finite kind order.
+**Can positive recursive types type a pure lambda term that unrestricted Curry-style System Fω cannot type?** Yes. The smallest closed example has **18 nodes**. Lean checks both the positive typing and the impossibility of any Fω typing for that same term, at every finite kind order.
 
 Paweł Urzyczyn [posed TLCA Problem 5 in 1993](https://tlca.di.unito.it/opltlca/opltlcasu12.html). His earlier example 22K separates positive recursive types from System F, but admits an Fω typing. [Sources and prior work](sources/README.md)
 
-## How small can the term be?
-
-The [smallest verified example](research/claims/C182.md) has **20 nodes**. Count each variable occurrence, application and lambda once.
+## A smallest separator
 
 ```text
-I = λv.v
-U = λg y.g (λz.g (g (y z)))
-N = (λx.x (x I)) U
+W = λa.(λx.x (x a)) (λg y.g (y (g (λz.y))))
 ```
 
-With R = μX.o→X and G = R→R, N has positive type G. The key step is that **the result of x I is the next input to x**. Tracking its domain back to y forces an impossible arrow count in the case the earlier proof handled with a separate argument. [Source typing](formal/Problem5/Work/Q110Double.lean) · [Fω exclusion](formal/Problem5/Work/Q110DoubleBound.lean)
+Count seven variable occurrences, six applications and five lambdas. With R = μX.o→X and H = R→o, W has positive type H→H. The two calls to g use y in opposite ways. The argument λz.y adds an arrow. The call y (…) consumes one. Passing the result of x a back to x prevents polymorphic instantiation from resolving that conflict. [Proof](research/claims/C183.md) · [Lean witness](formal/Problem5/Work/Q110Minimum.lean) · [Exact minimum](research/work/Q110/residual18/Q110ExactMinimum.lean)
 
-**The minimum is between 18 and 20 nodes.** Lean covers every size through 17. The [size-15 proof](research/claims/C172.md) covers all in-scope variable choices with two tests, 642 typings and 27,724 exclusions. The [size-16 proof](research/claims/C176.md) uses 28,430 further certificates. At [size 17](research/claims/C180.md), Lean checks every remaining split against two tests and 34,503 certified terms.
+**Why 18 is minimal.** Every smaller closed term with a positive typing also has an Fω typing. At [size 15](research/claims/C172.md), Lean covers every in-scope variable choice with two tests, 642 typings and 27,724 exclusions. [Size 16](research/claims/C176.md) uses 28,430 further certificates. At [size 17](research/claims/C180.md), Lean checks all remaining splits against two tests and 34,503 certified terms. No exhaustive search at 18 is needed.
 
-**What remains open.** Does a separator exist at 18 or 19 nodes? Removing the middle call to g gives an [18-node term with both typings](formal/Problem5/Work/Q110DoubleControl.lean). The earlier [24-node construction](research/claims/C144.md) is still minimal within its [four-call family](research/claims/C173.md). [Structural results and open cases](research/questions/Q110.md)
+**What remains open.** Which other 18-node terms separate? A [different 18-node example](formal/Problem5/Work/Q110DoubleControl.lean) has both typings. The [earlier constructions and structural results](research/questions/Q110.md) help distinguish the cases.
 
 ## Check the proof and paper
 
 Use Lean 4.33.1 with Lake, Python 3.11 or later, Tectonic 0.17.0 and Poppler. From the repository root run
 
 ```sh
-./standalone/check.sh
+(cd formal && LEAN_NUM_THREADS=1 lake build Problem5.Work.Q110Minimum && lake env leanchecker Problem5.Work.Q110Minimum)
 python3 scripts/check_paper.py
 ```
 
-The first command replays the two standalone proofs for 28 nodes. The second checks the source archive, compiles it in a clean directory and compares the text, links and pinned Lean references with the published PDF.
-
-For the 20-node result, run `cd formal && LEAN_NUM_THREADS=1 lake build Problem5.Work.Q110DoubleBound` in a separate shell. See the [kernel and axiom checks](research/work/Q110/double/attempt.md) and [dedicated lower-bound replay](research/work/Q110/coverage-seventeen/attempt.md).
+The first command builds and kernel-checks the 18-node witness. The [minimum replay](research/work/Q110/residual18/attempt.md) also requires the [separate finite proof](research/work/Q110/coverage-seventeen/attempt.md). The second command rebuilds the paper from the source archive and compares the text, links and pinned Lean references. Run `./standalone/check.sh` for the original 28-node solution.
 
 To build the paper alone, unpack the [source archive](paper/separation-source.zip) and run `tectonic separation.tex`. The bibliography is included. After editing the source in this repository, run `python3 scripts/check_paper.py --build` to refresh the PDF and ZIP.
 

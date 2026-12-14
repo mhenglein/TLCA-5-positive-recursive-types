@@ -712,11 +712,11 @@ No records yet.
 
 - [C176: Every closed separator has at least seventeen nodes](../research/claims/C176.md) (established)
   - Owner: unassigned
-  - Next: Use the restricted size-17 tables in a new exhaustive coverage proof.
+  - Next: See C180 for the complete size-17 lower-bound calculation.
 
 - [C177: Duplicating a variable needs at least five nodes inside a least separator](../research/claims/C177.md) (established)
   - Owner: unassigned
-  - Next: Use the six-node operator restriction in the exhaustive size-17 proof.
+  - Next: See C180 for the complete size-17 lower-bound calculation.
 
 - [C178: Sharing identity or K in a least separator requires a bare occurrence](../research/claims/C178.md) (established)
   - Owner: unassigned
@@ -724,11 +724,11 @@ No records yet.
 
 - [C179: A six-node leading operator must iterate its argument twice](../research/claims/C179.md) (established)
   - Owner: unassigned
-  - Next: Analyze the second iterate on prefix parameters.
+  - Next: See C183 for the exact minimum and its witness.
 
 - [C180: Every closed positive term through seventeen nodes has an Fω typing](../research/claims/C180.md) (established)
   - Owner: unassigned
-  - Next: Decide size 18 and then size 19 if needed.
+  - Next: See C183 for the exact minimum and its witness.
 
 - [C181: Iterating a unary callback forces four syntax conditions](../research/claims/C181.md) (established)
   - Owner: unassigned
@@ -736,7 +736,11 @@ No records yet.
 
 - [C182: A double application gives a 20-node closed separator](../research/claims/C182.md) (established)
   - Owner: unassigned
-  - Next: Determine whether either smaller unresolved size admits separation.
+  - Next: See C183 for the exact minimum and its witness.
+
+- [C183: The minimum closed separator has exactly 18 nodes](../research/claims/C183.md) (established)
+  - Owner: unassigned
+  - Next: Classify other minimizers separately.
 
 ## Experiments
 
@@ -1202,9 +1206,9 @@ No records yet.
   - Owner: unassigned
   - Next: Use the checked witness as the upper bound in Q110.
 
-- [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (open)
+- [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (resolved)
   - Owner: unassigned
-  - Next: Rule out closed separators at 18 and 19 nodes, or exhibit a smaller verified witness.
+  - Next: Use C183 for the exact minimum. Classification of all minimizers is separate.
 
 - [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (resolved)
   - Owner: unassigned
