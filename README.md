@@ -22,7 +22,7 @@ With R = μX.o→X and G = R→R, M has positive type (G→o)→G. Both calls to
 
 **Why the call to r matters.** Suppose both bodies of (λf.C) (λg.B) use only variables as functions, and f takes only variables or lambdas. Even with arbitrary leading lambdas, separation [requires a call](research/claims/C174.md) to the first binder of some lambda passed to f. The example above makes exactly one such call. The [four marked calls](research/claims/C173.md) in that construction already force a minimum of 24 in their family.
 
-**What remains open.** The [size-17 tables](research/claims/C175.md) rule out all 34,503 listed terms. A proof that every potential smallest separator of that size is covered is still missing. [Other restrictions and searches](research/questions/Q110.md)
+**What remains open.** The [size-17 tables](research/claims/C175.md) rule out all 34,503 listed terms. The [coverage proof](research/work/Q110/coverage-seventeen/attempt.md) still needs the remaining finite checks. [Other restrictions and searches](research/questions/Q110.md)
 
 ## Check the proof and paper
 

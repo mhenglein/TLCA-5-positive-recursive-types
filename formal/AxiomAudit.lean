@@ -2275,3 +2275,9 @@ import Problem5
 #print axioms Problem5.Work.Q110CoverageSeventeen.exhaust
 #print axioms Problem5.Work.Q110CoverageSeventeen.appendChecked
 #print axioms Problem5.Work.Q110CoverageSeventeen.bucketOfParts
+
+#print axioms Problem5.Work.Q110Saturated.shorten
+#print axioms Problem5.Work.Q110Saturated.necessary
+#print axioms Problem5.Work.Q110Saturated.bareExact
+#print axioms Problem5.Work.Q110Saturated.bareRequired
+#print axioms Problem5.Work.Q110Saturated.controls

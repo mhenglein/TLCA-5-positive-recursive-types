@@ -16041,6 +16041,45 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "Problem5.Work.Q110Saturated.shorten",
+      "module": "Problem5.Work.Q110Saturated",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Saturated.necessary",
+      "module": "Problem5.Work.Q110Saturated",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Saturated.bareExact",
+      "module": "Problem5.Work.Q110Saturated",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Saturated.bareRequired",
+      "module": "Problem5.Work.Q110Saturated",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Problem5.Work.Q110Saturated.controls",
+      "module": "Problem5.Work.Q110Saturated",
+      "allowed_axioms": []
     }
   ]
 }

@@ -5438,7 +5438,7 @@
       "status": "open",
       "path": "research/questions/Q110.md",
       "owner": "",
-      "next_step": "Improve the interval 17 to 24. Prove universal coverage at size seventeen or find a shorter separator.",
+      "next_step": "Finish the remaining size-17 coverage decisions and check the combined theorem, or find a separator below 24 nodes.",
       "depends_on": [
         "C141",
         "C069",
@@ -5485,7 +5485,8 @@
         "research/claims/C174.md",
         "research/claims/C175.md",
         "research/claims/C176.md",
-        "research/claims/C177.md"
+        "research/claims/C177.md",
+        "research/claims/C178.md"
       ],
       "reviews": [
         "reviews/q110-seventeen.md"
@@ -6507,6 +6508,28 @@
       ],
       "reviews": [
         "reviews/q110-coverage-seventeen.md"
+      ]
+    },
+    {
+      "id": "C178",
+      "title": "Sharing identity or K in a least separator requires a bare occurrence",
+      "status": "established",
+      "path": "research/claims/C178.md",
+      "owner": "",
+      "next_step": "Test whether one bare use can be allowed under extra argument conditions.",
+      "depends_on": [
+        "C043",
+        "C091",
+        "C166"
+      ],
+      "evidence": [
+        "formal/Problem5/Work/Q110Saturated.lean",
+        "research/work/Q110/saturated/attempt.md",
+        "research/work/Q110/saturated/measure.py",
+        "research/work/Q110/saturated/independent.py"
+      ],
+      "reviews": [
+        "reviews/q110-saturated.md"
       ]
     }
   ]

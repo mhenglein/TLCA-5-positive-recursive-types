@@ -718,6 +718,10 @@ No records yet.
   - Owner: unassigned
   - Next: Use the six-node operator restriction in the exhaustive size-17 proof.
 
+- [C178: Sharing identity or K in a least separator requires a bare occurrence](../research/claims/C178.md) (established)
+  - Owner: unassigned
+  - Next: Test whether one bare use can be allowed under extra argument conditions.
+
 ## Experiments
 
 - [E001: The first ten leaves in the complete S/K separating-term search](../experiments/records/E001.md) (completed)
@@ -1184,7 +1188,7 @@ No records yet.
 
 - [Q110: What is the smallest closed separator in pure lambda syntax?](../research/questions/Q110.md) (open)
   - Owner: unassigned
-  - Next: Improve the interval 17 to 24. Prove universal coverage at size seventeen or find a shorter separator.
+  - Next: Finish the remaining size-17 coverage decisions and check the combined theorem, or find a separator below 24 nodes.
 
 - [Q111: Is 24 minimal for the literal identity and peel construction?](../research/questions/Q111.md) (resolved)
   - Owner: unassigned

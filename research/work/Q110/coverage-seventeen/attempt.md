@@ -88,3 +88,20 @@ C176 coverage run and the other two inputs are the C175 target and
 negative runs, respectively. The last argument must be outside the
 checkout. This is a separate, lengthy replay. The normal formal build
 checks only the general lemmas.
+
+## Interim replay record
+
+At a29308f, all 64 generated or copied proof sources matched an
+independent regeneration from the existing export. Hashing each
+filename, one zero byte and its contents in filename order gave
+`23e5f4612a32deeb492ad7cb24b0e9886c4cd6bc1f7e652b1e0d160a0d8ec1c4`.
+This is a consistency check only. The 194 input modules from the
+C176 replay and the 65 and 58 from C175 matched the corresponding
+prior files. The strengthened C176 manifest check accepted the
+original and rejected a missing replay.
+
+Every prefix row from 14 down to 5 passed compilation and independent
+kernel replay. So did the split with zero leading lambdas and a
+six-node operator. Prefix rows 0 through 4 still require completion.
+No row uses the later projection theorem C178. The result for arbitrary
+sizes remains 17–24 at this checkpoint.
