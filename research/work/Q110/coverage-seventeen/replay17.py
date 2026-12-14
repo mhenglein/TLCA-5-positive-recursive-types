@@ -31,6 +31,7 @@ EXPECTED = {
     TARGET + ".counts": set(),
     TARGET + ".typable": {"propext", "Quot.sound"},
     NEG + ".excludedAll": STANDARD,
+    "Q110DoubleBound.separatorAt20": STANDARD,
     PREVIOUS + ".seventeenNodeLowerBound": STANDARD,
     PREVIOUS + ".minimumBounds": STANDARD,
     **{MODULE + "." + n: STANDARD for n in (
@@ -142,7 +143,7 @@ def main():
     source = out / "src/Problem5/Work"
     generate(args.export, source)
     shutil.copy2(HERE / (MODULE + ".lean"), source)
-    deps = [*HELPERS, "Q110UnaryTable", "Q110CoverageSixteenBatch", "Q110StrictSixteen",
+    deps = [*HELPERS, "Q110DoubleBound", "Q110UnaryTable", "Q110CoverageSixteenBatch", "Q110StrictSixteen",
             "Q115SystemFCert", "Q118CoverageBatch", "Q118Positive", "Q115SizeFourteen",
             "Q112GraphThirteen"]
     subprocess.run(["lake", "build", *["Problem5.Work." + d for d in deps]],
@@ -158,7 +159,7 @@ def main():
         subprocess.run([checker, "Problem5.Work." + name], cwd=out, env=env, check=True)
         print("Kernel PASS", name, flush=True)
 
-    for name in [*HELPERS, TARGET, NEG, PREVIOUS]:
+    for name in [*HELPERS, "Q110Double", "Q110DoubleBound", TARGET, NEG, PREVIOUS]:
         replay(name)
     for name in order(source):
         subprocess.run([lean, "-DwarningAsError=true", source / (name + ".lean"),

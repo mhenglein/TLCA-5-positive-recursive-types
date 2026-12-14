@@ -1,3 +1,4 @@
+import Problem5.Work.Q110DoubleBound
 import Problem5.Work.Q110IndexSeventeenExact
 import Problem5.Work.Q110RowSeventeen00
 import Problem5.Work.Q110RowSeventeen01
@@ -67,8 +68,9 @@ theorem targetThroughSeventeen (closed : InScope 0 m) (size : nodes m ≤ 17)
   omega
 
 theorem minimumBounds :
-    ∃ n, 18 ≤ n ∧ n ≤ 24 ∧ SeparatesAt n ∧ ∀ j, SeparatesAt j → n ≤ j := by
-  obtain ⟨n, _, upper, attained, least⟩ := Q110SizeSixteen.minimumBounds
+    ∃ n, 18 ≤ n ∧ n ≤ 20 ∧ SeparatesAt n ∧ ∀ j, SeparatesAt j → n ≤ j := by
+  obtain ⟨n, _, _, attained, least⟩ := Q110SizeSixteen.minimumBounds
+  have upper := least 20 Q110DoubleBound.separatorAt20
   obtain ⟨m, closed, size, source, target⟩ := attained
   exact ⟨n, size ▸ eighteenNodeLowerBound closed source target, upper,
     ⟨m, closed, size, source, target⟩, least⟩
