@@ -118,3 +118,19 @@ and the outer call at S X gives T(S(S X)). Taking T = Sⁿ makes
 G(T) the polymorphic identity on Sⁿ⁺¹ X, and H(T) the corresponding
 identity on Sⁿ⁺² X. Start at I and increase the exponent at each call.
 There is no such conclusion here for different callback bodies.
+
+A second clean build at 6bec816 completed 120 jobs. All three modules
+passed kernel replay. The [control proof](../../../../formal/Problem5/Work/Q110DoubleControl.lean)
+uses propext and Quot.sound for allIterates. The closed conjunction
+bothAt18 also uses Classical.choice. In the same formal directory run
+
+```sh
+lake build Problem5.Work.Q110DoubleControl
+lake env leanchecker Problem5.Work.Q110DoubleControl
+lake env lean --stdin <<'LEAN'
+import Problem5.Work.Q110DoubleControl
+open Problem5.Work.Q110DoubleControl
+#print axioms allIterates
+#print axioms bothAt18
+LEAN
+```
