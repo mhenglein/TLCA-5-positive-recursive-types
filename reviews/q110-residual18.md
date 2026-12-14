@@ -24,3 +24,12 @@ theorem compares the particular witness with every closed separator.
 The reader inspected source and replay logs. The integrator ran the
 clean builds and kernel checks recorded in the [reproduction
 notes](../research/work/Q110/residual18/attempt.md).
+
+A second independent reader confirmed the exact comparison theorem,
+its use of C180, the fifth subject, and the unrestricted quantifiers.
+An earlier draft tried induction on a view indexed directly by the
+fixed body. Lean rejected that tactic. The committed strip lemma
+generalizes the body and carries its equality explicitly. The two
+clean proof runs used the corrected source. Both the separate
+size-17 replay and its intermediate objects remain prerequisites
+of the combined proof.

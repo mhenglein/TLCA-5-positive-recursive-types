@@ -163,3 +163,28 @@ The size-16 coverage development at `641b567` and size-17 unary
 and table work at `631d97e` and `696e3e1` were in active verification
 at this comparison. The [size-17 scan](../research/work/Q110/seventeen/attempt.md)
 on main is experimental. The older drafts supply no size bound.
+
+## Follow-up after the exact minimum, 14 December 2026
+
+[4f64f43](https://github.com/mhenglein/TLCA-5-positive-recursive-types/commit/4f64f43acc279ca6cc76c1b076a05a93ea4b2b0e)
+published the minimum theorem, proof and matching nine-page paper.
+The size-16 and size-17 work listed above is now integrated. See
+[C176](../research/claims/C176.md), [C180](../research/claims/C180.md)
+and [C183](../research/claims/C183.md). The GitHub contents of the
+README, TeX, PDF, ZIP, new proof links, claim and replay were checked
+against the integration tree. [Q110](../research/questions/Q110.md)
+is resolved. The classification of all minimizers is separate.
+
+[Cleanup scope](https://github.com/mhenglein/TLCA-5-positive-recursive-types/issues/112#issuecomment-7685478057).
+After closure of #112 and #120 the final five refs in the
+[retirement record](retired-branches.tsv) qualified for removal.
+The [lower and finite proof releases](https://github.com/mhenglein/TLCA-5-positive-recursive-types/issues/112#issuecomment-7465468072),
+[compact and shorter term releases](https://github.com/mhenglein/TLCA-5-positive-recursive-types/issues/112#issuecomment-7465022320)
+and [negative replay release](https://github.com/mhenglein/TLCA-5-positive-recursive-types/issues/120#issuecomment-7484561062)
+predate the final integration. The five tips were ancestors of main.
+All corresponding local checkouts were clean at those same commits.
+There were no open PRs or live branch dependencies. A dry run and
+atomic deletion used exact expected tips. Readback verified just
+those five removals, from 43 to 38 remote branches, and unchanged
+local tips. No local checkout was removed. Eighteen other issues
+remain open, including the mixed edits of the 24-node witness.
