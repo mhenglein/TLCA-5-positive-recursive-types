@@ -121,3 +121,45 @@ Full runs and independent review still pending at this checkpoint. The
 baseline started first from the matching 754-module source digest.
 Next check the entire stream build and kernel replay, read back all nine
 declarations, compare receipts, and update #125 before releasing ownership.
+
+## Review and checks at 62b4229
+
+[Independent review](review.md) found no blocking proof problem.
+At `62b42290db89e660055fcbdd6eefe16c40177b8c` the fresh-clone
+`python3.13 -Bu scripts/reproduce.py --output <fresh-external-directory>`
+gate passed infrastructure and E001–E006. Its optional formal smoke test
+was not run. The separate Q120 audit passed all 16 module checks, 42
+axiom comparisons and its original Lean controls.
+
+For a diagnostic with the new residual computation, after the controls
+step, keep the original export's assignment estimates and change only
+the source of the proposed terms. From repository root run
+
+```sh
+sed -e 's/^import Problem5.Work.Q120Parts/import Problem5.Work.Q120Stream/' \
+    -e 's/let ts := remaining k s/let ts := Q120Stream.residual k s/' \
+    "$q/export.lean" > "$out/alt.lean"
+(cd formal && LEAN_PATH="$out/controls/lib" lean --run "$out/alt.lean" > "$out/alt-export")
+cmp "$out/export" "$out/alt-export"
+```
+
+Both files had the pinned digest. This is evidence of matched proposals.
+In particular 944,608 is the original assignment estimate. The proof
+only needs the retention implication. The new proposal stream has
+108,473 negative, 79,876 strict, 261 unary and 25 direct hints.
+
+The two fresh proof trees are running at this checkpoint. Both use
+the same 160 shared project objects. The baseline reproduces the
+published cumulative SHA-256. The stream tree has 120 modules including
+the two new helpers, 9,423,720 source bytes and 4,368 kernel decisions,
+with cumulative SHA-256
+`9f41aa182e296ad116fe8f52d787b2c64f145647b1fb94fd232d6d6754bc8f01`.
+Its Q120Complete.lean matches byte for byte. These are source counts
+until the build and replay pass. The two runs overlap on a shared host.
+Compare process CPU time and instructions as well as elapsed time.
+Phase wall times include within-phase scheduling and receipt writes.
+
+Next require both final reports and run
+`python3.13 -Bu "$d/compare_runs.py" "$out/old" "$out/new"`.
+It checks both readbacks, the 160 dependencies, every source and object
+digest and the totals. Keep all build and timing logs local.
