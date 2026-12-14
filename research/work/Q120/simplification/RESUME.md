@@ -1,35 +1,168 @@
-# Q120 replay simplification
+# Smaller kernel replay for both least separators
 
-[Issue #125](https://github.com/mhenglein/TLCA-5-positive-recursive-types/issues/125).
-Base and initial main are `652b09a54974336dbb0dd7d82d5602b94724a01b`.
-Work only on `codex/tlca5-lean-simplification-20261214` in this directory.
-Keep the [baseline](../kernel.md) and the [last module](../Q120Complete.lean) unchanged.
+[Issue #125](https://github.com/mhenglein/TLCA-5-positive-recursive-types/issues/125)
+· [Original replay](../kernel.md) · [Public theorems](../Q120Complete.lean)
+· [Independent review](review.md)
 
-## Route
+## Handoff
 
-For each original batch of shapes at prefix length k, consume exactly one
-Q120Hints hint per term in the concatenation of Q120Kernel.remaining k.
-Induct over the list to prove Q120Kernel.Resolved. Missing, surplus and
-failed hints must reject. For whole families, test whether an empty
-operator enumeration avoids work, and compare on the same inputs. Preserve
-the original proofs of coverage, exact piece joins and all 176 splits,
-padding, both witnesses and the named and indexed equivalences. The
-untrusted proposers may change representations. Every finite claim needs
-kernel reduction. Test bad merges, wrong evidence and omissions.
+**PASS on 14 December 2026.** The complete smaller proof establishes the
+same unconditional minimum of 18 nodes and exactly the two α-classes
+represented by W and V. All 120 modules compiled and passed leanchecker.
+Generated Lean source shrank 91.93%. On the 41 matched blocks, compilation
+and kernel checking used 46.50% less CPU time. A complete matched timing
+of the old proof remains open.
 
-## Initial checkpoint
+Ready for the coordinating integrator to review alongside the original
+replay. The verified public statement, coverage proof and axiom audit
+can stay in place. The next test is a wall-time comparison on a quiet host
+with equal numbers of workers.
 
-The general library is building. Profile matched generation and certificate
-modules on the pinned export first, including blocks 0123 and 0226. Then
-compare candidate proofs and resource use before selecting a full run.
-No new finite result claimed. Keep all generated files in a local directory.
+The branch is `codex/tlca5-lean-simplification-20261214`, based on
+`652b09a54974336dbb0dd7d82d5602b94724a01b`. The paired pilot is
+`5b74b80e7d710a7caf1ad80667525747b6c09252`. The proof and generators
+are pinned by `62b42290db89e660055fcbdd6eefe16c40177b8c`. Review and
+receipt checks followed in `ce314dc5e98f8fac4c0088ed87fe76d31c11848b`
+and `3f0ce9a8a1e3ccdc55c861cf20e15276446d1ad1`.
+The fixed comparison sample is in `dc7bac5c31e12635eae73190a42d9921209da4f3`.
+All tracked changes are confined to this directory. The original proof,
+both witnesses, the shared library and the registries are untouched.
 
-## Paired pilot, 14 December
+## Argument
 
-General library built from clean source with Lean 4.33.1. The pinned export
-matched `dbeb9610163d110a6276e6c9427cca69ca486f07fa0c5e806e313be6db9278dc`.
-From repository root, with this toolchain and Python 3.13.13 available,
-use a fresh local directory and run
+[Q120Stream](Q120Stream.lean) assigns bottom to all k leading variables
+at once. If finite inference succeeds on the open body, `inferSound`
+and `closeBottom` type the identical closed term in Fω. This rules out that
+term as a separator without inferring the type of each outer lambda.
+Omitting the depth test cannot lose a shape that failed all the old tests.
+For each separator, membership in the old residual list implies membership
+in the new one. This restricted implication suffices for `Q120Kernel.Done`.
+The proof requires neither completeness of inference nor leastness after
+padding.
+
+Each batch consumes exactly one hint per generated residual. Induction
+on the term list reduces the head case to `Q120Hints.solve`. A missing
+or extra hint fails. No literal residual list is printed. [stream.py](stream.py)
+tries fewer generalizations for strict typings and searches for an odd walk
+before merging every arrow pair. [Q120Data](Q120Data.lean) elaborates
+prefix codes into ordinary constructor expressions. Marking those data
+definitions noncomputable avoids code generation. Lean still checks the
+terms, hint applications, legal merges, parity and all split equalities
+by kernel reduction.
+
+The original join checks 393 pieces across 176 splits, including empty
+cases. Combining dependent proofs uses the original padding and named
+transfer theorems. The last source is byte-identical to Q120Complete.lean,
+SHA-256 `33e2c2b63ced9491bd70ca42f117a02f5741a67cfdf4be23ff4a603ebb561d4e`.
+The classification quantifies over one arbitrary raw term. It says that
+closedness, 18 nodes, positive typability and failure of every Fω typing
+are together equivalent to literal equality with W or V. No computed
+result or bound is a premise.
+
+## Full run
+
+Lean 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`,
+Lake 5.0.0, Python 3.13.13, arm64 macOS, Apple M1 Max, 10 cores and
+32 GiB. Each Lean process used one thread. The machine was shared and
+load varied. Peak RSS is the maximum for one process, including shared
+mappings. CPU times sum user and system time from macOS /usr/bin/time.
+
+| Proof sources | Original | Stream |
+|---|---:|---:|
+| Modules | 754 | 120 |
+| Bytes | 116,817,977 | 9,423,720 |
+| Kernel decisions | 6,041 | 4,368 |
+
+Both source sets were regenerated on the same export. The stream count
+includes the two helpers, 99 batches, 17 joins, rows and conclusion. The
+source reduction is 91.93%. Counted bytes exclude shared imports,
+proposers, controls, timing scripts and commentary. Hash each file name
+including .lean, a zero byte and the source bytes in plan order.
+The cumulative digests are
+`604081c69b20a538fd53d941079a5e5d987c5a1dfe57d7a2850f16972d400f4f`
+and `9f41aa182e296ad116fe8f52d787b2c64f145647b1fb94fd232d6d6754bc8f01`
+respectively.
+
+| Fresh stream run | Wall seconds | CPU seconds | Sum of process elapsed seconds | Peak RSS bytes |
+|---|---:|---:|---:|---:|
+| Compile | 2,010.576 | 4,386.28 | 7,844.388 | 5,393,481,728 |
+| Kernel | 2,069.761 | 4,447.17 | 12,053.394 | 5,408,817,152 |
+| Combined | 4,080.337 | 8,833.45 | 19,897.782 | 5,408,817,152 |
+
+Four workers compiled the modules with warnings as errors. During
+leanchecker replay two more workers joined the four primary workers.
+Once all checks were assigned, I interrupted the primary Python dispatcher
+to prevent duplicate work. Its exit code was 130. The active Lean
+processes finished normally. The [combined audit](tailcheck.py) passed
+with 55 primary and 65 supplementary successes, no overlaps and no gaps.
+The worker count of four in the driver header describes its own pool.
+An independent reader checked all 240 logs and their receipts.
+
+The clean timings cover the fresh proof tree after the common library
+build and proposal generation (58.623 s for stream preparation). They
+exclude controls, final axiom readback and post-run hashes. Wall times include scheduling and receipt
+writes. Parallel tasks overlap. There are 72,527,208 bytes of stream
+objects. All 160 common project objects matched byte for byte between
+the clean library and the two timed trees.
+
+The original source digest matches the published run. Contention
+threatened the verification deadline, so I stopped scheduling the old
+proof and let the active jobs finish. All 345 generation modules and
+75 certificate modules compiled.
+The published serial timing and the new parallel run are not a controlled
+comparison. No full-run percentage speedup or 75% result is claimed.
+
+## Matched partial comparisons
+
+[matched.py](matched.py) fixes the original block IDs before measuring
+the old kernel checks. These are all 33 complete stream batches for
+which both original modules per block had compiled. They cover 41 of
+345 blocks, 14,257 shapes, an estimated 180,275 assignments and 76,977
+of 188,635 residual terms (40.81%). Both one-time stream helpers count.
+Joins and final statements are excluded on both sides. All 82 original
+and 35 stream modules compiled and passed leanchecker. Neither witness
+is in this sample. Both are in the separate pilot and full replay.
+
+| Matched inputs | Original | Stream | Reduction |
+|---|---:|---:|---:|
+| Source bytes | 44,799,753 | 3,171,986 | 92.92% |
+| Object bytes | 1,242,310,632 | 21,562,424 | 98.26% |
+| Compile CPU seconds | 1,876.37 | 795.84 | 57.59% |
+| Kernel CPU seconds | 1,151.15 | 823.88 | 28.43% |
+| Combined CPU seconds | 3,027.52 | 1,619.72 | 46.50% |
+| Combined retired instructions | 16,682,469,529,066 | 8,398,182,341,724 | 49.66% |
+| Sum of process elapsed seconds | 5,758.819 | 3,453.000 | 40.04% |
+
+Selection by availability favours large certificates. Both compilations
+used four workers. The old kernel sample used two workers and the new
+sample comes from the full replay with up to six. CPU sums include all
+user and system time for the selected processes. Summed elapsed times
+include waiting under different loads. Neither metric measures the
+wall time of an isolated matched run. Do not extrapolate to all blocks.
+
+An earlier six-block pilot included 0007, 0080, 0123, 0222, 0226 and
+0256. They include W, V, an empty residual stream, a generation-heavy
+block and the largest certificate count. The original 12 modules took
+141.38 s compiling and 97.49 s in leanchecker. Six new modules plus the
+two one-time helpers took 75.08 s and 73.72 s, a 37.7% reduction in
+summed process elapsed time. This pilot predates removal of one unused
+helper theorem. The initial paired version on 0123 and 0226 took
+30.43 + 28.60 s versus 49.87 + 34.64 s, excluding 6.57 s for shared
+helpers. The later open-body version reduced the paired cost on 0123
+from 31.71 to 29.93 s. On 0080 the structural pilot took 21.62 s
+against 36.93 s originally. The early graph walk on 0256 gave 55.24 s
+against 100.14 s originally. Concurrent load varied between trials.
+An early read of a still-growing export was rejected by its digest.
+Only the complete export was used for measurements.
+
+## Reproduction
+
+Start in a clean checkout with no previous formal/.lake build and the
+pinned programs on PATH. Run from the repository root. Each timed
+process has a 1,800-second limit. The comparison scripts below use the
+macOS timing fields and file creation times. Keep the temporary
+directory outside the checkout.
+A complete ordinary stream verification needs no second pool or old run.
 
 ```sh
 set -eu
@@ -37,103 +170,20 @@ export LEAN_NUM_THREADS=1
 q=research/work/Q120
 d=$q/simplification
 out=$(mktemp -d)
-(cd formal && lake build Problem5.Work.Q120Parts Problem5.Work.Q120NamesSource \
-    Problem5.Work.Q120Padding Problem5.Work.Q120Hints &&
-  lake env lean --run "../$q/export.lean" > "$out/export")
-nice -n 14 python3.13 -Bu "$d/bench.py" "$out/export" "$out/base" 123 226
-nice -n 14 python3.13 -Bu "$d/stream.py" "$out/export" "$out/paired" 123 226
-```
-
-Matched blocks 0123 and 0226 contain W and V. All four baseline modules,
-the two new helpers and both paired modules compiled with warnings as
-errors and passed leanchecker. Apple M1 Max, 10 cores, 32 GiB, macOS
-arm64, one Lean thread per process. The last part overlapped another
-profile. Times are individual process wall times summed in seconds.
-
-| Replay | Modules | Source bytes | Object bytes | Compile | Kernel | Max RSS bytes |
-|---|---:|---:|---:|---:|---:|---:|
-| Original blocks | 4 | 1181407 | 44063784 | 49.87 | 34.64 | 2098970624 |
-| Paired blocks | 2 | 103207 | 18638064 | 30.43 | 28.60 | 1861877760 |
-| New shared helpers | 2 | 4599 | 595552 | 2.99 | 3.58 | 1406337024 |
-
-Pilot only. The certificate proposer tries fewer generalizations among
-the same strict typing choices. The data elaborator emits constructors.
-The paired traversal uses the original verified predicate. A preliminary
-read of a still-growing export was correctly rejected by the input hash.
-The successful profile started after export completion. Next compare
-open-body inference and a reduced uniform test on identical blocks,
-then check controls, all joins, final declarations and independent review.
-
-## Structural pilot and full-run checkpoint
-
-The second algorithm assigns bottom to the k prefix variables at once.
-Success of finite inference on the open body gives an actual Fω typing by
-`inferSound` and `closeBottom`. For a separator this is impossible.
-Dropping the depth test cannot lose a member of the old residual list on
-a uniformly hard shape. The implication proved in `retained` needs
-`IsAnswer`, exactly the hypothesis in `Done`. No leastness of a padded
-term or completeness of inference is assumed. The resulting list is
-checked in place by `fast`. The output still uses the original joins,
-including empty pieces, and the entire original Q120Complete.lean.
-
-The proposer may stop before all equations have been merged. It searches
-the current multigraph for an odd walk and removes unused steps. Lean
-rechecks every merge and walk with the original Q120Hints predicate.
-Noncomputable data definitions avoid compiling code for literal lists.
-The kernel still reduces the checks. Bundling changes imports and file
-boundaries while keeping the proof namespaces and their order.
-
-For the six pilot blocks 0007, 0080, 0123, 0222, 0226 and 0256, the original
-12 modules used 3,017,720 bytes of source and 100,806,376 bytes of objects,
-141.38 s compile and 97.49 s kernel. The six smaller modules used 235,269
-and 1,748,440 bytes respectively, 72.06 s and 70.95 s. Max process RSS
-fell from 3,070,918,656 to 1,843,675,136 bytes. These are matched partial
-runs with variable concurrent load. The two shared helpers are extra.
-The last cleanup removed an unused theorem from the shared helper.
-The six blocks include generation-heavy 0080, certificate-heavy 0256,
-an empty residual stream and both winning blocks. Kernel checks passed
-on all of them and a test joining three complete splits. The new controls
-passed, including missing, surplus, malformed, wrong merge and both
-witness tests. The two checker theorems use exactly propext,
-Classical.choice and Quot.sound.
-
-The initial paired pilot above refers to commit
-`5b74b80e7d710a7caf1ad80667525747b6c09252`. Use the following commands
-for the full comparison after setting q, d, out and building and exporting
-as above. Each output must be new. Jobs are single-threaded Lean processes.
-The export, dependency library and toolchain must remain fixed throughout.
-
-```sh
 nice -n 16 python3.13 -Bu "$q/audit.py"
 nice -n 16 python3.13 -Bu "$d/controls.py" "$out/controls"
-nice -n 16 python3.13 -Bu "$d/verify.py" baseline "$out/export" "$out/old" --jobs 4
-nice -n 16 python3.13 -Bu "$d/verify.py" stream "$out/export" "$out/new" --jobs 4
+(cd formal && nice -n 16 lake env lean --run "../$q/export.lean" > "$out/export")
+nice -n 16 python3.13 -Bu "$d/verify.py" stream "$out/export" "$out/new" --jobs 4 > "$out/new.log"
+cat "$out/new/report.json" "$out/new/axioms.log"
 ```
 
-The two timed phases cover compilation from fresh generated sources and
-leanchecker on every such object. The stream phases include both new
-helpers. The general library, controls, export, proposal time, post-run
-hash checks and final axiom readback are outside those phases. Report
-both wall and summed process times. The maximum individual RSS includes
-shared mappings. It is not a sum of simultaneous footprints.
-
-Full runs and independent review still pending at this checkpoint. The
-baseline started first from the matching 754-module source digest.
-Next check the entire stream build and kernel replay, read back all nine
-declarations, compare receipts, and update #125 before releasing ownership.
-
-## Review and checks at 62b4229
-
-[Independent review](review.md) found no blocking proof problem.
-At `62b42290db89e660055fcbdd6eefe16c40177b8c` the fresh-clone
-`python3.13 -Bu scripts/reproduce.py --output <fresh-external-directory>`
-gate passed infrastructure and E001–E006. Its optional formal smoke test
-was not run. The separate Q120 audit passed all 16 module checks, 42
-axiom comparisons and its original Lean controls.
-
-For a diagnostic with the new residual computation, after the controls
-step, keep the original export's assignment estimates and change only
-the source of the proposed terms. From repository root run
+The export SHA-256 is
+`dbeb9610163d110a6276e6c9427cca69ca486f07fa0c5e806e313be6db9278dc`.
+The proposed 188,635 hints comprise 108,473 negative, 79,876 strict,
+261 unary and 25 direct. A diagnostic substituting the new residual
+function returned a byte-identical export. The 944,608 assignment
+estimate still uses the original uniform test. It is not a counter of
+the new traversal.
 
 ```sh
 sed -e 's/^import Problem5.Work.Q120Parts/import Problem5.Work.Q120Stream/' \
@@ -143,80 +193,53 @@ sed -e 's/^import Problem5.Work.Q120Parts/import Problem5.Work.Q120Stream/' \
 cmp "$out/export" "$out/alt-export"
 ```
 
-Both files had the pinned digest. This is evidence of matched proposals.
-In particular 944,608 is the original assignment estimate. The proof
-only needs the retention implication. The new proposal stream has
-108,473 negative, 79,876 strict, 261 unary and 25 direct hints.
+For an optional full matched comparison on a quiet machine, use the same
+library, export, worker count and fresh directories. This is also the
+next timing test for the integrator.
 
-The two fresh proof trees are running at this checkpoint. Both use
-the same 160 shared project objects. The baseline reproduces the
-published cumulative SHA-256. The stream tree has 120 modules including
-the two new helpers, 9,423,720 source bytes and 4,368 kernel decisions,
-with cumulative SHA-256
-`9f41aa182e296ad116fe8f52d787b2c64f145647b1fb94fd232d6d6754bc8f01`.
-Its Q120Complete.lean matches byte for byte. These are source counts
-until the build and replay pass. The two runs overlap on a shared host.
-Compare process CPU time and instructions as well as elapsed time.
-Phase wall times include within-phase scheduling and receipt writes.
+```sh
+nice -n 16 python3.13 -Bu "$d/verify.py" baseline "$out/export" "$out/old" --jobs 4
+python3.13 -Bu "$d/compare_runs.py" "$out/old" "$out/new"
+python3.13 -Bu "$d/matched.py" report "$out/export" "$out/old" "$out/old" "$out/new"
+```
 
-Next require both final reports and run
-`python3.13 -Bu "$d/compare_runs.py" "$out/old" "$out/new"`.
-It checks both readbacks, the 160 dependencies, every source and object
-digest and the totals. Keep all build and timing logs local.
-
-## Clean compilation and readback
-
-All 120 stream modules compiled with warnings as errors from the fresh
-tree in 2,010.576 s wall (four workers). The 72,527,208 bytes of objects
-exclude the common library. The nine final declarations and exact axiom
-lists passed an initial readback. The complete kernel replay remains
-pending at this checkpoint.
-
-The timed repeat of the old proof stopped voluntarily after all 345
-generation modules and 75 certificate modules compiled. Increasing
-contention threatened completion of the new replay before the deadline.
-The 420 old modules are a partial build only. No complete run-to-run
-speedup can be inferred from it. The old source hash and the six matched
-pilots remain available. The original library and both fresh trees had
-160 identical common objects by a byte comparison.
-
-For a normal reproduction run the stream command above to completion.
-On this host the main kernel pool started with four workers. Two more
-single-threaded workers took unstarted modules in reverse order using
-[tailcheck.py](tailcheck.py) on the same untouched library. Separate
-logs are kept. The optional commands below use the stream command's
-stdout saved as `$out/new.log`. Start the first while the kernel phase
-is in progress and run the second only after all modules pass.
+For the recorded run, two additional workers took unstarted kernel
+checks from the other end of the queue in the same fresh tree. The
+first command below runs concurrently after compilation. The report
+requires a successful check of every module, verifies source and
+object digests and all common imports, and audits the final declarations
+again. It uses the first successful check per module, timing from the
+first macOS log creation to the last required receipt. The smaller
+baseline sample likewise uses its original compiled objects.
 
 ```sh
 nice -n 16 python3.13 -Bu "$d/tailcheck.py" "$out/new" "$out/tail" 2
 python3.13 -Bu "$d/tailcheck.py" report "$out/new" "$out/tail" "$out/new.log"
-```
-
-The report uses each module's first successful check once. It requires
-all original source and object hashes, the pinned cumulative source
-digest and the 160 common imports. It measures elapsed kernel time
-from creation of the first time log on macOS to the last required
-receipt, and re-reads declarations and axioms. The two-run comparison
-command in the previous checkpoint applies to two completed ordinary
-runs. No checks are accepted from earlier pilots.
-
-## Larger matched comparison in progress
-
-The interrupted build supplies complete old generation and hint modules
-for all original blocks in 33 of the new bundles. [matched.py](matched.py)
-freezes those 41 block numbers before timing the old kernel checks.
-Together they cover 14,257 shapes and 76,977 residuals. Selection is by
-availability and favours large certificate batches. Both shared stream
-helpers count in this comparison. Neither side includes joins.
-
-```sh
 nice -n 16 python3.13 -Bu "$d/matched.py" "$out/old" "$out/slice" 2
 python3.13 -Bu "$d/matched.py" report "$out/export" "$out/old" "$out/slice" "$out/new" "$out/tail"
 ```
 
-The full stream and this partial comparison both still need their
-remaining kernel checks. The fresh-checkout infrastructure and six
-experiments passed again at `3f0ce9a8a1e3ccdc55c861cf20e15276446d1ad1`.
-Next read both reports, repeat the axiom audit, check the latest
-combined tree and hand off the verified scope in #125.
+## Checks and limits
+
+* PASS [general audit](../audit.py) on 16 Q120 modules, 42 declaration
+  checks and the original controls. PASS [additional controls](Q120Controls.lean)
+  on both witnesses, their independent 46- and 15-term families, missing
+  and surplus hints, wrong erasure, bad merges, walk parity, omitted cases
+  and malformed input codes. Both new checker theorems use precisely
+  `propext`, `Classical.choice` and `Quot.sound`.
+* PASS final statement and axiom readback before and after the full
+  kernel replay. The two logs were byte-identical, SHA-256
+  `5aaeff485170fc77d274ab9aadfbac5b6f529183f73b4e03b1cd174e78b737d9`.
+  `Q120Rows.rows` and seven declarations of `Q120Complete` use precisely
+  those three axioms. These are `exhaustive`, `minimum`, `classification`,
+  `named`, `least`, `two` and `profile`.
+  `Q120Complete.common` uses none. No new axiom, proof hole or unchecked
+  native decision is required.
+* PASS fresh-checkout infrastructure and E001–E006 at both `62b4229`
+  and `3f0ce9a` via `python3.13 -Bu scripts/reproduce.py --output` with
+  a fresh external destination. The optional formal smoke test in that
+  script was NOT RUN. The Q120 checks above were run separately.
+* Full old timing INCOMPLETE. The ordinary two-run comparison is the
+  next test. Keep the generated trees, profiles and receipts local.
+  [Issue #125](https://github.com/mhenglein/TLCA-5-positive-recursive-types/issues/125)
+  records the final branch tip, combined-tree checks and handoff.
