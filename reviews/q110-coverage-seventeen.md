@@ -18,3 +18,18 @@ This first review identified a separate obligation for the 15 by 16
 split proofs and their composition with C176. It found no issue with
 the general proof or with the names and sizes of the C175 input tables.
 The general proof alone gives no improvement to the global interval.
+
+## Second source review
+
+After the batch generator and final statements were written, an
+independent reader checked the exact concatenation, the direct decisions
+for empty splits, all 15 rows and 16 columns, and the equivalence of
+the reordered tests. The reviewer traced the reduction from arbitrary
+closed terms through C176 to minimality at size 17. The C175 table
+proofs then apply to the same subject.
+
+The reader flagged the lack of a separate receipt for C176. The replay
+now verifies the published SHA-256 of all 27 earlier Lean sources
+before using the axiom reports and replaying the named aggregate on
+the pinned compiler. The source review took place before the finite
+replay finished. It does not certify the finite premise.

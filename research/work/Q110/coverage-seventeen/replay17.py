@@ -1,5 +1,6 @@
 """Join the C175 and C176 replays, then prove all size-17 rows in the kernel."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -57,6 +58,17 @@ def audit(out, lean, env):
 
 def parts(prefix, n, step=1):
     return [f"{prefix}{i:02d}" for i in range(0, n, step)]
+
+
+def check_sixteen(base):
+    # C176 uses an axiom log without a separate receipt. Check its published
+    # source manifest and replay the named aggregate on the pinned compiler.
+    files = sorted((base / "src/Problem5/Work").glob("*.lean"))
+    digest = hashlib.sha256()
+    for path in files:
+        digest.update(path.name.encode() + b"\0" + path.read_bytes())
+    if len(files) != 27 or digest.hexdigest() != "656d0fbd52f37b980bb07190eadfedb28981e7e92820c564083e6576afec907a":
+        raise ValueError("expected the 27 source files checked in C176")
 
 
 def prior_modules():
@@ -121,6 +133,7 @@ def main():
     version = subprocess.check_output([lean, "--version"], text=True).strip()
     if "version 4.33.1," not in version:
         parser.error("use the pinned compiler")
+    check_sixteen(args.sixteen)
     target = table_modules(args.positive, TARGET, version, POSITIVE_SHA, 57)
     negative = table_modules(args.negative, NEG, version, NEGATIVE_SHA, 64)
     source = out / "src/Problem5/Work"
