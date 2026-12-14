@@ -1,6 +1,7 @@
 import Problem5.Work.Q110Double
 
-namespace Problem5.Work.Q110Double
+namespace Problem5.Work.Q110DoubleBound
+open Q110Double
 open Omega Q015Reduction Q109SharedDomain Q109EndpointBounds Q103JointFamily
 open Q006Confluence (arrInjective arrNotAll allNotArr allBinderKind)
 open Q026Telescope (telescope liftN prefixSub)
@@ -135,4 +136,4 @@ theorem separatorAt20 :
       Positive.Typable m ∧ ¬ Omega.Typable m :=
   ⟨witness,closed,size,⟨[],_,by simp,positive⟩,noOmega⟩
 
-end Problem5.Work.Q110Double
+end Problem5.Work.Q110DoubleBound
