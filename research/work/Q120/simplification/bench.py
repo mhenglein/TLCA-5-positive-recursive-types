@@ -1,6 +1,5 @@
 """Measure individual Lean/leanchecker invocations. Run after the general Q120 audit."""
 from collections import Counter
-from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -75,7 +74,7 @@ class Bench:
 
 
 def baseline(export, out, ids):
-    grid, blocks = read(export)
+    _, blocks = read(export)
     bench = Bench(out)
     counts = Counter()
     direct = cases()

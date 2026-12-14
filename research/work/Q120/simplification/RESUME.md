@@ -63,3 +63,61 @@ read of a still-growing export was correctly rejected by the input hash.
 The successful profile started after export completion. Next compare
 open-body inference and a reduced uniform test on identical blocks,
 then check controls, all joins, final declarations and independent review.
+
+## Structural pilot and full-run checkpoint
+
+The second algorithm assigns bottom to the k prefix variables at once.
+Success of finite inference on the open body gives an actual Fω typing by
+`inferSound` and `closeBottom`. For a separator this is impossible.
+Dropping the depth test cannot lose a member of the old residual list on
+a uniformly hard shape. The implication proved in `retained` needs
+`IsAnswer`, exactly the hypothesis in `Done`. No leastness of a padded
+term or completeness of inference is assumed. The resulting list is
+checked in place by `fast`. The output still uses the original joins,
+including empty pieces, and the entire original Q120Complete.lean.
+
+The proposer may stop before all equations have been merged. It searches
+the current multigraph for an odd walk and removes unused steps. Lean
+rechecks every merge and walk with the original Q120Hints predicate.
+Noncomputable data definitions avoid compiling code for literal lists.
+The kernel still reduces the checks. Bundling changes imports and file
+boundaries while keeping the proof namespaces and their order.
+
+For the six pilot blocks 0007, 0080, 0123, 0222, 0226 and 0256, the original
+12 modules used 3,017,720 bytes of source and 100,806,376 bytes of objects,
+141.38 s compile and 97.49 s kernel. The six smaller modules used 235,269
+and 1,748,440 bytes respectively, 72.06 s and 70.95 s. Max process RSS
+fell from 3,070,918,656 to 1,843,675,136 bytes. These are matched partial
+runs with variable concurrent load. The two shared helpers are extra.
+The last cleanup removed an unused theorem from the shared helper.
+The six blocks include generation-heavy 0080, certificate-heavy 0256,
+an empty residual stream and both winning blocks. Kernel checks passed
+on all of them and a test joining three complete splits. The new controls
+passed, including missing, surplus, malformed, wrong merge and both
+witness tests. The two checker theorems use exactly propext,
+Classical.choice and Quot.sound.
+
+The initial paired pilot above refers to commit
+`5b74b80e7d710a7caf1ad80667525747b6c09252`. Use the following commands
+for the full comparison after setting q, d, out and building and exporting
+as above. Each output must be new. Jobs are single-threaded Lean processes.
+The export, dependency library and toolchain must remain fixed throughout.
+
+```sh
+nice -n 16 python3.13 -Bu "$q/audit.py"
+nice -n 16 python3.13 -Bu "$d/controls.py" "$out/controls"
+nice -n 16 python3.13 -Bu "$d/verify.py" baseline "$out/export" "$out/old" --jobs 4
+nice -n 16 python3.13 -Bu "$d/verify.py" stream "$out/export" "$out/new" --jobs 4
+```
+
+The two timed phases cover compilation from fresh generated sources and
+leanchecker on every such object. The stream phases include both new
+helpers. The general library, controls, export, proposal time, post-run
+hash checks and final axiom readback are outside those phases. Report
+both wall and summed process times. The maximum individual RSS includes
+shared mappings. It is not a sum of simultaneous footprints.
+
+Full runs and independent review still pending at this checkpoint. The
+baseline started first from the matching 754-module source digest.
+Next check the entire stream build and kernel replay, read back all nine
+declarations, compare receipts, and update #125 before releasing ownership.
