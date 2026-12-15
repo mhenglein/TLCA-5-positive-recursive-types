@@ -29,10 +29,15 @@ if log:
 if os.environ.get("FAKE_LAKE_MODE") == "fail-build" and args == ["build"]:
     print("simulated build failure")
     raise SystemExit(7)
+if args[:2] == ["--no-build", "build"]:
+    raise SystemExit(int(os.environ.get("FAKE_PROBE", "0")))
 if args == ["env", "lean", "--version"]:
     print("Lean (version " + os.environ.get("FAKE_LEAN_VERSION", "4.33.1") + ")")
 elif args == ["env", "lean", "-o", ".lake/build/lib/lean/AxiomAudit.olean", "AxiomAudit.lean"]:
-    if os.environ.get("FAKE_LAKE_MODE") == "unexpected-axiom":
+    if os.environ.get("FAKE_MODULES"):
+        for m in os.environ["FAKE_MODULES"].split():
+            print(f"'{m}.checked' does not depend on any axioms")
+    elif os.environ.get("FAKE_LAKE_MODE") == "unexpected-axiom":
         print("'FrontierResearch.infrastructure_smoke' depends on axioms: [propext]")
     elif os.environ.get("FAKE_LAKE_MODE") == "sorry-axiom":
         print("'FrontierResearch.infrastructure_smoke' depends on axioms: [sorryAx]")
@@ -60,6 +65,9 @@ elif args == ["env", "leanchecker", "--fresh", "AxiomAudit"]:
     if os.environ.get("FAKE_LAKE_MODE") == "fail-replay":
         raise SystemExit(9)
 elif args == ["build"] or (args[0] == "build" and all(x.startswith("+") for x in args[1:])):
+    if os.environ.get("FAKE_TIME"):
+        print("✔ [2/3] Built Problem5.Work.CaseA (6.9s)")
+        print("✔ [3/3] Built Problem5.Work.CaseB (740ms)")
     if os.environ.get("FAKE_LAKE_MODE") == "clean-only" and os.path.exists(".lake/sentinel"):
         raise SystemExit(10)
 else:
@@ -112,6 +120,52 @@ class FormalCheckTests(unittest.TestCase):
             stderr=subprocess.STDOUT,
             check=False,
         )
+
+    def test_large_proofs_use_one_probe_and_rebuild_serially_if_stale(self) -> None:
+        with self.fixture() as (root, env):
+            log = root / "lake.log"
+            env["FAKE_LAKE_LOG"] = str(log)
+            formal = root / "formal"
+            data = json.loads((formal / "audit.json").read_text())
+            modules = ["Problem5.Work.Q115NegativeFourteenPart01", "Problem5.Work.Q115CoverageA"]
+            env["FAKE_MODULES"] = " ".join(modules)
+            data["declarations"] = [
+                {"module": m, "name": m + ".checked", "allowed_axioms": []}
+                for m in reversed(modules)
+            ]
+            (formal / "audit.json").write_text(json.dumps(data))
+            for module in modules:
+                source = formal / (module.replace(".", "/") + ".lean")
+                source.parent.mkdir(parents=True, exist_ok=True)
+                source.write_text("import FrontierResearch\n")
+            (formal / ".lake/build").mkdir(parents=True)
+            for code in ("0", "3", "1"):
+                with self.subTest(code=code):
+                    log.write_text("")
+                    result = self.run_check(root, dict(env, FAKE_PROBE=code), "--edit")
+                    lines = log.read_text().splitlines()
+                    self.assertEqual(lines.count("--no-build build +" + " +".join(modules)), 1, result.stdout)
+                    if code == "1":
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertIn("freshness check failed", result.stdout)
+                        self.assertNotIn("build", lines)
+                        continue
+                    self.assertEqual(result.returncode, 0, result.stdout)
+                    self.assertEqual([x for x in lines if x.startswith("build +")],
+                                     ["build +" + m for m in modules] if code == "3" else [])
+                    self.assertIn("build", lines)
+                    self.assertIn("AxiomAudit.lean", log.read_text())
+
+    def test_profile_does_not_change_replay_or_edit_scope(self) -> None:
+        with self.fixture() as (root, env):
+            env["FAKE_TIME"] = "yes"
+            for mode in ("--edit", "--release"):
+                result = self.run_check(root, env, mode, "--profile")
+                self.assertEqual(result.returncode, 0, result.stdout)
+                self.assertIn("module Problem5.Work.CaseA 6.9s", result.stdout)
+                self.assertIn("module Problem5.Work.CaseB 740ms", result.stdout)
+                self.assertEqual("phase leanchecker" in result.stdout, mode == "--release")
+            self.assertNotIn("phase ", self.run_check(root, env).stdout)
 
     def test_edit_audits_without_replay(self) -> None:
         with self.fixture() as (root, env):

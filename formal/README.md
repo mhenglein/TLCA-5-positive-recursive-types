@@ -8,6 +8,16 @@ Run from the repository root with the pinned Lean toolchain.
 | `python3 scripts/check_formal.py --verify` | Reuse the local Lake cache, audit axioms and replay the audit and its imports in a fresh kernel. This is the default. |
 | `python3 scripts/check_formal.py --release` | Run full verification in a temporary copy of the current formal sources without the local Lake cache. |
 
+Add `--profile` to any mode to see elapsed times for the build, audit and
+replay phases and Lake's timing for each module it actually rebuilt. Cached
+modules have no fresh time. Jobs can overlap, so the module times do not
+add up to wall time. The full CI job prints these timings in its formal step.
+
+On a warm checkout, the checker asks Lake whether all large Q115 modules
+and their dependencies are current in one `--no-build` query. A stale
+dependency triggers the same one-at-a-time builds as a clean checkout.
+All modes still build the package and check every audited root.
+
 Use edit mode for feedback in a trusted checkout. Before reporting a proof as
 checked, run full verification. It checks that every listed module is included
 in the replay. Release mode includes uncommitted source changes.

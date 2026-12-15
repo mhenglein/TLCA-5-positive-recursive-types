@@ -35,6 +35,10 @@ LEAN_LINK = re.compile(
     r"\\leanref\{([^{}]+)\}\{([1-9][0-9]*(?:-L[1-9][0-9]*)?)\}"
     r"\{(?:\\code\{([^{}]+)\}|([^{}]+))\}"
 )
+REPO_MACRO = re.compile(
+    r"\\newcommand\{\\hrefrepo\}\[2\]\{\\href\{"
+    + re.escape(REPO) + r"([0-9a-f]{40})/#1\}\{#2\}\}"
+)
 REPO_LINK = re.compile(r"\\hrefrepo\{([^{}]+)\}\{[^{}]*\}")
 DIRECT_URL = re.compile(r"\\(?:href|url)\{(https?://[^{}]+)\}")
 SPAN = re.compile(r"([1-9][0-9]*)(?:-L([1-9][0-9]*))?\Z")
@@ -71,10 +75,18 @@ def checked_source_urls(root: Path, text: str) -> set[str]:
         raise PaperCheckError("Lean paper links must use the canonical repository")
 
     urls = {url.replace(r"\#", "#") for url in DIRECT_URL.findall(text) if "#1" not in url}
+    repo_macro = REPO_MACRO.search(text)
+    if not repo_macro:
+        raise PaperCheckError(r"paper has no pinned canonical \hrefrepo definition")
+    ref = repo_macro[1]
     for path in REPO_LINK.findall(text):
         if Path(path).is_absolute() or ".." in Path(path).parts or not (root / path).is_file():
             raise PaperCheckError(f"missing repository file in paper link: {path!r}")
-        urls.add(f"{REPO}main/{path}")
+        try:
+            run(["git", "cat-file", "-e", f"{ref}:{path}"], root)
+        except PaperCheckError as exc:
+            raise PaperCheckError(f"missing repository file at {ref}: {path}") from exc
+        urls.add(f"{REPO}{ref}/{path}")
 
     references = LEAN_LINK.findall(text)
     if not references or len(references) != text.count(r"\leanref{"):

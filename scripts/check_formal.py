@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +17,9 @@ FORMAL = ROOT / "formal"
 TOOLCHAIN = "v4.33.1"
 
 
-def run(command: list[str], *, cwd: Path, source: str | None = None) -> str:
+def run(command: list[str], *, cwd: Path, source: str | None = None,
+        profile: bool = False) -> str:
+    started = time.perf_counter()
     try:
         completed = subprocess.run(
             command,
@@ -32,11 +35,41 @@ def run(command: list[str], *, cwd: Path, source: str | None = None) -> str:
     if completed.returncode:
         print(completed.stdout, end="")
         raise SystemExit(f"command failed ({completed.returncode}): {' '.join(command)}")
+    if profile:
+        if command[:2] == ["lake", "build"]:
+            phase = command[2] if len(command) == 3 else ("audit roots" if len(command) > 3 else "package")
+            # Lake reports times only for jobs it rebuilt. Preserve its own units.
+            for line in completed.stdout.splitlines():
+                job = re.search(r"\bBuilt (Problem5[\w.']*) \(([\d.]+m?s)\)$", line)
+                if job:
+                    print(f"module {job[1]} {job[2]}", flush=True)
+        else:
+            phase = command[2] + " " + command[-1]
+        print(f"phase {phase} {time.perf_counter() - started:.3f}s", flush=True)
     return completed.stdout
+
+
+def large_current(formal: Path, modules: list[str], profile: bool) -> bool:
+    """Ask Lake about the whole import closure without launching any builds."""
+    if not modules or not (formal / ".lake/build").is_dir():
+        return False
+    started = time.perf_counter()
+    probe = subprocess.run(["lake", "--no-build", "build", *("+" + m for m in modules)],
+                           cwd=formal, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    # Pinned Lake exits with code 3 when a target needs rebuilding.
+    if probe.returncode not in (0, 3):
+        print(probe.stdout, end="")
+        raise SystemExit(f"Lake freshness check failed ({probe.returncode})")
+    if profile:
+        result = "current" if probe.returncode == 0 else "rebuild"
+        print(f"phase large dependencies {result} {time.perf_counter() - started:.3f}s", flush=True)
+    return probe.returncode == 0
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile", action="store_true",
+                        help="print phase times and Lake timings for each rebuilt module")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--edit", action="store_true",
                       help="use Lake's local cache and audit axioms without kernel replay")
@@ -49,11 +82,11 @@ def main() -> int:
         with tempfile.TemporaryDirectory(prefix="lean-release-") as temp:
             fresh = shutil.copytree(FORMAL, Path(temp) / "formal",
                                     ignore=shutil.ignore_patterns(".lake", ".elan"))
-            return check(fresh, edit=False)
-    return check(FORMAL, edit=args.edit)
+            return check(fresh, edit=False, profile=args.profile)
+    return check(FORMAL, edit=args.edit, profile=args.profile)
 
 
-def check(formal: Path, *, edit: bool) -> int:
+def check(formal: Path, *, edit: bool, profile: bool = False) -> int:
     for command in ("lake", "lean"):
         if shutil.which(command) is None:
             raise SystemExit(f"{command} is required; install the pinned Lean toolchain {TOOLCHAIN}")
@@ -111,18 +144,19 @@ def check(formal: Path, *, edit: bool) -> int:
     # first and serialize the three covers so a clean build fits the hosted runner.
     large = sorted(m for m in modules if m.startswith("Problem5.Work.Q115NegativeFourteenPart"))
     large += sorted(m for m in modules if m.startswith("Problem5.Work.Q115Coverage"))
-    for module in large:
-        run(["lake", "build", f"+{module}"], cwd=formal)
-    run(["lake", "build"], cwd=formal)
+    if not large_current(formal, large, profile):
+        for module in large:
+            run(["lake", "build", f"+{module}"], cwd=formal, profile=profile)
+    run(["lake", "build"], cwd=formal, profile=profile)
 
     # The default target builds every Problem5 module. Check the remaining
     # inventory roots in one cached invocation after the large proofs finish.
-    run(["lake", "build", *("+" + m for m in sorted(modules.difference(large)))], cwd=formal)
+    run(["lake", "build", *("+" + m for m in sorted(modules.difference(large)))], cwd=formal, profile=profile)
 
     # Compile the file that imports and names every audited declaration. Its
     # import closure lets one fresh kernel replay cover all of their proofs.
     audit = run(["lake", "env", "lean", "-o", ".lake/build/lib/lean/AxiomAudit.olean",
-                 "AxiomAudit.lean"], cwd=formal)
+                 "AxiomAudit.lean"], cwd=formal, profile=profile)
 
     # Parse each report once instead of scanning the entire log for every name.
     reports = {}
@@ -158,7 +192,7 @@ def check(formal: Path, *, edit: bool) -> int:
 
     # Query the compiled import closure in Lean. A namespace alone cannot
     # establish that a declaration came from the module named in the inventory.
-    imports = run(["lake", "env", "lean", "--stdin"], cwd=formal, source="""
+    imports = run(["lake", "env", "lean", "--stdin"], cwd=formal, profile=profile, source="""
 import Lean.Environment
 #eval do
   Lean.withImportModules #[{module := `AxiomAudit}] {} fun env => do
@@ -169,7 +203,7 @@ import Lean.Environment
     if missing:
         raise SystemExit(f"modules outside the AxiomAudit replay: {sorted(missing)}")
 
-    run(["lake", "env", "leanchecker", "--fresh", "AxiomAudit"], cwd=formal)
+    run(["lake", "env", "leanchecker", "--fresh", "AxiomAudit"], cwd=formal, profile=profile)
     print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); kernel replay)")
     return 0
 

@@ -30,14 +30,18 @@ class PaperLinkTests(unittest.TestCase):
             )
             revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
             prefix = check_paper.REPO + revision + "/standalone/Problem5/"
+            (root / "only-here.md").write_text("absent at the cited revision\n")
             paper = (
-                r"\newcommand{\leanref}[3]{\href{" + prefix + r"#1.lean\#L#2}{#3}}" + "\n"
+                r"\newcommand{\hrefrepo}[2]{\href{" + check_paper.REPO + revision + r"/#1}{#2}}" + "\n"
+                + r"\newcommand{\leanref}[3]{\href{" + prefix + r"#1.lean\#L#2}{#3}}" + "\n"
                 + r"\leanref{Foo}{1}{\code{good}}" + "\n"
                 + r"\hrefrepo{standalone/Problem5/Foo.lean}{source}"
             )
-            expected = {prefix + "Foo.lean#L1", check_paper.REPO + "main/standalone/Problem5/Foo.lean"}
+            expected = {prefix + "Foo.lean#L1", prefix + "Foo.lean"}
             self.assertEqual(check_paper.checked_source_urls(root, paper), expected)
             for old, new, error in [
+                ("{standalone/Problem5/Foo.lean}", "{only-here.md}", "missing repository file at"),
+                (revision + "/#1", "main/#1", "pinned canonical"),
                 ("{good}", "{missing}", "does not declare"),
                 (check_paper.REPO, "https://github.com/wrong/repo/blob/", "canonical repository"),
                 ("{1}", "{3}", "invalid line range"),

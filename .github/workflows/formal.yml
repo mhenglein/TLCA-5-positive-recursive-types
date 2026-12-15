@@ -40,7 +40,7 @@ jobs:
           echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
           "$ELAN_HOME/bin/elan" --version
       - name: Run formal checks
-        run: python3 scripts/check_formal.py
+        run: python3 scripts/check_formal.py --profile
       - name: Check the paper's argument and named calculus against the research library
         run: |
           (cd formal && lake env lean ../standalone/Problem5/Paper.lean)
