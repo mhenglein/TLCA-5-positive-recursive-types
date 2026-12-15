@@ -20,22 +20,25 @@ These are **all** the closed 18-node separators up to renaming bound variables. 
 
 Each term has seven variable occurrences, six applications and five lambdas. With R = μX.o→X and H = R→o, both have positive type H→H. The two calls to g use y in opposite ways. The argument λz.y adds an arrow. The call y (…) consumes one. Passing the result of x a back to x prevents polymorphic instantiation from resolving that conflict. [Proof for W](research/claims/C183.md) · [Moving the binder](research/claims/C184.md)
 
-**Why the list is complete.** After any initial lambdas, the first redex of a least closed separator must use its parameter at least twice. This and other necessary conditions restrict the terms to check. Lean verifies every remaining case in [one traversal at size 18](research/work/Q120/kernel.md). If a smaller closed separator existed, a least one could be extended to size 18 by adding unused outer lambdas. It would still occur in the traversal. V has no outer lambda and W uses its outer binder. Neither can be such an extension.
+**Why the list is complete.** After any initial lambdas, the first redex of a least closed separator must use its parameter at least twice. This and other necessary conditions restrict the terms to check. Lean verifies every remaining case in [one traversal at size 18](research/work/Q120/simplification/README.md#argument). If a smaller closed separator existed, a least one could be extended to size 18 by adding unused outer lambdas. It would still occur in the traversal. V has no outer lambda and W uses its outer binder. Neither can be such an extension.
 
 The [original minimum proof](research/claims/C183.md) works up from [size 15](research/claims/C172.md) through [16](research/claims/C176.md) and [17](research/claims/C180.md). A [separate computer-assisted classification](research/claims/C185.md) starts from that bound. Two enumerators agree on all 30,985 subjects left after the graph tests in that approach. The [next question](research/questions/Q120.md) concerns a 19-node term with an identity seed.
 
 ## Check the proof and paper
 
-Use Lean 4.33.1 with Lake, Python 3.11 or later, Tectonic 0.17.0 and Poppler. From the repository root run
+**Check the full 18-node classification** from the repository root with Lean 4.33.1, Lake and Python 3.11 or later.
 
 ```sh
-LEAN_NUM_THREADS=1 python3 -B research/work/Q120/audit.py
-python3 scripts/check_paper.py
+python3 -Bu scripts/check_q120.py
 ```
 
-The first command checks the two witnesses, the direct cases, the general proofs and their axiom lists. The [earlier minimum proof](research/work/Q110/residual18/attempt.md) has a separate replay. The second command rebuilds the paper from the source archive and compares the text, links and pinned Lean references. Run `./standalone/check.sh` for the original 28-node solution.
+The default [smaller proof](research/work/Q120/simplification/README.md#reproduction) checks the two witnesses and excludes every other case. It runs the general audit and controls, generates 120 modules, checks each with Lean and leanchecker, then checks the final statements and their axioms. The command prints the directory containing the results. It uses four workers. Use `--jobs 1` to limit memory.
 
-**To verify the full classification**, also run the [smaller Lean replay](research/work/Q120/simplification/README.md#reproduction). It generates 120 modules locally and checks both 18-node witnesses and the exclusion of every other case. The [original replay](research/work/Q120/kernel.md#reproduction) generates 754 modules and proves the same theorem. See the [independent review](research/work/Q120/simplification/review.md) for the coverage and axiom checks.
+For an independent run of the [original 754-module proof](research/work/Q120/kernel.md#reproduction), use `python3 -Bu scripts/check_q120.py --original`. Both paths use the same final theorem and coverage proof. See the [independent review](research/work/Q120/simplification/review.md) for the coverage and axiom checks.
+
+For the general proofs and witnesses alone, run `python3 -B research/work/Q120/audit.py`. This omits the generated classification. The [earlier minimum proof](research/work/Q110/residual18/attempt.md) has a separate replay. Run `./standalone/check.sh` for the original 28-node solution.
+
+**Check the paper** with Tectonic 0.17.0 and Poppler. Run `python3 scripts/check_paper.py` to rebuild the paper from the source archive and compare the text, links and pinned Lean references.
 
 To build the paper alone, unpack the [source archive](paper/separation-source.zip) and run `tectonic separation.tex`. The bibliography is included. After editing the source in this repository, run `python3 scripts/check_paper.py --build` to refresh the PDF and ZIP.
 

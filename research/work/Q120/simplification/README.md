@@ -156,6 +156,18 @@ Only the complete export was used for measurements.
 
 ## Reproduction
 
+The default full classification check runs the smaller proof. Start in a clean checkout with the pinned toolchain and run from the repository root.
+
+```sh
+python3 -Bu scripts/check_q120.py
+```
+
+The command runs the audit, controls, export, compilation, kernel replay and final axiom checks. It prints a fresh output directory. Keep `stream/report.json` and `stream/axioms.log` there as evidence. Use `--out PATH` to select a new directory or `--jobs 1` to reduce peak memory. A full run can take over an hour.
+
+For the original serial check, run `python3 -Bu scripts/check_q120.py --original`. It uses the [original runner](../kernel.md#reproduction) and writes its own results under `original/`. The two paths share the audit, export and theorem statement. Each generates and checks its own proof.
+
+### Individual steps and timing comparisons
+
 Start in a clean checkout with no previous formal/.lake build and the
 pinned programs on PATH. Run from the repository root. Each timed
 process has a 1,800-second limit. The comparison scripts below use the
