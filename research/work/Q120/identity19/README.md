@@ -2,7 +2,7 @@
 
 [Claim on #124](https://github.com/mhenglein/TLCA-5-positive-recursive-types/issues/124#issuecomment-7718560550)
 · [Problem and quantifiers](../../../problem.md)
-· [Statement in Lean](Result.lean)
+· [Statement in Lean](Result.lean) · [Checks and review](checks.md)
 
 Write I = λv.v and M(U) = (λx.x (x I)) U. The abstraction on the
 left costs seven nodes. Each variable occurrence, application and
