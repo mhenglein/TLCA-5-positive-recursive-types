@@ -8,7 +8,9 @@
 
 The [kernel replay](research/work/Q120/kernel.md) checks all 176 splits and derives the lower bound again by adding unused outer lambdas to a hypothetical smaller closed separator. It needs no smaller-size tables or unproved search premise. A [separate computation](research/claims/C185.md) using the original minimum gives the same classification.
 
-W attains the [six-node operator bound](research/claims/C179.md) after one leading lambda and satisfies the [four iteration restrictions](research/claims/C181.md). V starts with an application whose operator is a seven-node abstraction. **Open.** Can (λx.x (x I)) U separate with I = λv.v and a closed 11-node U? This would take 19 nodes. The [20-node example](research/claims/C182.md) uses 12 nodes for U. [Minimum history](research/questions/Q110.md) · [Classification](research/questions/Q120.md)
+W attains the [six-node operator bound](research/claims/C179.md) after one leading lambda and satisfies the [four iteration restrictions](research/claims/C181.md). V starts with an application whose operator is a seven-node abstraction.
+
+**The minimum for (λx.x (x I)) U is 20 nodes** when I = λv.v and U is closed. [Lean rules out size 19](research/work/Q120/identity19/Result.lean) for every closed 11-node U. The size-18 classification rules out smaller separators of this form, and the [20-node example](research/claims/C182.md) attains the bound. [Deduction](research/claims/C187.md) · [Checks](research/work/Q120/identity19/checks.md) · [Minimum history](research/questions/Q110.md) · [Classification](research/questions/Q120.md)
 
 Lean rules out all 381 proper application prunings of the 24-node witness. It also rules out all 30 ways to remove one lambda and rebind its uses. [Application deletions](research/claims/C156.md) · [Binder removals](research/claims/C157.md)
 

@@ -752,7 +752,11 @@ No records yet.
 
 - [C186: One size-18 traversal proves the lower bound and both least separators in Lean](../research/claims/C186.md) (established)
   - Owner: unassigned
-  - Next: Can a closed 11-node operand with the identity seed give a 19-node separator?
+  - Next: See C187 for the minimum with the fixed identity seed.
+
+- [C187: The fixed double application starting at identity first separates at 20 nodes](../research/claims/C187.md) (established)
+  - Owner: unassigned
+  - Next: Resolved. The separate replay checks all 19-node cases in this family.
 
 ## Experiments
 
@@ -1260,4 +1264,4 @@ No records yet.
 
 - [Q120: Which closed 18-node terms separate up to renaming bound variables?](../research/questions/Q120.md) (resolved)
   - Owner: unassigned
-  - Next: Can a closed 11-node operand with the identity seed give a 19-node separator?
+  - Next: See C187 for the minimum with the fixed identity seed.

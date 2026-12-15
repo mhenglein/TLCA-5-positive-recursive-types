@@ -22,7 +22,9 @@ Each term has seven variable occurrences, six applications and five lambdas. Wit
 
 **Why the list is complete.** After any initial lambdas, the first redex of a least closed separator must use its parameter at least twice. This and other necessary conditions restrict the terms to check. Lean verifies every remaining case in [one traversal at size 18](research/work/Q120/simplification/README.md#argument). If a smaller closed separator existed, a least one could be extended to size 18 by adding unused outer lambdas. It would still occur in the traversal. V has no outer lambda and W uses its outer binder. Neither can be such an extension.
 
-The [original minimum proof](research/claims/C183.md) works up from [size 15](research/claims/C172.md) through [16](research/claims/C176.md) and [17](research/claims/C180.md). A [separate computer-assisted classification](research/claims/C185.md) starts from that bound. Two enumerators agree on all 30,985 subjects left after the graph tests in that approach. The [next question](research/questions/Q120.md) concerns a 19-node term with an identity seed.
+The [original minimum proof](research/claims/C183.md) works up from [size 15](research/claims/C172.md) through [16](research/claims/C176.md) and [17](research/claims/C180.md). A [separate computer-assisted classification](research/claims/C185.md) starts from that bound. Two enumerators agree on all 30,985 subjects left after the graph tests in that approach.
+
+**Starting with the identity requires 20 nodes** in the family (λx.x (x I)) U with I = λv.v and U closed. Lean rules out all 31,092 choices of U at size 11. The two 18-node separators have different syntax, and [C182](research/claims/C182.md) attains 20. [Family minimum](research/claims/C187.md) · [Lean exclusion and replay](research/work/Q120/identity19/README.md)
 
 ## Check the proof and paper
 

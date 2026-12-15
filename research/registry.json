@@ -6669,7 +6669,7 @@
       "status": "resolved",
       "path": "research/questions/Q120.md",
       "owner": "",
-      "next_step": "Can a closed 11-node operand with the identity seed give a 19-node separator?",
+      "next_step": "See C187 for the minimum with the fixed identity seed.",
       "depends_on": [
         "C180",
         "C183"
@@ -6764,7 +6764,7 @@
       "status": "established",
       "path": "research/claims/C186.md",
       "owner": "",
-      "next_step": "Can a closed 11-node operand with the identity seed give a 19-node separator?",
+      "next_step": "See C187 for the minimum with the fixed identity seed.",
       "depends_on": [
         "C184",
         "C166",
@@ -6809,6 +6809,30 @@
         "reviews/q120-kernel.md",
         "reviews/q120-direct.md",
         "reviews/q120-coverage.md"
+      ]
+    },
+    {
+      "id": "C187",
+      "title": "The fixed double application starting at identity first separates at 20 nodes",
+      "status": "established",
+      "path": "research/claims/C187.md",
+      "owner": "",
+      "next_step": "Resolved. The separate replay checks all 19-node cases in this family.",
+      "depends_on": [
+        "C182",
+        "C186"
+      ],
+      "evidence": [
+        "research/work/Q120/identity19/README.md",
+        "research/work/Q120/identity19/Scope.lean",
+        "research/work/Q120/identity19/Rows.lean",
+        "research/work/Q120/identity19/Result.lean",
+        "research/work/Q120/identity19/Compare.lean",
+        "research/work/Q120/identity19/explore.py",
+        "research/work/Q120/identity19/census.py"
+      ],
+      "reviews": [
+        "research/work/Q120/identity19/checks.md"
       ]
     }
   ]
