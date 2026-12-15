@@ -31,7 +31,8 @@
   `python3 -B scripts/reproduce.py --output "$out/repro"` for 65
   infrastructure tests and all six registered experiments. Lean was
   checked separately as above.
-- **PASS** on the following axiom sets in `Problem5.Work.Q120Identity19`.
+- **PASS** on these axiom sets in the
+  [Problem5.Work.Q120Identity19 namespace](Result.lean#L5).
 
 | Declarations | Dependencies |
 |---|---|
