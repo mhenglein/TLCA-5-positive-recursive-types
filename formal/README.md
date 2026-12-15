@@ -1,17 +1,30 @@
 # Running and extending the Lean proofs
 
+Run from the repository root with the pinned Lean toolchain.
+
+| Command | What it checks |
+| --- | --- |
+| `python3 scripts/check_formal.py --edit` | Rebuild changed dependencies with Lake and check every listed axiom set. Skips kernel replay. |
+| `python3 scripts/check_formal.py --verify` | Reuse the local Lake cache, audit axioms and replay the audit and its imports in a fresh kernel. This is the default. |
+| `python3 scripts/check_formal.py --release` | Run full verification in a temporary copy of the current formal sources without the local Lake cache. |
+
+Use edit mode for feedback in a trusted checkout. Before reporting a proof as
+checked, run full verification. It checks that every listed module is included
+in the replay. Release mode includes uncommitted source changes.
+Use a clean commit for a reproducible release.
+
 The checked answer to TLCA Problem 5 is `Problem5.Solution.separation : Problem5.Target.Separation`. The term, its exact positive type, and the proofs excluding every Omega and named Curry Fω typing are accessible from [Solution.lean](Problem5/Solution.lean). To check just this entry point, run `cd formal && lake build Problem5.Solution && lake env leanchecker Problem5.Solution` from the repository root.
 
 Use Git, Python 3.11 or newer (CI uses 3.12), and Lean **4.33.1** with the Lake and leanchecker from the same distribution. There are no external Lean packages. With [elan](https://github.com/leanprover/elan) installed, run the following from the repository root.
 
 ```sh
 elan toolchain install v4.33.1
-(cd formal && lake env lean --version && lake build)
+(cd formal && lake env lean --version)
 python3 scripts/check_formal.py
 python3 scripts/check.py
 ```
 
-A direct Lean 4.33.1 installation also works with its bin directory on PATH. The formal check validates the effective version, builds the package, compares each theorem's actual axiom dependencies with [audit.json](audit.json), and replays the listed compiled modules with Lean's kernel checker. The inventory permits only the exact dependencies listed for each declaration, currently drawn from Lean's propositional extensionality, classical choice and quotient soundness. The inventory records which declarations use each axiom. The Lake package builds every module under Problem5, including work that has not yet been imported. It treats warnings as errors. CI runs the Lean job on each pull request and each push to main.
+A direct Lean 4.33.1 installation also works with its bin directory on PATH. The formal check validates the effective version, builds the package, compares each theorem's actual axiom dependencies with [audit.json](audit.json), and runs `leanchecker --fresh AxiomAudit` on the combined imports. It builds the large Q115 proof parts and coverage modules one at a time to limit memory use. The inventory permits only the exact dependencies listed for each declaration, currently drawn from Lean's propositional extensionality, classical choice and quotient soundness. The inventory records which declarations use each axiom. The Lake package builds every module under Problem5, including work that has not yet been imported. It treats warnings as errors. CI runs the Lean job on each pull request and each push to main.
 
 | Module | What is checked |
 |---|---|
